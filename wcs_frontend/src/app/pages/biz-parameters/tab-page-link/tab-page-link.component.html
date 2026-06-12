@@ -6,11 +6,12 @@
     [tableConfig]="tableConfig"
     [tableData]="dataList"
     [tableTitle]="'案件Tab页配置' | translate"
-    (pageIndexChange)="getDataList(true, $event)"
+    (pageIndexChange)="getDataList($event)"
     (pageSizeChange)="changePageSize($event)"
-    (reload)="getDataList(false)"
+    (reload)="reloadTable()"
   >
     <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzType="link" (click)="edit(data)">{{ '编辑' | translate }}</button>
       <button nz-button nzDanger nzType="link" (click)="delete(data.id)">{{ '删除' | translate }}</button>
     </ng-template>
   </app-data-list>

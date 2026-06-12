@@ -22,30 +22,16 @@ public interface RoleRepository extends JpaRepository<Role, String> {
 
     @Query(value = """
             select distinct
-                r.ROLE_ID as roleId,
-                r.ROLE_NAME as roleName,
-                r.ROLE_DESC as roleDesc,
-                r.ROLE_NAME_EN as roleNameEn,
-                r.ROLE_DESC_EN as roleDescEn
-            from SM_USER_POSITION up
-            join SM_ROLE_POSITION rp on rp.POSITION_ID = up.POSITION_ID
-            join SM_ROLE r on r.ROLE_ID = rp.ROLE_ID
-            where trim(up.USER_ID) = trim(:userId)
-            order by r.ROLE_ID
-            """, nativeQuery = true)
+                r.roleId as roleId,
+                r.roleName as roleName,
+                r.roleDesc as roleDesc,
+                r.roleNameEn as roleNameEn,
+                r.roleDescEn as roleDescEn
+            from UserPosition up
+            join RolePosition rp on rp.positionId = up.positionId
+            join Role r on r.roleId = rp.roleId
+            where up.userId = :userId
+            order by r.roleId
+            """)
     List<RoleView> findRolesByUser(@Param("userId") String userId);
-
-    @Query(value = """
-            select count(1)
-            from SM_ROLE_MODEL rm
-            where trim(rm.ROLE_ID) = trim(:roleId)
-            """, nativeQuery = true)
-    long countAssignedModels(@Param("roleId") String roleId);
-
-    @Query(value = """
-            select count(1)
-            from SM_ROLE_POSITION rp
-            where trim(rp.ROLE_ID) = trim(:roleId)
-            """, nativeQuery = true)
-    long countAssignedPositions(@Param("roleId") String roleId);
 }

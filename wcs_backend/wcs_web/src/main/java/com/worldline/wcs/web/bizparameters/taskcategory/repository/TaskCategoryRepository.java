@@ -8,9 +8,17 @@ import org.springframework.data.repository.query.Param;
 
 public interface TaskCategoryRepository extends JpaRepository<TaskCategory, String>, JpaSpecificationExecutor<TaskCategory> {
 
-    @Query(value = "select count(1) from TH_TASK_CATEGORY where trim(CASE_TYPE_ID) = trim(:caseTypeId)", nativeQuery = true)
+    @Query("""
+            select count(tc)
+            from TaskCategory tc
+            where tc.caseTypeId = :caseTypeId
+            """)
     long countByCaseTypeIdTrimmed(@Param("caseTypeId") String caseTypeId);
 
-    @Query(value = "select count(1) from TH_TASK_CATEGORY_POSITION where trim(TASK_CATEGORY_ID) = trim(:taskCategoryId)", nativeQuery = true)
+    @Query("""
+            select count(tcp)
+            from TaskCategoryPosition tcp
+            where tcp.taskCategoryId = :taskCategoryId
+            """)
     long countPositionMappingsByTaskCategoryIdTrimmed(@Param("taskCategoryId") String taskCategoryId);
 }

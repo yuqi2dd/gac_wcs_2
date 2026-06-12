@@ -55,7 +55,7 @@ public class TaskCategoryService {
         int pageSize = size == null || size < 1 ? 10 : size;
         Page<TaskCategory> result = taskCategoryRepository.findAll(
                 buildSpec(filter),
-                PageRequest.of(pageNo - 1, pageSize, Sort.by("taskCategoryId")));
+                PageRequest.of(pageNo - 1, pageSize));
         List<TaskCategoryDto> items = result.getContent().stream()
                 .map(this::toDto)
                 .toList();
@@ -174,6 +174,9 @@ public class TaskCategoryService {
 
     private Specification<TaskCategory> buildSpec(TaskCategoryQueryFilter filter) {
         return (root, query, cb) -> {
+            if (!isCountQuery(query)) {
+                query.orderBy(cb.asc(root.get("taskCategoryId")));
+            }
             Predicate predicate = cb.conjunction();
             if (filter == null) {
                 return predicate;
@@ -266,5 +269,9 @@ public class TaskCategoryService {
 
     private String blankToNull(String value) {
         return StringUtils.hasText(value) ? value.trim() : null;
+    }
+
+    private static boolean isCountQuery(jakarta.persistence.criteria.CriteriaQuery<?> query) {
+        return Long.class.equals(query.getResultType()) || long.class.equals(query.getResultType());
     }
 }

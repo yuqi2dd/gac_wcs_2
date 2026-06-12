@@ -7,9 +7,9 @@
     [tableConfig]="tableConfig"
     [tableData]="dataList"
     [tableTitle]="'功能按钮配置' | translate"
-    (pageIndexChange)="getDataList(true, $event)"
+    (pageIndexChange)="getDataList($event)"
     (pageSizeChange)="changePageSize($event)"
-    (reload)="getDataList(false)"
+    (reload)="getDataList()"
   >
     <ng-template #operationTpl let-data="$$dataItem">
       <button nz-button nzDanger nzType="link" (click)="delete(data.id)">{{ '删除' | translate }}</button>

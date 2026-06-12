@@ -24,10 +24,5 @@ public interface UserRepository extends JpaRepository<User, String> {
             @Param("phoneNum") String phoneNum,
             Pageable pageable);
 
-    @Query(value = """
-            select * from SM_USER
-            where trim(USER_ID) = trim(:userId)
-            fetch first 1 rows only
-            """, nativeQuery = true)
-    Optional<User> findFirstByUserId(@Param("userId") String userId);
+    Optional<User> findFirstByUserId(String userId);
 }

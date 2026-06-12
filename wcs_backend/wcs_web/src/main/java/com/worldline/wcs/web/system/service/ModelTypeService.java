@@ -8,13 +8,13 @@ import com.worldline.wcs.web.system.dto.ModelTypeUpdateRequest;
 import com.worldline.wcs.web.system.dto.PageInfo;
 import com.worldline.wcs.web.system.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.entity.ModelType;
+import com.worldline.wcs.web.system.repository.ModelRepository;
 import com.worldline.wcs.web.system.repository.ModelTypeRepository;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -25,11 +25,11 @@ public class ModelTypeService {
     private static final List<String> YES_NO_VALUES = Arrays.asList("Y", "N");
 
     private final ModelTypeRepository modelTypeRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final ModelRepository modelRepository;
 
-    public ModelTypeService(ModelTypeRepository modelTypeRepository, JdbcTemplate jdbcTemplate) {
+    public ModelTypeService(ModelTypeRepository modelTypeRepository, ModelRepository modelRepository) {
         this.modelTypeRepository = modelTypeRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.modelRepository = modelRepository;
     }
 
     @Transactional(readOnly = true)
@@ -44,32 +44,16 @@ public class ModelTypeService {
         String modelTypeId = filters == null ? null : trimToNull(filters.getModelTypeId());
         String modeltypeName = filters == null ? null : trimToNull(filters.getModeltypeName());
 
-        List<Object> whereArgs = new ArrayList<>();
-        String where = buildWhere(modelTypeId, modeltypeName, whereArgs);
-        Long total = jdbcTemplate.queryForObject("select count(1) from CT_MODEL_TYPE mt " + where, Long.class, whereArgs.toArray());
+        Page<ModelType> page = modelTypeRepository.findAll(
+                buildSpec(modelTypeId, modeltypeName),
+                PageRequest.of(pageIndex - 1, pageSize));
 
-        List<Object> queryArgs = new ArrayList<>(whereArgs);
-        queryArgs.add((pageIndex - 1) * pageSize);
-        queryArgs.add(pageSize);
-        String dataSql = "select "
-                + "mt.MODEL_TYPE_ID, "
-                + "mt.MODELTYPE_NAME, "
-                + "mt.MODELTYPE_NAME_EN, "
-                + "mt.ISVALID, "
-                + "mt.ICON, "
-                + "mt.SORT "
-                + "from CT_MODEL_TYPE mt "
-                + where
-                + " order by mt.SORT nulls last, mt.MODEL_TYPE_ID "
-                + "offset ? rows fetch next ? rows only";
-        List<ModelTypeDto> list = jdbcTemplate.query(dataSql, (rs, rowNum) -> toDto(rs), queryArgs.toArray());
-
-        return PageInfo.of(pageIndex, pageSize, total == null ? 0 : total, list);
+        return PageInfo.of(pageIndex, pageSize, page.getTotalElements(), page.getContent().stream().map(this::toDto).toList());
     }
 
     @Transactional(readOnly = true)
     public ModelTypeDto getDetail(String modelTypeId) {
-        return modelTypeRepository.findById(requireText(modelTypeId, "modelTypeId is required"))
+        return findModelType(modelTypeId)
                 .map(this::toDto)
                 .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + modelTypeId));
     }
@@ -99,7 +83,7 @@ public class ModelTypeService {
         if (req == null) {
             throw new WcsException("MODEL_TYPE_INVALID_REQUEST", "request body is required");
         }
-        ModelType modelType = modelTypeRepository.findById(requireText(modelTypeId, "modelTypeId is required"))
+        ModelType modelType = findModelType(modelTypeId)
                 .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + modelTypeId));
 
         if (req.getModeltypeName() != null) {
@@ -123,45 +107,30 @@ public class ModelTypeService {
     @Transactional
     public void delete(String modelTypeId) {
         String normalizedId = requireText(modelTypeId, "modelTypeId is required");
-        if (!modelTypeRepository.existsById(normalizedId)) {
+        ModelType modelType = findModelType(normalizedId)
+                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + normalizedId));
+        String persistedId = requireText(modelType.getModelTypeId(), "modelTypeId is required");
+
+        if (modelRepository.countByModelTypeIdIgnoreCase(persistedId) > 0) {
+            throw new WcsException("MODEL_TYPE_REFERENCED", "Model type is referenced by models, cannot delete: " + persistedId);
+        }
+        modelTypeRepository.deleteById(persistedId);
+    }
+
+    private java.util.Optional<ModelType> findModelType(String modelTypeId) {
+        String normalizedId = requireText(modelTypeId, "modelTypeId is required");
+        java.util.Optional<ModelType> exact = modelTypeRepository.findById(normalizedId);
+        if (exact.isPresent()) {
+            return exact;
+        }
+        java.util.Optional<ModelType> compatible = modelTypeRepository.findByIdIgnoreCase(normalizedId);
+        if (compatible.isPresent()) {
+            return compatible;
+        }
+        if (modelRepository.countByModelTypeIdIgnoreCase(normalizedId) > 0) {
             throw new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + normalizedId);
         }
-
-        Long referenced = jdbcTemplate.queryForObject(
-                "select count(1) from SM_MODEL_NEW where MODEL_TYPE_ID = ?",
-                Long.class,
-                normalizedId);
-        if (referenced != null && referenced > 0) {
-            throw new WcsException("MODEL_TYPE_REFERENCED", "Model type is referenced by models, cannot delete: " + normalizedId);
-        }
-        modelTypeRepository.deleteById(normalizedId);
-    }
-
-    private String buildWhere(String modelTypeId, String modeltypeName, List<Object> args) {
-        List<String> clauses = new ArrayList<>();
-        if (StringUtils.hasText(modelTypeId)) {
-            clauses.add("upper(mt.MODEL_TYPE_ID) like upper(?)");
-            args.add("%" + modelTypeId + "%");
-        }
-        if (StringUtils.hasText(modeltypeName)) {
-            clauses.add("(upper(mt.MODELTYPE_NAME) like upper(?) or upper(mt.MODELTYPE_NAME_EN) like upper(?))");
-            args.add("%" + modeltypeName + "%");
-            args.add("%" + modeltypeName + "%");
-        }
-        return clauses.isEmpty() ? "" : " where " + String.join(" and ", clauses);
-    }
-
-    private ModelTypeDto toDto(ResultSet rs) throws SQLException {
-        String modeltypeName = trimToNull(rs.getString("MODELTYPE_NAME"));
-        String modeltypeNameEn = trimToNull(rs.getString("MODELTYPE_NAME_EN"));
-        return new ModelTypeDto(
-                trimToNull(rs.getString("MODEL_TYPE_ID")),
-                modeltypeName,
-                modeltypeNameEn,
-                firstNonBlank(modeltypeName, modeltypeNameEn),
-                trimToNull(rs.getString("ISVALID")),
-                trimToNull(rs.getString("ICON")),
-                getInteger(rs, "SORT"));
+        return java.util.Optional.empty();
     }
 
     private ModelTypeDto toDto(ModelType modelType) {
@@ -177,9 +146,27 @@ public class ModelTypeService {
                 modelType.getSort());
     }
 
-    private Integer getInteger(ResultSet rs, String column) throws SQLException {
-        int value = rs.getInt(column);
-        return rs.wasNull() ? null : value;
+    private Specification<ModelType> buildSpec(String modelTypeId, String modeltypeName) {
+        return (root, query, cb) -> {
+            if (!isCountQuery(query)) {
+                query.orderBy(cb.asc(root.get("sort")), cb.asc(root.get("modelTypeId")));
+            }
+            var predicate = cb.conjunction();
+            if (StringUtils.hasText(modelTypeId)) {
+                predicate = cb.and(predicate, cb.like(cb.lower(root.get("modelTypeId")), "%" + modelTypeId.toLowerCase() + "%"));
+            }
+            if (StringUtils.hasText(modeltypeName)) {
+                String value = "%" + modeltypeName.toLowerCase() + "%";
+                predicate = cb.and(predicate, cb.or(
+                        cb.like(cb.lower(root.get("modeltypeName")), value),
+                        cb.like(cb.lower(root.get("modeltypeNameEn")), value)));
+            }
+            return predicate;
+        };
+    }
+
+    private static boolean isCountQuery(jakarta.persistence.criteria.CriteriaQuery<?> query) {
+        return Long.class.equals(query.getResultType()) || long.class.equals(query.getResultType());
     }
 
     private String validateYesNo(String value) {

@@ -9,9 +9,9 @@ import com.worldline.wcs.web.system.dto.VerificationCodeFlagDto;
 import com.worldline.wcs.web.system.entity.LogonHis;
 import com.worldline.wcs.web.system.entity.User;
 import com.worldline.wcs.web.system.repository.LogonHisRepository;
-import com.worldline.wcs.web.system.repository.PositionRepository;
 import com.worldline.wcs.web.system.repository.RoleRepository;
 import com.worldline.wcs.web.system.repository.UserPasswordHistoryRepository;
+import com.worldline.wcs.web.system.repository.UserPositionRepository;
 import com.worldline.wcs.web.system.repository.UserRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -35,26 +35,26 @@ public class LoginService {
     private static final int PASSWORD_CHANGE_NOTICE_DAYS = 7;
 
     private final UserRepository userRepository;
-    private final PositionRepository positionRepository;
     private final RoleRepository roleRepository;
     private final UserPasswordHistoryRepository userPasswordHistoryRepository;
     private final LogonHisRepository logonHisRepository;
+    private final UserPositionRepository userPositionRepository;
     private final LoginCredentialCryptoService cryptoService;
     private final JwtService jwtService;
 
     public LoginService(
             UserRepository userRepository,
-            PositionRepository positionRepository,
             RoleRepository roleRepository,
             UserPasswordHistoryRepository userPasswordHistoryRepository,
             LogonHisRepository logonHisRepository,
+            UserPositionRepository userPositionRepository,
             LoginCredentialCryptoService cryptoService,
             JwtService jwtService) {
         this.userRepository = userRepository;
-        this.positionRepository = positionRepository;
         this.roleRepository = roleRepository;
         this.userPasswordHistoryRepository = userPasswordHistoryRepository;
         this.logonHisRepository = logonHisRepository;
+        this.userPositionRepository = userPositionRepository;
         this.cryptoService = cryptoService;
         this.jwtService = jwtService;
     }
@@ -104,7 +104,9 @@ public class LoginService {
             return QuietLoginResultDto.failure(actionType, "pwdIncorrect");
         }
 
-        String positionId = positionRepository.findFirstPositionIdByUser(normalizedUserId).orElse(null);
+        String positionId = userPositionRepository.findFirstByUserIdOrderByPositionId(normalizedUserId)
+                .map(userPosition -> userPosition.getPositionId())
+                .orElse(null);
         if (!StringUtils.hasText(positionId)) {
             return QuietLoginResultDto.failure(actionType, "UserNoPosition");
         }

@@ -12,15 +12,13 @@ import com.worldline.wcs.web.system.dto.SystemParamUpdateRequest;
 import com.worldline.wcs.web.system.entity.SystemParam;
 import com.worldline.wcs.web.system.entity.SystemParamId;
 import com.worldline.wcs.web.system.repository.SystemParamRepository;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -32,11 +30,9 @@ public class SystemParamService {
     private static final List<String> YES_NO_VALUES = Arrays.asList("Y", "N");
 
     private final SystemParamRepository systemParamRepository;
-    private final JdbcTemplate jdbcTemplate;
 
-    public SystemParamService(SystemParamRepository systemParamRepository, JdbcTemplate jdbcTemplate) {
+    public SystemParamService(SystemParamRepository systemParamRepository) {
         this.systemParamRepository = systemParamRepository;
-        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Transactional(readOnly = true)
@@ -52,29 +48,11 @@ public class SystemParamService {
         String paramValue = filters == null ? null : trimToNull(filters.getParamValue());
         String isvalid = filters == null ? null : trimToNull(filters.getIsvalid());
 
-        List<Object> whereArgs = new ArrayList<>();
-        String where = buildWhere(paramName, paramValue, isvalid, whereArgs);
-        Long total = jdbcTemplate.queryForObject("select count(1) from SM_SYSTEM_PARAM p " + where, Long.class, whereArgs.toArray());
+        Page<SystemParam> page = systemParamRepository.findAll(
+                buildSpec(paramName, paramValue, isvalid),
+                PageRequest.of(pageIndex - 1, pageSize));
 
-        List<Object> queryArgs = new ArrayList<>(whereArgs);
-        queryArgs.add((pageIndex - 1) * pageSize);
-        queryArgs.add(pageSize);
-        String dataSql = "select "
-                + "p.ORG_ID, "
-                + "p.TASK_TYPE_ID, "
-                + "p.PARAM_NAME, "
-                + "p.PARAM_VALUE, "
-                + "p.PARAM_DESC, "
-                + "p.PARAM_DESC_EN, "
-                + "p.ISVALID, "
-                + "p.UPDATE_DATE "
-                + "from SM_SYSTEM_PARAM p "
-                + where
-                + " order by p.UPDATE_DATE desc nulls last, p.ORG_ID, p.TASK_TYPE_ID, p.PARAM_NAME "
-                + "offset ? rows fetch next ? rows only";
-        List<SystemParamDetailDto> list = jdbcTemplate.query(dataSql, (rs, rowNum) -> toDto(rs), queryArgs.toArray());
-
-        return PageInfo.of(pageIndex, pageSize, total == null ? 0 : total, list);
+        return PageInfo.of(pageIndex, pageSize, page.getTotalElements(), page.getContent().stream().map(this::toDto).toList());
     }
 
     @Transactional(readOnly = true)
@@ -140,53 +118,9 @@ public class SystemParamService {
     @Transactional(readOnly = true)
     public SystemParamOptionsDto options() {
         return new SystemParamOptionsDto(
-                distinctOptions("ORG_ID"),
-                distinctOptions("TASK_TYPE_ID"),
+                toOptions(systemParamRepository.findDistinctOrgIds()),
+                toOptions(systemParamRepository.findDistinctTaskTypeIds()),
                 Arrays.asList(new SystemParamOptionDto("Y", "Y"), new SystemParamOptionDto("N", "N")));
-    }
-
-    private String buildWhere(String paramName, String paramValue, String isvalid, List<Object> args) {
-        List<String> clauses = new ArrayList<>();
-        if (StringUtils.hasText(paramName)) {
-            clauses.add("upper(p.PARAM_NAME) like upper(?)");
-            args.add("%" + paramName + "%");
-        }
-        if (StringUtils.hasText(paramValue)) {
-            clauses.add("upper(p.PARAM_VALUE) like upper(?)");
-            args.add("%" + paramValue + "%");
-        }
-        if (StringUtils.hasText(isvalid)) {
-            clauses.add("p.ISVALID = ?");
-            args.add(isvalid.toUpperCase());
-        }
-        return clauses.isEmpty() ? "" : " where " + String.join(" and ", clauses);
-    }
-
-    private List<SystemParamOptionDto> distinctOptions(String column) {
-        String sql = "select distinct trim(" + column + ") as OPTION_VALUE "
-                + "from SM_SYSTEM_PARAM "
-                + "where " + column + " is not null and trim(" + column + ") is not null "
-                + "order by trim(" + column + ")";
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-            String value = trimToNull(rs.getString("OPTION_VALUE"));
-            return new SystemParamOptionDto(value, value);
-        });
-    }
-
-    private SystemParamDetailDto toDto(ResultSet rs) throws SQLException {
-        String paramDesc = trimToNull(rs.getString("PARAM_DESC"));
-        String paramDescEn = trimToNull(rs.getString("PARAM_DESC_EN"));
-        Timestamp updateDate = rs.getTimestamp("UPDATE_DATE");
-        return new SystemParamDetailDto(
-                trimToNull(rs.getString("ORG_ID")),
-                trimToNull(rs.getString("TASK_TYPE_ID")),
-                trimToNull(rs.getString("PARAM_NAME")),
-                trimToNull(rs.getString("PARAM_VALUE")),
-                paramDesc,
-                paramDescEn,
-                firstNonBlank(paramDesc, paramDescEn),
-                trimToNull(rs.getString("ISVALID")),
-                updateDate == null ? null : DATE_TIME_FORMAT.format(updateDate.toLocalDateTime()));
     }
 
     private SystemParamDetailDto toDto(SystemParam systemParam) {
@@ -202,6 +136,41 @@ public class SystemParamService {
                 firstNonBlank(paramDesc, paramDescEn),
                 trimToNull(systemParam.getIsvalid()),
                 formatDate(systemParam.getUpdateDate()));
+    }
+
+    private Specification<SystemParam> buildSpec(String paramName, String paramValue, String isvalid) {
+        return (root, query, cb) -> {
+            if (!isCountQuery(query)) {
+                query.orderBy(
+                        cb.desc(root.get("updateDate")),
+                        cb.asc(root.get("id").get("orgId")),
+                        cb.asc(root.get("id").get("taskTypeId")),
+                        cb.asc(root.get("id").get("paramName")));
+            }
+            var predicate = cb.conjunction();
+            if (StringUtils.hasText(paramName)) {
+                predicate = cb.and(predicate, cb.like(cb.lower(root.get("id").get("paramName")), "%" + paramName.toLowerCase() + "%"));
+            }
+            if (StringUtils.hasText(paramValue)) {
+                predicate = cb.and(predicate, cb.like(cb.lower(root.get("paramValue")), "%" + paramValue.toLowerCase() + "%"));
+            }
+            if (StringUtils.hasText(isvalid)) {
+                predicate = cb.and(predicate, cb.equal(root.get("isvalid"), isvalid.toUpperCase()));
+            }
+            return predicate;
+        };
+    }
+
+    private static boolean isCountQuery(jakarta.persistence.criteria.CriteriaQuery<?> query) {
+        return Long.class.equals(query.getResultType()) || long.class.equals(query.getResultType());
+    }
+
+    private List<SystemParamOptionDto> toOptions(List<String> values) {
+        return values.stream()
+                .map(this::trimToNull)
+                .filter(StringUtils::hasText)
+                .map(value -> new SystemParamOptionDto(value, value))
+                .toList();
     }
 
     private SystemParamId buildId(String orgId, String taskTypeId, String paramName) {
@@ -244,6 +213,6 @@ public class SystemParamService {
         if (value == null) {
             return null;
         }
-        return DATE_TIME_FORMAT.format(new Timestamp(value.getTime()).toLocalDateTime());
+        return DATE_TIME_FORMAT.format(value.toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDateTime());
     }
 }

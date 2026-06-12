@@ -151,7 +151,7 @@ export class BaseHttpService {
           // 网络/HTTP 异常由 http-interceptor 统一转换为 { code, message }
           // 仅对 code===0 的网络异常做统一 toast，避免与业务侧自定义错误提示重复。
           const code = (err as NzSafeAny)?.code ?? (err as NzSafeAny)?.status;
-          const message = (err as NzSafeAny)?.message;
+          const message = this.getErrorMessage(err);
 
           // ✅ 情境一：HTTP Status 401
           if (code === 401) {
@@ -166,7 +166,7 @@ export class BaseHttpService {
           }
 
            // 其他網路錯誤
-          if (code === 0 && message) {
+          if (message && this.shouldShowHttpError(err, code)) {
             this.message.error(message);
           }
           return throwError(() => err);
@@ -211,5 +211,27 @@ export class BaseHttpService {
 
     // ✅ 確保是數字
     return typeof code === 'number' ? code : null;
+  }
+
+  private getErrorMessage(err: unknown): string {
+    const error = err as NzSafeAny;
+    if (typeof error?.message === 'string' && error.message.trim()) {
+      return error.message;
+    }
+    if (typeof error?.error?.message === 'string' && error.error.message.trim()) {
+      return error.error.message;
+    }
+    if (typeof error?.error?.error === 'string' && error.error.error.trim()) {
+      return error.error.error;
+    }
+    if (typeof error?.error === 'string' && error.error.trim()) {
+      return error.error;
+    }
+    return '';
+  }
+
+  private shouldShowHttpError(err: unknown, code: unknown): boolean {
+    const error = err as NzSafeAny;
+    return !error?.notified && (code !== undefined || error?.error !== undefined);
   }
 }

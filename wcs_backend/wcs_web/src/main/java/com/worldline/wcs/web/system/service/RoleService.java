@@ -9,15 +9,25 @@ import com.worldline.wcs.web.system.dto.RoleFilterDto;
 import com.worldline.wcs.web.system.dto.RoleModelsUpdateRequest;
 import com.worldline.wcs.web.system.dto.RoleUpdateRequest;
 import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.entity.Model;
+import com.worldline.wcs.web.system.entity.ModelType;
 import com.worldline.wcs.web.system.entity.Role;
+import com.worldline.wcs.web.system.entity.RoleModel;
+import com.worldline.wcs.web.system.repository.ModelRepository;
+import com.worldline.wcs.web.system.repository.ModelTypeRepository;
+import com.worldline.wcs.web.system.repository.RoleModelRepository;
+import com.worldline.wcs.web.system.repository.RolePositionRepository;
 import com.worldline.wcs.web.system.repository.RoleRepository;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -29,11 +39,22 @@ import org.springframework.util.StringUtils;
 public class RoleService {
 
     private final RoleRepository roleRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final RoleModelRepository roleModelRepository;
+    private final RolePositionRepository rolePositionRepository;
+    private final ModelRepository modelRepository;
+    private final ModelTypeRepository modelTypeRepository;
 
-    public RoleService(RoleRepository roleRepository, JdbcTemplate jdbcTemplate) {
+    public RoleService(
+            RoleRepository roleRepository,
+            RoleModelRepository roleModelRepository,
+            RolePositionRepository rolePositionRepository,
+            ModelRepository modelRepository,
+            ModelTypeRepository modelTypeRepository) {
         this.roleRepository = roleRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.roleModelRepository = roleModelRepository;
+        this.rolePositionRepository = rolePositionRepository;
+        this.modelRepository = modelRepository;
+        this.modelTypeRepository = modelTypeRepository;
     }
 
     @Transactional(readOnly = true)
@@ -85,12 +106,12 @@ public class RoleService {
     public void delete(String roleId) {
         Role role = findRole(roleId);
 
-        long modelCount = roleRepository.countAssignedModels(role.getRoleId());
+        long modelCount = roleModelRepository.countByRoleId(role.getRoleId());
         if (modelCount > 0) {
             throw new WcsException("ROLE_HAS_MODELS", "Role has assigned menus, please unassign menus before deleting: " + role.getRoleId());
         }
 
-        long positionCount = roleRepository.countAssignedPositions(role.getRoleId());
+        long positionCount = rolePositionRepository.countByRoleId(role.getRoleId());
         if (positionCount > 0) {
             throw new WcsException("ROLE_HAS_POSITIONS", "Role has assigned positions, please unassign positions before deleting: " + role.getRoleId());
         }
@@ -101,20 +122,22 @@ public class RoleService {
     @Transactional(readOnly = true)
     public List<RoleAssignedModelDto> getAssignedModels(String roleId) {
         Role role = findRole(roleId);
-        return jdbcTemplate.query("""
-                select
-                    m.MODEL_ID,
-                    m.MODEL_NAME,
-                    m.MODEL_NAME_ENG
-                from SM_ROLE_MODEL rm
-                join SM_MODEL_NEW m on m.MODEL_ID = rm.MODEL_ID
-                left join CT_MODEL_TYPE mt on m.MODEL_TYPE_ID = mt.MODEL_TYPE_ID
-                where trim(rm.ROLE_ID) = trim(?)
-                order by mt.SORT, m.MODEL_TYPE_ID, m.MODEL_ID
-                """, (rs, rowNum) -> new RoleAssignedModelDto(
-                rs.getString("MODEL_ID"),
-                rs.getString("MODEL_NAME"),
-                rs.getString("MODEL_NAME_ENG")), role.getRoleId());
+        List<String> modelIds = roleModelRepository.findByRoleIdOrderByModelId(role.getRoleId()).stream()
+                .map(RoleModel::getModelId)
+                .toList();
+        Map<String, Model> models = modelRepository.findByModelIdIn(modelIds).stream()
+                .collect(Collectors.toMap(Model::getModelId, Function.identity(), (left, right) -> left));
+        Map<String, ModelType> modelTypes = modelTypeRepository.findAll().stream()
+                .collect(Collectors.toMap(ModelType::getModelTypeId, Function.identity(), (left, right) -> left));
+        return modelIds.stream()
+                .map(models::get)
+                .filter(java.util.Objects::nonNull)
+                .sorted(modelComparator(modelTypes))
+                .map(model -> new RoleAssignedModelDto(
+                        trimToNull(model.getModelId()),
+                        trimToNull(model.getModelName()),
+                        trimToNull(model.getModelNameEng())))
+                .toList();
     }
 
     /**
@@ -126,15 +149,21 @@ public class RoleService {
         List<String> modelIds = normalizeModelIds(req == null ? null : req.getModelIds());
         assertModelsExist(modelIds);
 
-        jdbcTemplate.update("delete from SM_ROLE_MODEL where trim(ROLE_ID) = trim(?)", role.getRoleId());
+        roleModelRepository.deleteByRoleId(role.getRoleId());
         if (modelIds.isEmpty()) {
             return;
         }
 
-        List<Object[]> batchArgs = modelIds.stream()
-                .map(modelId -> new Object[] {role.getRoleId(), modelId})
+        List<RoleModel> roleModels = modelIds.stream()
+                .map(modelId -> {
+                    RoleModel roleModel = new RoleModel();
+                    roleModel.setRoleId(role.getRoleId());
+                    roleModel.setModelId(modelId);
+                    roleModel.setAuth(1);
+                    return roleModel;
+                })
                 .toList();
-        jdbcTemplate.batchUpdate("insert into SM_ROLE_MODEL (ROLE_ID, MODEL_ID, AUTH) values (?, ?, 1)", batchArgs);
+        roleModelRepository.saveAll(roleModels);
     }
 
     private Role findRole(String roleId) {
@@ -147,11 +176,9 @@ public class RoleService {
         if (modelIds.isEmpty()) {
             return;
         }
-        String placeholders = String.join(",", modelIds.stream().map(ignored -> "?").toList());
-        List<String> existing = jdbcTemplate.queryForList(
-                "select trim(MODEL_ID) from SM_MODEL_NEW where MODEL_ID in (" + placeholders + ")",
-                String.class,
-                modelIds.toArray());
+        List<String> existing = modelRepository.findByModelIdIn(modelIds).stream()
+                .map(Model::getModelId)
+                .toList();
         if (existing.size() != modelIds.size()) {
             Set<String> existingSet = new LinkedHashSet<>(existing);
             List<String> missing = modelIds.stream().filter(modelId -> !existingSet.contains(modelId)).toList();
@@ -188,6 +215,17 @@ public class RoleService {
                 trimToNull(role.getRoleNameEn()),
                 trimToNull(role.getRoleDesc()),
                 trimToNull(role.getRoleDescEn()));
+    }
+
+    private Comparator<Model> modelComparator(Map<String, ModelType> modelTypes) {
+        return Comparator
+                .comparing((Model model) -> sortValue(modelTypes.get(model.getModelTypeId())), Comparator.nullsLast(Integer::compareTo))
+                .thenComparing(model -> trimToNull(model.getModelTypeId()), Comparator.nullsLast(String::compareTo))
+                .thenComparing(model -> trimToNull(model.getModelId()), Comparator.nullsLast(String::compareTo));
+    }
+
+    private Integer sortValue(ModelType modelType) {
+        return modelType == null ? null : modelType.getSort();
     }
 
     private String requireText(String value, String message) {

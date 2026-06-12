@@ -42,7 +42,7 @@ public class CaseTypeService {
         int pageSize = size == null || size < 1 ? 10 : size;
         Page<TaskCaseType> result = taskCaseTypeRepository.findAll(
                 buildSpec(filter),
-                PageRequest.of(pageNo - 1, pageSize, Sort.by("caseTypeId")));
+                PageRequest.of(pageNo - 1, pageSize));
         List<CaseTypeDto> items = result.getContent().stream()
                 .map(this::toDto)
                 .toList();
@@ -110,6 +110,9 @@ public class CaseTypeService {
 
     private Specification<TaskCaseType> buildSpec(CaseTypeQueryFilter filter) {
         return (root, query, cb) -> {
+            if (!isCountQuery(query)) {
+                query.orderBy(cb.asc(root.get("caseTypeId")));
+            }
             Predicate predicate = cb.conjunction();
             if (filter == null) {
                 return predicate;
@@ -157,5 +160,9 @@ public class CaseTypeService {
 
     private String blankToNull(String value) {
         return StringUtils.hasText(value) ? value.trim() : null;
+    }
+
+    private static boolean isCountQuery(jakarta.persistence.criteria.CriteriaQuery<?> query) {
+        return Long.class.equals(query.getResultType()) || long.class.equals(query.getResultType());
     }
 }

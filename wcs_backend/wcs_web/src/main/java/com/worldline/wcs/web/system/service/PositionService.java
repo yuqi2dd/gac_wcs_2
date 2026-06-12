@@ -13,15 +13,23 @@ import com.worldline.wcs.web.system.dto.PositionUserPowerUpdateRequest;
 import com.worldline.wcs.web.system.dto.PositionUsersAddRequest;
 import com.worldline.wcs.web.system.dto.PositionUsersUpdateRequest;
 import com.worldline.wcs.web.system.entity.Position;
+import com.worldline.wcs.web.system.entity.Role;
+import com.worldline.wcs.web.system.entity.RolePosition;
+import com.worldline.wcs.web.system.entity.User;
+import com.worldline.wcs.web.system.entity.UserPosition;
+import com.worldline.wcs.web.system.entity.UserPositionId;
 import com.worldline.wcs.web.system.repository.PositionRepository;
+import com.worldline.wcs.web.system.repository.RolePositionRepository;
 import com.worldline.wcs.web.system.repository.RoleRepository;
+import com.worldline.wcs.web.system.repository.UserPositionRepository;
 import com.worldline.wcs.web.system.repository.UserRepository;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.springframework.jdbc.core.JdbcTemplate;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -35,13 +43,20 @@ public class PositionService {
     private final PositionRepository positionRepository;
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final UserPositionRepository userPositionRepository;
+    private final RolePositionRepository rolePositionRepository;
 
-    public PositionService(PositionRepository positionRepository, UserRepository userRepository, RoleRepository roleRepository, JdbcTemplate jdbcTemplate) {
+    public PositionService(
+            PositionRepository positionRepository,
+            UserRepository userRepository,
+            RoleRepository roleRepository,
+            UserPositionRepository userPositionRepository,
+            RolePositionRepository rolePositionRepository) {
         this.positionRepository = positionRepository;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.userPositionRepository = userPositionRepository;
+        this.rolePositionRepository = rolePositionRepository;
     }
 
     @Transactional(readOnly = true)
@@ -100,15 +115,15 @@ public class PositionService {
     @Transactional
     public void delete(String positionId) {
         Position position = findPosition(positionId);
-        long childCount = positionRepository.countChildren(position.getPositionId());
+        long childCount = positionRepository.countByParentPositionId(position.getPositionId());
         if (childCount > 0) {
             throw new WcsException("POSITION_HAS_CHILDREN", "Position has child positions, cannot delete: " + position.getPositionId());
         }
-        long userCount = positionRepository.countAssignedUsers(position.getPositionId());
+        long userCount = userPositionRepository.countByPositionId(position.getPositionId());
         if (userCount > 0) {
             throw new WcsException("POSITION_HAS_USERS", "Position has assigned users, cannot delete: " + position.getPositionId());
         }
-        long roleCount = positionRepository.countAssignedRoles(position.getPositionId());
+        long roleCount = rolePositionRepository.countByPositionId(position.getPositionId());
         if (roleCount > 0) {
             throw new WcsException("POSITION_HAS_ROLES", "Position has assigned roles, cannot delete: " + position.getPositionId());
         }
@@ -118,25 +133,13 @@ public class PositionService {
     @Transactional(readOnly = true)
     public List<PositionAssignedUserDto> getAssignedUsers(String positionId) {
         Position position = findPosition(positionId);
-        return jdbcTemplate.query("""
-                select
-                    u.USER_ID,
-                    u.EMPLOYEE_NUM,
-                    u.USER_NAME_CN,
-                    u.USER_NAME_EN,
-                    u.PHONE_NUM,
-                    up.POWER
-                from SM_USER_POSITION up
-                join SM_USER u on trim(u.USER_ID) = trim(up.USER_ID)
-                where trim(up.POSITION_ID) = trim(?)
-                order by u.USER_ID
-                """, (rs, rowNum) -> new PositionAssignedUserDto(
-                blankToNull(rs.getString("USER_ID")),
-                blankToNull(rs.getString("EMPLOYEE_NUM")),
-                blankToNull(rs.getString("USER_NAME_CN")),
-                blankToNull(rs.getString("USER_NAME_EN")),
-                blankToNull(rs.getString("PHONE_NUM")),
-                getInteger(rs.getObject("POWER"))), position.getPositionId());
+        List<UserPosition> assignments = userPositionRepository.findByPositionIdOrderByUserId(position.getPositionId());
+        Map<String, User> users = userRepository.findAllById(assignments.stream().map(UserPosition::getUserId).toList()).stream()
+                .collect(Collectors.toMap(User::getUserId, Function.identity(), (left, right) -> left));
+        return assignments.stream()
+                .map(assignment -> toAssignedUserDto(assignment, users.get(assignment.getUserId())))
+                .filter(java.util.Objects::nonNull)
+                .toList();
     }
 
     /**
@@ -148,8 +151,8 @@ public class PositionService {
         List<PositionUserAssignment> assignments = normalizeAssignments(req == null ? null : req.getUsers(), req == null ? null : req.getUserIds(), 1);
         assertUsersExist(assignments);
 
-        jdbcTemplate.update("delete from SM_USER_POSITION where trim(POSITION_ID) = trim(?)", position.getPositionId());
-        insertAssignments(position.getPositionId(), assignments);
+        userPositionRepository.deleteByPositionId(position.getPositionId());
+        userPositionRepository.saveAll(toUserPositions(position.getPositionId(), assignments));
     }
 
     @Transactional
@@ -161,23 +164,15 @@ public class PositionService {
             return;
         }
 
-        List<Object[]> deleteArgs = assignments.stream()
-                .map(assignment -> new Object[] {position.getPositionId(), assignment.userId()})
-                .toList();
-        jdbcTemplate.batchUpdate(
-                "delete from SM_USER_POSITION where trim(POSITION_ID) = trim(?) and trim(USER_ID) = trim(?)",
-                deleteArgs);
-        insertAssignments(position.getPositionId(), assignments);
+        assignments.forEach(assignment -> userPositionRepository.deleteByPositionIdAndUserId(position.getPositionId(), assignment.userId()));
+        userPositionRepository.saveAll(toUserPositions(position.getPositionId(), assignments));
     }
 
     @Transactional
     public void removeAssignedUser(String positionId, String userId) {
         Position position = findPosition(positionId);
         String normalizedUserId = requireText(userId, "userId is required");
-        jdbcTemplate.update(
-                "delete from SM_USER_POSITION where trim(POSITION_ID) = trim(?) and trim(USER_ID) = trim(?)",
-                position.getPositionId(),
-                normalizedUserId);
+        userPositionRepository.deleteByPositionIdAndUserId(position.getPositionId(), normalizedUserId);
     }
 
     @Transactional
@@ -185,32 +180,26 @@ public class PositionService {
         Position position = findPosition(positionId);
         String normalizedUserId = requireText(userId, "userId is required");
         int power = requireNonNegative(req == null ? null : req.getPower(), "power must be a non-negative integer");
-        int updated = jdbcTemplate.update(
-                "update SM_USER_POSITION set POWER = ? where trim(POSITION_ID) = trim(?) and trim(USER_ID) = trim(?)",
-                power,
-                position.getPositionId(),
-                normalizedUserId);
-        if (updated == 0) {
-            throw new WcsException("POSITION_USER_NOT_FOUND", "Position user assignment not found: " + position.getPositionId() + "/" + normalizedUserId);
-        }
+        UserPosition userPosition = userPositionRepository.findById(new UserPositionId(normalizedUserId, position.getPositionId()))
+                .orElseThrow(() -> new WcsException("POSITION_USER_NOT_FOUND", "Position user assignment not found: " + position.getPositionId() + "/" + normalizedUserId));
+        userPosition.setPower(power);
+        userPositionRepository.save(userPosition);
     }
 
     @Transactional(readOnly = true)
     public List<PositionAssignedRoleDto> getAssignedRoles(String positionId) {
         Position position = findPosition(positionId);
-        return jdbcTemplate.query("""
-                select
-                    r.ROLE_ID,
-                    r.ROLE_NAME,
-                    r.ROLE_NAME_EN
-                from SM_ROLE_POSITION rp
-                join SM_ROLE r on trim(r.ROLE_ID) = trim(rp.ROLE_ID)
-                where trim(rp.POSITION_ID) = trim(?)
-                order by r.ROLE_ID
-                """, (rs, rowNum) -> new PositionAssignedRoleDto(
-                blankToNull(rs.getString("ROLE_ID")),
-                blankToNull(rs.getString("ROLE_NAME")),
-                blankToNull(rs.getString("ROLE_NAME_EN"))), position.getPositionId());
+        List<RolePosition> assignments = rolePositionRepository.findByPositionIdOrderByRoleId(position.getPositionId());
+        Map<String, Role> roles = roleRepository.findAllById(assignments.stream().map(RolePosition::getRoleId).toList()).stream()
+                .collect(Collectors.toMap(Role::getRoleId, Function.identity(), (left, right) -> left));
+        return assignments.stream()
+                .map(assignment -> roles.get(assignment.getRoleId()))
+                .filter(java.util.Objects::nonNull)
+                .map(role -> new PositionAssignedRoleDto(
+                        blankToNull(role.getRoleId()),
+                        blankToNull(role.getRoleName()),
+                        blankToNull(role.getRoleNameEn())))
+                .toList();
     }
 
     /**
@@ -222,15 +211,20 @@ public class PositionService {
         List<String> roleIds = normalizeRoleIds(req == null ? null : req.getRoleIds());
         assertRolesExist(roleIds);
 
-        jdbcTemplate.update("delete from SM_ROLE_POSITION where trim(POSITION_ID) = trim(?)", position.getPositionId());
+        rolePositionRepository.deleteByPositionId(position.getPositionId());
         if (roleIds.isEmpty()) {
             return;
         }
 
-        List<Object[]> args = roleIds.stream()
-                .map(roleId -> new Object[] {position.getPositionId(), roleId})
+        List<RolePosition> assignments = roleIds.stream()
+                .map(roleId -> {
+                    RolePosition rolePosition = new RolePosition();
+                    rolePosition.setPositionId(position.getPositionId());
+                    rolePosition.setRoleId(roleId);
+                    return rolePosition;
+                })
                 .toList();
-        jdbcTemplate.batchUpdate("insert into SM_ROLE_POSITION (POSITION_ID, ROLE_ID) values (?, ?)", args);
+        rolePositionRepository.saveAll(assignments);
     }
 
     private Position findPosition(String positionId) {
@@ -246,16 +240,16 @@ public class PositionService {
         position.setIsOutsource("Y".equalsIgnoreCase(isOutsource) ? "Y" : "N");
     }
 
-    private void insertAssignments(String positionId, List<PositionUserAssignment> assignments) {
-        if (assignments.isEmpty()) {
-            return;
-        }
-        List<Object[]> args = assignments.stream()
-                .map(assignment -> new Object[] {positionId, assignment.userId(), assignment.power()})
+    private List<UserPosition> toUserPositions(String positionId, List<PositionUserAssignment> assignments) {
+        return assignments.stream()
+                .map(assignment -> {
+                    UserPosition userPosition = new UserPosition();
+                    userPosition.setPositionId(positionId);
+                    userPosition.setUserId(assignment.userId());
+                    userPosition.setPower(assignment.power());
+                    return userPosition;
+                })
                 .toList();
-        jdbcTemplate.batchUpdate(
-                "insert into SM_USER_POSITION (POSITION_ID, USER_ID, POWER) values (?, ?, ?)",
-                args);
     }
 
     private List<PositionUserAssignment> normalizeAssignments(
@@ -354,8 +348,17 @@ public class PositionService {
         return value;
     }
 
-    private Integer getInteger(Object value) {
-        return value instanceof Number number ? number.intValue() : null;
+    private PositionAssignedUserDto toAssignedUserDto(UserPosition assignment, User user) {
+        if (user == null) {
+            return null;
+        }
+        return new PositionAssignedUserDto(
+                blankToNull(user.getUserId()),
+                blankToNull(user.getEmployeeNum()),
+                blankToNull(user.getUserNameCn()),
+                blankToNull(user.getUserNameEn()),
+                blankToNull(user.getPhoneNum()),
+                assignment.getPower());
     }
 
     private String blankToNull(String value) {

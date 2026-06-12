@@ -16,6 +16,7 @@ import com.worldline.wcs.web.system.repository.PositionRepository;
 import com.worldline.wcs.web.system.repository.RoleRepository;
 import com.worldline.wcs.web.system.repository.RoleView;
 import com.worldline.wcs.web.system.repository.UserPasswordHistoryRepository;
+import com.worldline.wcs.web.system.repository.UserPositionRepository;
 import com.worldline.wcs.web.system.repository.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -26,7 +27,6 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,19 +40,19 @@ public class UserService {
     private final PositionRepository positionRepository;
     private final RoleRepository roleRepository;
     private final UserPasswordHistoryRepository userPasswordHistoryRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final UserPositionRepository userPositionRepository;
 
     public UserService(
             UserRepository userRepository,
             PositionRepository positionRepository,
             RoleRepository roleRepository,
             UserPasswordHistoryRepository userPasswordHistoryRepository,
-            JdbcTemplate jdbcTemplate) {
+            UserPositionRepository userPositionRepository) {
         this.userRepository = userRepository;
         this.positionRepository = positionRepository;
         this.roleRepository = roleRepository;
         this.userPasswordHistoryRepository = userPasswordHistoryRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.userPositionRepository = userPositionRepository;
     }
 
     @Transactional(readOnly = true)
@@ -130,7 +130,7 @@ public class UserService {
         if (!userRepository.existsById(userId)) {
             throw new WcsException("NOT_FOUND", "User not found: " + userId);
         }
-        jdbcTemplate.update("delete from SM_USER_POSITION where USER_ID = ?", userId);
+        userPositionRepository.deleteByUserId(userId);
         userPasswordHistoryRepository.deleteByUserId(userId);
         userRepository.deleteById(userId);
     }

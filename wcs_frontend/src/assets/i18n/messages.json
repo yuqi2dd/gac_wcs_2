@@ -933,7 +933,7 @@
   },
   "任务队列": {
     "zh-CN": "任务队列",
-    "en-US": "Task Type"
+    "en-US": "Task Queue"
   },
   "电话号码": {
     "zh-CN": "电话号码",
@@ -4009,7 +4009,7 @@
   },
   "类型": {
     "zh-CN": "类型",
-    "en-US": "Type Code"
+    "en-US": "Type"
   },
   "单位": {
     "zh-CN": "单位",
@@ -5151,6 +5151,18 @@
     "zh-CN": "确认删除功能按钮配置 {id}",
     "en-US": "Delete Operation Link {id}?"
   },
+  "功能按钮配置已存在": {
+    "zh-CN": "功能按钮配置已存在",
+    "en-US": "Function button config already exists"
+  },
+  "功能按钮配置不存在": {
+    "zh-CN": "功能按钮配置不存在",
+    "en-US": "Function button config does not exist"
+  },
+  "功能按钮不存在": {
+    "zh-CN": "功能按钮不存在",
+    "en-US": "Function button does not exist"
+  },
   "新增配置成功": {
     "zh-CN": "新增配置成功",
     "en-US": "Configuration added successfully"
@@ -5158,6 +5170,26 @@
   "案件Tab页": {
     "zh-CN": "案件Tab页",
     "en-US": "Case Tab"
+  },
+  "新增案件Tab页配置": {
+    "zh-CN": "新增案件Tab页配置",
+    "en-US": "Add Tab Page Link"
+  },
+  "编辑案件Tab页配置": {
+    "zh-CN": "编辑案件Tab页配置",
+    "en-US": "Edit Tab Page Link"
+  },
+  "零售/SME": {
+    "zh-CN": "零售/SME",
+    "en-US": "Retail/SME"
+  },
+  "零售": {
+    "zh-CN": "零售",
+    "en-US": "Retail"
+  },
+  "SME": {
+    "zh-CN": "SME",
+    "en-US": "SME"
   },
   "确认删除案件Tab页 {id}": {
     "zh-CN": "确认删除案件Tab页 {id}",

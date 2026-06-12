@@ -3,98 +3,122 @@ import { Observable } from 'rxjs';
 
 import { BaseHttpService } from '@app/core/services/http/base-http.service';
 
-export interface SearchCommonVO<T> {
-  pageSize: number;
-  pageIndex: number;
-  filters: T;
-}
-
-export interface PageResult<T> {
-  pager: {
-    items: T[];
-    total: number;
-    page: number;
-    size: number;
-    pages: number;
-    first: boolean;
-    last: boolean;
-  }
+export interface TabPageLinkQueryResponse {
+  items: TabPageLinkRow[];
+  total: number;
+  page: number;
+  size: number;
+  pages: number;
+  first: boolean;
+  last: boolean;
+  caseTypeList?: TabPageLinkSelectOption[];
+  tabPageList?: TabPageOption[];
+  taskCategoryList?: TabPageLinkSelectOption[];
+  positionList?: TabPageLinkSelectOption[];
 }
 
 export interface TabPageLinkRow {
   id: string;
-  tabPageCode?: string | null;
-  TAB_PAGE_CODE?: string | null;
-  typeNameCn: string; // 类型
-  typeNameEn: string; // 类型
-  positionName?: string | null; // 岗位
-  positionNameEn?: string | null; // 岗位
-  caseTypeNameCn?: string | null; // 阶段
-  caseTypeNameEn?: string | null; // 阶段
-  tabPageName: string; // 案件Tab页
-  tabPageNameEn: string; // 案件Tab页
-  taskCategoryNameCn?: string | null; // 任务队列
-  taskCategoryNameEn?: string | null; // 任务队列
-  pageOrder: number; // 排序
+  type: string;
+  typeNameCn: string;
+  typeNameEn: string;
+  caseTypeId?: string | null;
+  caseTypeNameCn?: string | null;
+  caseTypeNameEn?: string | null;
+  taskCategoryId?: string | null;
+  taskCategoryNameCn?: string | null;
+  taskCategoryNameEn?: string | null;
+  tabPageCode: string;
+  tabPageName: string;
+  tabPageNameEn?: string | null;
+  positionId?: string | null;
+  positionName?: string | null;
+  positionNameEn?: string | null;
+  isSme?: string | null;
+  isSmeNameCn?: string | null;
+  isSmeNameEn?: string | null;
+  pageOrder?: number | null;
+}
+
+export interface TabPageOption {
+  tabPageCode: string;
+  tabPageName: string;
+  tabPageNameEn?: string | null;
+  tabPageScript?: string | null;
+  tabPageUrl?: string | null;
+  tabPageOrder?: number | null;
+}
+
+export interface TabPageLinkSelectOption {
+  id: string;
+  nameCn: string;
+  nameEn?: string | null;
 }
 
 export interface TabPageLinkPreAdd {
-  caseTypeList: {
-    CASE_TYPE_ID: string | null;
-    CASE_TYPE_NAME_CN: string | null;
-    CASE_TYPE_NAME_EN: string | null;
-  }[];
-
-  tabPageList: {
-    TAB_PAGE_CODE: string | null;
-    TAB_PAGE_NAME: string | null;
-    TAB_PAGE_NAME_EN: string | null;
-  }[];
-
-  taskCategoryList: {
-    task_category_id: string | null;
-    task_category_name_cn: string | null;
-  }[];
-
-  positionList: {
-    position_id: string | null;
-    position_name: string | null;
-    position_name_en: string | null;
-  }[];
+  caseTypeList: TabPageLinkSelectOption[];
+  tabPageList: TabPageOption[];
+  taskCategoryList: TabPageLinkSelectOption[];
+  positionList: TabPageLinkSelectOption[];
 }
 
 export interface TabPageLinkAdd {
-  type: string | null;// 类型
-  tabPageCode: string | null;// 案件tab页配置
-  caseTypeId: string | null;// 阶段
-  taskCategoryId: string | null;// 任务队列
-  position: string | null;// 岗位
-  pageOrder: number | null; // 排序
+  id?: string | null;
+  type: string | null;
+  tabPageCode: string | null;
+  caseTypeId?: string | null;
+  taskCategoryId?: string | null;
+  position?: string | null;
+  isSme?: string | null;
+  pageOrder?: number | null;
 }
 
-export type PageControl<T> = {
+export interface TabPageLinkCheckAddResponse {
+  ajaxString?: string | null;
+}
+
+export interface TabPageLinkSearchParam {
+  type?: string | null;
+  position?: string | null;
+  caseTypeId?: string | null;
+  taskCategoryId?: string | null;
+  tabPageCode?: string | null;
+  isSme?: string | null;
+}
+
+export interface PageControl {
   size: number;
   page: number;
-  filters: T
+  filters?: TabPageLinkSearchParam;
 }
 
 @Injectable({ providedIn: 'root' })
 export class TabPageLinkService {
-  private http = inject(BaseHttpService);
-  private fetchUrl = '/wcs/operatetab/tabpagelink';
+  private readonly http = inject(BaseHttpService);
+  private readonly baseUrl = '/wcs/operatetab/tabpagelink';
 
-  public query(params: PageControl<unknown>): Observable<PageResult<TabPageLinkRow>> {
-    return this.http.get<PageResult<TabPageLinkRow>>(`${this.fetchUrl}/query`, params);
+  query(param: PageControl): Observable<TabPageLinkQueryResponse> {
+    const { filters, ...pageParams } = param;
+    return this.http.get(`${this.baseUrl}/query`, { ...pageParams, ...(filters || {}) });
   }
 
-  public preAdd(): Observable<TabPageLinkPreAdd>{
-    return this.http.get(`${this.fetchUrl}/preadd`, { needSuccessInfo: true });
-  }
-  public create(req: TabPageLinkAdd): Observable<void>{
-    return this.http.post(`${this.fetchUrl}/add`, req, { needSuccessInfo: true });
+  preAdd(): Observable<TabPageLinkPreAdd> {
+    return this.http.get(`${this.baseUrl}/preadd`);
   }
 
-  public delete(id: string): Observable<void> {
-      return this.http.post(`${this.fetchUrl}/delete`,  {id}, { needSuccessInfo: true });
+  checkAdd(req: TabPageLinkAdd): Observable<TabPageLinkCheckAddResponse> {
+    return this.http.get(`${this.baseUrl}/checkadd`, req);
+  }
+
+  create(req: TabPageLinkAdd): Observable<void> {
+    return this.http.post(`${this.baseUrl}/add`, req, { needSuccessInfo: true });
+  }
+
+  update(req: TabPageLinkAdd): Observable<void> {
+    return this.http.post(`${this.baseUrl}/update`, req, { needSuccessInfo: true });
+  }
+
+  delete(id: string): Observable<void> {
+    return this.http.post(`${this.baseUrl}/delete`, { id }, { needSuccessInfo: true });
   }
 }
