@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<bean id="taskDataStatManager" class="net.atos.wcs.taskstat.TaskDataStatManager" init-method="initial" lazy-init="true">
+		<property name="taskStats">
+			<list>
+				<bean class="net.atos.wcs.taskstat.collector.PositionTaskCountCollector" singleton="true"></bean>
+				<bean class="net.atos.wcs.taskstat.collector.UserTaskCountCollector" singleton="true"></bean>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="COUNTAMOUNTBALANCE" class="net.atos.wcs.task.assign.decider.CountAmountBalanceDecider"></bean>
+
+	<bean id="newCaseTaskService" class="net.atos.wcs.task.runtime.newcase.NewCaseTaskRuntimeService">
+		<property name="rulesBeforeTransfer">
+			<list>
+				<bean class="net.atos.wcs.task.runtime.newcase.StepUniqueTaskRule"></bean>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="transferTaskService" class="net.atos.wcs.task.runtime.transfer.TransferCaseRuntimeService">
+		<property name="rulesBeforeTransfer">
+			<list>
+				<bean class="net.atos.wcs.task.runtime.transfer.TaskStateCheckRule"></bean>
+				<bean class="net.atos.wcs.task.runtime.transfer.StepUniqueTaskRule"></bean>
+				<bean class="net.atos.wcs.task.runtime.transfer.TransferCloseTaskRule"></bean>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="onlyCloseTaskService" class="net.atos.wcs.task.runtime.close.CloseCaseTaskRuntimeService">
+		<property name="rulesBeforeTransfer">
+			<list>
+				<bean class="net.atos.wcs.task.runtime.close.OnlyCloseTaskRule"></bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="jobBatchTransferTaskService" class="net.atos.wcs.task.runtime.batchtrans.BatchTransferTaskRuntimeService">
+		<property name="rulesBeforeTransfer">
+			<list>
+				<bean class="net.atos.wcs.task.runtime.batchtrans.BatchTransCloseTaskRule"></bean>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="taskCategoryEventBuilder" class="net.atos.wcs.task.runtime.TaskCategoryEventBuilder">
+		<property name="eventMap">
+			<!--  
+			<map>
+				<entry key="PRE_LITIGA" value-ref="litigaCategoryEvent"></entry>
+			</map>
+			-->
+			<map>
+				<entry key="PRE_WRTOFF" value-ref="preWriteOffEvent"></entry>
+			</map>
+		</property>
+	</bean>
+	
+	<bean id="litigaCategoryEvent" class="net.atos.wcs.task.runtime.categoryevent.LitigaCategoryEvent"></bean>
+	<bean id="preWriteOffEvent" class="net.atos.wcs.task.runtime.categoryevent.PreWriteOffCategoryEvent"></bean>
+</beans>

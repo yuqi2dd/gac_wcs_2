@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.JobQueue" table="JOB_QUEUE" >
+        <id name="id" type="string">
+            <column name="ID" length="20" />
+            <generator class="sequence"></generator>
+        </id>
+        <property name="jobType" type="string">
+            <column name="JOB_TYPE" length="10" not-null="true" />
+        </property>
+        <property name="jobDescription" type="string">
+            <column name="JOB_DESCRIPTION" length="1000" not-null="true" />
+        </property>
+        <property name="jobStatus" type="integer">
+            <column name="JOB_STATUS" not-null="true" />
+        </property>
+        <property name="createrId" type="string">
+            <column name="CREATER_ID" length="30" not-null="true" />
+        </property>
+        <property name="createrName" type="string">
+            <column name="CREATER_NAME" length="20" />
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_TIME" length="26" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

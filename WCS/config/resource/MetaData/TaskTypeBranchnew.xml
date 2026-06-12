@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.app.cc.entities.generated.TaskTypeBranch" showName="队列分行手别设置" showNameKey="TaskTypeBranch">
+  <pkField>taskTypeId</pkField>
+  <fields>
+    <field name="taskTypeId" showName="任务队列代码" showNameKey="TaskTypeID">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <enum>agentTaskType</enum>
+    </field>
+    <field name="branch" showName="分行" showNameKey="Branch">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+    </field>
+    <field name="handCount" showName="手别" showNameKey="Hand">
+	<dataType max="50" min="-3">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>3</maxLength>
+    </field>
+    <field name="isCZL" showName="是否长帐龄队列" showNameKey="isCZL">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.TaskTypeBranch</entityClass>
+</meta>

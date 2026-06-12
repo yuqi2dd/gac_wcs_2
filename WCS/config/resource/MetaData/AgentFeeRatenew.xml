@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="AgentFeeRate" showName="委外佣金比例管理" showNameKey="AgentCommisionRule">
+<pkField>id</pkField>
+<nameField>feeRate</nameField>
+<fields>
+ <field name="id" shouName="代码" showNameKey="ID">
+  	<addable>false</addable>
+  	<listable>false</listable>
+  	<updatable>false</updatable>
+  	<visible>false</visible>
+  	<viewable>false</viewable> 
+ </field>
+ <field name="agentId" showName="委外机构代码" showNameKey="AgentId">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>10</maxLength>
+	<nullable>false</nullable>
+	<enum>agentGroup</enum> 
+	<queriable>false</queriable>
+    <isCompositeId>true</isCompositeId>
+    <idField>agentId</idField>
+ </field>
+ <field name="branch" showName="分行代码" showNameKey="BranchNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable> 
+	<queriable>true</queriable>
+     <isCompositeId>true</isCompositeId><idField>branch</idField>
+</field>
+<field name="hand" showName="手别" showNameKey="Hand">
+	<type>int</type>
+	<dataType max="8" min="-3">Range</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>true</addable>	
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>3</maxLength>
+	<showForEdit>true</showForEdit> <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId><idField>hand</idField>
+</field>
+ <field name="feeRate" showName="佣金比例" showNameKey="CommisionRuleScale">
+	<type>Double</type>
+    <dataType>Double</dataType>	
+	<listable>true</listable>
+	<visible>true</visible>	
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable> 
+
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.generated.AgentFeeRate</entityClass>
+</Meta>

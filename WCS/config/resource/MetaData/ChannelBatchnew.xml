@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ChannelBatch" showName="批量发送" showNameKey="ChannelBatch">
+  <pkField>batchId</pkField>
+  <orderField>createDatetime</orderField>
+  <defaultOrder>desc</defaultOrder>
+  <fields>
+    <field name="batchId" showName="批量发送序号" showNameKey="BatchId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <visible>true</visible>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+    </field>
+    <field name="taskType" showName="任务类型" showNameKey="TaskType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      
+    </field>
+    <field name="contentTemplateId" showName="内容模板" showNameKey="TemplateName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="createDatetime" showName="创建时间" showNameKey="createDatetime">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="sendDatetime" showName="发送时间" showNameKey="sendDate">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="channelType" showName="发送渠道" showNameKey="ChannelType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="operator" showName="操作员" showNameKey="Operator">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>fale</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="status" showName="状态" showNameKey="Status">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.ChannelBatch</entityClass>
+</meta>

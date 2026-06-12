@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CaseType" showName="案件类型" showNameKey="CaseType">
+  <pkField>caseTypeId</pkField>
+  <fields>
+    <field name="caseTypeId" showName="案件类型ID" showNameKey="CaseTypeID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="caseTypeNameCn" showName="案件类型名称（中文）" showNameKey="CaseTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>15</maxLength>
+    </field>
+    <field name="caseTypeNameEn" showName="案件类型名称（英文）" showNameKey="CaseTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>15</maxLength>
+    </field>
+  </fields>
+
+  <entityClass>net.atos.wcs.entity.task.TaskCaseType</entityClass>
+</meta>

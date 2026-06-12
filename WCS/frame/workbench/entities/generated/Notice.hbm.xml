@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Notice" table="SM_NOTICE" >
+        <id name="noticeId" type="integer">
+            <column name="NOTICE_ID" />
+            <generator class="sequence"></generator>
+        </id>
+        <property name="title" type="string">
+            <column name="TITLE" length="90" not-null="true" />
+        </property>
+        <property name="body" type="string">
+            <column name="BODY" length="1000" />
+        </property>
+        <property name="createDatetime" type="java.sql.Timestamp">
+            <column name="CREATE_DATETIME" length="26" not-null="true" />
+        </property>
+        <property name="createUser" type="string">
+            <column name="CREATE_USER" not-null="true" />
+        </property>
+        <property name="modifyDatetime" type="java.sql.Timestamp">
+            <column name="MODIFY_DATETIME" length="26" />
+        </property>
+        <property name="modifyUser" type="string">
+            <column name="MODIFY_USER" />
+        </property>
+        <property name="invalidDate" type="date">
+        	<column name="INVALID_DATE" length="26" not-null="true"></column>
+        </property>
+    </class>
+</hibernate-mapping>

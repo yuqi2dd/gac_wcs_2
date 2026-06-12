@@ -1,0 +1,1354 @@
+<?xml version="1.0" encoding="GB2312"?>
+<SQLMeta DBType="DB2">
+<DBFetch>
+<!--DB2:SELECT COLUMN FROM TABLE FETCH FIRST N ROWS ONLY -->
+<DB2>fetch first $N rows only</DB2>
+<!--Oracle:SELECT * FROM TABLE1 WHERE ROWNUM<=N -->
+<Oracle>rownum&lt;=$N</Oracle>
+<!--SQL Server:SELECT TOP N * FROM TABLE1  -->
+<MSSQL>TOP $N</MSSQL>
+<!--MySqL:SELECT * FROM TABLE1 LIMIT N -->
+<MySQL>LIMIT $N</MySQL>
+</DBFetch>
+<DBFunction>
+   <Function name="[[sysdate]]" paras="0" note="取得当前系统日期">
+      <DB2>current date</DB2>
+      <Oracle>sysdate</Oracle>
+      <MSSQL></MSSQL>
+      <MySQL></MySQL>
+   </Function>
+   <Function name="[[currenttimestamp]]" paras="0" note="当前系统时间">
+      <DB2>current timestamp</DB2>
+      <Oracle>current_timestamp</Oracle>
+      <MSSQL></MSSQL>
+      <MySQL></MySQL>
+   </Function>
+   <Function name="[[to_char0]]" paras="0" note="将(date 或者 timestamp 或者 数值型字段)的变量转变为默认格式的字符串">
+       <DB2>char</DB2>
+       <Oracle>to_char</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[ts_fmt1]]" paras="1" useage-style="ts_fmt1(timestamp variable)" note="将日期型的变量转变为相应格式的字符串">
+       <DB2>ts_fmt(&amp;va_riable_1,'yyyy-mm-dd')</DB2>
+       <Oracle>to_char(&amp;va_riable_1,'yyyy-mm-dd')</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[tsp_dt1]]" paras="1" useage-style="tsp_dt1(timestamp variable)" note="将日期时间型(timestamp)的变量转变为日期型（Date)">
+       <DB2>date(&amp;va_riable_1)</DB2>
+       <Oracle>cast(&amp;va_riable_1 as date)</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+    <Function name="[[to_number]]" paras="0" useage-style="to_number(varchar variable)" note="将varchar型的变量转变为数值型">
+       <DB2>double</DB2>
+       <Oracle>to_number</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[nvl]]" paras="0" useage-style="nvl(varchar variable,0)" note="nvl">
+       <DB2>value</DB2>
+       <Oracle>nvl</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+</DBFunction>
+<SQLClause>
+<!--General SQL String start-->
+<SQL name="getTaskType" DBType="All">
+<!--各个任务队列的名称和ID对应关系-->
+ select task_type_id as tt_id,task_type_name as showName from ct_task_type
+</SQL>
+<SQL name="ccTree.noPTP" DBType="All">
+<!--各个任务队列的无PTP案件数-->
+ select t.task_type_id as tt_id,count(distinct c.case_id) as caseNum
+ from cm_collection_case c,cm_task t,cm_cc_customize_action d,cm_action n,ct_action_template e 
+ where  t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet) ) and n.task_id=t.task_id and n.action_id=d.action_id and e.apply_to_usercc='Y' and d.action_template_id=e.action_template_id and t.case_id=c.case_id and t.task_finished_date is null and t.status_id  in('300','400','100','410','200') 
+ group by t.task_type_id
+</SQL>
+
+<SQL name="ccTree.getDueCase" DBType="All">
+<!--各个任务队列的逾期案件数-->
+select t.task_type_id as tt_id,count(distinct t.case_id) as caseNum from cm_task t where t.status_id  in('300','400','100','410') and t.task_due_date&lt;=:currentTime
+and t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet))
+group by t.task_type_id
+</SQL>
+<!--获取用户所属所有position包括其子节点-->
+<SQL name="positionSet" DBType="DB2">
+	with temptab(position_id,parent_position_id) as(
+	 select root.position_id,root.parent_position_id
+	 		from sm_position root,sm_user_position root1
+				 where root1.user_id=? and root.position_id=root1.position_id 
+	UNION ALL
+		  select sub.position_id,sub.parent_position_id
+		  		 from sm_position sub,temptab super
+				 where sub.parent_position_id=super.position_id	and sub.position_id!=sub.parent_position_id		 
+)
+select position_id from temptab union (
+ select rl.position_id from 
+  (select sp.position_id
+	 		from sm_position sp,sm_user_position sup
+				 where sup.user_id=? and sup.position_id=sp.position_id 
+				 ) lf,sm_position rl where lf.position_id=rl.parent_position_id or lf.position_id=rl.position_id)
+</SQL>
+
+<!--  add by linhai  20060711 
+-->
+<SQL name="getTaskTypeName" DBType="DB2">
+select task_type_id, task_type_name from ct_task_type where task_type_id in (select distinct task_type_id from sm_position_task_type where position_id in (:positionSet))
+</SQL>
+
+<SQL name="getPositionName" DBType="All">
+select position_id,position_name from sm_position where position_id in (:positionSet)
+</SQL>
+
+
+
+<!--
+  ended by 20060711 
+--><!--各个任务队列的催收案件数-->
+<SQL name="TT_CaseNum" DBType="All">
+select tt.task_type_id as tt_id ,case when left1.caseNum is not null then left1.caseNum else 0 end as caseNum from ct_task_type tt left join(select t.task_type_id as tt_id,count(distinct c.case_id) as caseNum from cm_collection_case c,cm_task t where t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet)) and t.case_id=c.case_id and t.task_finished_date is null and t.status_id  in('300','400','100','410','200') group by t.task_type_id) left1 on(left1.tt_id=tt.task_type_id) where tt.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet))
+</SQL>
+<!--KPI SQL End -->
+<SQL name="roleNotInByPosID" DBType="All">
+<!--某个任务队列的-->
+select role_id as id,role_name as name from sm_role where role_id not in(select role_id from sm_role_position where position_id=?
+</SQL>
+<SQL name="getClassCodeByPosID" DBType="All">
+<!---->
+select class_code,org_id from sm_org where org_id=(select org_id from sm_position  where position_id=?)
+</SQL>
+<SQL name="userNotInByPosID" DBType="All">
+<!---->
+select user_id as id,user_name as name from sm_userinfo where user_id not in(select user_id from sm_user_position where position_id=?)
+</SQL>
+<SQL name="modelNotInByRoleID" DBType="All">
+<!---->
+select model_id as id,model_name as name from sm_model where model_id not in(select model_id from sm_role_model where role_id=?)
+</SQL>
+<SQL name="ttNotInByPosID" DBType="All">
+<!---->
+select task_type_id as id,task_type_name as name from ct_task_type where task_type_id not in(select task_type_id from sm_position_task_type where position_id=?)
+</SQL>
+<SQL name="getPosByUserID" DBType="All">
+<!---->
+select position_id from sm_user_position where user_id=?
+</SQL>
+<SQL name="getPerspectiveByPosID" DBType="All">
+select a.model_url,a.modeltype_code,b.modeltype_name from sm_model a,ct_model_type b
+where model_id in (select distinct (model_id) from sm_role_model where role_id in (select role_id from sm_role_position where position_id =?)) and b.modeltype_code=a.modeltype_code and b.isvalid='Y' order by modeltype_code
+</SQL>
+<SQL name="updatePWD" DBType="All">
+update sm_user where password=? and useID=?
+</SQL>
+<SQL name="getCasesByTaskTypeName" DBType="All" sqlType="HQL">
+select task.myCase from Task task where task.taskType.id = ? and task.user.id = ? 
+</SQL>
+<SQL name="getMyTaskCount" DBType="All">
+select count(*) from Task task where task.user.userID =(:userId) and task.statusID in (:statusIds) and task.hidden&lt;&gt;'N'
+</SQL>
+<!--General SQL String end-->
+
+<!--DB2 Edition start-->
+<SQL name="insertLogMsg" DBType="DB2">
+insert into log_message(id,log_date, logger_name, log_level,message_category,message_id,message_text,log_exception) values(next value for hibernate_sequence,?,?,?,?,?,?,?)
+</SQL>
+<SQL name="ccTree.longCare" DBType="DB2"><!--各个任务队列的长期未跟进案件数-->
+select t.task_type_id as tt_id,count(distinct t.case_id) as caseNum from cm_task t where t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet))  and t.task_finished_date is null and t.status_id  in('300','400','100','410') and 
+t.case_id not in(select distinct t2.case_id from cm_task t2 left join cm_action a2 on(a2.task_id=t2.task_id),sm_system_param s where
+s.param_id='CASE_LONG_CARE' and s.isvalid='Y' and s.task_type_id=t2.task_type_id and 
+((:currentDate-date(a2.create_datetime)&lt;=double(s.param_value))
+or(:currentDate-date(a2.modify_datetime)&lt;=double(s.param_value))
+or(:currentDate-date(a2.close_datetime)&lt;=double(s.param_value))
+or((a2.action_id is null) and (:currentDate-date(t2.task_start_date)&lt;=double(s.param_value))))) group by t.task_type_id
+</SQL>
+<SQL name="ccTree.highRisk" DBType="DB2">
+<!--各个任务队列的高分险的催收案件数-->
+select t.task_type_id as tt_id,count(distinct c.case_id) as caseNum from cm_collection_case c,cm_task t inner join sm_system_param s on(s.task_type_id=t.task_type_id and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y') where double(s.param_value)&lt;=double(c.rule_risk) and t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.position_id in(:positionSet)) and t.case_id=c.case_id and t.task_finished_date is null and t.status_id  in('300','400','100','410') group by t.task_type_id
+</SQL>
+<SQL name="ccList.getcaseByTTID" DBType="DB2">
+<!--某个任务队列的案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,date(a.create_datetime) as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t 
+where  t.task_type_id=? and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.getDueCase" DBType="DB2">
+<!--某个任务队列的逾期案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,date(a.create_datetime) as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t 
+where  t.task_type_id=:taskTypeId and t.status_id  in('300','400','100','410','200') and t.task_due_date&lt;=:currentTime and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.noPTP" DBType="DB2">
+<!--某个任务队列的无PTP案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,date(a.create_datetime) as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t inner join sm_system_param s on(s.task_type_id=:taskTypeId and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y')
+where double(s.param_value)&lt;=double(c.rule_risk) and t.task_type_id=:taskTypeId and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.longCare" DBType="DB2">
+<!--某个任务队列的长期未跟进案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,date(a.create_datetime) as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t where t.task_type_id=:taskTypeId and t.task_finished_date is null and t.status_id  in('300','400','100','410') and 
+a.case_id=c.case_id and t.case_id=c.case_id and
+t.case_id not in(select distinct t2.case_id from cm_task t2 left join cm_action a2 on(a2.task_id=t2.task_id),sm_system_param s where
+s.param_id='CASE_LONG_CARE' and s.isvalid='Y' and s.task_type_id=t2.task_type_id and 
+((:currentDate-date(a2.create_datetime)&lt;=double(s.param_value))
+or(:currentDate-date(a2.modify_datetime)&lt;=double(s.param_value))
+or(:currentDate-date(a2.close_datetime)&lt;=double(s.param_value))
+or((a2.action_id is null) and (:currentDate-date(t2.task_start_date)&lt;=double(s.param_value)))))
+</SQL>
+<!--1.案件平均时长 (统计时间),(任务队列列表)-->
+<SQL name="1.kpi.ajpjsc" DBType="DB2">
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.kpi_value else 0 end as kpi_value,value(char(record_date),'-')
+from ct_task_type tt 
+left join case_kpi_avg_days a on(tt.task_type_id=a.task_type_id and a.record_date=?) 
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) order by tt_id,tt_name]]>
+<!-- select tt.task_type_name,
+case when a.record_date is not null then  case when tt_cc.record_date is null then a.kpi_value else round((a.case_length+tt_cc.case_length)/(a.case_amount+tt_cc.case_amount),3) end else 0 end as caseLen
+from ct_task_type tt 
+left join case_kpi_avg_days a on(tt.task_type_id=a.task_type_id and a.record_date=?)  left join tt_cc_days tt_cc on(tt_cc.record_date=? and tt_cc.task_type_id=tt.task_type_id)
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name)-->
+</SQL>
+<!--1.案件满意比率 (统计时间),(任务队列列表)-->
+<SQL name="1.kpi.ajmybl" DBType="DB2">
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.satisfy_rate else 0 end as kpi_value,a.record_date
+from ct_task_type tt 
+left join case_kpi_satisfy a on(tt.task_type_id=a.task_type_id and a.record_date=?) 
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) order by tt_id,tt_name ]]>
+<!-- select tt.task_type_name,case when a.satisfy_rate is null then 0 else a.satisfy_rate end 
+from ct_task_type tt left join case_kpi_satisfy a on(tt.task_type_id=a.task_type_id and a.record_date=?)
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name)
+order by tt.task_type_name-->
+</SQL>
+<!--1.案件回款率-->
+<SQL name="1.kpi.ajhkl" DBType="DB2">
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date
+from ct_task_type tt left join(
+select ch.task_type_id as tt_id,case when sum(ch.yingshou_amount*exec.exchange_rate)=0 or sum(ch.yingshou_amount*exec.exchange_rate) is null  then 1 else sum(ch.payment*exec.exchange_rate)/sum(ch.yingshou_amount*exec.exchange_rate) end as kpi_value,ch.trans_date as record_date 
+from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exec where exec.from_currency=ch.currency and date(trans_date)=? and ch.task_type_id in (:tt_name)
+group by ch.task_type_id,ch.trans_date) kpi on(kpi.tt_id=tt.task_type_id) where tt.task_type_id in(:tt_name) ]]>
+<!-- select tt.task_type_name,case when a.payment_rate is null then 0 else a.payment_rate end 
+from ct_task_type tt left join case_kpi_payment a on(tt.task_type_id=a.task_type_id and a.record_date=?) 
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name)
+order by tt.task_type_name-->
+</SQL>
+<!--1.案件等待比率-->
+<SQL name="1.kpi.ajddpl" DBType="DB2">
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.pending_rate else 0 end as kpi_value,a.record_date as record_date
+from ct_task_type tt 
+left join case_kpi_pending a on(tt.task_type_id=a.task_type_id and a.record_date=?) 
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) order by tt_id,tt_name]]>
+<!-- select  tt.task_type_name,case when a.pending_rate is null then 0 else a.pending_rate end 
+from ct_task_type tt left join case_kpi_pending a on(tt.task_type_id=a.task_type_id 
+and a.record_date=?)
+where tt.task_type_id in(:tt_name)
+order by tt.task_type_name-->
+</SQL>
+<!--2.案件平均时长4: (开始时间,结束时间,开始时间,结束时间)(任务队列列表)-->
+<SQL name="2.kpi.ajpjsc" DBType="DB2">
+<!-- select tt.task_type_name,avg(a.kpi_value) as kpi_value 
+from case_kpi_avg_days a,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and a.record_date&gt;=?
+and a.record_date&lt;=date(?) and tt.task_type_id in(:tt_name)
+group by tt.task_type_name-->
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(a.case_amount) =0 or sum(a.case_amount) is null then 0 else round(sum(a.case_length)/float(sum(a.case_amount)),3) end as kpi_value,max(a.record_date) as record_date,0 as flag
+from ct_task_type tt,case_kpi_avg_days a where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id=a.task_type_id and a.record_date>=date(?) and a.record_date<=date(?) and tt.task_type_id in (:tt_name) 
+group by tt.task_type_id,tt.task_type_name
+union
+select tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.kpi_value as kpi_value,record_date,1 as flag
+from ct_task_type tt,case_kpi_avg_days a where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id=a.task_type_id and a.record_date>=date(?) and a.record_date<=date(?) and tt.task_type_id in (:tt_name) 
+order by tt_id,tt_name,flag,record_date]]>
+</SQL>
+<!--2.案件满意比率4: (开始时间,结束时间,开始时间,结束时间)(任务队列列表)-->
+<SQL name="2.kpi.ajmybl" DBType="DB2">
+<![CDATA[(select tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.satisfy_rate as kpi_value,record_date,1 as flag
+from ct_task_type tt,case_kpi_satisfy a
+where tt.task_type_id=a.task_type_id and tt.task_type_id in(:tt_name) and a.record_date>=date(?) and a.record_date<=date(?))
+union
+(select tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(case_num)=0 or sum(case_num) is null then 0 else  round(sum(a.satisfy_num)/float(sum(case_num)),3) end as kpi_value,max(a.record_date) as record_date,0 as flag
+from ct_task_type tt,case_kpi_satisfy a
+where tt.task_type_id=a.task_type_id and tt.task_type_id in(:tt_name) and a.record_date>=date(?) and a.record_date<=date(?) group by tt.task_type_id,tt.task_type_name)
+order by tt_id,tt_name]]>
+<!-- select tt.task_type_name,case when sum(a.satisfy_num)=0 then 0 else round(sum(a.satisfy_num)/(max(b.case_num)+sum(a.satisfy_num)),3) end as satisfy_rate 
+from case_kpi_satisfy a,case_kpi_satisfy b,ct_task_type tt 
+where a.task_type_id=b.task_type_id and b.record_date=? 
+and tt.task_type_id=a.task_type_id and a.record_date&gt;=date(?) 
+and a.record_date&lt;=date(?) and tt.task_type_id in(:tt_name) 
+group by tt.task_type_name-->
+</SQL>
+<!--2.案件回款率3 (结束时间,开始时间,结束时间)(任务队列列表)-->
+<SQL name="2.kpi.ajhkl" DBType="DB2">
+<![CDATA[ select tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when kpi.kpi_value is null then 0 else kpi.kpi_value end as kpi_value,case when kpi.record_date is null then '-' else  char(kpi.record_date) end as record_date,0 as flag
+from ct_task_type tt left join (
+select lf1.tt_id as tt_id,case when rt1.payment is null then 0  when lf1.yingshou_amount!=0 then rt1.payment/(lf1.yingshou_amount*lf1.exchange_rate) else 1 end as kpi_value,lf1.record_date as record_date
+from 
+(select ch.task_type_id as tt_id,ch.yingshou_amount as yingshou_amount,exc.exchange_rate as exchange_rate, max(trans_date) as record_date 
+  from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where ch.task_type_id in (:tt_name) and exc.from_currency=ch.currency and ch.trans_date <=date(?) group by ch.task_type_id,yingshou_amount, exchange_rate) lf1
+left join
+(
+select ch.task_type_id as tt_id, sum(ch.payment*exc.exchange_rate) as payment from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where exc.from_currency=ch.currency and trans_date>=date(?) and  trans_date<=date(?) and ch.task_type_id in (:tt_name) group by ch.task_type_id) rt1
+on(lf1.tt_id=rt1.tt_id)) kpi on(kpi.tt_id=tt.task_type_id and tt.task_type_id!='END_COLLECTION')
+where tt.task_type_id in(:tt_name)]]>
+<!-- select tt.task_type_name,case when sum(a.payment_amount)=0 then 0 else round(sum(a.payment_amount)/(sum(a.payment_amount)+avg(b.total_amount)),3) end as payment_rate 
+from case_kpi_payment a,case_kpi_payment b,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and b.record_date=? and a.record_date&gt;=date(?) 
+and a.record_date&lt;=date(?) and tt.task_type_id in(:tt_name)
+group by tt.task_type_name-->
+</SQL>
+<!--2.案件等待比率5 (开始时间,结束时间,开始时间,结束时间)(任务队列列表)-->
+<SQL name="2.kpi.ajddpl" DBType="DB2">
+<![CDATA[select tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.pending_rate as kpi_value,record_date,1 as flag
+from ct_task_type tt,case_kpi_pending a
+where tt.task_type_id=a.task_type_id and tt.task_type_id in(:tt_name) and a.record_date>=date(?) and a.record_date<=date(?)
+union
+select tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(case_num)=0 or sum(case_num) is null then 0 else round(sum(a.pending_num)/float(sum(case_num)),3) end as kpi_value,max(a.record_date) as record_date,0 as flag
+from ct_task_type tt,case_kpi_pending a
+where tt.task_type_id=a.task_type_id and tt.task_type_id in(:tt_name) and a.record_date>=date(?) and a.record_date<=date(?) group by tt.task_type_id,tt.task_type_name
+order by tt_id ]]>
+<!-- select tt.task_type_name,case when avg(b.case_num)=0 then 1 else round(sum(a.pending_num)/(avg(b.case_num)+sum(a.pending_num)),3) end as pending_rate  
+from case_kpi_pending a,case_kpi_pending b,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and b.record_date=?
+and a.record_date&gt;=date(?) and a.record_date&lt;=date(?) 
+and tt.task_type_id in(:tt_name)
+group by tt.task_type_name-->
+</SQL>
+<!--1.用户每日有效工作时间比率1:(统计日期)(用户列表)-->
+<SQL name="1.kpi.yhmryxgzxj" DBType="DB2">
+<![CDATA[select user_id,user_name,working_length as kpi_value,record_date 
+from user_kpi_activeAct kpi,sm_userinfo 
+where user_id=action_user and  record_date=? and action_user in(:uid) 
+order by user_id]]>
+<!-- select su.user_id,case when a.working_length is null then 0 else a.working_length end 
+from sm_user su left join user_kpi_activeAct a on(a.action_user=su.user_id and a.record_date=?)
+where su.user_id!='admin' and su.user_id!='SYSTEM' and su.user_id in(:userID) order by su.user_id -->
+</SQL>
+<!--1.用户平均处理时长4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户/用户组列表)-->
+<SQL name="1.kpi.yhpjclsc" DBType="DB2">
+<![CDATA[(select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case_rate as kpi_value,record_date 
+from  user_kpi_actionlength a,sm_userinfo su,ct_task_type tt
+where 1=? and user_pos_flag =1 and tt.task_type_id=a.task_type_id and su.user_id=a.user_id and  record_date=? and  su.user_id in(:uid) and tt.task_type_id in (:tt_name)
+ )
+union
+(
+select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case_rate as kpi_value,record_date 
+from  user_kpi_actionlength a,sm_position sp,ct_task_type tt
+where 0=? and user_pos_flag =0  and sp.position_id=a.user_id and  tt.task_type_id=a.task_type_id and record_date=? and sp.position_id in(:uid) and tt.task_type_id in (:tt_name)
+)
+order by user_id,tt_id]]>
+<!-- select smuser.userID,smuser.ttName as name,case when a.case_length is null then 0 else a.case_length end as len 
+ from 
+ (select su.user_id as userID,tt.task_type_id as tt_id,tt.task_type_name as ttName
+from sm_user_position su,sm_position_task_type spt,ct_task_type tt
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and spt.position_id=su.position_id and tt.task_type_id=spt.task_type_id) smuser
+left join user_kpi_actionlength a on(a.record_date=? and smuser.userID=a.user_id and smuser.tt_id=a.task_type_id)
+order by smuser.userID,smuser.ttName-->
+</SQL>
+<!--1.催收成功率4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhcscgl" DBType="DB2">
+<![CDATA[select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.success_rate else 0 end as kpi_value,record_date   
+from sm_userinfo su,ct_task_type tt,user_kpi_success a 
+where  1=? and user_pos_flag=1 and a.record_date=?  and su.user_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.user_id in(:uid)
+union 
+select su.position_id as user_id,su.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.success_rate else 0 end as kpi_value,record_date   
+from sm_position su,ct_task_type tt,user_kpi_success a 
+where  0=? and user_pos_flag=0 and a.record_date=?  and su.position_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.position_id in(:uid)]]>
+<!--select su.user_id,tt.task_type_name,case when su.success_rate is null then 0 else su.success_rate end 
+from user_kpi_success su,ct_task_type tt 
+where  su.user_id!='admin' and su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date=?
+order by su.user_id,tt.task_type_name-->
+</SQL>
+<!--1.催收回款率4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhcshkl" DBType="DB2">
+<![CDATA[select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date
+from 
+(select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name  as task_type_name
+ from sm_user_position sup,sm_position_task_type sptt,sm_userinfo su,ct_task_type tt
+ where sup.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and su.user_id=sup.user_id and su.user_id in(:uid) and tt.task_type_id in(:tt_name)) smt 
+ left join(
+select ch.user_id as user_id,ch.task_type_id as tt_id,case when sum(ch.yingshou_amount*exec.exchange_rate)=0 or sum(ch.yingshou_amount*exec.exchange_rate) is null  then 1 else sum(ch.payment*exec.exchange_rate)/sum(ch.yingshou_amount*exec.exchange_rate) end as kpi_value,max(ch.trans_date) as record_date 
+from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exec where 1=? and task_type_assign_method='USER' and exec.from_currency=ch.currency and trans_date=? and ch.user_id in(:uid) and ch.task_type_id in (:tt_name) 
+group by ch.user_id,ch.task_type_id) kpi on(kpi.tt_id=smt.task_type_id and kpi.user_id=smt.user_id)
+union
+select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date
+from 
+(select sptt.position_id as user_id,sp.position_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name  as task_type_name
+ from sm_position_task_type sptt,sm_position sp,ct_task_type tt
+ where sp.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and sp.position_id in(:uid) and tt.task_type_id in(:tt_name)) smt 
+ left join(
+select ch.user_id as user_id,ch.task_type_id as tt_id,case when sum(ch.yingshou_amount*exec.exchange_rate)=0 or sum(ch.yingshou_amount*exec.exchange_rate) is null  then 1 else sum(ch.payment*exec.exchange_rate)/sum(ch.yingshou_amount*exec.exchange_rate) end as kpi_value,max(ch.trans_date) as record_date 
+from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exec where 0=? and task_type_assign_method='GROUP' and exec.from_currency=ch.currency and trans_date=? and ch.user_id in(:uid)and ch.task_type_id in (:tt_name) 
+group by ch.user_id,ch.task_type_id) kpi on(kpi.tt_id=smt.task_type_id and kpi.user_id=smt.user_id)]]>
+
+<!--select  su.user_id,tt.task_type_name,case when su.payment_rate is null then 0 else su.payment_rate end 
+from user_kpi_payment su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date=?-->
+</SQL>
+<!--1.行动分类统计4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhxdfltj" DBType="DB2">
+<![CDATA[ select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_amount as kpi_value,record_date 
+from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+where 1=? and a.user_pos_flag=1 and record_date=?  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_amount as kpi_value,record_date 
+    from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date=?  and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id]]>
+<!--select su.user_id,tt.task_type_name,su.performance_id,case when su.action_amount is null then 0 else su.action_amount end 
+from user_kpi_actionType su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date=?-->
+</SQL>
+<!--1.有效/无效行动占比4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhyxwxxdzb" DBType="DB2">
+<![CDATA[ (select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_rate as kpi_value,record_date 
+from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+where 1=? and a.user_pos_flag=1 and record_date=?  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id )
+   union
+   ( select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_rate as kpi_value,record_date 
+    from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date=? and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id) ]]>
+<!--select  su.action_user,tt.task_type_name,case when su.action_rate is null then 0 else su.action_rate end 
+from  user_kpi_actionRate su,ct_task_type tt 
+where su.action_user in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date=?-->
+</SQL>
+<!--1.有效案件比率4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhyxajbl" DBType="DB2">
+<![CDATA[(select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as kpi_value,record_date 
+from user_kpi_effectiveCase a,sm_userinfo su,ct_task_type tt 
+where 1=? and a.user_pos_flag=1 and record_date=?  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id)
+   union
+    (select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as kpi_value,record_date 
+    from user_kpi_effectiveCase a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date=?  and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id)]]>
+<!--select su.user_id,tt.task_type_name,case when su.effective_rate is null then 0 else su.effective_rate end 
+from user_kpi_effectiveCase su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date=?-->
+</SQL>
+<!--1.平均行动数4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhpjxds" DBType="DB2">
+<![CDATA[(select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date 
+from user_kpi_avgAction a,sm_userinfo su,ct_task_type tt 
+where 1=? and record_date=? and a.user_pos_flag=1 and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id)
+   union
+    (select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date 
+    from user_kpi_avgAction a,ct_task_type tt,sm_position sp 
+    where 0=? and record_date=?  and a.user_pos_flag=0 and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id)]]>
+<!--select su.user_id, tt.task_type_name,case when su.manual_rate is null then 0 else su.manual_rate end 
+from user_kpi_avgAction su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and  su.record_date=?-->
+</SQL>
+<!--1.案件有效满意比率4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="1.kpi.yhanyxmlbl" DBType="DB2">
+<![CDATA[
+(select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as     kpi_value,a.broken_rate as kpi_value1, record_date 
+from user_kpi_effectiveAction a,sm_userinfo su,ct_task_type tt 
+where 1=? and record_date=? and a.user_pos_flag=1 and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id)
+   union
+    (select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as kpi_value,broken_rate as kpi_value1, record_date 
+    from user_kpi_effectiveAction a,ct_task_type tt,sm_position sp 
+    where 0=? and record_date=?  and a.user_pos_flag=0 and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id)]]>
+    
+ <!--   added by linhai 20060804  
+    (select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date 
+from user_kpi_avgAction a,sm_userinfo su,ct_task_type tt 
+where 1=? and record_date=? and a.user_pos_flag=1 and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id)
+   union
+    (select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date 
+    from user_kpi_avgAction a,ct_task_type tt,sm_position sp 
+    where 0=? and record_date=?  and a.user_pos_flag=0 and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id)
+    -->
+<!--select su.user_id, tt.task_type_name,case when su.manual_rate is null then 0 else su.manual_rate end 
+from user_kpi_avgAction su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_name in(:tt_name) and tt.task_type_id=su.task_type_id and  su.record_date=?-->
+</SQL>
+<!--2.用户每日有效工作时间比率4:(开始时间,结束时间,开始时间,结束时间),(用户列表)-->
+<SQL name="2.kpi.yhmryxgzxj" DBType="DB2">
+<![CDATA[((select user_id,user_name,working_length as kpi_value,record_date,1 as flag 
+from user_kpi_activeAct kpi,sm_userinfo 
+where user_id=action_user and  record_date>=date(?) and record_date<=date(?) and action_user in(:uid))
+union
+(select user_id,user_name, sum(working_length) /count(*) as kpi_value,max(record_date) as record_date,0 as flag 
+from user_kpi_activeAct,sm_userinfo where user_id=action_user and record_date>=date(?) and record_date<=date(?) and action_user in (:uid) 
+group by user_id,user_name)) order by user_id,flag,record_date]]>
+<!-- select su.action_user,avg(su.working_length) as working_length 
+from user_kpi_activeAct su,ct_task_type tt
+where su.action_user in(:userID) and tt.task_type_name in(:tt_name) and su.record_date&gt;=date(?) 
+and su.record_date&lt;=date(?) 
+group by su.action_user-->
+</SQL>
+<!--2.用户平均处理时长6*2:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhpjclsc" DBType="DB2">
+<![CDATA[((select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case_rate as kpi_value,record_date,1 as flag 
+from  user_kpi_actionlength a,sm_userinfo su,ct_task_type tt 
+where 1=? and user_pos_flag =1  and su.user_id=a.user_id and tt.task_type_id in(:tt_name) and  record_date>=date(?) and record_date<=date(?) and tt.task_type_id=a.task_type_id and a.user_id in(:uid)
+union
+select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(case_amount)=0 or sum(case_amount) is null then 0 else round(sum(case_length)/float(sum(case_amount)),3) end as kpi_value,max(record_date) as record_date,0 as flag 
+from user_kpi_actionlength  a,sm_userinfo su,ct_task_type tt
+where 1=? and user_pos_flag =1  and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id  and a.user_id=su.user_id and a.user_id in(:uid) and record_date>=date(?)  and record_date<=date(?) 
+group by su.user_id,su.user_name,tt.task_type_name,tt.task_type_id
+)
+union
+(
+select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case_rate as kpi_value,record_date,1 as flag 
+from  user_kpi_actionlength a,sm_position sp,ct_task_type tt
+where 0=? and user_pos_flag =0 and sp.position_id=a.user_id and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id and  record_date>=date(?) and record_date<=date(?)  and a.user_id in(:uid)
+union
+select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(case_amount)=0 or sum(case_amount) is null then 0 else round(sum(case_length)/float(sum(case_amount)),3) end as kpi_value,max(record_date) as record_date,0 as flag 
+from user_kpi_actionlength a,sm_position sp,ct_task_type tt
+where 0=? and user_pos_flag =0  and sp.position_id=a.user_id and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id  and record_date>=date(?) and record_date<=date(?)  and a.user_id in(:uid) 
+group by sp.position_id,sp.position_name,tt.task_type_name,tt.task_type_id
+)) order by user_id, tt_id, flag, record_date ]]>
+
+<!--select su.user_id,tt.task_type_name,avg(su.case_rate) as case_length from user_kpi_actionlength su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and su.record_date&gt;=date(?) 
+and su.record_date&lt;=date(?) group by su.user_id,tt.task_type_name-->
+</SQL>
+<!--2.催收成功率4:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhcscgl" DBType="DB2">
+<![CDATA[((
+select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.success_rate else 0 end as kpi_value,record_date,1 as flag  
+from sm_userinfo su,ct_task_type tt,user_kpi_success a 
+where  1=?  and user_pos_flag=1  and a.record_date>=date(?) and a.record_date<=date(?) and su.user_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.user_id in(:uid)
+union 
+select su.position_id as user_id,su.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when a.record_date is not null then a.success_rate else 0 end as kpi_value,record_date,1 as flag   
+from sm_position su,ct_task_type tt,user_kpi_success a 
+where  0=? and user_pos_flag=0  and a.record_date>=date(?) and a.record_date<=date(?) and su.position_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.position_id in(:uid)
+)
+union
+(
+select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when sum(case_amount)=0 or sum(case_amount) is null then 0 else round(sum(a.success_amount)/float(sum(case_amount)),3) end as kpi_value,max(a.record_date) as record_date,0 as flag
+from sm_userinfo su,ct_task_type tt,user_kpi_success a 
+where  1=? and user_pos_flag=1 and a.record_date>=date(?) and a.record_date<=date(?)  and su.user_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.user_id in(:uid) 
+group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name
+union
+select su.position_id as user_id,su.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,
+case when sum(case_amount)=0 or sum(case_amount) is null then 0 else round(sum(a.success_amount)/float(sum(case_amount)),3) end as kpi_value,max(a.record_date) as record_date,0 as flag
+from sm_position su,ct_task_type tt,user_kpi_success a 
+where  0=? and user_pos_flag=0 and a.record_date>=date(?) and a.record_date<=date(?) and su.position_id=a.user_id and tt.task_type_id=a.task_type_id and tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name) and su.position_id in(:uid) 
+group by su.position_id,su.position_name ,tt.task_type_id,tt.task_type_name
+)) order by user_id, tt_id, flag, record_date]]>
+<!--select a.user_id,tt.task_type_name,case when sum(a.success_amount)!=0  then sum(a.success_amount)/(sum(a.success_amount)+avg(b.case_amount)) else (case when avg(b.case_amount)!=0 then 0 else 1 end )end as success_rate 
+from user_kpi_success a,user_kpi_success b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and b.record_date=? 
+and b.task_type_id=a.task_type_id and b.user_id=a.user_id 
+and tt.task_type_id=a.task_type_id and a.record_date&gt;=date(?) 
+and a.record_date&lt;=date(?) 
+group by a.user_id,tt.task_type_name-->
+</SQL>
+<!--2.催收回款率10:(用户组/用户标识,结束时间,用户组/用户组标识,开始时间,结束时间,用户组/用户标识,结束时间,用户组/用户组标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhcshkl" DBType="DB2">
+<![CDATA[
+(select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date   
+from
+ ( 
+  select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name     as task_type_name
+ from sm_user_position sup,sm_position_task_type sptt,sm_userinfo su,ct_task_type tt
+ where sup.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and su.user_id=sup.user_id and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) 
+ ) smt left join (
+select lf1.user_id as user_id,lf1.tt_id as tt_id,case when rt1.payment is null then 0  when lf1.yingshou_amount!=0 then rt1.payment/lf1.yingshou_amount else 1 end as kpi_value,lf1.record_date as record_date
+from 
+(select ch.user_id as user_id,ch.task_type_id as tt_id, ch.yingshou_amount*exc.exchange_rate as yingshou_amount,ch.trans_date as record_date from case_trans_hs_tmp ch,
+(select user_id, task_type_id,  max(trans_date) as last_date from case_trans_hs_tmp where task_type_assign_method='USER' and trans_date <=? 
+  group by user_id , task_type_id ) ch1, 
+CT_CURRENCY_EXCHANGE exc where 1=?  and ch.user_id = ch1.user_id and ch.task_type_id = ch1.task_type_id  
+  and ch.trans_date = ch1.last_date and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency
+  ) lf1
+left join
+(
+select ch.user_id as user_id,ch.task_type_id as tt_id, sum(ch.payment*exc.exchange_rate) as payment from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 1=? and task_type_assign_method='USER' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date>=date(?) and  trans_date<=date(?) group by ch.user_id,ch.task_type_id) rt1
+on(lf1.tt_id=rt1.tt_id)) kpi on(smt.user_id=kpi.user_id and kpi.tt_id=smt.task_type_id and smt.task_type_id!='END_COLLECTION')
+)
+union
+(
+select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date   
+from
+ ( 
+  select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name as task_type_name
+ from sm_position_task_type sptt,sm_position sp,ct_task_type tt
+ where sp.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) 
+ ) smt left join (
+select lf1.user_id as user_id,lf1.tt_id as tt_id,case when rt1.payment is null then 0  when lf1.yingshou_amount!=0 then rt1.payment/lf1.yingshou_amount else 1 end as kpi_value,lf1.record_date as record_date
+from 
+(select ch.user_id as user_id,ch.task_type_id as tt_id, ch.yingshou_amount*exc.exchange_rate as yingshou_amount, ch.trans_date as record_date from case_trans_hs_tmp ch,
+(select user_id, task_type_id,  max(trans_date) as last_date from case_trans_hs_tmp where task_type_assign_method='GROUP' and trans_date <=?  group by user_id , task_type_id ) ch1,
+CT_CURRENCY_EXCHANGE exc where 0=?  
+  and ch.user_id = ch1.user_id and ch.task_type_id = ch1.task_type_id and ch.trans_date = ch1.last_date 
+  and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency
+  ) lf1
+left join
+(
+select ch.user_id as user_id,ch.task_type_id as tt_id, sum(ch.payment*exc.exchange_rate) as payment from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 0=? and task_type_assign_method='GROUP' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date>=date(?) and  trans_date<=date(?) group by ch.user_id,ch.task_type_id) rt1
+on(lf1.tt_id=rt1.tt_id)) kpi on(smt.user_id=kpi.user_id and kpi.tt_id=smt.task_type_id and smt.task_type_id!='END_COLLECTION')
+)
+]]>
+
+<!--
+(select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date   
+from
+ ( 
+  select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name     as task_type_name
+ from sm_user_position sup,sm_position_task_type sptt,sm_userinfo su,ct_task_type tt
+ where sup.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and su.user_id=sup.user_id and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) 
+ ) smt left join (
+select lf1.user_id as user_id,lf1.tt_id as tt_id,case when rt1.payment is null then 0  when lf1.yingshou_amount!=0 then rt1.payment/lf1.yingshou_amount else 1 end as kpi_value,lf1.record_date as record_date
+from 
+(select ch.user_id as user_id,ch.task_type_id as tt_id,sum(ch.yingshou_amount*exc.exchange_rate) as yingshou_amount,max(trans_date) as record_date from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 1=?   and task_type_assign_method='USER' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date=? group by ch.user_id,ch.task_type_id) lf1
+left join
+(
+select ch.user_id as user_id,ch.task_type_id as tt_id, sum(ch.payment*exc.exchange_rate) as payment from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 1=? and task_type_assign_method='USER' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date>=date(?) and  trans_date<=date(?) group by ch.user_id,ch.task_type_id) rt1
+on(lf1.tt_id=rt1.tt_id)) kpi on(smt.user_id=kpi.user_id and kpi.tt_id=smt.task_type_id and smt.task_type_id!='END_COLLECTION')
+)
+union
+(
+select smt.user_id as user_id,smt.user_name as user_name,smt.task_type_id as tt_id,smt.task_type_name as tt_name,value(kpi.kpi_value,0) as kpi_value,value(char(record_date),'-') as record_date   
+from
+ ( 
+  select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as task_type_id,tt.task_type_name as task_type_name
+ from sm_position_task_type sptt,sm_position sp,ct_task_type tt
+ where sp.position_id=sptt.position_id and sptt.task_type_id=tt.task_type_id and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) 
+ ) smt left join (
+select lf1.user_id as user_id,lf1.tt_id as tt_id,case when rt1.payment is null then 0  when lf1.yingshou_amount!=0 then rt1.payment/lf1.yingshou_amount else 1 end as kpi_value,lf1.record_date as record_date
+from 
+(select ch.user_id as user_id,ch.task_type_id as tt_id,sum(ch.yingshou_amount*exc.exchange_rate) as yingshou_amount,max(trans_date) as record_date from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 0=?   and task_type_assign_method='GROUP' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date=? group by ch.user_id,ch.task_type_id) lf1
+left join
+(
+select ch.user_id as user_id,ch.task_type_id as tt_id, sum(ch.payment*exc.exchange_rate) as payment from case_trans_hs_tmp ch,CT_CURRENCY_EXCHANGE exc where 0=? and task_type_assign_method='GROUP' and ch.user_id in(:uid) and ch.task_type_id in(:tt_name) and exc.from_currency=ch.currency and trans_date>=date(?) and  trans_date<=date(?) group by ch.user_id,ch.task_type_id) rt1
+on(lf1.tt_id=rt1.tt_id)) kpi on(smt.user_id=kpi.user_id and kpi.tt_id=smt.task_type_id and smt.task_type_id!='END_COLLECTION')
+)
+  added by linhai 20070803
+-->
+
+<!--select  a.user_id,tt.task_type_name,case when avg(b.total_amount)!=0 then sum(a.payment_amount)/(avg(b.total_amount)+sum(a.payment_amount)) else 1 end as payment_rate 
+from user_kpi_payment a ,user_kpi_payment b,ct_task_type tt 
+where a.user_id in(:uid) and tt.task_type_id in(:tt_name) and b.record_date=?  and b.task_type_id=a.task_type_id and b.user_id=a.user_id and 
+tt.task_type_id=a.task_type_id
+and  a.record_date&gt;=date(?) and a.record_date&lt;=date(?) 
+group by a.user_id,tt.task_type_name-->
+</SQL>
+<!--2.行动分类统计4:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhxdfltj" DBType="DB2">
+<![CDATA[
+(
+   select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_amount as kpi_value,record_date,1 as flag 
+   from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+   where 1=?  and a.user_pos_flag=1 and record_date>=date(?) and record_date<=date(?) and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_amount as kpi_value,record_date,1 as flag 
+    from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+    where 0=?  and a.user_pos_flag=0 and record_date>=date(?) and record_date<=date(?) and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id
+)
+union
+(
+ select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,sum(a.action_amount) as kpi_value,max(record_date),0 as flag 
+ from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+ where 1=? and a.user_pos_flag=1 and record_date>=date(?) and record_date<=date(?)  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id 
+ group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name,a.performance_id
+ union
+   select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,sum(a.action_amount) as kpi_value,max(record_date),0 as flag 
+   from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+   where 0=? and a.user_pos_flag=0  and record_date>=date(?) and record_date<=date(?) and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id
+   group by sp.position_id,sp.position_name,tt.task_type_id,tt.task_type_name,a.performance_id
+)
+order by user_id, user_name,  tt_id, tt_name, p_id, flag
+   ]]>
+<!--select a.user_id,tt.task_type_name,a.performance_id,sum(a.action_amount) as action_amount 
+from user_kpi_actionType a,ct_task_type tt 
+where  a.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id and a.record_date&gt;=date(?) 
+and a.record_date&lt;=date(?) 
+group by a.user_id,tt.task_type_name,a.performance_id-->
+</SQL>
+<!--2.有效/无效行动占比4:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhyxwxxdzb" DBType="DB2">
+<![CDATA[
+( select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_rate as kpi_value,record_date,1 as flag 
+from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+where 1=? and  record_date>=? and record_date<=? and a.user_pos_flag=1 and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id 
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,a.action_rate as kpi_value,record_date,1 as flag 
+    from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date>=? and record_date<=?  and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id
+ )
+ union
+ (
+ select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,case when sum(total_amount) is null or sum(total_amount)=0 then 0 else round(sum(a.action_amount)/float(sum(total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+ from user_kpi_actionType a,sm_userinfo su,ct_task_type tt 
+ where 1=? and a.user_pos_flag=1 and  record_date>=? and record_date<=?  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id 
+ group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name,a.performance_id
+ union
+  select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.performance_id as p_id,case when sum(total_amount) is null or sum(total_amount)=0 then 0 else round(sum(a.action_amount)/float(sum(total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+  from user_kpi_actionType a,ct_task_type tt,sm_position sp 
+  where 0=? and a.user_pos_flag=0 and record_date>=? and record_date<=?  and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id  
+  group by sp.position_id,sp.position_name,tt.task_type_id,tt.task_type_name,a.performance_id
+ ) order by user_id, user_name, tt_id, tt_name, p_id, flag
+ ]]>
+<!--select  a.action_user,tt.task_type_name, case when avg(b.action_amount)!=0 then sum(a.per_amount)/(sum(a.per_amount)+avg(b.action_amount)) else 1 end as action_rate 
+from user_kpi_actionRate a ,user_kpi_actionRate b,ct_task_type tt 
+where a.action_user in(:userID) and tt.task_type_id in(:tt_name) and b.record_date=? and a.action_user=b.action_user 
+and a.task_type_id=b.task_type_id and a.performance_id=b.performance_id 
+and tt.task_type_id=a.task_type_id and a.record_date&gt;=date(?) and a.record_date&lt;=date(?) 
+group by a.action_user,tt.task_type_name-->
+</SQL>
+<!--2.有效案件比率4:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhyxajbl" DBType="DB2">
+<![CDATA[
+((select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as kpi_value,record_date,1 as flag 
+ from user_kpi_effectiveCase a,sm_userinfo su,ct_task_type tt 
+ where 1=? and record_date>=date(?) and record_date<=date(?) and a.user_pos_flag=1 and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.effective_rate as kpi_value,record_date,1 as flag 
+    from user_kpi_effectiveCase a,ct_task_type tt,sm_position sp 
+    where 0=? and record_date>=date(?) and record_date<=date(?)  and a.user_pos_flag=0 and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id
+)
+union
+(
+select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(total_amount) is null or sum(total_amount)=0 then 0 else round(sum(a.effective_actions)/float(sum(total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+from user_kpi_effectiveCase a,sm_userinfo su,ct_task_type tt 
+where 1=? and a.user_pos_flag=1 and record_date>=date(?) and record_date<=date(?)  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id
+group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name
+union
+ select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(total_amount) is null or sum(total_amount)=0 then 0 else round(sum(a.effective_actions)/float(sum(total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+ from user_kpi_effectiveCase a,ct_task_type tt,sm_position sp 
+ where 0=? and a.user_pos_flag=0 and record_date>=date(?) and record_date<=date(?) and  sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id 
+ group by sp.position_id,sp.position_name,tt.task_type_id,tt.task_type_name
+)) order by  user_id, user_name, tt_id, tt_name, flag
+]]>
+<!--select a.user_id,tt.task_type_name,case when avg(b.total_amount)!=0 then sum(a.effective_actions)/(sum(a.effective_actions)+avg(b.total_amount)) else 1 end as effective_rate 
+from user_kpi_effectiveCase a,user_kpi_effectiveCase b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and b.record_date=? and a.user_id=b.user_id and a.task_type_id=b.task_type_id and tt.task_type_id=a.task_type_id 
+and a.record_date&gt;=date(?) and a.record_date&lt;=date(?) 
+group by a.user_id,tt.task_type_name-->
+</SQL>
+<!--平均行动数4:(用户组/用户标识,开始时间,结束时间,用户组/用户标识,开始时间,结束时间)(用户列表,任务队列列表)-->
+<SQL name="2.kpi.yhpjxds" DBType="DB2">
+<![CDATA[
+((select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date,1 as flag 
+from user_kpi_avgAction a,sm_userinfo su,ct_task_type tt 
+where 1=? and a.user_pos_flag=1 and record_date>=date(?) and record_date<=date(?)  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,a.manual_rate as kpi_value,record_date ,1 as flag 
+    from user_kpi_avgAction a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date>=date(?) and record_date<=date(?) and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id
+    )
+union
+    (
+     select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(a.total_amount) is null or sum(a.total_amount)=0 then 0 else  round(sum(a.manual_actions)/float(sum(a.total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+     from user_kpi_avgAction a,sm_userinfo su,ct_task_type tt 
+     where 1=? and a.user_pos_flag=1 and record_date>=date(?) and record_date<=date(?)  and  su.user_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=su.user_id and a.task_type_id=tt.task_type_id group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name
+   union
+    select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(a.total_amount) is null or sum(a.total_amount)=0 then 0 else  round(sum(a.manual_actions)/float(sum(a.total_amount)),3) end as kpi_value,max(record_date),0 as flag 
+    from user_kpi_avgAction a,ct_task_type tt,sm_position sp 
+    where 0=? and a.user_pos_flag=0 and record_date>=date(?) and record_date<=date(?)  and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and a.user_id=sp.position_id and a.task_type_id=tt.task_type_id group by sp.position_id,sp.position_name,tt.task_type_id,tt.task_type_name 
+    )) order by user_id, user_name, tt_id, tt_name, flag 
+  ]]>
+</SQL>
+<!--2.案件有效满意比率4:(用户组/用户标识,统计日期,用户组/用户标识,统计日期)(用户列表,队列列表)-->
+<SQL name="2.kpi.yhanyxmlbl" DBType="DB2">
+<![CDATA[
+((select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,effective_rate as kpi_value,broken_rate as kpi_value1,record_date,1 as flag
+from sm_userinfo su,ct_task_type tt,user_kpi_effectiveAction a 
+where 1=? and user_pos_flag=1  and record_date>=(?) and record_date<=date(?) and a.user_id=su.user_id  and su.user_id in(:uid) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id
+union
+select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,effective_rate as kpi_value,broken_rate as kpi_value1,record_date,1 as flag
+from sm_position sp,ct_task_type tt,user_kpi_effectiveAction a 
+where 0=? and user_pos_flag=0  and record_date>=(?) and record_date<=date(?) and a.user_id=sp.position_id  and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id) 
+union
+(
+ select su.user_id as user_id,su.user_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(total_amount)=0 then 0 else round(sum(effective_actions)/float(sum(total_amount)),3) end as kpi_value,case when sum(total_amount)=0 then 0 else round(sum(broken_actions)/float(sum(total_amount)),3) end as kpi_value1,max(record_date),0 as flag
+from sm_userinfo su,ct_task_type tt,user_kpi_effectiveAction a 
+where 1=? and user_pos_flag=1  and record_date>=(?) and record_date<=date(?) and a.user_id=su.user_id  and su.user_id in(:uid) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id group by su.user_id,su.user_name,tt.task_type_id,tt.task_type_name
+union
+select sp.position_id as user_id,sp.position_name as user_name,tt.task_type_id as tt_id,tt.task_type_name as tt_name,case when sum(total_amount)=0 then 0 else round(sum(effective_actions)/float(sum(total_amount)),3) end as kpi_value,case when sum(total_amount)=0 then 0 else round(sum(broken_actions)/float(sum(total_amount)),3) end as kpi_value1,max(record_date),0 as flag
+from sm_position sp,ct_task_type tt,user_kpi_effectiveAction a 
+where 0=? and user_pos_flag=0  and record_date>=(?) and record_date<=date(?) and a.user_id=sp.position_id  and sp.position_id in(:uid) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id group by sp.position_id,sp.position_name,tt.task_type_id,tt.task_type_name
+)) order by user_id, user_name, tt_id, tt_name, flag
+]]>
+</SQL>
+<SQL name="ccList.highRisk" DBType="DB2">
+<!--某个任务队列的高分险的催收案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,a.create_datetime as createDateTime,t.user_id as userID,position_id
+from cm_collection_case c,CM_CASE a,cm_task t inner join sm_system_param s on(s.task_type_id=:taskTypeId and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y')
+where double(s.param_value)&lt;=double(c.rule_risk) and t.task_type_id=:taskTypeId and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<!--取得某个岗位下(某个人)所有任务队列的（pending任务数/active任务数) 专供任务处理取任务列表使用-->
+<SQL name="Pending_ActiveNum" DBType="DB2">
+select ptt.task_type_id as taskTypeId,ctt.task_type_name as taskTypeName,ctt.task_type_assign_method as assignMethod,value(taskTbl.pendingNum,0) as pendingNum,value(taskTbl.activeNum,0) as activeNum from
+sm_position_task_type ptt inner join ct_task_type ctt on (ptt.position_id=:positionId and ctt.task_type_id=ptt.task_type_id) left join (
+select t.task_type_id as taskTypeId,sum(case when t.status_id='300' and t.task_hide='N' then 1 else 0 end) as pendingNum,count(1) as activeNum
+from cm_task t,ct_task_type tt where tt.task_type_id=t.task_type_id and t.position_id=:positionId
+and t.status_id in('300','400','410') 
+and (tt.task_type_assign_method='GROUP' or (tt.task_type_assign_method='USER' and t.user_id=:userId)) group by t.task_type_id
+) taskTbl
+on(taskTbl.taskTypeId=ptt.task_type_id) 
+</SQL>
+<!--取得某个岗位下(某个人)所有任务队列的（active任务列表) 专供任务处理取任务列表使用 用户模式-->
+<SQL name="ListUserPendingTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCategory, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID,c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency, cc.user_remind_code as userRemindCode
+from CM_TASK task,CM_CASE c, CM_COLLECTION_CASE cc 
+where task.user_id=:userId and task.position_id=:positionId 
+and task.status_id in(:status)  and c.case_id=cc.case_id and task.case_id=c.case_id and task.case_id=cc.case_id
+</SQL>
+<!--取得某个岗位下(某个人)所有任务队列的（active任务列表) 专供任务处理取任务列表使用 用户模式-->
+<SQL name="ListUserActiveTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCategory, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID,c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency, cc.user_remind_code as userRemindCode
+from CM_TASK task,CM_CASE c, CM_COLLECTION_CASE cc 
+where task.user_id=:userId and task.task_type_id=:taskTypeId and task.position_id=:positionId 
+and task.status_id in('300','400','410')  and c.case_id=cc.case_id and task.case_id=c.case_id and task.case_id=cc.case_id
+</SQL>
+
+<!--取得某个岗位下(某个人)所有任务队列的（pending任务列表) 专供任务处理取任务列表使用 组模式-->
+<SQL name="ListGroupPendingTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCategory, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID,c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency, cc.user_remind_code as userRemindCode
+from CM_TASK task,CM_CASE c, CM_COLLECTION_CASE cc 
+where task.position_id=:positionId 
+and task.status_id in(:status)  and c.case_id=cc.case_id and task.case_id=c.case_id and task.case_id=cc.case_id
+</SQL>
+
+<!--取得某个岗位下(某个人)所有任务队列的（active任务列表) 专供任务处理取任务列表使用 组模式-->
+<SQL name="ListGroupActiveTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCategory, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID,c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency, cc.user_remind_code as userRemindCode
+from CM_TASK task,CM_CASE c, CM_COLLECTION_CASE cc 
+where task.task_type_id=:taskTypeId and task.position_id=:positionId 
+and task.status_id in('300','400','410')  and c.case_id=cc.case_id and task.case_id=c.case_id and task.case_id=cc.case_id
+</SQL>
+<!--取得某个岗位下(某个人)所有任务队列的（pending Task) 专供任务处理取任务使用 用户模式-->
+<SQL name="UserPendingTask" DBType="DB2">
+SELECT task.TASK_ID as TASKID from CM_TASK task,CM_CASE c,CM_COLLECTION_CASE cc 
+where task.status_id='300' and task.user_id=:userId and (task.task_lock=0 or (task.task_lock=1 and task.lock_user=:userId)) and task.task_type_id=:taskTypeId and task.position_id=:positionId 
+and task.task_hide='N' and c.case_id=cc.case_id and task.case_id=c.case_id and task.case_id=cc.case_id
+and task.status_id=coalesce(task.status_id,task.status_id)
+and task.task_type_id=coalesce(task.task_type_id,task.task_type_id)
+and task.task_id=coalesce(task.task_id,task.task_id)
+</SQL>
+<!--取得某个岗位下(某个人)所有任务队列的（pending Task) 专供任务处理取任务使用 组模式-->
+<SQL name="GroupPendingTask" DBType="DB2">
+SELECT task.TASK_ID as TASKID from CM_TASK task,CM_CASE c,CM_COLLECTION_CASE cc
+where task.status_id='300' and task.task_type_id=:taskTypeId 
+and task.position_id=:positionId and task.task_hide='N' 
+and (task.task_lock=0 or (task.task_lock=1 and task.lock_user=:userId)) and c.case_id=cc.case_id 
+and task.case_id=c.case_id and task.case_id=cc.case_id 
+and task.status_id=coalesce(task.status_id,task.status_id) 
+and task.task_type_id=coalesce(task.task_type_id,task.task_type_id) 
+and task.task_id=coalesce(task.task_id,task.task_id)
+</SQL>
+	<!-- old 
+<SQL name="listGroupActiveTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCateogry, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID,c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc, CT_TASK_TYPE tasktype
+WHERE task.CASE_ID=c.CASE_ID AND c.CASE_ID=cc.CASE_ID AND task.TASK_TYPE_ID=tasktype.TASK_TYPE_ID 
+	AND tasktype.TASK_TYPE_ID=? and task.position_id=? AND task.STATUS_ID in ('300','400','410')
+	AND (task.USER_ID=? OR (task.TASK_LOCK=0 AND tasktype.TASK_TYPE_ASSIGN_METHOD='GROUP'))
+	
+</SQL>
+<SQL name="listUserActiveTasks" DBType="DB2">
+SELECT task.TASK_ID as taskID, cc.CASE_ID as caseID, cc.ACCOUNT_BANK_NUMBER as accountBankNumber, cc.ACCOUNT_NUMBER as accountNumber, 
+  cc.CARD_NUMBER as cardNumber, cc.CUSTOMER_NAME as customerName, cc.ACCOUNT_TOTAL_AMOUNT_DEAL as totalAmountDeal, cc.RULE_CATEGORY as ruleCategory, cc.RULE_RISK as ruleRisk, 
+  task.STATUS_ID as statusID, c.CREATE_DATETIME as caseCreateTime, task.TASK_LOCK as lock, cc.account_currency as accountCurrency
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc 
+WHERE task.CASE_ID=c.CASE_ID and c.CASE_ID=cc.CASE_ID 
+	AND task.TASK_TYPE_ID=? and task.position_id=? and task.STATUS_ID in ('300','400','410')
+	AND task.USER_ID=? 
+</SQL>
+	<SQL name="listGroupPendingTasks" DBType="DB2">
+		SELECT task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BANK_NUMBER, cc.ACCOUNT_NUMBER, cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, task.STATUS_ID,substr(char(c.CREATE_DATETIME),1,16), task.TASK_LOCK,
+		cc.account_currency FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc, CT_TASK_TYPE tasktype WHERE task.CASE_ID=c.CASE_ID AND c.CASE_ID=cc.CASE_ID AND task.TASK_TYPE_ID=tasktype.TASK_TYPE_ID AND tasktype.TASK_TYPE_ID=? and task.position_id=? AND
+		task.STATUS_ID ='300' AND (task.USER_ID=? OR (task.TASK_LOCK=0 AND tasktype.TASK_TYPE_ASSIGN_METHOD='GROUP'))
+	</SQL>
+
+<SQL name="listUserPendingTasks" DBType="DB2">
+SELECT task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BANK_NUMBER, cc.ACCOUNT_NUMBER, 
+  cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, 
+  task.STATUS_ID, substr(char(c.CREATE_DATETIME),1,16), task.TASK_LOCK, cc.account_currency 
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc 
+WHERE task.CASE_ID=c.CASE_ID and c.CASE_ID=cc.CASE_ID 
+	AND task.TASK_TYPE_ID=?  and task.position_id=? and task.STATUS_ID ='300'
+	AND task.USER_ID=? 
+</SQL>
+-->
+
+
+	<SQL name="sumUserPositionTT" DBType="DB2">
+<!--1.案件平均时长-->
+ select t.user_id as user_id,t.task_type_id as task_type_id,t.POSITION_ID as position_id,
+	sum(case when t.status_id in (:activeStatus) then 1 else 0 end) as activeTaskCount,
+	sum(case when t.status_id in (:pendingStatus) then 1 else 0 end) as pendingTaskCount,
+  	value(sum(cc.account_total_amount_deal * cce.exchange_rate),0) as amountSum
+ 	from cm_collection_case   cc, cm_task t, ct_currency_exchange cce
+ where cc.case_id = t.case_id and cce.from_currency = cc.account_currency and t.status_id  in (:activeStatus)
+ group by t.task_type_id, t.position_id,t.user_id
+</SQL>
+<SQL name="sumPosition" DBType="DB2">
+<!--1.案件平均时长-->
+ select t.task_type_id as task_type_id,t.POSITION_ID as position_id,
+	sum(case when t.status_id in (:activeStatus) then 1 else 0 end) as activeTaskCount,
+	sum(case when t.status_id in (:pendingStatus) then 1 else 0 end) as pendingTaskCount,
+  	value(sum(cc.account_total_amount_deal * cce.exchange_rate),0) as amountSum
+ 	from cm_collection_case   cc, cm_task t, ct_currency_exchange cce
+ where cc.case_id = t.case_id and cce.from_currency = cc.account_currency and t.status_id  in (:activeStatus)
+ group by t.task_type_id, t.position_id 
+</SQL>
+<SQL name="sumUser" DBType="DB2">
+<!--1.案件平均时长-->
+  select t.position_id as position_id,  t.user_id as user_id,  
+  sum(case when t.status_id in (:activeStatus) then 1 else 0 end) as activeTaskCount,
+  sum(case when t.status_id in (:pendingStatus) then 1 else 0 end) as pendingTaskCount,
+  value(sum(cc.account_total_amount_deal * cce.exchange_rate), 0) as amountSum 
+ from cm_collection_case cc, cm_task t, ct_currency_exchange cce
+ where cc.case_id = t.case_id  and cce.from_currency = cc.account_currency  and t.status_id  in (:activeStatus)
+ group by t.position_id, t.user_id
+ </SQL>
+
+<SQL name="clearAgentTTCommisionSumThisMonthExist" DBType="DB2">
+<!--1.案件平均时长-->
+delete 
+ from cm_agent_tt_cmn_sum catcs
+ where   catcs.position_id = :positionId and catcs.task_Type_id = :taskTypeId 
+ and year(catcs.commision_date )=year(:bizTime ) 
+ and month(catcs.commision_date )=month(:bizTime ) 
+</SQL>
+ 
+<SQL name="clearAgentCommisionTheMonthExist" DBType="DB2">
+<!--1.案件平均时长-->
+delete 
+ from cm_agent_commision cac
+ where cac.task_id =:taskId and cac.position_id = :positionId and year(cac.create_datetime)=year(:bizTime) 
+ and month(cac.create_datetime)=month(:bizTime)
+</SQL>
+<SQL name="clearAgentCommisionSumThisMonthExist" DBType="DB2">
+<!--1.案件平均时长-->
+ delete 
+ from cm_agent_commision_sum cacs
+ where   cacs.position_id = :positionId and year(cacs.commision_date)=year(:bizTime) 
+ and month(cacs.commision_date)=month(:bizTime) 
+</SQL>
+<SQL name="findUnclosedPlacements" DBType="DB2" sqlType="HQL">
+<!--1.案件平均时长-->
+ from Placement p
+ where (p.recallDate is null or ts_fmt(p.recallDate,'yyyy-mm-dd') =ts_fmt(:currentTime,'yyyy-mm-dd')) 
+ and ts_fmt(p.placementDate,'yyyy-mm-dd')&lt; ts_fmt(:currentTime,'yyyy-mm-dd')
+</SQL>
+
+<SQL name="updateInterest" DBType="DB2">
+<!--更新利息-->
+update cm_collection_case_hx set hx_interest = (hx_interest+(principle+interest+overdue)*:rate*(DAYS(:currentTime)-DAYS(last_modify_time))) , last_modify_time= :currentTime
+ where hx_end_date is null and(date(last_modify_time)!= :currentDate or last_modify_time is null)
+ </SQL>
+
+
+
+
+<!--DB2 Edition end-->
+
+<!--Oracle Edition Start-->
+<SQL name="insertLogMsg" DBType="Oracle">
+ insert into log_message(id,log_date, logger_name, log_level,message_category,message_id,message_text,log_exception) values(hibernate_sequence.nextval,?,?,?,?,?,?,?)
+</SQL>
+<SQL name="ccTree.highRisk" DBType="Oracle">
+<!--各个任务队列的高分险的催收案件数-->
+select t.task_type_id as tt_id,count(distinct c.case_id) as caseNum from cm_collection_case c,cm_task t inner join sm_system_param s on(s.task_type_id=t.task_type_id and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y') where to_number(s.param_value)&lt;=to_number(c.rule_risk) and t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.user_id=?) and t.case_id=c.case_id and t.task_finished_date is null and t.status_id  in('300','400','100','410') group by t.task_type_id
+</SQL>
+<SQL name="ccList.highRisk" DBType="Oracle">
+<!--某个任务队列的高分险的催收案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,to_char(a.create_datetime,'yyyy-mm-dd') as createDateTime,t.user_id as userID,position_id
+from cm_collection_case c,CM_CASE a,cm_task t inner join sm_system_param s on(s.task_type_id=? and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y')
+where to_number(s.param_value)&lt;=to_number(c.rule_risk) and t.task_type_id=? and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.getcaseByTTID" DBType="Oracle">
+<!--某个任务队列的案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,to_char(a.create_datetime,'yyyy-mm-dd') as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t 
+where  t.task_type_id=? and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.getDueCase" DBType="Oracle">
+<!--某个任务队列的逾期案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,to_char(a.create_datetime,'yyyy-mm-dd') as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t 
+where  t.task_type_id=? and t.status_id  in('300','400','100','410','200') and t.task_due_date&lt;=current_timestamp and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+
+<SQL name="ccList.noPTP" DBType="Oracle">
+<!--某个任务队列的无PTP案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,to_char(a.create_datetime,'yyyy-mm-dd') as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t inner join sm_system_param s on(s.task_type_id=? and s.param_id='CASE_HIGH_RISK' and s.isvalid='Y')
+where to_number(s.param_value)&lt;=to_number(c.rule_risk) and t.task_type_id=? and t.status_id  in('300','400','100','410','200') and c.case_id=a.case_id and t.case_id=a.case_id
+</SQL>
+<SQL name="ccList.longCare" DBType="Oracle">
+<!--某个任务队列的长期未跟进案件数-->
+select c.case_id as caseID,t.task_id as taskID,c.account_bank_number,c.account_number,c.card_number,c.customer_name,c.account_total_amount_deal,c.rule_category,c.rule_risk,a.status_id as statusID,to_char(a.create_datetime,'yyyy-mm-dd') as createDateTime,t.user_id as userID,position_id 
+from cm_collection_case c,CM_CASE a,cm_task t where t.task_type_id=? and t.task_finished_date is null and t.status_id  in('300','400','100','410') and 
+a.case_id=c.case_id and t.case_id=c.case_id and
+t.case_id not in(select distinct t2.case_id from cm_task t2 left join cm_action a2 on(a2.task_id=t2.task_id),sm_system_param s where
+s.param_id='CASE_LONG_CARE' and s.isvalid='Y' and s.task_type_id=t2.task_type_id and 
+((sysdate-cast(a2.create_datetime as date)&lt;=to_number(s.param_value))
+or(sysdate-cast(a2.modify_datetime as date)&lt;=to_number(s.param_value))
+or(sysdate-cast(a2.close_datetime as date)&lt;=to_number(s.param_value))
+or((a2.action_id is null) and (sysdate-cast(t2.task_start_date as date)&lt;=to_number(s.param_value)))))
+</SQL>
+<SQL name="ccTree.longCare" DBType="Oracle">
+<!--各个任务队列的长期未跟进案件数-->
+select t.task_type_id as tt_id,count(distinct t.case_id) as caseNum from cm_task t where t.task_type_id in(select distinct task_type_id from sm_user_position up,sm_position_task_type ptt where up.position_id=ptt.position_id and up.user_id=?)  and t.task_finished_date is null and t.status_id  in('300','400','100','410') and 
+t.case_id not in(select distinct t2.case_id from cm_task t2 left join cm_action a2 on(a2.task_id=t2.task_id),sm_system_param s where
+s.param_id='CASE_LONG_CARE' and s.isvalid='Y' and s.task_type_id=t2.task_type_id and 
+((sysdate-cast(a2.create_datetime as date)&lt;=to_number(s.param_value))
+or(sysdate-cast(a2.modify_datetime as date)&lt;=to_number(s.param_value))
+or(sysdate-cast(a2.close_datetime as date)&lt;=to_number(s.param_value))
+or((a2.action_id is null) and (sysdate-cast(t2.task_start_date as date)&lt;=to_number(s.param_value))))) group by t.task_type_id
+</SQL>
+
+<!--KPI SQL Start-->
+
+
+<SQL name="1.kpi.ajmybl" DBType="Oracle">
+<!--1.案件满意比率-->
+select tt.task_type_name,case when a.satisfy_rate is null then 0 else a.satisfy_rate end 
+from ct_task_type tt left join case_kpi_satisfy a on(tt.task_type_id=a.task_type_id and to_char(a.record_date,'yyyy-mm-dd')=?)
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name)
+order by tt.task_type_name
+</SQL>
+
+<SQL name="1.kpi.ajhkl" DBType="Oracle">
+<!--1.案件回款率-->
+select tt.task_type_name,case when a.payment_rate is null then 0 else a.payment_rate end 
+from ct_task_type tt left join case_kpi_payment a on(tt.task_type_id=a.task_type_id and to_char(a.record_date,'yyyy-mm-dd')=?) 
+where  tt.task_type_id!='END_COLLECTION' and tt.task_type_id in(:tt_name)
+order by tt.task_type_name
+</SQL>
+
+<SQL name="1.kpi.ajddpl" DBType="Oracle">
+<!--1.案件等待比率-->
+select  tt.task_type_name,case when a.pending_rate is null then 0 else a.pending_rate end 
+from ct_task_type tt left join case_kpi_pending a on(tt.task_type_id=a.task_type_id 
+and to_char(a.record_date,'yyyy-mm-dd')=?)
+where tt.task_type_id in(:tt_name)
+order by tt.task_type_name
+</SQL>
+
+<SQL name="2.kpi.ajpjsc" DBType="Oracle">
+<!--2.案件平均时长2-->
+select tt.task_type_name,avg(a.kpi_value) as kpi_value 
+from case_kpi_avg_days a,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') and tt.task_type_id in(:tt_name)
+group by tt.task_type_name
+</SQL>
+
+<SQL name="2.kpi.ajmybl" DBType="Oracle">
+<!--2.案件满意比率3-->
+select tt.task_type_name,case when sum(a.satisfy_num)=0 then 0 else round(sum(a.satisfy_num)/(max(b.case_num)+sum(a.satisfy_num)),3) end as satisfy_rate 
+from case_kpi_satisfy a,case_kpi_satisfy b,ct_task_type tt 
+where a.task_type_id=b.task_type_id and to_char(b.record_date,'yyyy-mm-dd')=? 
+and tt.task_type_id=a.task_type_id and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') and tt.task_type_id in(:tt_name) 
+group by tt.task_type_name
+</SQL>
+
+<SQL name="2.kpi.ajhkl" DBType="Oracle">
+<!--2.案件回款率3-->
+select tt.task_type_name,case when sum(a.payment_amount)=0 then 0 else round(sum(a.payment_amount)/(sum(a.payment_amount)+avg(b.total_amount)),3) end as payment_rate 
+from case_kpi_payment a,case_kpi_payment b,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and to_char(b.record_date,'yyyy-mm-dd')=? and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') and tt.task_type_id in(:tt_name)
+group by tt.task_type_name
+</SQL>
+
+<SQL name="2.kpi.ajddpl" DBType="Oracle">
+<!--2.案件等待比率3-->
+select tt.task_type_name,case when avg(b.case_num)=0 then 1 else round(sum(a.pending_num)/(avg(b.case_num)+sum(a.pending_num)),3) end as pending_rate  
+from case_kpi_pending a,case_kpi_pending b,ct_task_type tt 
+where tt.task_type_id=a.task_type_id and to_char(b.record_date,'yyyy-mm-dd')=?
+and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+and tt.task_type_id in(:tt_name)
+group by tt.task_type_name
+</SQL>
+
+
+<SQL name="1.kpi.yhmryxgzxj" DBType="Oracle">
+<!--1.用户每日有效工作时间比率-->
+select su.user_id,case when a.working_length is null then 0 else a.working_length end 
+from sm_user su left join user_kpi_activeAct a on(a.action_user=su.user_id and to_char(a.record_date,'yyyy-mm-dd')=?)
+where su.user_id!='admin' and su.user_id!='SYSTEM' and su.user_id in(:userID) order by su.user_id 
+</SQL>
+<SQL name="1.kpi.yhpjclsc" DBType="Oracle">
+<!--1.用户平均处理时长-->
+select smuser.userID,smuser.ttName as name,case when a.case_length is null then 0 else a.case_length end as len 
+ from 
+ (select su.user_id as userID,tt.task_type_id as tt_id,tt.task_type_name as ttName
+from sm_user_position su,sm_position_task_type spt,ct_task_type tt
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and spt.position_id=su.position_id and tt.task_type_id=spt.task_type_id) smuser
+left join user_kpi_actionlength a on(to_char(a.record_date,'yyyy-mm-dd')=? and smuser.userID=a.user_id and smuser.tt_id=a.task_type_id)
+order by smuser.userID,smuser.ttName
+</SQL>
+<SQL name="1.kpi.yhcscgl" DBType="Oracle">
+<!--催收成功率-->
+select su.user_id,tt.task_type_name,case when su.success_rate is null then 0 else su.success_rate end 
+from user_kpi_success su,ct_task_type tt 
+where  su.user_id!='admin' and su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and to_char(su.record_date,'yyyy-mm-dd')=?
+order by su.user_id,tt.task_type_name
+</SQL>
+<SQL name="1.kpi.yhcshkl" DBType="Oracle">
+<!--催收回款率-->
+select  su.user_id,tt.task_type_name,case when su.payment_rate is null then 0 else su.payment_rate end 
+from user_kpi_payment su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and to_char(su.record_date,'yyyy-mm-dd')=?
+</SQL>
+<SQL name="1.kpi.yhxdfltj" DBType="Oracle">
+<!--行动分类统计-->
+select su.user_id,tt.task_type_name,su.performance_id,case when su.action_amount is null then 0 else su.action_amount end 
+from user_kpi_actionType su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and to_char(su.record_date,'yyyy-mm-dd')=?
+</SQL>
+<SQL name="1.kpi.yhyxwxxdzb" DBType="Oracle">
+<!--有效/无效行动占比-->
+select  su.action_user,tt.task_type_name,case when su.action_rate is null then 0 else su.action_rate end 
+from  user_kpi_actionRate su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and to_char(su.record_date,'yyyy-mm-dd')=?
+</SQL>
+<SQL name="1.kpi.yhyxajbl" DBType="Oracle">
+<!--有效案件比率-->
+select su.user_id,tt.task_type_name,case when su.effective_rate is null then 0 else su.effective_rate end 
+from user_kpi_effectiveCase su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and to_char(su.record_date,'yyyy-mm-dd')=?
+</SQL>
+<SQL name="1.kpi.yhpjxds" DBType="Oracle">
+<!--平均行动数-->
+select su.user_id, tt.task_type_name,case when su.manual_rate is null then 0 else su.manual_rate end 
+from user_kpi_avgAction su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and  to_char(su.record_date,'yyyy-mm-dd')=?
+</SQL>
+<SQL name="2.kpi.yhmryxgzxj" DBType="Oracle">
+<!--2.用户每日有效工作时间比率2-->
+select su.action_user,avg(su.working_length) as working_length 
+from user_kpi_activeAct su
+where su.action_user in(:userID) and tt.task_type_id in(:tt_name) and trunc(su.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(su.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by su.action_user
+</SQL>
+<SQL name="2.kpi.yhpjclsc" DBType="Oracle">
+<!--用户平均处理时长2-->
+select su.user_id,tt.task_type_name,avg(su.case_rate) as case_length from user_kpi_actionlength su,ct_task_type tt 
+where su.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=su.task_type_id and trunc(su.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(su.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') group by su.user_id,tt.task_type_name
+</SQL>
+<SQL name="2.kpi.yhcscgl" DBType="Oracle">
+<!--催收成功率3-->
+select a.user_id,tt.task_type_name,case when sum(a.success_amount)!=0  then sum(a.success_amount)/(sum(a.success_amount)+avg(b.case_amount)) else (case when avg(b.case_amount)!=0 then 0 else 1 end )end as success_rate 
+from user_kpi_success a,user_kpi_success b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and to_char(b.record_date,'yyyy-mm-dd')=? 
+and b.task_type_id=a.task_type_id and b.user_id=a.user_id 
+and tt.task_type_id=a.task_type_id and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.user_id,tt.task_type_name
+</SQL>
+<SQL name="2.kpi.yhcshkl" DBType="Oracle">
+<!--催收回款率3-->
+select  a.user_id,tt.task_type_name,case when avg(b.total_amount)!=0 then sum(a.payment_amount)/(avg(b.total_amount)+sum(a.payment_amount)) else 1 end as payment_rate 
+from user_kpi_payment a ,user_kpi_payment b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and to_char(b.record_date,'yyyy-mm-dd')=?  and b.task_type_id=a.task_type_id and b.user_id=a.user_id and 
+tt.task_type_id=a.task_type_id
+and  trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.user_id,tt.task_type_name
+</SQL>
+<SQL name="2.kpi.yhxdfltj" DBType="Oracle">
+<!--行动分类统计2-->
+select a.user_id,tt.task_type_name,a.performance_id,sum(a.action_amount) as action_amount 
+from user_kpi_actionType a,ct_task_type tt 
+where  a.user_id in(:userID) and tt.task_type_id in(:tt_name) and tt.task_type_id=a.task_type_id and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') 
+and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.user_id,tt.task_type_name,a.performance_id
+</SQL>
+<SQL name="2.kpi.yhyxwxxdzb" DBType="Oracle">
+<!--有效/无效行动占比(endate,startdate enddate 3)-->
+select  a.action_user,tt.task_type_name, case when avg(b.action_amount)!=0 then sum(a.per_amount)/(sum(a.per_amount)+avg(b.action_amount)) else 1 end as action_rate 
+from user_kpi_actionRate a ,user_kpi_actionRate b,ct_task_type tt 
+where a.action_user in(:userID) and tt.task_type_id in(:tt_name) and to_char(b.record_date,'yyyy-mm-dd')=? and a.action_user=b.action_user 
+and a.task_type_id=b.task_type_id and a.performance_id=b.performance_id 
+and tt.task_type_id=a.task_type_id and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.action_user,tt.task_type_name
+</SQL>
+<SQL name="2.kpi.yhyxajbl" DBType="Oracle">
+<!--有效案件比率3-->
+select a.user_id,tt.task_type_name,case when avg(b.total_amount)!=0 then sum(a.effective_actions)/(sum(a.effective_actions)+avg(b.total_amount)) else 1 end as effective_rate 
+from user_kpi_effectiveCase a,user_kpi_effectiveCase b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and to_char(b.record_date,'yyyy-mm-dd')=? and a.user_id=b.user_id and a.task_type_id=b.task_type_id and tt.task_type_id=a.task_type_id 
+and trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.user_id,tt.task_type_name
+</SQL>
+<SQL name="2.kpi.yhpjxds" DBType="Oracle">
+<!--平均行动数3-->
+select a.user_id, tt.task_type_name,case when avg(b.total_amount)!=0 then sum(a.manual_actions)/avg(b.total_amount) else 1 end as manual_rate 
+from user_kpi_avgAction a ,user_kpi_avgAction b,ct_task_type tt 
+where a.user_id in(:userID) and tt.task_type_id in(:tt_name) and to_char(b.record_date,'yyyy-mm-dd')=? and a.user_id=b.user_id and a.task_type_id=b.task_type_id 
+and tt.task_type_id=a.task_type_id and  trunc(a.record_date,'dd')&gt;=to_date(?,'yyyy-mm-dd') and trunc(a.record_date,'dd')&lt;=to_date(?,'yyyy-mm-dd') 
+group by a.user_id,tt.task_type_name
+</SQL>
+
+<SQL name="listGroupActiveTasks" DBType="Oracle">
+SELECT /*+FIRST_ROWS*/task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BRANCH_NUMBER, cc.ACCOUNT_NUMBER, 
+  cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, 
+  task.STATUS_ID, to_char(c.CREATE_DATETIME,'yyyy-mm-dd HH24:MM'), task.TASK_LOCK, cc.account_currency 
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc, CT_TASK_TYPE tasktype
+WHERE task.CASE_ID=c.CASE_ID AND c.CASE_ID=cc.CASE_ID AND task.TASK_TYPE_ID=tasktype.TASK_TYPE_ID 
+	AND tasktype.TASK_TYPE_ID=? AND task.STATUS_ID in ('300','400','410')
+	AND (task.USER_ID=? OR (task.TASK_LOCK=0 AND tasktype.TASK_TYPE_ASSIGN_METHOD='GROUP'))
+	
+</SQL>
+<SQL name="listUserActiveTasks" DBType="Oracle">
+SELECT /*+FIRST_ROWS*/task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BRANCH_NUMBER, cc.ACCOUNT_NUMBER, 
+  cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, 
+  task.STATUS_ID, to_char(c.CREATE_DATETIME,'yyyy-mm-dd HH24:MM'), task.TASK_LOCK, cc.account_currency 
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc 
+WHERE task.CASE_ID=c.CASE_ID and c.CASE_ID=cc.CASE_ID 
+	AND task.TASK_TYPE_ID=? and task.STATUS_ID in ('300','400','410')
+	AND task.USER_ID=? 
+</SQL>
+<SQL name="listGroupPendingTasks" DBType="Oracle">
+SELECT /*+FIRST_ROWS*/task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BRANCH_NUMBER, cc.ACCOUNT_NUMBER, 
+  cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, 
+  task.STATUS_ID, to_char(c.CREATE_DATETIME,'yyyy-mm-dd HH24:MM'), task.TASK_LOCK, cc.account_currency 
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc, CT_TASK_TYPE tasktype
+WHERE task.CASE_ID=c.CASE_ID AND c.CASE_ID=cc.CASE_ID AND task.TASK_TYPE_ID=tasktype.TASK_TYPE_ID 
+	AND tasktype.TASK_TYPE_ID=? AND task.STATUS_ID in ('300')
+	AND (task.USER_ID=? OR (task.TASK_LOCK=0 AND tasktype.TASK_TYPE_ASSIGN_METHOD='GROUP'))
+	
+</SQL>
+<SQL name="listUserPendingTasks" DBType="Oracle">
+SELECT /*+FIRST_ROWS*/task.TASK_ID, cc.CASE_ID, cc.ACCOUNT_BRANCH_NUMBER, cc.ACCOUNT_NUMBER, 
+  cc.CARD_NUMBER, cc.CUSTOMER_NAME, cc.ACCOUNT_TOTAL_AMOUNT_DEAL, cc.RULE_CATEGORY, cc.RULE_RISK, 
+  task.STATUS_ID, to_char(c.CREATE_DATETIME,'yyyy-mm-dd HH24:MM'), task.TASK_LOCK, cc.account_currency 
+FROM CM_TASK task, CM_CASE c, CM_COLLECTION_CASE cc 
+WHERE task.CASE_ID=c.CASE_ID and c.CASE_ID=cc.CASE_ID 
+	AND task.TASK_TYPE_ID=? and task.STATUS_ID in ('300')
+	AND task.USER_ID=? 
+</SQL>
+<SQL name="clearAgentTTCommisionSumThisMonthExist" DBType="Oracle">
+<!--1.案件平均时长-->
+select count(*) as acount
+ from cm_agent_tt_cmn_sum catcs
+ where   catcs.position_id = ? and catcs.task_Type_id = ? and to_char(catcs.commision_date,'YYYY-MM')=to_char(sysdate,'YYYY-MM') 
+</SQL>
+<SQL name="clearAgentCommisionTheMonthExist" DBType="Oracle">
+<!--1.案件平均时长-->
+select count(*) as acount
+ from cm_agent_commision cac
+ where cac.task_id =? and cac.position_id = ? and to_char(cac.create_datetime,'YYYY-MM')=to_char(sysdate,'YYYY-MM') 
+</SQL>
+<SQL name="clearAgentCommisionSumThisMonthExist" DBType="Oracle">
+<!--1.案件平均时长-->
+ select count(*) as acount
+ from cm_agent_commision_sum cacs
+ where   cacs.position_id = ? and to_char(cacs.commision_date,'YYYY-MM')=to_char(sysdate,'YYYY-MM') 
+</SQL>
+<SQL name="findUnclosedPlacements" DBType="Oracle">
+<!--1.案件平均时长-->
+ from Placement p
+ where (p.recallDate is null or to_char(p.recallDate,'YYYY-MM-DD') =to_char(sysdate,'YYYY-MM-DD')) and to_char(p.placementDate,'YYYY-MM-DD')&lt;to_char(sysdate,'YYYY-MM-DD')
+</SQL>
+ 
+ <SQL name="updateInterest" DBType="Oracle">
+<!--更新利息-->
+ update cm_collection_case_hx set hx_interest=(hx_interest+((principle+interest+overdue)*?/365)) , last_modify_time=sysdate
+ where hx_end_date is null and to_char(last_modify_time,'YYY-MM-DD')!=to_char(sysdate,'YYY-MM-DD')
+ </SQL>
+
+
+<!--Oracle Edition end-->
+<SQL name="positionsByTaskTypeID" DBType="All">
+ select p.POSITION_ID from SM_POSITION_TASK_TYPE P where p.TASK_TYPE_ID=?
+</SQL>
+<SQL name="positionsScaleByTaskTypeID" DBType="All">
+select p.POSITION_ID,p.scale from SM_POSITION_TASK_TYPE P where p.TASK_TYPE_ID=?
+</SQL>
+<SQL name="positionUserCount" DBType="DB2">
+ select p.position_id, value(count(up.user_id),0) as userCount
+ from sm_position p left join sm_user_position up on p.position_id = up.position_id group by p.position_id 
+</SQL>
+
+
+<SQL name="availableUserInfo" DBType="All">
+ select ui.user_id from sm_userinfo ui where ui.isavailable is null or ui.isavailable='Y'
+</SQL>
+<SQL name="positionAvailableUserCount" DBType="All">
+select up.position_id, count(up.user_id) as userCount
+from sm_user_position up join sm_userinfo ui on up.user_id= ui.user_id 
+where (ui.isavailable is null or ui.isavailable = 'Y') group by up.position_id 
+</SQL>
+<SQL name="_positionCaseCountAndAmountSum" DBType="All">
+</SQL>
+
+<SQL name="calcAgentTTCommisionSum" DBType="All">
+ select ct.task_type_id as tasktype, sum(cac.commision_amount) as commision, sum(cac.total_collected_amount) as collected, sum(cp.placement_amount) as placement 
+ from cm_agent_commision cac, cm_task ct,cm_placement cp 
+ where ct.task_id = cac.task_id and cp.task_id = cac.task_id and cac.position_id = ? 
+ group by ct.task_type_id
+ </SQL>
+ <SQL name="userInfoSet" DBType="All">
+ 	select user_id from sm_user_position t where t.position_id=?
+ </SQL>
+ <!-- ***************for task sqls*********************** -->
+ <SQL name="countTaskTypeByUser" DBType="All">
+ 	select c.taskTypeId as typeId,c.taskCount as taskTypeCount,t.task_type_name as typeName from
+ 	(select t.task_type_id as taskTypeId,count(task_type_id) as taskCount from cm_task t where t.user_id = ?
+ 	and (t.status_id='300' OR T.STATUS_ID='400' OR T.STATUS_ID='410' OR T.STATUS_ID='100') group by t.task_type_id)
+ 	c , ct_task_type t where c.taskTypeId = t.task_type_id
+ </SQL>
+ <SQL name="countTaskTypeByUserInPosition" DBType="All">
+ 	select ct.typeId,ct.taskTypeCount,ct.typeName,p.position_name as positionName from
+ 	(select c.taskTypeId as typeId,c.taskCount as taskTypeCount,t.task_type_name as typeName from
+ 	 (select t.task_type_id as taskTypeId,count(task_type_id) as taskCount from cm_task t) where t.user_id = ? and (t.status_id='300' OR T.STATUS_ID='400' OR T.STATUS_ID='410' OR T.STATUS_ID='100') group by t.task_type_id)
+ 	 c , ct_task_type t where c.taskTypeId = t.task_type_id) ct,sm_position_task_type pt,sm_position p where ct.typeId = pt.task_type_id and pt.position_id = p.position_id and pt.position_id in 
+ 	 select up.position_id from sm_user_position up where up.user_id = ?
+ </SQL>
+ <SQL name="getTaskTypeListByUser" DBType="All">
+ 	select c.taskType,tt.task_type_name as typeName,tt.task_type_assign_method as assignMethod,c.pendingTask as pendingCount,c.activeTask as activeCount from ct_task_type tt,(
+ 	select t.task_type_id as taskType,sum(case when status_id='300' and task_hide='N' then 1 else 0 end) as pendingTask,sum(case when status_id in ('300','400','410') then 1 else 0 end) as activeTask from cm_task t where t.user_id =?
+ 	and t.position_id =? and t.status_id in ('300','400','410') group by t.task_type_id) c where c.taskType = tt.task_type_id
+ </SQL>
+ <SQL name="getTaskTypeListByPosition" DBType="All">
+ 	select c.taskType,task_type_name as typeName,task_type_assign_method as assignMethod,c.pending as pendingCount,c.active as activeCount from ct_task_type tt,
+ 	(select temp.typeId as taskType,sum(pendingTask)as pending,sum(activeTask) as active from (select task_type_id as typeId,sum(case when status_id='300'and task_hide='N'then 1 else 0 end) as pendingTask,sum(case when status_id in ('300','400','410') then 1 else 0 end) as activeTask from cm_task where user_id=?
+ 	 and position_id=? and status_id in ('300','400','410') group by task_type_id union select task_type_id as typeId,sum(case when status_id='300' and task_hide='N'then 1 else 0 end) as pendingTask,sum(case when status_id in ('300','400','410') then 1 else 0 end) as activeTask from cm_task where position_id=?
+ 	  and task_lock = 0 and status_id in ('300','400','410') group by task_type_id) temp group by temp.typeId) c where tt.task_type_id = c.taskType
+ </SQL>
+ 
+ <SQL name="getTasksByCategory" DBType="All">
+ 	select t.task_id as taskId from cm_task t,CM_CASE c,ct_task_category tc,ct_task_type tt where t.task_type_id = tt.task_type_id and t.case_id = c.case_id and tt.task_category_id= tc.task_category_id and 
+ 	tc.task_category_id =? and c.case_id=? order by t.task_start_date desc
+ </SQL>
+ <!-- ***********************end for task sqls**************************  -->
+ <SQL name="getFirstByCCTypeID" DBType="All" sqlType="hql">
+from ContentTemplate c where c.type.id = ?  order by c.id
+</SQL>
+
+<SQL name="getPendingCounts" DBType="All">
+	select sum(pendingNum) as pending from (select t.task_type_id as taskTypeId,sum(case when t.status_id='300' and t.task_hide='N' then 1 else 0 end) as pendingNum,count(1) as activeNum
+	from cm_task t,ct_task_type tt where tt.task_type_id=t.task_type_id and t.position_id=:positionId
+	and t.status_id in('300','400','410') 
+	and (tt.task_type_assign_method='GROUP' or (tt.task_type_assign_method='USER' and t.user_id=:userId)) group by t.task_type_id
+	) tb1
+</SQL>
+<!-- 查看某个实体表是否需要纪录日志 -->
+<SQL name="getIsLog" DBType="All">
+select ISLOG from SM_TABLE_LOG where ISVALID = 'Y' and TABLENAME = ? 
+</SQL>
+<!--获取case进入任务队列天数 -->
+<SQL name="getInTaskTypeDays" DBType="All">
+select date(:currTime)-date(task_start_date) from cm_task where task_id = :taskId
+</SQL>
+</SQLClause>
+</SQLMeta>

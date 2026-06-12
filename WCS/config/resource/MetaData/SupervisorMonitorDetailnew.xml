@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta>
+<pkField>caseID</pkField>
+<fields>
+ <field name="caseID" showName="催收索引号" showNameKey="caseId">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>		
+	<addable>true</addable>
+	<enum></enum>
+</field>
+ <!-- 
+ <field name="taskID" showName="任务索引号" showNameKey="taskId">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>
+	<enum></enum>
+</field>
+<field name="caseAcctbank" showName="分行代码" showNameKey="caseAcctbank">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+ -->
+<field name="caseAcctnbr" showName="帐号" showNameKey="caseAcctnbr">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable>    
+    <enum></enum>
+</field>
+<field name="cardNbr" showName="卡号" showNameKey="cardnbr">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="accountBlockCode" showName="户标" showNameKey="accountBlockCode">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable>    
+    <enum></enum>
+</field>
+
+<!--<field name="cardBlockCode" showName="卡标" showNameKey="cardBlockCode">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable>    
+    <enum></enum>
+</field>
+
+-->
+<!-- <field name="custlname" showName="客户姓名" showNameKey="custlname">
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>-->
+<!--  
+<field name="totalAmountDue" showName="应收金额" showNameKey="totalAmountDue">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum>regionCode</enum>
+</field>
+-->
+<!-- updated by mz 20100914 -->
+<!--  
+<field name="caseRuleCategory" showName="分类" showNameKey="caseRuleCategory">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="caseRuleRisk" showName="风险级别" showNameKey="caseRuleRisk">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+-->
+<!-- <field name="statusID" showName="案件状态" showNameKey="statusId">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>-->
+
+<field name="createDateTime" showName="案件创建时间" showNameKey="createDatetime">	
+    <dataType>Date</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="lstActionTime" showName="最后处理时间" showNameKey="lstActionTime">	
+    <dataType>Date</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="userID" showName="催收员" showNameKey="operator">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="positionId" showName="催收组" showNameKey="positionId">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+</fields>
+</Meta>

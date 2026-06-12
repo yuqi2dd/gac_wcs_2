@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="BankCode" showName="分行(支行)" showNameKey="BankCode">
+  <pkField>bankCodeID</pkField>
+  <fields>
+    <field name="bankCodeID" showName="分行ID" showNameKey="BankCodeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+    </field>  
+    <field name="branchName" showName="分行名称" showNameKey="BranchName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>90</maxLength>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.cc.entity.system.BankCode</entityClass>
+</meta>

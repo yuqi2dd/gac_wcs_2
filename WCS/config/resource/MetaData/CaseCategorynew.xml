@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CaseCategory" showName="分类属性" showNameKey="CaseCategory">
+  <pkField>categoryCode</pkField>
+  <fields>
+    <field name="categoryCode" showName="分类属性ID" showNameKey="CategoryCode">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="codeDescription" showName="分类属性描述" showNameKey="CategoryDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>40</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.CaseCategory</entityClass>
+</meta>

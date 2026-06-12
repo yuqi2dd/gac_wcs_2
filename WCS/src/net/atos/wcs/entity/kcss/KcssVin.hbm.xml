@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssVin" table="WCS_VIN_DIM">
+		<id name="vinNo" type="java.lang.String">
+			<column name="VIN_NO" length="30" />
+		  	 <generator class="assigned" />
+		</id>
+		<property name="dlrName" type="java.lang.String">
+			<column name="DLR_NAME" length="400"   />
+		</property>
+		<property name="dlrCode" type="java.lang.String">
+			<column name="DLR_CODE" length="50" not-null="true" />
+		</property>
+		<property name="jlFlag" type="java.lang.String">
+			<column name="JL_FLAG" length="5"   />
+		</property>
+		<property name="paidAmt" type="java.lang.Double">
+			<column name="PAID_AMT"    />
+		</property>
+		<property name="loanStatus" type="java.lang.String">
+			<column name="LOAN_STATUS" length="30"   />
+		</property>
+		<property name="loanGivenDate" type="java.util.Date">
+			<column name="LOAN_GIVEN_DATE"    />
+		</property>
+		<property name="payableAmount" type="java.lang.Double">
+			<column name="PAYABLE_AMOUNT"    />
+		</property>
+		<property name="payerBank" type="java.lang.String">
+			<column name="PAYER_BANK" length="4000"   />
+		</property>
+		<property name="payerAccountNumber" type="java.lang.String">
+			<column name="PAYER_ACCOUNT_NUMBER" length="4000"   />
+		</property>
+		<property name="interestRate" type="java.lang.Double">
+			<column name="INTEREST_RATE"    />
+		</property>
+		<property name="overdueDay" type="java.lang.Integer">
+			<column name="OVERDUE_DAY"    />
+		</property>
+		<property name="principalOutstanding" type="java.lang.Double">
+			<column name="PRINCIPAL_OUTSTANDING"    />
+		</property>
+		<property name="dspUnpaidAmt" type="java.lang.Double">
+			<column name="DSP_UNPAID_AMT"    />
+		</property>
+		<property name="penUnpaidAmt" type="java.lang.Double">
+			<column name="PEN_UNPAID_AMT"    />
+		</property>
+		<property name="unpaidAmt" type="java.lang.Double">
+			<column name="UNPAID_AMT"    />
+		</property>
+		<property name="sourceCode" type="java.lang.String">
+			<column name="SOURCE_CODE" length="5"   />
+		</property>
+		<property name="etlDate" type="java.util.Date">
+			<column name="ETL_DATE"    />
+		</property>
+
+	</class>
+</hibernate-mapping>
+

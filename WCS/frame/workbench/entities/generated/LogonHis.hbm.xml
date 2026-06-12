@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.LogonHis" table="SM_LOGON_HIS" >
+        <id name="logonEntityId" type="integer">
+            <column name="LOGON_ENTITY_ID" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="userId" type="string">
+            <column name="USER_ID" not-null="true" />
+        </property>
+        <property name="loginTime" type="java.sql.Timestamp">
+            <column name="LOGIN_TIME" length="26" not-null="true" />
+        </property>
+        <property name="clientIp" type="string">
+            <column name="CLIENT_IP" length="40" />
+        </property>
+        <property name="logoutTime" type="java.sql.Timestamp">
+            <column name="LOGOUT_TIME" length="26" />
+        </property>
+        <property name="logoutType" type="string">
+            <column name="LOGOUT_TYPE" length="10" />
+        </property>
+        <property name="sessionId" type="string">
+            <column name="SESSION_ID" length="30" not-null="true" />
+        </property>
+        <property name="ssoIp" type="string">
+            <column name="SSO_IP" length="50"  />
+        </property>
+    </class>
+</hibernate-mapping>

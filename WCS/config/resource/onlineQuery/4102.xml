@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4102" name="CustomerOPS" showName="持卡人活跃订单查询"  showNameKey="CustomerOPS"  totalLength="227" resultSetType="3">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"                    length="4"     isDetail="false"   type="n" iotype="io"></Field>    
+    <Field name="BankNo"              showNameKey="BankNo"               showName="银行代号"             length="4"    isDetail="false"   type="n" iotype="io"></Field>
+    <Field name="CustomerNo"              showNameKey="CustomerNo"       showName="持卡人代号"             length="16"    isDetail="false"   type="an" iotype="io"></Field>
+    <Field name="DetailNum"           showNameKey="DetailNum"            showName="明细笔数"             length="2"    isDetail="false"   type="n" ></Field>
+    <Field name="RefNo"              showNameKey="RefNo"                 showName="订单号"                length="11"       type="n" isDetail="true" isListItem="true"></Field>
+    <Field name="CardNo"              showNameKey="CardNo"               showName="卡号"                 length="19"       type="an" isDetail="true" isListItem="true"></Field>
+    <Field name="SchemeCode"         showNameKey="SchemeCode"             showName="方案代号"             length="6"       type="an"  isDetail="true"></Field>
+    <Field name="OrderUnits"         showNameKey="OrderUnits"             showName="订货单元数"             length="9"       type="n" isDetail="true" isListItem="true"></Field>
+    <Field name="DeliveryAddr"       showNameKey="DeliveryAddr"           showName="递送地址"             length="120"       type="ans"  isDetail="true"></Field>
+    <Field name="UnitAmt"              showNameKey="UnitAmt"              showName="单元价值"             length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="UnitInstAmt"          showNameKey="UnitInstAmt"          showName="单元分期付款金额"    length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="UnitDownAmt"          showNameKey="UnitDownAmt"          showName="单元订金"              length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="UnitTotalAmt"          showNameKey="UnitTotalAmt"          showName="单元总计"              length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="UnitValue"              showNameKey="UnitValue"          showName="今次订货单元价值"    length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="OrderInstAmt"          showNameKey="OrderInstAmt"          showName="订单分期付款金额"    length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="OrderDowmAmt"          showNameKey="OrderDowmAmt"          showName="订单总订金"          length="7.2"       type="n" isDetail="true" isListItem="true"></Field>
+    <Field name="TotalOrderAmt"          showNameKey="TotalOrderAmt"          showName="订单总计"          length="7.2"       type="n" isDetail="true" isListItem="true"></Field>
+    <Field name="MerchPostDte"          showNameKey="MerchPostDte"          showName="特店入账日"          length="8"       type="n"  isDetail="true"></Field>
+    <Field name="LastPaymentDte"          showNameKey="LastPaymentDte"     showName="最后缴款日"          length="8"       type="n"  isDetail="true"></Field>
+    <Field name="LastAuthDate"          showNameKey="LastAuthDate"         showName="最后授权日期"          length="8"       type="n"  isDetail="true"></Field>
+    <Field name="InstalledBills"         showNameKey="InstalledBills"     showName="已挂帐期数"            length="3"       type="n"  isDetail="true"></Field>
+    <Field name="LeftBills"              showNameKey="LeftBills"           showName="尚余期数"            length="3"       type="n"  isDetail="true"></Field>
+    <Field name="LeftDelinqCycle"         showNameKey="LeftDelinqCycle"     showName="剩余延迟期数"      length="3"       type="n" isDetail="true"></Field>
+    <Field name="AccelerateDte"           showNameKey="AccelerateDte"     showName="提前支付日期"        length="8"       type="n"  isDetail="true"></Field>
+    <Field name="AccelerateAmt"           showNameKey="AccelerateAmt"     showName="提前支付金额"        length="7.2"       type="n"  isDetail="true"></Field>
+    <Field name="UnchargedAmt"              showNameKey="UnchargedAmt"     showName="未扣帐金额"        length="7.2"       type="n" isDetail="true" isListItem="true"></Field>
+    <Field name="OrderDesc"              showNameKey="OrderDesc"         showName="订单描述"             length="30"       type="ans"  isDetail="true"></Field>
+    <Field name="DeferDate"              showNameKey="DeferDate"         showName="延迟日期"             length="8"       type="n"  isDetail="true"></Field>
+    <Field name="DeferBills"              showNameKey="DeferBills"       showName="延迟期数"             length="2"       type="n"  isDetail="true"></Field>
+    <Field name="CreateDate"              showNameKey="CreateDate"       showName="生成日期"             length="8"       type="n"  isDetail="true"></Field>
+  <input>
+       <part id="1" name="1" showName="Search:CardNo"    showNameKey="Search:CardNo" >
+			<item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>
+			<item dataType="AN" length="16" name="CustomerNo" showName="持卡人代号" showNameKey="CustomerNo" nullable="false" value="_$custnbr"></item>
+			
+       </part>
+  </input>
+    <output>
+          <nonDetail>
+              ====================查询条件===================
+              BankNo CustomerNo
+          </nonDetail>
+           <List size="6">
+              RefNo;CardNo;OrderUnits;OrderDowmAmt;TotalOrderAmt;UnchargedAmt
+           </List>
+		   <Detail>
+		   ====================持卡人活跃订单明细===================
+           RefNo CardNo SchemeCode OrderUnits DeliveryAddr UnitAmt                        
+           UnitInstAmt UnitDownAmt UnitTotalAmt UnitValue OrderInstAmt OrderDowmAmt       
+           TotalOrderAmt MerchPostDte LastPaymentDte LastAuthDate InstalledBills LeftBills
+           LeftDelinqCycle AccelerateDte AccelerateAmt UnchargedAmt OrderDesc DeferDate   
+           DeferBills CreateDate                                                                                                                                                    
+		   </Detail>
+	  </output>
+           
+</OLQuery> 
+                       

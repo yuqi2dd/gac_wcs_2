@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ActionManagementLevel" showName="行动、行政级别" showNameKey="ActionManangementLevel">
+  <pkField>actionManagementLevelPK</pkField>
+  <nameField>mlName</nameField>
+  <fields>
+  	<field name="actionManagementLevelPK">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+    <field name="managementLevel" showName="行政级别" showNameKey="ManagementLevel" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>6</maxLength>
+      <nullable>false</nullable>
+      <enum>mllist</enum>
+      <idField>mlCode</idField>
+    </field>  
+    <field name="mlName" showName="行政级别名称" showNameKey="ManagementLevelName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>  
+    <field name="actionType" showName="行动类型" showNameKey="ActionType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>actionType</enum>
+      <idField>actionTypeID</idField>
+    </field>
+    <field name="actionTypeName" showName="行动类型" showNameKey="ActionTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.ActionManagementLevel</entityClass>
+</meta>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.LoadLog" table="CM_LOAD_LOG" >
+        <id name="id" type="integer">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="sysLogDate" type="java.sql.Date">
+            <column name="SYS_LOG_DATE" length="26" not-null="true" />
+        </property>
+        <property name="bizLogDate" type="java.sql.Date">
+            <column name="BIZ_LOG_DATE" length="26" not-null="true" />
+        </property>
+        <property name="messageCategory" type="string">
+            <column name="MESSAGE_CATEGORY" length="50" />
+        </property>
+        <property name="messageText" type="string">
+            <column name="MESSAGE_TEXT" length="2000" />
+        </property>
+    </class>
+</hibernate-mapping>

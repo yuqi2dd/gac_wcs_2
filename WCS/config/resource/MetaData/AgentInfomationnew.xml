@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AgentInfomation" showName="婵柨顧囬張鐑樼�穱鈩冧紖" showNameKey="AgentInfomation">
+  <pkField>agentId</pkField>
+  <fields>
+  	<field name="agentId" showName="婢舵牕瀵橀崗顒�寰僆D" showNameKey="AgentId">
+  	   <type>int</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <minLength>10</minLength>
+  	</field>
+     <field name="agentName" showName="婢舵牕瀵橀崗顒�寰冮崥宥囆�" showNameKey="AgentName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="shortName" showName="绠�绉�" showNameKey="shortName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+      <field name="isKey" showName="是否关键外包" showNameKey="isKey">
+          <type>string</type>
+          <dataType>string</dataType>
+          <visible>true</visible>
+          <addable>true</addable>
+          <updatable>true</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>false</nullable>
+          <enum>YesOrNo</enum>
+      </field>
+    
+    <field name="agentType" showName="婢舵牕瀵橀崗顒�寰冪猾璇茬��" showNameKey="AgentType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>agentType</enum>
+    </field>
+    <field name="positionId" showName="婢舵牕瀵橀崗顒�寰冪猾璇茬��" showNameKey="agentPosition">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>agentPosition</enum>
+    </field>
+    <field name="partnerShip" showName="閸氬牅缍旈悩鑸碉拷锟�" showNameKey="partnerShip">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>partnerShipStatus</enum>
+    </field>
+    <field name="partnerStartDate" showName="有效起始日期" showNameKey="partnerStartDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="partnerEndDate" showName="有效终止日期" showNameKey="partnerEndDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="area" showName="閸栧搫鐓�" showNameKey="CityRegion">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+	<field name="state" showName="閻椒鍞�" showNameKey="CaseSum.stateNme">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="city" showName="閸╁骸绔�" showNameKey="cityName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+     <field name="phone" showName="閼辨梻閮存禍铏规暩鐠囷拷" showNameKey="ContactPhone">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="contactPerson" showName="閼辨梻閮存禍锟�" showNameKey="contactPerson">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="director" showName="鐠愮喕鐭楁禍锟�" showNameKey="director">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="directorPhone" showName="鐠愮喕鐭楁禍铏规暩鐠囷拷" showNameKey="directorPhone">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+      <field name="currentPartner" showName="閻╊喖澧燗FC閸氬牅缍旀导娆庡嵆" showNameKey="currentPartner">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="advantageRegional" showName="娴兼ê濞嶉崠鍝勭厵" showNameKey="advantageRegional">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="skilled" showName="閹垮懘鏆�" showNameKey="skilled">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="isIntroducer" showName="閺勵垰鎯侀張澶婂従娴犳渽FC閹恒劏宕�" showNameKey="isIntroducer">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="evaluate" showName="閸忔湹绮珹FC鐠囧嫪鐜�" showNameKey="evaluate">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+      <field name="remark" showName="婢跺洦鏁�" showNameKey="memo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>400</maxLength>
+    </field>
+  </fields>
+  <entityClass>net.atos.wcs.entity.agent.AgentInfomation</entityClass>
+</meta>

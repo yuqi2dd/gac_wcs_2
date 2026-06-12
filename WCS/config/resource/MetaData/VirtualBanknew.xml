@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="VirtualBank" showName="虚拟分行" showNameKey="VirtualBank">
+<pkField>id</pkField>
+<nameField>virtualBankNbr</nameField>
+  <fields>
+  	<field name="id">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+   
+    <field name="bankNbr" showName="分行号" showNameKey="bankNum">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>4</maxLength>
+      <nullable>false</nullable>      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+      <!-- <enum>taskType</enum>-->
+    </field>
+    <field name="branchNbr" showName="支行号" showNameKey="BranchNbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>5</maxLength>
+      <nullable>false</nullable>      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="virtualBankNbr" showName="虚拟分行号" showNameKey="VirtualBankNbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>4</maxLength>
+      <nullable>false</nullable>      <queriable>true</queriable>
+    </field>
+      </fields>
+  <entityClass>workbench.app.cc.entities.generated.VirtualBank</entityClass>
+
+</Meta>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="GB2312"?>
+<Fail>
+
+	<base>ReturnMsg</base>
+	<node>
+		<name>failcode</name>
+		<size>7</size>
+	</node>	
+	<node>
+		<name>failremark</name>
+		<size>120</size>
+	</node>
+	<node>
+		<name>tradeno</name>
+		<size>8</size>
+	</node>
+	<node>
+		<name>Opr_time</name>
+		<size>14</size>
+	</node>
+	
+</Fail>

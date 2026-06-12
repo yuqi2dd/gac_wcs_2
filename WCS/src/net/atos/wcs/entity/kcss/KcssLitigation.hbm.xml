@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssLitigation" table="KCSS_LITIGATION">
+		<id name="id" type="java.lang.String">
+			<column name="ID" length="32" />
+		  	 <generator class="uuid.hex" />
+		</id>
+		<property name="dealerId" type="java.lang.Long">
+			<column name="DEALER_ID" length="32"   />
+		</property>
+		<property name="distributorName" type="java.lang.String">
+			<column name="DISTRIBUTOR_NAME" length="100"   />
+		</property>
+		<property name="distributorDealerCode" type="java.lang.String">
+			<column name="DISTRIBUTOR_DEALER_CODE" length="50"   />
+		</property>
+		<property name="dealerNameInChinese" type="java.lang.String">
+			<column name="DEALER_NAME_IN_CHINESE" length="100"   />
+		</property>
+		<property name="portfolioFlag" type="java.lang.String">
+			<column name="PORTFOLIO_FLAG" length="10"   />
+		</property>
+		<property name="contractCount" type="java.lang.String">
+			<column name="CONTRACT_COUNT" length="10"   />
+		</property>
+		<property name="arbitrateOrNot" type="java.lang.String">
+			<column name="ARBITRATE_OR_NOT" length="50"   />
+		</property>
+		<property name="caseAcceptanceDate" type="java.util.Date">
+			<column name="CASE_ACCEPTANCE_DATE"    />
+		</property>
+		<property name="check1HearingTime1" type="java.util.Date">
+			<column name="CHECK1_HEARING_TIME1"    />
+		</property>
+		<property name="check1HearingTime2" type="java.util.Date">
+			<column name="CHECK1_HEARING_TIME2"    />
+		</property>
+		<property name="check1JudgmentTime" type="java.util.Date">
+			<column name="CHECK1_JUDGMENT_TIME"    />
+		</property>
+		<property name="check1CaseNo" type="java.lang.String">
+			<column name="CHECK1_CASE_NO" length="50"   />
+		</property>
+		<property name="check1DocSignDate" type="java.util.Date">
+			<column name="CHECK1_DOC_SIGN_DATE"    />
+		</property>
+		<property name="materialSubmitDate" type="java.util.Date">
+			<column name="MATERIAL_SUBMIT_DATE"    />
+		</property>
+		<property name="subjectAmount" type="java.lang.String">
+			<column name="SUBJECT_AMOUNT" length="50"   />
+		</property>
+		<property name="check1DocEffectiveDate" type="java.util.Date">
+			<column name="CHECK1_DOC_EFFECTIVE_DATE"    />
+		</property>
+		<property name="propPreservationApplyDate" type="java.util.Date">
+			<column name="PROP_PRESERVATION_APPLY_DATE"    />
+		</property>
+		<property name="propPreservationCaseNo" type="java.lang.String">
+			<column name="PROP_PRESERVATION_CASE_NO" length="50"   />
+		</property>
+		<property name="appellant" type="java.lang.String">
+			<column name="APPELLANT" length="50"   />
+		</property>
+		<property name="appealSubmitDate" type="java.util.Date">
+			<column name="APPEAL_SUBMIT_DATE"    />
+		</property>
+		<property name="check2HearingDate1" type="java.util.Date">
+			<column name="CHECK2_HEARING_DATE1"    />
+		</property>
+		<property name="check2HearingDate2" type="java.util.Date">
+			<column name="CHECK2_HEARING_DATE2"    />
+		</property>
+		<property name="check2JudgmentTime" type="java.util.Date">
+			<column name="CHECK2_JUDGMENT_TIME"    />
+		</property>
+		<property name="appealReceiveDate" type="java.util.Date">
+			<column name="APPEAL_RECEIVE_DATE"    />
+		</property>
+		<property name="check2CaseNo" type="java.lang.String">
+			<column name="CHECK2_CASE_NO" length="50"   />
+		</property>
+		<property name="check2DocSignDate" type="java.util.Date">
+			<column name="CHECK2_DOC_SIGN_DATE"    />
+		</property>
+		<property name="retrialApplicant" type="java.lang.String">
+			<column name="RETRIAL_APPLICANT" length="50"   />
+		</property>
+		<property name="retrialCaseNo" type="java.lang.String">
+			<column name="RETRIAL_CASE_NO" length="50"   />
+		</property>
+		<property name="retrialApplicationDate" type="java.util.Date">
+			<column name="RETRIAL_APPLICATION_DATE"    />
+		</property>
+		<property name="retrialFirstHearingDate" type="java.util.Date">
+			<column name="RETRIAL_FIRST_HEARING_DATE"    />
+		</property>
+		<property name="retrialJudgmentTime" type="java.util.Date">
+			<column name="RETRIAL_JUDGMENT_TIME"    />
+		</property>
+		<property name="retrialSecondHearingDate" type="java.util.Date">
+			<column name="RETRIAL_SECOND_HEARING_DATE"    />
+		</property>
+		<property name="retrialDocSignDate" type="java.util.Date">
+			<column name="RETRIAL_DOC_SIGN_DATE"    />
+		</property>
+		<property name="enforcementApplyDate" type="java.util.Date">
+			<column name="ENFORCEMENT_APPLY_DATE"    />
+		</property>
+		<property name="enforcementRulingDate" type="java.util.Date">
+			<column name="ENFORCEMENT_RULING_DATE"    />
+		</property>
+		<property name="enforcementCaseNo" type="java.lang.String">
+			<column name="ENFORCEMENT_CASE_NO" length="50"   />
+		</property>
+		<property name="enforcementRulingSignDate" type="java.util.Date">
+			<column name="ENFORCEMENT_RULING_SIGN_DATE"    />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="MEMO"    />
+		</property>
+		<property name="isDelete" type="java.lang.String">
+			<column name="IS_DELETE" length="2"   />
+		</property>
+		<property name="createTime" type="java.util.Date">
+			<column name="CREATE_TIME"    />
+		</property>
+		<property name="updateTime" type="java.util.Date">
+			<column name="UPDATE_TIME"    />
+		</property>
+		<property name="deleteTime" type="java.util.Date">
+			<column name="DELETE_TIME"    />
+		</property>
+		<property name="updateUserName" type="java.lang.String">
+			<column name="UPDATE_USER_NAME" length="64"   />
+		</property>
+		<property name="updateUser" type="java.lang.String">
+			<column name="UPDATE_USER" length="64"   />
+		</property>
+		<property name="createUserName" type="java.lang.String">
+			<column name="CREATE_USER_NAME" length="64"   />
+		</property>
+		<property name="createUser" type="java.lang.String">
+			<column name="CREATE_USER" length="64"   />
+		</property>
+		<property name="tagCode" type="java.lang.String">
+			<column name="TAG_CODE" length="64"   />
+		</property>
+		<property name="tagTime" type="java.util.Date">
+			<column name="TAG_TIME"    />
+		</property>
+	</class>
+</hibernate-mapping>
+

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CmAdress" showName="CmAdress" showNameKey="Address">
+  <pkField>seq</pkField>
+  <fields>
+    
+    <field name="bpName" showName="bpName" showNameKey="fullName">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>75</maxLength>
+      <queriable>false</queriable>
+    </field>
+     <field name="addressTypeCde" showName="addressTypeCde" showNameKey="adsTypeDsc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>AddressTypeList</enum>
+      <showForEdit>true</showForEdit>
+      <queriable>false</queriable>
+    </field>
+    <field name="province" showName="province" showNameKey="staDsc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="city" showName="city" showNameKey="citNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="buildingNme" showName="buildingNme" showNameKey="buidNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>75</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="postalCde" showName="postalCde" showNameKey="postCde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>6</maxLength>
+      <queriable>false</queriable>
+    </field>
+    
+    <field name="modifyUser" showName="最后一次修改的用户编号" showNameKey="modifyUser">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum> 
+      <maxLength>10</maxLength>      
+     </field>
+	  <field name="modifyDatetime" showName="修改时间" showNameKey="modifyDatetime">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.CmAdress</entityClass>
+</meta>

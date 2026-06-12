@@ -1,0 +1,871 @@
+@import url(font/iconfont.css);
+#portal-header .navbar-default {
+  background-color: #0d4782;
+}
+.clearfix:before,
+.clearfix:after {
+  content: " ";
+  display: table;
+}
+.clearfix:after {
+  clear: both;
+}
+.custom-phone ::selection {
+  background: transparent;
+}
+/* 
+	计时器
+ */
+.ccbar-clock {
+  border: 1px solid #fff;
+  border-radius: 4px;
+}
+.ccbar-clock .clock-num {
+  text-align: right;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+}
+.ccbar-system-mod {
+  padding: 0 10px;
+  font-family: '微软雅黑';
+}
+.ccbar-system-mod:before,
+.ccbar-system-mod:after {
+  content: " ";
+  display: table;
+}
+.ccbar-system-mod:after {
+  clear: both;
+}
+.ccbar-system-mod * {
+  box-sizing: border-box;
+}
+.ccbar-system-mod .system-btns {
+  display: inline-block;
+}
+.ccbar-system-mod .system-btns .function-btn {
+  float: left;
+  position: relative;
+  background: none;
+  border: 1px solid transparent;
+  text-align: center;
+  outline: none;
+  margin: 0;
+  padding: 3px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+  color: #17a6f0;
+}
+.ccbar-system-mod .system-btns .function-btn .func-btn-icon {
+  font-size: 24px;
+  display: block;
+}
+.ccbar-system-mod .system-btns .function-btn .func-btn-label {
+  font-size: 13px;
+  line-height: 18px;
+}
+.ccbar-system-mod .system-btns .function-btn:hover {
+  background: #e8eff7;
+  border-color: #3cf;
+}
+.ccbar-system-mod .system-btns .function-btn.disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+.ccbar-system-mod .system-btns .function-btn.funcbtn-hide.disabled{display: none;}
+.ccbar-system-mod .system-btns .function-btn.disabled:hover {
+  background: none!important;
+  border-color: transparent!important;
+}
+.ccbar-system-mod .call-info {
+  float: right;
+  display: inline-block;
+  padding: 5px 10px;
+}
+.ccbar-system-mod .call-info .agent-clock {
+  font-size: 12px;
+  line-height: 18px;
+  line-height: 22px;
+}
+.ccbar-system-mod .call-info .agent-clock span {
+  text-decoration: underline;
+}
+.ccbar-system-mod .call-info .agent-clock .clocktext {
+  text-decoration: none;
+}
+.ccbar-system-mod .call-info .calltype {
+  width: 44px;
+  height: 44px;
+  float: left;
+  margin-right: 5px ;
+  text-align: center;
+  line-height: 44px!important;
+  font-size: 16px;
+  color: #333;
+}
+.ccbar-system-mod .system-info {
+  padding: 5px 10px;
+  color: #333;
+  display: inline-block;
+  float: right;
+  text-align: right;
+}
+.ccbar-system-mod .system-info .agent-info {
+  font-size: 14px;
+  line-height: 22px;
+}
+.ccbar-system-mod .system-info .agent-clock {
+  font-size: 12px;
+  line-height: 18px;
+}
+.ccbar-system-mod .system-info .curstatus {
+  min-width: 4em;
+  text-align: center;
+  display: inline-block;
+}
+.ccbar-form {
+  padding: 20px;
+}
+.ccbar-form .ccbar-form-input-group {
+  position: relative;
+  display: table;
+  border-collapse: separate;
+  margin-bottom: 10px;
+  table-layout: fixed;
+  width: 100%;
+}
+.ccbar-form .ccbar-form-input-group .input-group-addon,
+.ccbar-form .ccbar-form-input-group .form-control {
+  display: table-cell;
+  box-sizing: border-box;
+  width: 100%;
+}
+.ccbar-form .ccbar-form-input-group .input-group-addon {
+  height: 30px;
+  width: 60px;
+  padding: 1px 1px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 3px 0 0 3px;
+  color: #555;
+  text-align: center;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-right: 0;
+  vertical-align: middle;
+}
+.ccbar-form .ccbar-form-input-group .form-control {
+  height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-left: 0;
+  outline: none;
+  border-radius: 0 3px 3px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ccbar-form .ccbar-form-input-group .form-control > label {
+  margin-right: 10px;
+}
+.ccbar-form .ccbar-form-input-group .form-control > label span {
+  color: #787878;
+}
+.ccbar_popup .dial {
+  position: absolute;
+  z-index: 1000;
+}
+.ccbar_panel_login {
+  width: 360px;
+  min-height: 200px;
+  position: fixed;
+  z-index: 1000;
+  top: 70px;
+  left: 50%;
+  margin-left: -180px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  background-color: #fff;
+  -webkit-background-clip: content;
+  box-shadow: 1px 1px 50px rgba(0, 0, 0, 0.3);
+}
+.ccbar_panel_phone {
+  width: 340px;
+  height: 475px;
+  position: fixed;
+  z-index: 1000;
+  top: 70px;
+  left: 50%;
+  margin-left: -170px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  background-color: #fff;
+  -webkit-background-clip: content;
+  box-shadow: 1px 1px 50px rgba(0, 0, 0, 0.3);
+}
+.ccbarbtn_close {
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+  margin-left: 0;
+  background: url(images/icon.png) no-repeat;
+  background-position: -149px -31px;
+  z-index: 2;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.ccbarbtn_close:hover {
+  background-position: -180px -31px;
+}
+.ccbar_mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background-color: rgba(0, 0, 0, 0.01);
+}
+.ccbar_loading {
+  width: 60px;
+  height: 24px;
+  background: url(images/loading-0.gif) no-repeat;
+  position: absolute;
+  display: block;
+  top: 50%;
+  left: 50%;
+  margin-top: -12px;
+  margin-left: -30px;
+  z-index: 2000;
+}
+.ccbar_msg {
+  display: inline-block;
+  position: fixed;
+  top: 10px;
+  color: #fff;
+  left: 50%;
+  z-index: 2001;
+  padding: 10px 25px;
+  text-align: center;
+  min-width: 100px;
+  border-radius: 5px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.agent-info .callerBtn {
+  cursor: pointer;
+}
+.mini-ccbarphone {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  top: 100%;
+  left: 0;
+  z-index: 500;
+  width: 310px;
+  box-shadow: 1px 1px 50px rgba(0, 0, 0, 0.3);
+  padding: 15px;
+}
+.mini-ccbarphone:after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 13px;
+  width: 0;
+  height: 0;
+  border-style: solid solid  solid dashed;
+  border-color: transparent transparent  transparent #fff;
+  overflow: hidden;
+  border-width: 10px;
+}
+.mini-ccbarphone .pusher-numbers {
+  float: left;
+  width: 150px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: 24px;
+  outline: none;
+  background: none;
+  height: 24px;
+  border-bottom: 1px solid #ddd;
+}
+.mini-ccbarphone .pusher-btns {
+  float: right;
+  height: 24px;
+  margin-left: 5px;
+  line-height: 24px;
+  text-align: center;
+  padding: 0 5px;
+  border-radius: 2px;
+  color: #fff;
+  text-decoration: none;
+}
+.mini-ccbarphone .pusher-btns.btn-ok {
+  background-color: #51c332;
+}
+.mini-ccbarphone .pusher-btns.btn-cancel {
+  background-color: #515151;
+}
+.ccbar-system-mod {
+  position: relative;
+  background-color: #f5f6f7;
+}
+.ccbar_btn_login {
+  height: 32px;
+  line-height: 32px;
+  padding: 0 18px;
+  color: #555;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 14px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid #C9C9C9;
+  background-color: #fff;
+}
+.ccbar_btn_login:hover {
+  border-color: #1E9FFF;
+  color: #333;
+  opacity: .8;
+  filter: alpha(opacity=80);
+}
+
+
+.ccbar-phone {
+  background: #fff;
+  border-radius: 4px;
+  font-family: '微软雅黑';
+  font-size: 14px;
+  line-height: 18px;
+  display: table;
+  table-layout: fixed;
+  width: 250px;
+  padding: 0 0 0;
+  position: fixed;
+  top:90px;left: 93%;
+  margin-left: -170px;
+
+      -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background-color: #fff;
+    -webkit-background-clip: content;
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.3);
+}
+.ccbar-phone * {
+  box-sizing: border-box;
+}
+.ccbar-phone .ccbar-phone-panel {
+  display: table-cell;
+  vertical-align: top;
+  padding: 0;
+  position: relative;
+}
+.ccbar-phone .ccbar-phone-panel:after {
+  position: absolute;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: #e8e8e8;
+  content: '';
+}
+.ccbar-phone .ccbar-phone-panel:nth-last-child(1):after {
+  display: none;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-phone-panel-header {
+  height: 70px;
+  border-bottom: 1px solid #17a6f0;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-phone-panel-header .ccbar-phone-panel-title {
+  font-size: 14px;
+  padding: 20px;
+  line-height: 30px;
+  font-weight: bold;
+  color: #787878;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-phone-panel-content {
+  /* height: 400px; */
+  overflow-y: auto;
+  padding-top: 2px;
+}
+.ccbar-phone .ccbar-phone-panel .number-area {
+  padding: 20px 70px;
+  position: relative;
+}
+.ccbar-phone .ccbar-phone-panel .number-area .numbers {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  line-height: 30px;
+  padding: 0;
+  outline: none;
+  border: 0;
+  background: none;
+  color: #17a6f0;
+}
+.ccbar-phone .ccbar-phone-panel .number-area .del-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 35px;
+  height: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  background: url(images/'del-btn.png') no-repeat center center;
+}
+.ccbar-phone .ccbar-phone-panel .number-area .list-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 35px;
+  height: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  background: url(images/'list-btn.png') no-repeat center center;
+}
+.ccbar-phone .ccbar-phone-panel .number-area .del-btn:hover,
+.ccbar-phone .ccbar-phone-panel .number-area .list-btn:hover  {
+  opacity: 0.7;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container {
+  list-style: none;
+  margin: 0;
+  padding: 0 5px;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container:before,
+.ccbar-phone .ccbar-phone-panel .numbers-container:after {
+  content: " ";
+  display: table;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container:after {
+  clear: both;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container:before,
+.ccbar-phone .ccbar-phone-panel .numbers-container:after {
+  content: " ";
+  display: table;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container:after {
+  clear: both;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container li {
+  text-align: center;
+  padding: 2px;
+  width: 33.33333%;
+  float: left;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container .pusher {
+  font-size: 20px;
+  text-align: center;
+  border-radius: 5px;
+  width: 70px;
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  color: #333;
+  margin-bottom: 0px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+}
+.ccbar-phone .ccbar-phone-panel .numbers-container .pusher:hover,
+.ccbar-phone .ccbar-phone-panel .numbers-container .pusher:active {
+  background-color: #f5f5f5;
+}
+.ccbar-phone .ccbar-phone-panel .call-btn {
+  font-size: 24px;
+  padding-top: 10px;
+  text-align: center;
+}
+.ccbar-phone .ccbar-phone-panel .call-btn .pusher-makecall {
+  border-radius: 5px;
+  text-decoration: none;
+  width: 80%;
+  letter-spacing: 5px;
+  display: inline-block;
+  height: 40px;
+  font-size: 18px;
+  line-height: 40px;
+  color: #fff;
+  cursor: pointer;
+  background-color: #17a6f0;
+}
+.ccbar-phone .ccbar-phone-panel .call-btn .pusher-makecall i {
+  font-size: 20px;
+}
+.ccbar-phone .ccbar-phone-panel .call-btn .pusher-makecall:hover,
+.ccbar-phone .ccbar-phone-panel .call-btn .pusher-makecall:active {
+  background-color: #47b8f3;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #787878;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li {
+  display: block;
+  padding: 4px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  cursor: pointer;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li:hover,
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li:active {
+  background-color: #f5f5f5;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail > div {
+  display: table-cell;
+  vertical-align: middle;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail > div label {
+  display: block;
+  cursor: pointer;
+  line-height: 24px;
+  font-weight: normal;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail .callrecord-callinfo .record-user {
+  color: #333;
+  font-size: 14px;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail .callrecord-type {
+  width: 28px;
+}
+.ccbar-phone .ccbar-phone-panel .ccbar-callrecord-list li .callrecord-detail .callrecord-calltime {
+  width: 100px;
+  text-align: right;
+}
+
+.ccbar-mask{
+  position: absolute;
+  width: 100%;height: 100%;
+  left: 0;top: 0;
+  z-index: 10;
+  display: none;
+}
+/*#ccbar{position: relative;}*/
+.ccbar-mask:after{
+  content:'\e69d';
+  position: absolute;
+  font-family: '_ccbar_icon';
+  font-size: '20px';
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  color: #333;
+  top:50%;
+  left: 50%;
+  margin-left: -10px;
+  margin-top: -10px;
+  -webkit-transition-property: -webkit-transform;
+    -webkit-transition-duration: 1s;
+    -moz-transition-property: -moz-transform;
+    -moz-transition-duration: 1s;
+    -webkit-animation: ccbar_rotate 3s linear infinite;
+    -moz-animation: ccbar_rotate 3s linear infinite;
+    -o-animation: ccbar_rotate 3s linear infinite;
+    animation: ccbar_rotate 3s linear infinite;}
+}
+
+@-webkit-keyframes ccbar_rotate{from{-webkit-transform: rotate(0deg)}
+    to{-webkit-transform: rotate(360deg)}
+}
+@-moz-keyframes ccbar_rotate{from{-moz-transform: rotate(0deg)}
+    to{-moz-transform: rotate(359deg)}
+}
+@-o-keyframes ccbar_rotate{from{-o-transform: rotate(0deg)}
+    to{-o-transform: rotate(359deg)}
+}
+@keyframes ccbar_rotate{from{transform: rotate(0deg)}
+    to{transform: rotate(359deg)}
+}
+
+/* ccbar-monitor */
+.ccbar-monitor{
+
+}
+.ccbar-monitor-panel{
+  position: fixed;
+  display: none;border: 1px solid #ddd;width: 666px;
+  top: 70px;
+    left: 50%;
+    z-index: 3333;
+    margin-left: -333px;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background-color: #fff;
+    -webkit-background-clip: content;
+    box-shadow: 1px 1px 50px rgba(0, 0, 0, 0.3);
+}
+.ccbar-monitor-panel-header{
+  line-height: 30px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+}
+.ccbar-monitor-panel-content{
+  padding: 5px 10px
+}
+.monitor-list .agent{}
+.ccbar-monitor-skillGroup{list-style: none; margin: 0;padding: 0;margin-bottom: 10px;}
+.ccbar-monitor-skillGroup li{
+  margin: 0;padding: 0;
+  padding-right: 5px;
+  font-size: 14px;
+  font-weight: normal;
+  margin-right: 8px;
+  display: inline-block;
+  border-radius: 3px;
+}
+.ccbar-monitor-skillGroup li.border{
+  border: 1px solid #ddd;
+}
+.ccbar-monitor-skillGroup .monitor-info{padding-left: 5px}
+.ccbar-monitor-panel-content .monitor-agents{ height: 300px; overflow-y: auto;}
+#monitor-agents{
+  margin: 0;padding: 0;
+  list-style: none;
+}
+
+.monitor-agent-info{
+  position: relative;
+  display: inline-block;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 45px;
+  box-shadow: 0 0 5px #aaa;
+  cursor: pointer;
+  width: 120px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+.monitor-agent-info:nth-child(5n){margin-right: 0;}
+.monitor-agent-info:after{
+  position: absolute;
+  content: '';
+  background-color: #3cf;
+  position: absolute;
+  width: 40px;
+  border-radius: 5px 0 0 5px;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+.monitor-agent-info:before{
+  position: absolute;
+  left: 5px;
+  top:50%;
+  margin-top: -15px;
+  height: 30px;
+  width: 30px;
+  line-height: 30px;
+  text-align: center;
+  font-family: "_ccbar_icon" !important;
+  content: "\e600";
+  font-size: 24px;
+  color: #fff;
+  z-index: 2;
+}
+/* 置闲 */
+.monitor-agent-info[data-state='置闲']:after,.monitor-agent-info[data-state='idle']:after,.monitor-tag.idle{background-color: #3cf;}
+.monitor-agent-info[data-state='置闲']:before,.monitor-agent-info[data-state='idle']:before{content: "\e600"}
+/* 置忙 */
+.monitor-agent-info[data-state='置忙']:after,.monitor-agent-info[data-state='busy']:after,.monitor-tag.busy{background-color: #ea5a4e;}
+.monitor-agent-info[data-state='置忙']:before,.monitor-agent-info[data-state='busy']:before{content: "\e617"}
+/* 振铃 */
+.monitor-agent-info[data-state='振铃']:after,.monitor-agent-info[data-state='alter']:after,.monitor-tag.alter{background-color: #9795e9;}
+.monitor-agent-info[data-state='振铃']:before,.monitor-agent-info[data-state='alter']:before{content: "\e649"}
+/* 通话 */
+.monitor-agent-info[data-state='通话中']:after,.monitor-agent-info[data-state='talk']:after,.monitor-tag.talk{background-color: #11f95a;}
+.monitor-agent-info[data-state='通话中']:before,.monitor-agent-info[data-state='talk']:before{content: "\e625"}
+/* 话后 */
+.monitor-agent-info[data-state='话后']:after,.monitor-agent-info[data-state='话后整理']:after,.monitor-agent-info[data-state='workNotReady']:after,.monitor-tag.workNotReady{background-color: #fcc67e;}
+.monitor-agent-info[data-state='话后']:before,.monitor-agent-info[data-state='话后整理']:before,.monitor-agent-info[data-state='workNotReady']:before{content: "\e723"}
+
+.monitor-agent-info>._agent-name{font-size: 14px;line-height: 16px;}
+.monitor-agent-info>._agent-time, .monitor-agent-info ._agent-id{font-size: 12px;line-height: 14px; color: #aaa;}
+
+.monitor-tag{color:#fff; border-radius: 3px; padding: 0 3px}
+
+.ccbar-monitor-update-info{
+  border-bottom: 1px solid #eee;
+  padding: 5px 0 ;
+  font-size: 14px;
+  line-height: 24px;
+  margin-bottom: 5px;
+  position: relative;
+}
+.ccbar-monitor-update-info input[type='checkbox']{
+  margin: 0;
+  padding: 0;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.ccbar-monitor-update-info a{color: #888;}
+.monitor-agents-extend{
+  position: absolute;
+  display: none;
+  width: 100%;
+  left: 0;
+  top: 0;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  z-index: 3;
+  border-radius: 3px;
+}
+.monitor-agent-info:hover .monitor-agents-extend{display: block;}
+.monitor-agents-extend p{margin: 0;padding: 0 5px;margin-bottom: 3px; font-size: 14px}
+.monitor-agents-extend>ul{list-style: none;margin: 0;padding: 0;font-size: 14px}
+.monitor-agents-extend>ul li{cursor: pointer; border-top: 1px solid #eee;text-align: center;color: #333;padding: 3px 5px;}
+.monitor-agents-extend>ul li:hover{background-color: #f2f2f2}
+.monitor-agent-info .monitor-btn{display: none;}
+.monitor-agent-info .monitor-btn[data-type='forcelogoff']{display: block;}
+.monitor-agent-info[data-state='置闲'] .monitor-btn[data-type='makecall']{display: block;}
+.monitor-agent-info[data-state='通话中'] .monitor-btn[data-type='startMonitor'],.monitor-agent-info[data-state='通话中'] .monitor-btn[data-type='startInvent']{display: block;}
+
+
+.ccbar_panel_login,.ccbar-phone{border: 1px solid #ddd;position: absolute!important\0;}
+
+/* 监控 */
+.cur-workMode[data-curworkmode='all']:before{
+  font-family: "iconfont" !important;
+   font-size: 18px;   
+      content: "\e605";
+}
+.btn-hide-disabled.disabled{display: none;}
+/* 监控图表 */
+.monitor-table{
+  background: #fff;
+   width: 100%;font-size: 12px;text-align: center;
+   border-color: #3cf;
+}
+.monitor-table th,.monitor-table td{padding: 4px 3px;text-align: center;}
+.monitor-table thead{background: #3cf;color: #fff}
+td[data-type="queueCallCount"]{color: red}
+
+.ccbar-queue-tag{
+  cursor: pointer;
+  display: none;
+  /*border: 1px solid #3cf;background: #3cf;*/
+  color: #333;
+  padding: 1px 5px;border-radius: 2px;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.3);
+
+}
+.ccbar-monitor-box{
+  display: none;
+  top: 100%;
+  left: inherit;width: 420px;padding: 10px;right: 0; position:absolute
+}
+
+.ccbar-checkbox{
+  cursor: pointer;
+  position: relative;
+  padding: 1px 5px;
+  padding-left: 20px;
+  margin-left: 5px;
+}
+.ccbar-checkbox input{display: none;}
+
+.ccbar-checkbox i.ccbar-checkbox-icon{
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -10px;
+  /*background: #fcfff4;
+  background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+  background: -webkit-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+  background: linear-gradient(to bottom, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+  -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+  -webkit-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);*/
+}
+.ccbar-checkbox i.ccbar-checkbox-icon:before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  cursor: pointer;
+  background: -moz-linear-gradient(top, #222222 0%, #45484d 100%);
+  background: -webkit-linear-gradient(top, #222222 0%, #45484d 100%);
+  background: linear-gradient(to bottom, #222222 0%, #45484d 100%);
+  -moz-box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.5), 0px 1px 0px white;
+  -webkit-box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.5), 0px 1px 0px white;
+  box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.5), 0px 1px 0px white;
+}
+.ccbar-checkbox i.ccbar-checkbox-icon:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -4px;
+  margin-top: -4px;
+  background: #3cf;
+  background: -moz-linear-gradient(top, #3cf 0%, #2196f3 100%);
+  background: -webkit-linear-gradient(top, #3cf 0%, #2196f3 100%);
+  background: linear-gradient(to bottom, #3cf 0%, #2196f3 100%);
+  -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+  -webkit-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
+  opacity: 0.2;
+}
+.ccbar-checkbox i.ccbar-checkbox-icon:hover::after {
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=30);
+  opacity: 0.4;
+}
+.ccbar-checkbox input[type=checkbox] {
+  visibility: hidden;
+}
+.ccbar-checkbox input[type=checkbox]:checked + i.ccbar-checkbox-icon:after {
+  filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
+  opacity: 1;
+}
+
+.ccbar-system-toggle [data-curworkmode]:before{
+  font-family: "_ccbar_icon" !important
+}
+
+.ccbar-system-toggle [data-curworkmode='inbound']{
+  color:#20d99b;
+}
+.ccbar-system-toggle [data-curworkmode='inbound']:before{  
+  content: "\e631";
+}
+.ccbar-system-toggle [data-curworkmode='outbound']{
+  color:#40AFFF;
+}
+.ccbar-system-toggle [data-curworkmode='outbound']:before{
+  content: "\e63b"; 
+}
+
+.ccbar-system-toggle [data-curworkmode='all']:before{
+  content: "\e604"; 
+}

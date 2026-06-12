@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="GBK"?>
+<EntitySearch EntityClass="Task" showName="任务">
+  <select>
+       <Field name="myCase.caseID">
+         <showName>申请件索引号</showName>
+         <isReturn ID="1">true</isReturn>
+         <isSelect>false</isSelect>
+         <type>String</type>
+      </Field>
+      <Field name="id">
+        <showName>任务索引号</showName>
+        <isReturn ID="2">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="name">
+        <showName>任务名称</showName>
+        <isReturn ID="3">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="statusID">
+        <showName>任务状态</showName>
+        <isReturn ID="4">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="startDate">
+        <showName>任务创建时间</showName>
+        <isReturn ID="5">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+        <validator>DateTime</validator>
+      </Field>
+      <Field name="dueDate">
+        <showName>任务到期时间</showName>
+        <isReturn ID="6">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+        <validator>DateTime</validator>
+      </Field>
+      <Field name="taskType.taskTypeID">
+        <showName>任务队列编号</showName>
+        <isReturn ID="7">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+  </select>
+  <where>
+     <AND>
+    <left  FieldName="myCase.caseID"  operator="=" value=""/>
+    <right FieldName="myCase.caseID"  operator="=" value=""/>
+   </AND>
+   <AND>
+        <OR>
+           <left  FieldName="myCase.caseID"  operator="=" value=""/>
+           <right FieldName="name"  operator="=" value=""/>
+        </OR>
+        <right FieldName="id"  operator="=" value=""/>
+    </AND>
+    <AND>
+       <left FieldName="id"  operator="=" value=""/>
+    </AND>
+  </where>
+  <orderby>
+    <orderby_field>
+     <seq_id>1</seq_id>
+     <orderby_fieldname>id</orderby_fieldname>
+     <order_type>asc</order_type>
+    </orderby_field>
+
+       <orderby_field>
+     <seq_id>2</seq_id>
+     <orderby_fieldname>name</orderby_fieldname>
+     <order_type>asc</order_type>
+    </orderby_field>
+  </orderby>
+</EntitySearch>

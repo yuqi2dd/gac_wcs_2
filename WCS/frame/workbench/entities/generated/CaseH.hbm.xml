@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CaseH" table="CM_CASE_H" >
+        <id name="caseHId" type="string">
+            <column name="CASE_H_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+    </class>
+</hibernate-mapping>

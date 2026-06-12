@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.hs.MyCaseHS" table="CM_CASE_HS" >
+     <cache usage="read-only"/>
+        <id name="caseId" type="string">
+            <column name="CASE_ID" length="20" />
+            <generator class="sequence">
+                <param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator>
+        </id><!--
+        <many-to-one name="project" class="workbench.entities.generated.Project" fetch="select">
+            <column name="PROJECT_ID" length="8" not-null="true" />
+        </many-to-one>
+         --><property name="projectId" type="string">
+            <column name="PROJECT_ID" length="8"/>
+        </property>
+        <property name="wfid" type="integer">
+            <column name="WFID" not-null="true" />
+        </property>
+        <property name="createDate" type="java.sql.Timestamp">
+            <column name="CREATE_DATE" length="26" not-null="true" />
+        </property>
+        <property name="closeDate" type="java.sql.Timestamp">
+            <column name="CLOSE_DATE" length="26" />
+        </property>
+        <property name="statusId" type="string">
+            <column name="STATUS_ID" length="4" not-null="true" />
+        </property>
+        <property name="caseTypeId" type="string">
+            <column name="CASE_TYPE_ID" length="4" not-null="true" />
+        </property>
+        <property name="updateFlag" type="string">
+            <column name="UPDATE_FLAG" length="1" />
+        </property>
+        <set name="tasksHS" inverse="true" order-by="TASK_START_DATE desc">
+            <key>
+                <column name="CASE_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.TaskHS" />
+        </set>
+        <set name="statusTransesHS" inverse="true">
+            <key>
+                <column name="CASE_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.StatusTransHS" />
+        </set>
+        <set name="caseFieldsHS" inverse="true">
+            <key>
+                <column name="CASE_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.CaseFieldHS" />
+        </set>
+    </class>
+</hibernate-mapping>

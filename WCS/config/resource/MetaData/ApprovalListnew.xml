@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.generated.ChannelApprovalInfo" readOnly="true">
+  <pkField>approvalId</pkField>
+  <fields>
+   <field name="approvalId" showName="approvalId" showNameKey="approvalId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+     <!--  <enum>userRemindCode</enum>-->
+    </field>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+      
+    <field name="contractNo" showName="contractNo" showNameKey="CaseSum.contractNo">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custName" showName="custName" showNameKey="CCMainCustomerName">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+<!--    
+    <field name="totalAmountDeal" showName="TotalAmountDeal" showNameKey="TotalAmountDeal">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength> 
+    </field>
+-->    
+    <field name="acctOutBal" showName="acctOutBal" showNameKey="acctOutBal">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+    
+    <field name="currBalance" showName="currBalance" showNameKey="currBalance">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="caseAcctStmtCyc" showName="caseAcctStmtCyc" showNameKey="caseAcctStmtCyc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="reasonCode" showName="reasonCode" showNameKey="reasonCode">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+    <field name="applyUser" showName="applyUser" showNameKey="applyUser">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="applyDate" showName="applyDate" showNameKey="applyDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="template" showName="TemplateID" showNameKey="TemplateID">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="applyContent" showName="applyContent" showNameKey="applyContent">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+  </fields>
+  
+  <entityClass>workbench.app.cc.entities.generated.ChannelApprovalInfo</entityClass>
+</meta>

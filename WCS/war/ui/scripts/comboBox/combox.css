@@ -1,0 +1,42 @@
+
+.combox_dropDownDiv {
+    font-family: "Arial";
+    font-size: 14px;
+    border: 1px solid #7EABCD;
+    margin: 0px;
+}
+
+
+.combox_hover {
+    background: #3559ac;
+    color: #fff;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.combox_normal {
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    padding: 2px;
+}
+
+
+.combox_filter {
+    background: #a5beda;
+    cursor: pointer;
+}
+
+
+.combox_selected_row {
+    color: red;
+    font-style: italic;
+    padding: 2px;
+}
+
+.combox_dropDownBtn {
+    font-family: "Arial";
+    font-size: 10px;
+    margin: 0px;
+    padding: 0px;
+}

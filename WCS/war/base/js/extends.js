@@ -1,0 +1,646 @@
+/**
+ *	??????????????
+ * @copyright 
+ * @author 
+ * @date 
+ * ???  ?  
+ * ?????
+ * ?????
+ */
+
+//?????
+var URL_MESSAGE = "/workbench/base/dlg_message.jsp";
+//alert
+var URL_ALERT = "/workbench/base/dlg_alert.jsp";
+//confirm
+var URL_CONFIRM = "/workbench/base/dlg_cofirm.jsp";
+//error
+var URL_ERROR = "/workbench/base/dlg_error.jsp";
+
+
+/*
+ * ??????
+ 
+function window.document.oncontextmenu(){
+	return false;
+}*/
+/** alert
+ * @param str ???
+ * @param flag ????????0,1,2
+ */
+function window.alert(str,flag){
+	if(flag == null){
+		flag = 0;
+	}
+	return showModalDialog(URL_ALERT,new Array(""+flag,str),"dialogWidth=200px;dialogHeight=80px;resizable=yes;status=no;help=no");
+}
+
+/** confirm
+ * @param str ???
+ */
+function window.confirm(str){
+	return showModalDialog(URL_CONFIRM,str,"dialogWidth=200px;dialogHeight=80px;resizable=yes;status=no;help=no");
+}
+/** prompt
+ * @param str ???
+ * @param val ???
+ * @param isPwd ???????
+ */
+function window.prompt(str,val,isPwd){
+	return showModalDialog(URL_PROMPT,new Array(str,val,isPwd),"dialogWidth=500px;dialogHeight=220px;resizable=yes;status=no;help=no");
+}
+
+
+/** ??????,??????alert()????showMessage();
+ *  ?????????????flag?????????????
+ * @param str ???????
+ * @param flag ????:-1???????0?????????1??????[??]?2???????3??????
+ */
+function showMessage(str, flag) {
+	if (flag == null) {
+		flag = 1;
+	}
+
+	switch (flag) {
+		case -1:
+			var rtn = showModalDialog(URL_MESSAGE, new String(str), 'dialogWidth=200px;dialogheight=80px;status:no;help:no;scroll:no;');
+			return rtn;
+		
+		case 0:
+			//alert(str,0);
+			var rtn = showModalDialog(URL_ALERT, new String(str), 'dialogWidth=200px;dialogheight=80px;status:no;help:no;scroll:no;');
+			if (top.FRM_RIGHT != null)
+				top.FRM_RIGHT.setMessage(str, 0,window);
+
+			break;
+
+		case 1:
+			//alert(str,1);
+			var rtn = showModalDialog(URL_CONFIRM, new String(str), 'dialogWidth=200px;dialogheight=80px;status:no;help:no;scroll:no;');
+			if (top.FRM_RIGHT != null)
+				top.FRM_RIGHT.setMessage(str, 1,window);
+
+			break;
+		case 2:
+			//alert(str,2);
+			var rtn = showModalDialog(URL_ERROR, new String(str), 'dialogWidth=200px;dialogheight=80px;status:no;help:no;scroll:no;');
+			if (top.FRM_RIGHT != null)
+				top.FRM_RIGHT.setMessage(str, 2,window);
+
+			break;
+		
+		default:
+			alert(str,flag);
+
+			if (top.FRM_RIGHT != null)
+				top.FRM_RIGHT.setMessage(str, flag,window);
+
+	}
+}
+/** ??????????
+ * @param str ???????
+ * @param flag ????:-1???????0?????????1??????[??]?2???????3??????
+ */
+function setMessage(str, flag){
+	if (top.FRM_RIGHT != null)
+		top.FRM_RIGHT.setMessage(str, flag,window);
+}
+
+/**????????????????????????
+*  ??DataWindow?,???????"2002-02-03",?????"2002-02-01";
+*  @param oDataWindow ????
+*  @param obj ?????????
+*/
+function formatMonthFirstD(oDataWindow, obj) {
+	var iRowNum = oDataWindow.getObjPoint(obj)[0];
+
+	var iColNum = oDataWindow.getObjPoint(obj)[1]
+	var tempDate = oDataWindow.getCellValue(iRowNum, iColNum);
+	oDataWindow.setCellValue(iRowNum, iColNum, formatMonthFirst(tempDate));
+}
+
+/**????????????????????????
+*  ???????"2002-02-03",?????"2002-02-01";
+*  @param strDate ???????????
+*  @return ????????
+*/
+function formatMonthFirst(strDate) {
+	var tempDate = strDate;
+
+	var index1 = tempDate.lastIndexOf(".");
+	var index2 = tempDate.lastIndexOf("-");
+
+	if ((index1 != -1) || (index2 != -1)) {
+		var index3 = index1;
+
+		if (index2 > index1) {
+			index3 = index2;
+		}
+
+		return tempDate.substring(0, index3 + 1) + "01";
+	} else if ((index1 == -1) && (index2 == -1) && tempDate.length == 8) {
+		return tempDate.substring(0, tempDate.length - 2) + "01";
+	}
+}
+
+/**?????????????????????????
+*  ??DataWindow?,???????"2002-03-03",?????"2002-03-31";
+*  @param oDataWindow ????
+*  @param obj ?????????
+*/
+function formatMonthLastD(oDataWindow, obj) {
+	var iRowNum = oDataWindow.getObjPoint(obj)[0];
+
+	var iColNum = oDataWindow.getObjPoint(obj)[1]
+	var tempDate = oDataWindow.getCellValue(iRowNum, iColNum);
+	oDataWindow.setCellValue(iRowNum, iColNum, formatMonthLast(tempDate));
+}
+
+/**?????????????????????????
+*  ???????"2002-03-03",?????"2002-03-31";
+*  @param strDate ???????????
+*  @return ????????
+*/
+function formatMonthLast(strDate) {
+	var tempDate = strDate;
+
+	var index1 = tempDate.lastIndexOf(".");
+	var index2 = tempDate.lastIndexOf("-");
+	var index11 = tempDate.indexOf(".");
+	var index22 = tempDate.indexOf("-");
+
+	//???2002-2-2,2002.2.3???
+	if ((index1 != -1) || (index2 != -1)) {
+		var index3 = index1;
+
+		if (index2 > index1) {
+			index3 = index2;
+
+		}
+
+		index33 = index11;
+
+		if ((index22 < index11 && index22 != -1) || (index11 == -1 && index22 != -1)) {
+			index33 = index22;
+		}
+
+		var dTempDate = new Date();
+        dTempDate.setDate(1);
+		dTempDate.setYear(parseInt(tempDate.substring(0, index33), 10));
+		var iMonth=parseInt(tempDate.substring(index33 + 1, index3), 10);
+		dTempDate.setMonth(iMonth);
+		//?????????
+		dTempDate.setDate(0);
+		if (iMonth==1 || iMonth==3 || iMonth==5  || iMonth==7  || iMonth==8 || iMonth==10 || iMonth==12 ) //??1????????
+		{
+			return tempDate.substring(0, index3 + 1) + "31";
+		}
+		return tempDate.substring(0, index3 + 1) + dTempDate.getDate();
+	//???20020202???
+	} else if ((index1 == -1) && (index2 == -1) && tempDate.length == 8) {
+		var dTempDate = new Date();
+        dTempDate.setDate(1);
+		dTempDate.setYear(parseInt(tempDate.substring(0, 4), 10));
+		var iMonth=parseInt(tempDate.substring(4, 6), 10);
+		dTempDate.setMonth(iMonth);
+		//?????????
+		dTempDate.setDate(0);
+		if (iMonth==1 || iMonth==3 || iMonth==5  || iMonth==7  || iMonth==8 || iMonth==10 || iMonth==12)
+		{
+			return tempDate.substring(0, tempDate.length - 2) + "31";
+		}
+		return tempDate.substring(0, tempDate.length - 2) + dTempDate.getDate();
+	}
+}
+
+
+/**???????string ????? Date ????
+*  @param strDate ??????? ?20020303? ? ?2002-3-3? ? ?2002.3.3?
+*  @return ?????
+*/
+function strToDate(strDate) {
+	var tempDate = strDate;
+
+	var index1 = tempDate.lastIndexOf(".");
+	var index2 = tempDate.lastIndexOf("-");
+	var index11 = tempDate.indexOf(".");
+	var index22 = tempDate.indexOf("-");
+
+	//???2002-2-2,2002.2.3???
+	if ((index1 != -1) || (index2 != -1)) {
+		var index3 = index1;
+
+		if (index2 > index1) {
+			index3 = index2;
+		}
+
+		index33 = index11;
+
+		if ((index22 < index11 && index22 != -1) || (index11 == -1 && index22 != -1)) {
+			index33 = index22;
+		}
+		var year = parseInt(tempDate.substring(0, index33), 10);
+		var month = parseInt(tempDate.substring(index33 + 1, index3), 10)-1;
+		var date = parseInt(tempDate.substring(index3 + 1, tempDate.length), 10);
+		var dTempDate = new Date(year,month,date);
+		return dTempDate;
+	//???20020202???
+	} else if ((index1 == -1) && (index2 == -1) && tempDate.length == 8) {
+
+		var year = parseInt(tempDate.substring(0, 4), 10);
+		var month = parseInt(tempDate.substring(4, 6), 10) - 1;
+		var date = parseInt(tempDate.substring(6, 8), 10);
+		var dTempDate = new Date(year,month,date);
+		return dTempDate;
+	}
+}
+
+/** ????????????????????????????????yyyy-mm-dd??
+*   @param dDate ????????,?Date?? 
+*   @return ??????????
+*/
+function formatDate(dDate) {
+	var iMonth = (dDate.getMonth() + 1);
+
+	var sMonth = iMonth.toString();
+
+	if (sMonth.length == 1) {
+		sMonth = "0" + sMonth;
+	}
+	//add by zhanggx 041020
+	var sDate = dDate.getDate().toString();
+	if (sDate.length == 1) {
+		sDate = "0" + sDate;
+	}
+
+	return dDate.getYear() + "-" + sMonth + "-" + sDate;
+}
+
+
+/** ??????????????????  
+*   @param srcValue ?????
+*   @param iCount  ??????????
+*   return ???????
+*/
+function round(srcValuef, iCount) {
+	var srcValue=srcValuef;
+	var zs=true;
+	//???????
+	if (srcValue<0)
+	{
+        srcValue=Math.abs(srcValue);
+		zs=false;
+	}
+	var iB = Math.pow(10, iCount);
+	//???100??????
+    var value1=srcValue * iB;
+
+    var anumber=new Array();
+    var anumber1=new Array();
+
+    var fvalue=value1;
+	var value2=value1.toString();
+    var idot=value2.indexOf(".");
+    //?????
+	if (idot!=-1)
+	{
+        anumber=srcValue.toString().split(".");
+		//??????????
+		if (anumber[1].indexOf("e")!=-1)
+		{
+            return Math.round(value1)/iB;
+		}
+	    anumber1=value2.split(".");
+        if (anumber[1].length<=iCount)
+        {
+			return parseFloat(srcValuef,10);
+        } 
+		var fvalue3=parseInt(anumber[1].substring(iCount,iCount+1),10);
+		if (fvalue3>=5)
+		{
+			fvalue=parseInt(anumber1[0],10)+1;
+		} else {
+			//???????111.834999999998 ???????????????????111.835?
+			if (fvalue3==4 && anumber[1].length>10 && parseInt(anumber[1].substring(iCount+1,iCount+2),10)==9 )
+			{
+                fvalue=parseInt(anumber1[0],10)+1;
+			} else {
+				fvalue=parseInt(anumber1[0],10);
+			}
+		}
+	}
+    //???????0?????????
+	if (zs)
+	{
+		return fvalue/iB;
+	} else {
+		return 0-fvalue/iB;
+	}
+}
+
+/** ??????????
+*   @param num ??????????
+*   @return ??????
+*/
+function convertCN(num) {
+	var arr1 = new Array("?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?");
+
+	var arr3 = new Array("?", "?", "?", "?", "?", "?", "?", "?", "?", "?");
+	num = num.toString();
+	//??????
+	var bfs=false;
+	if (num.indexOf("-")!=-1)
+	{
+		num=num.substring(1,num.length);
+		bfs=true;
+	}
+	var point = num.indexOf(".");
+
+	if (point < 0)
+		point = num.length;
+
+	var len = arr1.length - point - 3;
+	var strRet = "", lastChar = "";
+
+	for (i = 0; i < num.length; i++) {
+		if (i != point) {
+			val = arr1[i + len];
+			if (num.charAt(i) != "0" || (i==point-1 && point==1) )
+				strRet += arr3[num.charAt(i)] + val;
+			else {
+				lastChar = strRet.substr(strRet.length - 1);
+				if (val == "?" || val == "?" || val == "?" || val == "?") {
+					if (lastChar == "?")
+						strRet = strRet.substr(0, strRet.length - 1);
+
+					lastChar = strRet.substr(strRet.length - 1);
+
+					if (!((val == "?" && lastChar == "?") || (val == "?" && lastChar == "?") || (val == "?" && lastChar == "?")))
+						strRet += val;
+				} else {
+					if (lastChar != "?")
+						strRet += "?";
+				}
+			}
+		}
+	}
+
+	//??
+	var ifen = strRet.indexOf("?");
+
+	if (ifen >= 0) {
+		var sffen = strRet.substring(ifen - 1, ifen);
+
+		if (sffen == "?") {
+			strRet = strRet.substring(0, ifen);
+		}
+	}
+
+	//??
+	var sfyuan = strRet.substring(strRet.length - 1, strRet.length);
+
+	if (sfyuan == "?" || sfyuan == "?") {
+		strRet = strRet + "?";
+	}
+    
+	//??
+    if (bfs)
+    {
+		strRet="????"+strRet;
+    }
+	return strRet;
+}
+
+/** ?????&lt;DIV&gt;??/??<br>
+ *  ??????&lt;DIV&gt;????????style="display:none"?style="display:"<br>
+ *  ?????showHideLayers("Layer1","show","Layer2","hide")????????????1??ID???2?????
+ */
+function showHideLayers() {
+	var args = showHideLayers.arguments;
+
+	for (var i = 0; i < args.length - 1; i += 2) {
+		var isShow = (args[i + 1] == "show") ? "''" : "'none'";
+
+		var script = args[i] + ".style.display=" + isShow;
+		eval(script);
+	}
+}
+/** ??/?????????
+ * @param oLayer ????????????????
+ * @param oImg ???????&lt;img id="img_switch" src="img_open"&gt;
+ * @param sImg1 ????????
+ * @param sImg2 ????????
+ */
+function switchLayer(oLayer, oImg, sImg1, sImg2) {
+	var flag = oLayer.style.display;
+
+	if (flag == "none") {
+		oLayer.style.display = "block";
+
+		oImg.src = sImg1;
+	} else {
+		oLayer.style.display = "none";
+
+		oImg.src = sImg2;
+	}
+}
+
+
+/** ?????????? ??????2003-09-09 ? 2003-9-09 ????ture,????false
+*   @param str ??????????
+*   @return true/false 
+*/
+function checkDate(str){		 
+    var reg = /^(\d+)-(\d{1,2})-(\d{1,2})$/; 
+    var r = str.match(reg); 
+    if(r==null)return false; 
+    r[2]=r[2]-1; 
+    var d= new Date(r[1], r[2],r[3]); 
+    if(d.getFullYear()!=r[1])return false; 
+    if(d.getMonth()!=r[2])return false; 
+    if(d.getDate()!=r[3])return false; 
+    return true;
+}
+
+/** ?????????? ??????2003-09-09 08:08:08????ture,????false
+*   @param str ????????????
+*   @return true/false 
+*/
+function checkDateTime(str){		 
+    var reg = /^(\d+)-(\d{1,2})-(\d{1,2}) (\d{1,2}):(\d{1,2}):(\d{1,2})$/; 
+    var r = str.match(reg); 
+    if(r==null)return false; 
+    r[2]=r[2]-1; 
+    var d= new Date(r[1], r[2],r[3], r[4],r[5], r[6]); 
+    if(d.getFullYear()!=r[1])return false; 
+    if(d.getMonth()!=r[2])return false; 
+    if(d.getDate()!=r[3])return false; 
+    if(d.getHours()!=r[4])return false; 
+    if(d.getMinutes()!=r[5])return false; 
+    if(d.getSeconds()!=r[6])return false; 
+    return true;
+}
+
+
+/**
+*????????
+*????? ?????????? ? onchange???onblur ???,??????????,??????
+*@param obj ???
+*@param minValue ???
+*@param maxValue ???
+*/
+function gzInput(obj,minValue,maxValue){
+	var sValue = parseInt(obj.getValue(),10);
+	if (sValue > maxValue )
+	{
+		obj.setValue(maxValue);
+	}
+	if (sValue < minValue)
+	{
+		obj.setValue(minValue);
+	}
+}
+
+/**
+*????????????????????????????????
+*@param obj ???
+*@param minValue ???
+*@param maxValue ???
+*@return true|false ??|??
+*/
+function checkInput(obj,minValue,maxValue){
+	var sValue = parseInt(obj.getValue(),10);
+	if (sValue > maxValue || sValue <minValue)
+	{		
+		if (!obj.disabled)// ?????disable,???????
+		{
+			obj.select();
+			obj.focus();
+		}
+		return false;
+	}
+	return true;
+}
+
+
+/** ??Web???????
+ * @param pagesize ???????A2,A3,A4,A5???????A2???????????null?????
+ * @param pageori ?????0/1,?/?????null?????
+ * @param header ?????IE???????&b&b&d
+ * @param footer ?????IE???????&b&p/&P&b
+ * @param margin ?????????IE?????????|?????4?????????????????CSS?margin?????????
+ *	????2?????????????????????
+ * @param fontsize ???pt????????????????null?????????
+ * @param caller ??????????interface_getHTML()??????????????????????????????
+ * @param toword ??????????????toword??????????toword?????????event?????
+ * @return window??
+ */
+function toPrinter(pagesize,pageori,header,footer,margin,fontsize,caller,toword){
+	var argus = caller == null? "?" : "?caller="+caller+"&";
+	if (toword != null) {
+		argus += "toword="+toword+"&";
+	}
+	argus += "pagesize="+pagesize+"&pageori="+pageori
+		+"&pageheader="+header+"&pagefooter="+footer+"&pagemargin="+margin;
+	if (fontsize != null && fontsize != "") {
+		argus += "&fontsize="+fontsize;
+	}
+	var wh = "width="+(screen.width-11)+",height="+(screen.height-60);
+	var param = "toolbar=no,location=no,status=yes,resizable=no,scrollbars=yes,top=0,left=0,"+wh;
+	return window.open(URL_TO_PRINT+argus,"_blank",param);
+}
+
+/** ??Web?Excel??
+ * @return window??
+*/
+function toExcel(){
+	var wh = "width="+(screen.width-11)+",height="+(screen.height-55);
+	var param = "toolbar=no,location=no,status=yes,resizable=no,scrollbars=yes,top=0,left=0,"+wh;
+	return window.open(URL_TO_EXCEL,"_blank",param);
+}
+
+/** ???????? ????? 2003?8?1 ???????? checkData()  ,?????? formatData() 2003-08-01 ?
+ * @param obj ??????????
+ */
+function check_format_date(obj) {
+	vdate=obj.value;
+	if (!obj.checkData())
+	{
+		if (obj.value.length==10)
+		{
+			showMessage("???? '"+vdate+"' ?????????");
+			obj.value="";
+			return false;
+		}
+		obj.value=obj.formatData(obj.value);
+	}
+	if (!obj.checkData())//
+	{
+		showMessage("???? '"+vdate+"' ?????????");
+		obj.value="";
+		return false;
+	}
+	return true;
+}
+
+////////////////??????start//////////////////////
+/**
+ * ????????????????
+ */
+function RegEdit(){
+	this.shell = new ActiveXObject("WScript.Shell");
+	this.regRead = regRead;
+	this.regWrite = regWrite;
+	this.regDelete = regDelete;
+}
+
+/** ???? strName ???????
+ * @param strName ?????????? strName ???? (\) ???????????????
+ * @return ?? strName ??????
+ */
+function regRead(strName){
+	var val = null;
+	try {
+		val = this.shell.regRead(strName);
+	} catch (e) {
+		//alert(e.message);
+	}
+	return val;
+}
+
+/** ?? strName ????????
+ * @param strName ?????????.?? strName ???? (\) ???????????????
+ * @param anyValue ????????????
+ * @param strType ???????????????????REG_SZ?REG_EXPAND_SZ?REG_DWORD?REG_BINARY
+ */
+function regWrite(strName,anyValue,strType){
+	if(strType == null)
+		strType = "REG_SZ";
+	this.shell.regWrite(strName,anyValue,strType);
+}
+
+/** ??????? strName ???????
+ * @param strName ????????????? strName ???? (\) ???????????????
+ */
+function regDelete(strName){
+	this.shell.regDelete(strName);
+}
+
+////////////////??????end//////////////////////
+
+
+
+
+/** ??UNICODE??????????????????2
+ * @param str ???
+ * @return ??
+ */
+function getStrByteLength(str){
+    var len = str.length;
+    for(var i=0;i < str.length;i++){
+		if(str.charCodeAt(i) > 255){
+			len ++;
+		}
+	}
+	return len;
+}

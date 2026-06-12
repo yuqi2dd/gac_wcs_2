@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Mapping file for BD_CMS_CUSTOMER_VALIDATE -->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.cmsvalidate.CustomerValidate" table="BD_CMS_CUSTOMER_VALIDATE">
+        <id name="id" type="java.lang.String">
+            <column name="ID" length="20" />
+            <generator class="assigned" />
+        </id>
+        <property name="caseId" type="java.lang.String">
+            <column name="CASE_ID" length="20" />
+        </property> 
+        <property name="contractId" type="java.lang.String">
+            <column name="CONTRACT_ID" length="20" />
+        </property>
+        <property name="businessPartnerId" type="java.lang.String">
+            <column name="BUSINESS_PARTNER_ID" length="20" />
+        </property>
+        <property name="businessPartnerRoleCde" type="java.lang.String">
+            <column name="BUSINESS_PARTNER_ROLE_CDE" length="5" />
+        </property>
+        <property name="phoneTypeCde" type="java.lang.String">
+            <column name="PHONE_TYPE_CDE" length="5" />
+        </property>
+        <property name="isValidate" type="java.lang.String">
+            <column name="IS_VALIDATE" length="1" />
+        </property>
+        <property name="isSmsDefault" type="java.lang.String">
+            <column name="IS_SMS_DEFAULT" length="1" />
+        </property>
+        <property name="phoneSeq" type="java.lang.String">
+            <column name="PHONE_SEQ" length="5" />
+        </property>
+        <property name="addressTypeCde" type="java.lang.String">
+            <column name="ADDRESS_TYPE_CDE" length="5" />
+        </property>
+        <property name="addressSeq" type="java.lang.String">
+            <column name="ADDRESS_SEQ" length="5" />
+        </property>
+        <property name="emailSeq" type="java.lang.String">
+            <column name="EMAIL_SEQ" length="5" />
+        </property>
+        <property name="emailTypeCde" type="java.lang.String">
+            <column name="EMAIL_TYPE_CDE" length="5" />
+        </property>
+        <property name="defautlPhoneNo" type="java.lang.String">
+            <column name="DEFAUTL_PHONE_NO" length="50" />
+        </property>
+        <property name="isMailingDefault" type="java.lang.String">
+            <column name="IS_MAILING_DEFAULT" length="1" />
+        </property>
+        <property name="defautlAddressDetail" type="java.lang.String">
+            <column name="DEFAUTL_ADDRESS_DETAIL" length="255" />
+        </property>
+    </class>
+</hibernate-mapping>
+

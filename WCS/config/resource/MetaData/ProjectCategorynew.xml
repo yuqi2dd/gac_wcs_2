@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ProjectCategory" showName="项目分类" showNameKey="ProjectCategory">
+  <pkField>projectCategoryID</pkField>
+  <fields>
+    <field name="projectCategoryID" showName="项目分类ID" showNameKey="ProjectCategoryID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="name" showName="分类名称" showNameKey="CategoryName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="description" showName="分类描述" showNameKey="CategoryDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.ProjectCategory</entityClass>
+</meta>

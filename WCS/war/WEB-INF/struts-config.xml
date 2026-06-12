@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+          "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<global-forwards>
+		<forward name="home" path="/index.jsp" redirect="false"/>
+		<forward name="failure" path="/Error.jsp" redirect="false"/>
+		<forward name="unknown-error" path="/Error.jsp"/>
+		<forward name="operationSuccess" path="/login.jsp"/>
+	</global-forwards>
+	
+	<action-mappings>
+		<action path="/logout" type="workbench.functions.common.web.LogoutWebAction" scope="session" validate="false">
+			<forward name="success" path="/base/login.jsp"/>
+		</action>
+		<action path="/web_engine" type="workbench.core.web.struts.WebEngineAction" scope="session" validate="false" />
+	
+		</action-mappings>
+
+</struts-config>

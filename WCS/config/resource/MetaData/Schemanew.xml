@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.Schema" showName="Schema" showNameKey="Schema">
+  <pkField>schemaId</pkField>
+  <nameField>schemaDesc</nameField>
+  <fields>
+  <field name="schemaId" showName="schemaId" showNameKey="schemaId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+	  <minLength>10</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="schemaDesc" showName="schemaDesc" showNameKey="schemaDesc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength><queriable>true</queriable>
+    </field>
+    <field name="schemaTypeId" showName="schemaTypeId" showNameKey="schemaTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>schemaType</enum><queriable>true</queriable>
+    </field>
+    <field name="caseTypeId" showName="caseTypeId" showNameKey="caseTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>caseTypeList</enum>
+      <queriable>true</queriable>
+    </field>
+    <field name="org" showName="org" showNameKey="orgName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nameField>orgNameI18N</nameField>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>parentOrg</enum>
+      <queriable>true</queriable>
+    </field>
+   <!--  <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>YesOrNo</enum>
+    </field>-->
+  </fields>
+  <entityClass>workbench.entities.generated.Schema</entityClass>
+</meta>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ComplementHsDetail" showName="补件历史明细" showNameKey="ComplementHsDetail">
+  <pkField>complementHsDetailPK</pkField>
+  <fields>
+  	<field name="complementHsDetailPK">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+    <field name="complementID" showName="补件ID" showNameKey="ComplementID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="additionTypeID" showName="附件类型" showNameKey="AdditionTypeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="description" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <entityClass>app.workbench.aps.entities.ComplementHsDetail</entityClass>
+</meta>

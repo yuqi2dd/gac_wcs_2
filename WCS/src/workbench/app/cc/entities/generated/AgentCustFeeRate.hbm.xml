@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentCustFeeRate" table="PM_CUST_FEE_RATE" >
+        <id name="id" type="string">
+            <column name="ID" length="10" />
+            <generator class="sequence">
+                <param name="sequence">PM_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="feeName" type="string">
+            <column name="FEE_NAME" length="60" />
+        </property>
+        <property name="feeType" type="string">
+            <column name="FEE_TYPE" length="1" />
+        </property>
+        <property name="feeValue" type="java.math.BigDecimal">
+            <column name="FEE_VALUE"/>
+        </property>
+    </class>
+</hibernate-mapping>

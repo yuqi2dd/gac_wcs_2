@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ActionTemplate" showName="行动模板" showNameKey="ActionTemplate">
+  <pkField>actionTemplateID</pkField>
+  <fields>
+    <field name="actionTemplateID" showName="行动模板ID" showNameKey="ActionTemplateID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="applyToAllCases" showName="是否应用于多个案件" showNameKey="ApplyToAllCases">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+<!-- 
+    <field name="contactPlace" showName="联络地点">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+-->
+    <field name="relation" showName="关系" showNameKey="Relation">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="contactPerson" showName="联系人" showNameKey="Linkman">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="commitDate" showName="行动时间" showNameKey="ActionCommitDate">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="commitAmount" showName="行动金额" showNameKey="ActionCommitAmount">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="interval" showName="重排时间" showNameKey="NotifyTime">
+      <type>string</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="unit" showName="重排时间单位" showNameKey="NotifyTimeUnit">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>NotifyTimeUnit</enum>
+    </field>
+    <field name="actionType" showName="行动类型" showNameKey="ActionType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+      <enum>actionType</enum>
+      <idField>actionTypeID</idField>
+      <nameField>actionTypeName</nameField>
+    </field>
+    <field name="performance" showName="绩效属性" showNameKey="Performance">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+      <enum>performanceType</enum>
+      <idField>performanceID</idField>
+      <nameField>performanceName</nameField>
+    </field>
+     
+    <field name="performanceName" showName="绩效属性" showNameKey="Performance">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    
+    <field name="ptpCheckDaysLimit" showName="PTP动作的最长检查天数设置" showNameKey="PTPCheckDaysLimit">
+      <type>int</type>
+      <dataType>int</dataType>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+   <field name="remindHoursLimit" showName="动作最长提醒小时数的限制" showNameKey="RemindHoursLimit">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+   <field name="description" showName="注释" showNameKey="ActionTemplateDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1000</maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.system.ActionTemplate</entityClass>
+</meta>

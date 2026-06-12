@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AgentRate"  showName="外包公司费率维护" showNameKey="AgentRate">
+  <pkField>rateId</pkField>
+  <fields>
+    <field name="agentId" showName="委外公司名称" showNameKey="AgentId">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <editable>false</editable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <queriable>true</queriable>
+      <enum>agentList</enum> 
+    </field>
+    <field name="hand" showName="手别" showNameKey="hand">
+      <type>Integer</type>
+      <dataType>Integer</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="odStart" showName="逾期天数（开始）" showNameKey="odStart">
+      <type>Integer</type>
+      <dataType>Integer</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>11</maxLength>
+      <queriable>true</queriable>
+    </field>
+        <field name="odEnd" showName="逾期天数（结束）" showNameKey="odEnd">
+      <type>Integer</type>
+      <dataType>Integer</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>12</maxLength>
+      <queriable>true</queriable>
+    </field>
+        <field name="paymentRate" showName="费率" showNameKey="paymentRate">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.AgentRate</entityClass>
+</meta>

@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.ChannelApplyInfo" table="CM_ACTION_APPLY" lazy="true">
+        <id name="applyId" type="java.lang.Long">
+            <column name="ACTION_APPLY_ID" />
+            <generator class="sequence">
+                <param name="sequence">ACTION_APPLY_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="applyUserId" type="string">
+            <column name="APPLY_USERID" not-null="true" />
+        </property>
+        <property name="applyPositionId" type="string">
+            <column name="APPLY_POSITION_ID" not-null="true" />
+        </property>
+        <property name="applyDate" type="java.sql.Timestamp">
+            <column name="APPLY_DATE" />
+        </property>
+        <property name="templateId" type="string">
+            <column name="TEMPLATE_ID" length="8" not-null="false" />
+        </property>
+        <property name="applyContent" type="string">
+            <column name="APPLY_CONTENT" length="600" not-null="false" />
+        </property>
+        <property name="sendAddr" type="string">
+            <column name="SEND_ADDR" length="512" not-null="false" />
+        </property>
+        <property name="sendGzip" type="string">
+            <column name="SEND_GZIP" length="6" not-null="false" />
+        </property>
+        <property name="sendAddrType" type="integer">
+            <column name="SEND_ADDR_TYPE" />
+        </property>
+        <property name="actionTypeId" type="string">
+            <column name="ACTION_TYPE_ID" length="8" not-null="true" />
+        </property>
+        <property name="actionId" type="string">
+            <column name="ACTION_ID" length="20" not-null="true"/>
+        </property>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        <property name="custNbr" type="string">
+            <column name="CUSTNBR"  length="20" not-null="false" />
+        </property>
+        <property name="sendContent" type="org.springframework.orm.hibernate3.support.ClobStringType">
+            <column name="SEND_CONTENT"  />
+        </property>
+        <property name="contentTitle" type="string">
+            <column name="CONTENT_TITLE" length="60" not-null="false" />
+        </property>
+        <property name="channelType" type="integer">
+            <column name="CHANNEL_TYPE"  not-null="true"/>
+        </property>
+        <property name="postMode" type="integer">
+            <column name="POST_MODE"  />
+        </property>        
+        <property name="sendCity" type="string">
+            <column name="SEND_CITY"  length="20"/>
+        </property>  
+        <property name="reasonCode" type="string">
+            <column name="REASON_CODE"  length="15" not-null="false"/>
+        </property>    
+        <property name="custEntityId" type="string">
+            <column name="CUST_ENTITY_ID"  length="20" not-null="false"/>
+        </property>
+        <property name="contractNo" type="string">
+            <column name="CONTRACT_NO" />
+        </property>         
+        <set name="approvals" inverse="true" >
+            <key>
+                <column name="ACTION_APPLY_ID"  />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.generated.ChannelApprovalInfo" />
+        </set>
+        <!-- 
+        <set name="approvals" inverse="false" cascade="all" order-by="ACTION_APPLY_ID desc" >
+            <key>
+                <column name="ACTION_APPLY_ID"  />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.generated.ChannelApprovalInfo" />
+        </set>
+         -->
+         
+        <set name="cards" inverse="true" >
+            <key>
+                <column name="ACTION_APPLY_ID" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.generated.ChannelApplyCard" />
+        </set>  
+             
+    </class>
+</hibernate-mapping>

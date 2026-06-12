@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="LogonHs" showName="行动代码" showNameKey="LogonHs">
+  <pkField>logonEntityId</pkField>
+  <fields>
+    <field name="userId" showName="userId" showNameKey="userId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>  
+   <!--  <field name="userName" showName="userNameCn" showNameKey="userNameCn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>-->
+    <field name="loginTime" showName="loginTime" showNameKey="loginTime">
+      <type>DateTime</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>60</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="clientIp" showName="clientIp" showNameKey="clientIp">
+      <type>string</type>
+	  <dataType>string</dataType>
+	  <visible>true</visible>  
+	  <listable>true</listable>
+	  <viewable>true</viewable>
+	  <editable>false</editable>
+	  <updatable>false</updatable>
+	  <addable>false</addable>	
+	  <nullable>false</nullable>
+	  <enum></enum>
+    </field>
+    <field name="logoutTime" showName="logoutTime" showNameKey="logoutTime">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="logoutType" showName="logoutType" showNameKey="logoutType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="sessionId" showName="sessionId" showNameKey="sessionId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <!--<field name="displayOrder" showName="显示顺序" showNameKey="DisplayOrder">
+      <type>number</type>
+      <dataType>number</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>-->
+    
+  </fields>
+  <entityClass>workbench.entities.generated.LogonHs</entityClass>
+</meta>

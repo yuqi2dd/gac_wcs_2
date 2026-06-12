@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.repayentrywriteoff.RepayEntryWriteOff" readOnly="true" showNameKey="RepayEntryWriteOff">
+  <pkField>entryId</pkField>
+  <fields>
+    <field name="entryId" showName="entryId" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="repaymentAmt" showName="repaymentAmt" showNameKey="repaymentAmt">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="entryTime" showName="entryTime" showNameKey="entryTime">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="userId" showName="userId" showNameKey="UserID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+    <field name="entryFlag" showName="entryFlag" showNameKey="entryFlag">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="repayEntryTime" showName="repayEntryTime" showNameKey="repayEntryTime">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="remark" showName="remark" showNameKey="memo">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+  </fields>
+  
+  <entityClass>net.atos.wcs.entity.repayentrywriteoff.RepayEntryWriteOff</entityClass>
+</meta>

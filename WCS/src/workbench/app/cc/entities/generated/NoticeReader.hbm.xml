@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.NoticeReader" table="SM_NOTICE_READER" >
+		<id name="id" type="string">
+            <column name="ID" length="20"/>
+            <generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">NOTICE_READER</param>
+			</generator>
+        </id>    
+        
+	    <many-to-one name="notice" class="workbench.entities.generated.Notice" >
+	        <column name="NOTICE_ID" not-null="true" />
+	    </many-to-one>
+	        
+	    <many-to-one name="role" class="workbench.entities.generated.Role" >
+	        <column name="ROLE_ID" not-null="true" />
+	    </many-to-one>
+  </class>
+</hibernate-mapping>

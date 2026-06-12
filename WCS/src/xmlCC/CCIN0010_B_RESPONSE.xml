@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0010>
+	<base>CCIN0010</base>
+	<node>
+		<name>returncode</name>
+		<size>7</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>returnremark</name>
+		<size>120</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>Opr_time</name>
+		<size>14</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>C0010OB-MSG-TYPE</name>
+		<size>1</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0010OB-REC-NUM</name>
+		<size>8</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0010OB-CRT-SEQ</name>
+		<size>3</size>
+		<loop>YES</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0010OB-MEMO-TEXT</name>
+		<size>60</size>
+		<loop>YES</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+</MTCCIN0010>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ChnlBlacklist" showName="ChnlBlacklist" showNameKey="ChnlBlacklist">
+  <pkField>seq</pkField>
+  <pkNullable>true</pkNullable>
+  <fields>
+  	<field name="seq" showName="序列号" showNameKey="seq">
+      <type>integer</type>
+      <dataType>integer</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+  	</field>
+    <field name="contractNo" showName="contractNo" showNameKey="ChnlcontractNo">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>  
+    
+    <field name="blackCode" showName="blackCode"  showNameKey="ChnlblackCode">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>ture</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="remark" showName="remark" showNameKey="Chnlremark">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>255</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="modifyUser" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="modifyDatetime" showName="最后更新时间" showNameKey="updateDt">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    	 
+  </fields>
+ 
+  <entityClass>workbench.apps.css.entities.generated.ChnlBlacklist</entityClass>
+  
+</meta>

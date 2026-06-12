@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="EditEntity" showName="修改工单" showNameKey="bill.editInfo">
+<pkField>editNo</pkField>
+<nameField>editNo</nameField>
+<orderField>editNO</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+
+<field name="billApply.applySysId" showName="申请工单编号" showNameKey="bill.applySysId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="editNo" showName="修改编号" showNameKey="bill.editNo">
+	<type>String</type>
+    <dataType>String</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="billApply.caseId" showName="催收索引号" showNameKey="CaseID">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <!-- <field name="billApply.accountId" showName="帐户号" showNameKey="bill.accountId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>-->
+ <field name="billApply.customerId" showName="客户号" showNameKey="CustomerID">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!-- Edit Entity Information-->
+<field name="entityName" showName="修改实体ID" showNameKey="bill.editEntityID">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="columnName" showName="修改列信息" showNameKey="bill.editCol">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="columnValue" showName="修改实体值" showNameKey="bill.editValue">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyValue" showName="修正值" showNameKey="bill.modifyValue">
+	<type>String</type>
+    <dataType>EDBC_ch</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<maxLength>76</maxLength>
+	<addable>true</addable>
+	<nullable>true</nullable>
+</field>
+<field name="modifyNote" showName="修正备注" showNameKey="bill.modifyNote">
+	<type>String</type>
+    <dataType>CompStr</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<maxLength>30</maxLength>
+	<enum></enum>
+</field>
+</fields>
+<layouts>
+<layout name="detail">
+ billApply.applySysId
+ editNo
+ billApply.caseId
+ billApply.customerId
+ entityName
+ columnName
+ columnValue
+</layout>
+</layouts>
+</Meta>

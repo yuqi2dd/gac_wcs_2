@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="KPI"  showName="绩效统计" showNameKey="KPI">
+  <fields> 
+    <field name="task_type_id" showName="任务队列编号" showNameKey="TaskTypeID1">
+         <viewable>true</viewable>
+    </field>
+    <field name="avg_pjsc" showName="案件平均时长(单位：天)" showNameKey="AverageTime">
+         <viewable>true</viewable>
+         <dataType>天</dataType>
+    </field>  
+    <field name="record_date" showName="记录日期" showNameKey="RecordDate">
+         <viewable>true</viewable>
+    </field>  
+    <field name="satisfy_rate" showName="案件满意比率(单位:%)" showNameKey="SatisfyRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>  
+    <field name="task_type_name" showName="任务队列名称" showNameKey="TaskTypeName1">
+         <viewable>true</viewable>
+    </field>  
+    <field name="payment_rate" showName="案件回款率(单位:%)" showNameKey="PaymentRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>  
+    <field name="pending_rate" showName="案件等待比率(单位:%)" showNameKey="PendingRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="action_user" showName="用户/用户组ID" showNameKey="ActionUser">
+         <viewable>true</viewable>
+    </field>
+    <field name="user_id" showName="用户/用户组ID" showNameKey="ActionUser">
+         <viewable>true</viewable>
+    </field>
+    <field name="user_name" showName="用户/用户组名称" showNameKey="ActionUser">
+         <viewable>true</viewable>
+    </field>
+    <field name="working_length" showName="用户每日有效工作时间(单位：小时)" showNameKey="WorkingLength">
+         <viewable>true</viewable>
+         <dataType>小时</dataType>
+    </field>
+    <field name="case_length" showName="用户平均处理时长(单位：天)" showNameKey="ProcessingLength">
+         <viewable>true</viewable>
+         <dataType>天</dataType>
+    </field>
+    <field name="success_rate" showName="催收成功率(单位:%)" showNameKey="SuccessRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="performance_id" showName="行动类别" showNameKey="ActionType">
+         <viewable>true</viewable>
+    </field>
+    <field name="action_amount" showName="行动数量(单位：个)" showNameKey="ActionAmount">
+         <viewable>true</viewable>
+         <dataType>个</dataType>
+    </field>
+    <field name="action_rate" showName="行动比率(单位:%)" showNameKey="ActionRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="us_pym_rte" showName="催收回款率(单位:%)" showNameKey="CollectPaymentRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="valid_action_rate" showName="有效/无效行动占比(单位:%)" showNameKey="isValidAction">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+     <field name="effective_rate" showName="有效案件比率(单位:%)" showNameKey="EffectiveCase">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+     </field>
+     <field name="case_kpi_avg_days" showName="案件平均时长" showNameKey="CaseAverageDay">
+         <viewable>true</viewable>
+     </field>
+      <field name="case_kpi_pending" showName="案件等待比率" showNameKey="CasePending">
+         <viewable>true</viewable>
+     </field>
+      <field name="case_kpi_satisfy" showName="案件满意比率" showNameKey="CasePending1">
+         <viewable>true</viewable>
+     </field>
+     <field name="case_kpi_payment" showName="案件回款率" showNameKey="CasePaymentRate">
+         <viewable>true</viewable>
+     </field>
+     <field name="manual_rate" showName="平均行动数" showNameKey="ManualRate">
+         <viewable>true</viewable>
+     </field> 
+     <field name="user_kpi_effectiveAction" showName="案件有效满意比率" showNameKey="user_kpi_effectiveAction">
+         <viewable>true</viewable>
+    </field><!--
+    <field name="ptpResultRate" showName="案件有效满意比率" showNameKey="user_kpi_effectiveAction">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    --><field name="ptpSatisfyRate" showName="案件PTP满意比率" showNameKey="ptpSatisfyRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="ptpBrokenRate" showName="案件PTP失信比率" showNameKey="ptpBrokenRate">
+         <viewable>true</viewable>
+         <dataType>%</dataType>
+    </field>
+    <field name="user_kpi_avgAction" showName="平均行动数" showNameKey="user_kpi_avgAction">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_effectiveCase" showName="有效案件比率" showNameKey="user_kpi_effectiveCase">
+         <viewable>true</viewable>
+    </field> 
+    
+         <field name="user_kpi_actionRate" showName="有效/无效行动占比" showNameKey="user_kpi_actionRate">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_actionType" showName="行动分类统计" showNameKey="user_kpi_actionType">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_payment" showName="催收回款率" showNameKey="user_kpi_payment">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_success" showName="催收成功率" showNameKey="user_kpi_success">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_actionlength" showName="用户平均处理时长" showNameKey="user_kpi_actionlength">
+         <viewable>true</viewable>
+    </field> 
+         <field name="user_kpi_activeAct" showName="用户每日有效工作时间" showNameKey="user_kpi_activeAct">
+         <viewable>true</viewable>
+    </field> 
+     <field name="userList" showName="用户/用户组列表" showNameKey="UserList">
+         <viewable>true</viewable>
+          <enum>userPositionList</enum>
+    </field>
+    <field name="ttList" showName="任务队列列表" showNameKey="TaskTypeList">
+         <viewable>true</viewable>
+          <enum>taskType</enum>
+    </field>
+    <field name ="positionList" >
+         <viewable>true</viewable>
+         <enum>positionList</enum>     
+    </field>                                                                                                
+</fields>
+</meta>

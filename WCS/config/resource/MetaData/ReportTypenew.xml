@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ReportType" showName="报表类型" showNameKey="reportType">
+  <pkField>reportTypeId</pkField>
+
+   <fields>
+  	<field name="reportTypeId" showName="报表类型ID" showNameKey="reportTypeId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+	  <minLength>4</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+    </field>
+    <field name="reportTypeName" showName="报表类型名称" showNameKey="ReportTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>60</maxLength><queriable>true</queriable>
+    </field><!--  
+     <field name="reportTypeNameEn" showName="报表类型名称(英)" showNameKey="ReportTypeNameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>60</maxLength><queriable>true</queriable>
+    </field> 
+     --><field name="reportTypeNameI18N" showName="报表类型名称" showNameKey="ReportTypeNameI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>60</maxLength><queriable>true</queriable>
+    </field> 
+    <field name="reportCategoryId" showName="报表分类代码" showNameKey="ReportCategoryId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <enum>reportCateogy</enum>
+      <queriable>true</queriable>
+    </field> 
+    <field name="rpHtmlpxPath" showName="报表页面图片路径" showNameKey="reportHtmlpxPath">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength><queriable>true</queriable>
+    </field>
+    <field name="rpTemplatePath" showName="报表模板路径" showNameKey="reportTemplatePath">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength><queriable>true</queriable>
+    </field>    
+    <field name="reportTypeDesc" showName="报表类型描述" showNameKey="ReportTypeDesc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength><queriable>true</queriable>
+    </field>    
+    <!--<field name="reportTypeDescEn" showName="报表类型描述(英)" showNameKey="ReportTypeDescEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength><queriable>true</queriable>
+    </field>
+        --><field name="reportTypeDescI18N" showName="报表类型描述" showNameKey="ReportTypeDescI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength><queriable>true</queriable>
+    </field>
+    <field name="filterField" showName="报表筛选条件" showNameKey="FilterField">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field>   
+    <field name="isExport" showName="是否可用" showNameKey="isExport">
+		<type>integer</type>
+    	<dataType>integer</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<addable>true</addable>
+		<updatable>false</updatable>
+		<nullable>true</nullable>
+     	<enum>NumOfYesOrNo</enum><queriable>true</queriable>
+    </field>    
+</fields>
+  <entityClass>workbench.entities.generated.ReportType</entityClass>
+</meta>

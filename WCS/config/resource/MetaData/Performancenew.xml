@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.Performance" showName="performance" showNameKey="performance">
+  <pkField>performanceId</pkField>
+  <nameField>performanceName</nameField>
+  <fields>
+  <field name="performanceId" showName="performanceId" showNameKey="PerformanceID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>8</maxLength>
+      <minLength>8</minLength>
+  	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="performanceName" showName="performanceName" showNameKey="PerformanceName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <!--<field name="performanceNameEn" showName="performanceName" showNameKey="PerformanceNameEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="performanceNameI18N" showName="performanceName" showNameKey="PerformanceNameI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="performanceDescription" showName="performanceDescription" showNameKey="PerformanceDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <!--<field name="performanceDescriptionEn" showName="performanceDescription" showNameKey="PerformanceDescriptionEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="performanceDescriptionI18N" showName="performanceDescription" showNameKey="PerformanceDescriptionI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.Performance</entityClass>
+</meta>

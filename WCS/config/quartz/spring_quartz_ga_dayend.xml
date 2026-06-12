@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="TfsDayEndBatch" class="workbench.functions.quartznew.MultipleTaskJobDetail">
+		<property name="jobName" value="TfsBatch.TfsDayEndBatch" />
+		<property name="caseTypeId" value="0001" />
+		<property name="bizDateRelated" value="true" />
+		<property name="tasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+				<ref bean="UserCheckOutJob" />
+				<ref bean="RepayEntryWriteOffJob" />
+				<ref bean="outCaseQuit"/>
+				<ref bean="OutsrcClosingJob" />
+				<ref bean="litigaCaseQuit"/>
+				<ref bean="infoRepairCaseQuit"/>	
+				<ref bean="CollRecordReportJobEnd" />
+				<ref bean="moveToHistoryJob"/>
+				<!-- <ref bean="CommissionStatJob"/> 佣金计算任务改为开门批-->
+				<ref bean="CmsLitigationBackAutoDayEndJob" />
+				<ref bean="BusinessDateSwitchJobTask" />
+			</list>
+		</property>
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="message">
+					<value>
+						This is a message from the Spring configuration file!
+					</value>
+				</entry>
+			</map>
+		</property>
+	</bean>
+	
+	
+	<bean id="DayEndPreCheckJobTask" class="net.atos.wcs.batch.validate.DayEndPreCheckJob">
+		<property name="seq" value="2000" />
+		<property name="taskName" value="TfsBatch.DayEndPreCheckJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list></list>
+		</property>
+	</bean>
+	<bean id="RepayEntryWriteOffJob" class="net.atos.wcs.batch.writeoff.RepayEntryWriteOffJob">
+		<property name="seq" value="2001" />
+		<property name="taskName" value="RepayEntryWriteOffJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="outCaseQuit" class="net.atos.wcs.batch.taskquit.OutTaskQuitJob">
+		<property name="seq" value="2002" />
+		<property name="taskName" value="autoOutCaseQuit" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+				<ref bean="RepayEntryWriteOffJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="OutsrcClosingJob" class="net.atos.wcs.batch.outsrc2close.OutsrcClosingJob">
+		<property name="seq" value="2003" />
+		<property name="taskName" value="OutsrcClosingJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+				<ref bean="outCaseQuit" />
+			</list>
+		</property>
+	</bean>
+	<bean id="litigaCaseQuit" class="net.atos.wcs.batch.taskquit.LitigaCaseQuitJob">
+		<property name="seq" value="2004" />
+		<property name="taskName" value="autoLitigaCaseQuit" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="infoRepairCaseQuit" class="net.atos.wcs.batch.taskquit.OutInfoRepairQuitJob">
+		<property name="seq" value="2005" />
+		<property name="taskName" value="infoRepairCaseQuit" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="CollRecordReportJobEnd" class="net.atos.wcs.batch.report.CollRecordReportEndJob">
+		<property name="seq" value="2006" />
+		<property name="taskName" value="CollRecordReportJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="moveToHistoryJob" class="net.atos.wcs.batch.satisfy.MoveToHistoryJob">
+		<property name="seq" value="2007" />
+		<property name="taskName" value="moveToHistoryJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+<!-- 
+	<bean id="CommissionStatJob" class="net.atos.wcs.batch.commission.AgentCommissionStatJob">
+		<property name="seq" value="2008" />
+		<property name="taskName" value="CommissionStatJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+				<ref bean="outCaseQuit" />
+			</list>
+		</property>
+	</bean>
+	 -->
+	<bean id="CmsLitigationBackAutoDayEndJob" class="net.atos.wcs.batch.litigation.CmsLitigationBackAutoDayEndJob">
+		<property name="seq" value="2009" />
+		<property name="taskName" value="CmsLitigationBackAutoDayEndJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="BusinessDateSwitchJobTask" class="net.atos.wcs.batch.validate.BusinessDateSwitchJob">
+		<property name="seq" value="2010" />
+		<property name="taskName" value="TfsBatch.BusinessDateSwitchJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+				<ref bean="outCaseQuit" />
+			</list>
+		</property>
+	</bean>
+	<bean id="UserCheckOutJob" class="net.atos.wcs.batch.usercheckout.UserCheckOutJob">
+		<property name="seq" value="3010" />
+		<property name="taskName" value="UserCheckOutJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+</beans>

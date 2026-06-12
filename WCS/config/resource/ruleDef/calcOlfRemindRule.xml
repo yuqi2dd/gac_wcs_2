@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="writeOfTask">
+	<entitys>
+		<entity note="LitigationCase" cls="workbench.apps.cc.functions.rules.rulebean.LitigaCaseWrapper" alias="LitigaCase">
+			<attribute attr="LitigaCase.overdueDD" note="overdueDD" description="" unit="null" />
+			
+			<attribute attr="LitigaCase.placDate" note="placDate" description="" unit="null" enumKey="" />
+			
+			<attribute attr="LitigaCase.repossDate" note="repossDate" description="" unit="null" enumKey="" />
+			
+			<attribute attr="LitigaCase.dueDate" note="dueDate" description="" unit="null" enumKey="" />
+			<!-- End -->
+		     
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="remindType" description="" unit="null" enumKey="remindQueList">
+			<script><![CDATA[LitigaCase.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

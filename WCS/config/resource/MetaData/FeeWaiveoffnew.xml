@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="FeeWaiveoff" showName="费用减免" showNameKey="AgentCommission">
+  <pkField>id</pkField>
+
+  <fields>
+  	<field name="id" showName="费用减免ID" showNameKey="AgentCommission.seq">
+      <type>int</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <minLength>1</minLength>
+    </field>
+  </fields>
+ <search>
+	<field key="companyId" express="o.companyId in (select agentId from Agent where agentName like ?)"></field>
+	<field key="settlementMonth" express="o.settlementMonth like ?"></field>
+</search>
+  <entityClass>net.atos.wcs.entity.agentcommission.AgentCommission</entityClass>
+</meta>

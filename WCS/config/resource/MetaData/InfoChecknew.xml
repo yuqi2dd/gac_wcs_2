@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="InfoCheck" showName="校验信息" showNameKey="InfoCheck">
+  <pkField>infoCheckPK</pkField>
+  <fields>
+  	<field name="infoCheckPK">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+    <field name="caseID" showName="案件" showNameKey="Case">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>caseId</enum>
+    </field>
+    <field name="caseName" showName="案件" showNameKey="Case">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="infoTypeID" showName="信息类型" showNameKey="InfoType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>infoType</enum>
+    </field>
+    <field name="infoTypeName" showName="信息类型" showNameKey="InfoType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="description" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="isTrue" showName="有效标志" showNameKey="IsTrue">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>app.workbench.aps.check.InfoCheck</entityClass>
+</meta>

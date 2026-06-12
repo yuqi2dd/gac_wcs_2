@@ -1,0 +1,179 @@
+
+<%
+	String TABLE_COLOR = "blue"; //green red blue yellow purple 
+	String PAGE_TITLE = "Model Type";
+%>
+<%@ include file="/basepage/module/datalist_header.jsp"%>
+<script language="JavaScript"
+	src="<%=basePath%>base/js/datePicker/WdatePicker.js"></script>
+
+<script>
+ 	var TABLE_NAME = "<fmt:message key="AgentPhone" />";
+ 	
+ 	function validateFormNew(rules,className, pkField){
+		if(!validateField(rules))
+			return false;
+	    validatePhoneNo(rules);
+		
+   }
+
+ 	 function submitform()
+     {	
+		var rules = {
+ 				  formName:'form1',
+ 				  phoneNo:{minLength: 1,maxLength:8,type:"int"}
+			  };
+		
+		validateFormNew(rules,"",""); 
+     }
+     
+     function validatePhoneNo(rules)
+     {
+ 	    var phoneNo = $("#phoneNo");
+ 		var v=phoneNo.val().replace(/(^\s*)|(\s*$)/g,'');
+	     var url = getContextPath() + "/base/ajaxpage.jsp?objectName=AgentPhone&objectEvent=CheckPhoneNoExists";
+	     url = url +"&phoneNo=" +v;
+	     url = url +"&C="+Math.random();
+	    $.get(url, function(result){
+			result = result.replace(/\r\n/g,'');
+			if(result == "Y"){
+				var tip = Tips.duplicatePK;
+				showTips("phoneNo",phoneNo,tip);
+				return false;
+			}else{
+				$("#"+rules.formName).submit();
+			}
+		 });
+ 	}
+     
+</script>
+<style>
+.inputTexd {
+	width: 220px;
+}
+</style>
+<form name="form1" id="form1"
+	action="agentphoneviews.jsp?objectName=AgentPhone&objectEvent=Add"
+	method="post">
+	<table class="dataTable table-border">
+		<tbody>
+			<tr>
+				<td width="10%" class="tdTitle"><fmt:message key="AgentPhone.phoneNo" /></td>
+				<td  width="40%"><input type="text" class="inputTexd"
+					name="phoneNo" id="phoneNo" value="" maxlength="8"><span
+					style="color: red;">*</span>
+				</td>
+			</tr>
+			<tr>
+				<td class="tdTitle"><fmt:message key="isValid" /></td>
+				<td>
+			         <select style="width:160px" id="isValid" name="isValid" size=1 class="select">
+			   		  <c:forEach items="${YesOrNo}" var="codelist">
+						<option value="<c:out value="${codelist['id']}"/>">
+						<c:out value="${codelist['value']}"/></option>
+					</c:forEach>
+ 		       </select>
+				</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+	<div class="form-actions">
+		<button type="button" onclick="submitform();"
+			class="btn <%=TABLE_COLOR%>">
+			<fmt:message key="Save" />
+		</button>
+		<button type="button"
+			onclick="window.location.href='agentPhonelists.jsp?objectName=AgentPhone&objectEvent=ViewList'"
+			class="btn <%=TABLE_COLOR%>">
+			<fmt:message key="Back" />
+		</button>
+	</div>
+</form>
+<%@ include file="/basepage/module/datalist_footer_nopage.jsp"%>
+<script>
+
+
+//CharMode函数 
+//测试某个字符是属于哪一类. 
+function CharMode(iN)
+{ 
+	if (iN>=48 && iN <=57) //数字 
+		return 1; 
+	if (iN>=65 && iN <=90) //大写字母 
+		return 2; 
+	if (iN>=97 && iN <=122) //小写 
+		return 4; 
+	else 
+		return 8; //特殊字符 
+} 
+
+//bitTotal函数 
+//计算出当前密码当中一共有多少种模式 
+function bitTotal(num)
+{ 
+	modes=0; 
+	for (i=0; i<4; i++)
+	{ 
+		if (num & 1) modes++; 
+		num>>>=1; 
+	} 
+	return modes; 
+} 
+
+//checkStrong函数 
+//返回密码的强度级别 
+
+function checkStrong(sPW)
+{ 
+	if (sPW.length<=8) 
+		return 0; //密码太短 
+	Modes=0; 
+	for (i=0; i<sPW.length; i++)
+	{ 
+		//测试每一个字符的类别并统计一共有多少种模式. 
+		Modes|=CharMode(sPW.charCodeAt(i)); 
+	} 
+	return bitTotal(Modes); 
+} 
+
+//当用户放开键盘或密码输入框失去焦点时,根据不同的级别显示不同的颜色 
+
+function pwStrength(pwd)
+{ 
+	O_color="#eeeeee"; 
+	L_color="#FF0000"; 
+	M_color="#FF9900"; 
+	H_color="#33CC00"; 
+	if (pwd==null||pwd=='')
+	{ 
+		Lcolor=Mcolor=Hcolor=O_color; 
+	} 
+	else
+	{ 
+		S_level = checkStrong(pwd); 
+		switch(S_level) 
+		{ 
+			case 0: 
+				Lcolor = Mcolor = Hcolor = O_color; 
+			case 1: 
+				Lcolor = L_color; 
+				Mcolor = Hcolor = O_color; 
+				break; 
+			case 2: 
+				Lcolor = Mcolor = M_color; 
+				Hcolor = O_color; 
+				break; 
+			default: 
+				Lcolor=Mcolor=Hcolor=H_color; 
+		} 
+	} 
+
+	document.getElementById("strength_L").style.background=Lcolor; 
+	document.getElementById("strength_M").style.background=Mcolor; 
+	document.getElementById("strength_H").style.background=Hcolor; 
+	return; 
+} 
+
+</script>

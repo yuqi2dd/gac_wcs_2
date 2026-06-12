@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<import resource="spring_hibernate.xml" />
+
+	<!-- Override datasource config for web app. for web app may use container JNDI, while stand alone app must use self-managed datasrouce -->
+
+	<bean id="defaultDataSource" class="workbench.apps.css.job.agent.DataSourceByAccessReader" destroy-method="close" init-method="init">
+		<property name="driverClassName"><value>oracle.jdbc.driver.OracleDriver</value></property>
+		<property name="accessReader"><ref local="accessReaderByFile"/></property>
+	</bean>
+	
+	<bean id="backupDataSource" class="workbench.apps.css.job.agent.DataSourceByAccessReader" destroy-method="close" init-method="init">
+		<property name="driverClassName"><value>oracle.jdbc.driver.OracleDriver</value></property>
+		<property name="accessReader"><ref local="accessReaderByFile"/></property>
+	</bean>
+
+	<bean id="accessReaderByFile" class="workbench.apps.css.job.agent.AccessReaderByFile" init-method="initialize">
+		<property name="filePath" value="dbconfig.properties"/>
+	</bean>
+
+	<!-- Use this if need deploy with jar file. With running build.xml batchJar and copy jar file  to /lib. Else, comment this. -->
+
+	<bean id="sessionFactory" class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+		<property name="dataSource" ref="dataSource" />
+		<property name="lobHandler"><ref bean="DB2LobHandle" /></property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.DB2Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+			</props>
+		</property>
+	</bean>
+
+</beans>

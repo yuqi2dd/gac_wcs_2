@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Project" table="CM_PROJECT" >
+        <id name="projectId" type="string">
+            <column name="PROJECT_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <property name="projectCode" type="string">
+            <column name="PROJECT_CODE" length="16" not-null="true" />
+        </property>
+        <property name="projectName" type="string">
+            <column name="PROJECT_NAME" length="60" not-null="true" />
+        </property>
+        <property name="projectDesc" type="string">
+            <column name="PROJECT_DESC" length="90" />
+        </property>
+        <set name="myCases" inverse="true">
+            <key>
+                <column name="PROJECT_ID" length="8" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.MyCase" />
+        </set>
+    </class>
+</hibernate-mapping>

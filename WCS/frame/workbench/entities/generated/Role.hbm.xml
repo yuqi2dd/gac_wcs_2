@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-19 21:06:43 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Role" table="SM_ROLE" >
+        <id name="roleId" type="string">
+            <column name="ROLE_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <property name="roleName" type="string">
+            <column name="ROLE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="roleNameEn" type="string">
+            <column name="ROLE_NAME_EN" length="60" />
+        </property>
+        <property name="roleDesc" type="string">
+            <column name="ROLE_DESC" length="90" />
+        </property>
+        <property name="roleDescEn" type="string">
+            <column name="ROLE_DESC_EN" length="90" />
+        </property>
+        <set name="positions" inverse="false" table="SM_ROLE_POSITION">
+            <key>
+                <column name="ROLE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Position">
+                <column name="POSITION_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="models" inverse="false" table="SM_ROLE_MODEL">
+            <key>
+                <column name="ROLE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Model">
+                <column name="MODEL_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="contentTemplates" inverse="true" table="SM_TMPL_EXPT_AUTH">
+            <key>
+                <column name="ROLE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.ContentTemplate">
+                <column name="CONTENT_TEMPLATE_ID" length="8" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>

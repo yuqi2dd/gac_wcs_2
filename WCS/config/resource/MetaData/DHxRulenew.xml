@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="DHxRule" showName="待核销规则" showNameKey="DHxRule" addButton="false" deleteButton="false">
+  <pkField>id</pkField>
+   <fields>
+   <field name="id" showName="代码" showNameKey="ID">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+   <field name="idDx" showName="账户核销标识" showNameKey="idDx">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="dateDelinqBegin" showName="账户开始延滞日期" showNameKey="dateDelinqBegin">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="dateLastPymt" showName="账户最后还款日期" showNameKey="dateLastPymt">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="timesAgent" showName="案件委外次数" showNameKey="timesAgent">
+      <dataType max="8" min="1">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+    </field>
+    <field name="isValid" showName="是否有效" showNameKey="isValid">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>NoOrYes</enum>
+    </field>
+    </fields>
+    <entityClass>workbench.app.cc.entities.hx.DHxRule</entityClass>
+  </meta>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	
+	<!--<bean id="CustomerInfoModifyByUserParams" class="workbench.apps.cc.functions.report.CustomerInfoModifyByUserParams" singleton="false"/>
+	 <bean id="CustomerInfoModifyParams" class="workbench.apps.cc.functions.report.CustomerInfoModifyParams" singleton="false"/>
+	<bean id="ApplyNotMatchParams" class="workbench.apps.cc.functions.report.ApplyNotMatchParams" singleton="false"/>
+	<bean id="CardBCParams" class="workbench.apps.cc.functions.report.CardBCParams" singleton="false"/>-->
+	
+</beans>

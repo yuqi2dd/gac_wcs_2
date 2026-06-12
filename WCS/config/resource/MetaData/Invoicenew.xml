@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Invoice" showName="委外账单汇总" showNameKey="InvoiceSummary">
+  <pkField>invoiceNumber</pkField>
+  <nameField>invoiceNumber</nameField>
+  <orderField>invoiceNumber</orderField>
+  <defaultOrder>desc</defaultOrder>
+  <fields>
+    <field name="invoiceNumber" showName="账单号" showNameKey="InvoiceNumber">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="invoiceDate" showName="帐单日期" showNameKey="InvoiceDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="dueDate" showName="帐单到期日" showNameKey="DueDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="invoiceAmount" showName="帐单金额" showNameKey="InvoiceAmount">
+      <type>number</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="numberOfAccounts" showName="帐单对应催收帐户数量" showNameKey="NumberOfAccounts">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="isSettled" showName="结算标志" showNameKey="isSettled">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>NoOrYes</enum>
+    </field>
+    <field name="agent" showName="委外机构" showNameKey="Agent">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+      <enum>agentGroup</enum>
+      <idField>positionID</idField>
+    </field>
+    <field name="agentName" showName="委外机构" showNameKey="Agent">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>    
+  </fields>
+  
+<relations>
+	<relation name="invoiceDetails" showName="委外账单明细" type="to-many" showNameKey="InvoiceDetail">
+		<relatedEntity>InvoiceDetail</relatedEntity>
+		<relatedField>invoice</relatedField>
+		<relatedNameField>invoiceNumber</relatedNameField>
+		<allowOps>view,update</allowOps>
+	</relation>	
+</relations>
+</meta>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.StatusTransHS" table="CM_STATUS_TRANS_HS" >
+     <cache usage="read-only"/>
+        <id name="transId" type="integer">
+            <column name="TRANS_ID" />
+            <generator class="sequence">
+                <param name="sequence">STRANS_SEQUENCE</param>
+            </generator>
+        </id>
+        <many-to-one name="taskHS" class="workbench.app.cc.entities.hs.TaskHS" fetch="select">
+            <column name="TASK_ID" length="20" />
+        </many-to-one>
+        <many-to-one name="myCaseHS" class="workbench.app.cc.entities.hs.MyCaseHS" fetch="select">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </many-to-one>
+        <property name="fromStatus" type="string">
+            <column name="FROM_STATUS" length="10" not-null="true" />
+        </property>
+        <property name="toStatus" type="string">
+            <column name="TO_STATUS" length="10" not-null="true" />
+        </property>
+        <property name="transDatetime" type="java.sql.Timestamp">
+            <column name="TRANS_DATETIME" length="26" not-null="true" />
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="2" not-null="true" />
+        </property>
+        <property name="eventId" type="string">
+            <column name="EVENT_ID" length="20" />
+        </property>
+        <property name="eventType" type="string">
+            <column name="EVENT_TYPE" length="20" />
+        </property>
+        <property name="owner" type="string">
+            <column name="OWNER" length="20" />
+        </property>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,38 @@
+ul, li { margin:0; padding: 0 }
+.treeUL{
+	list-style:none;
+	padding-left:0;
+	margin-left:0px;
+}
+.treeLI{
+	line-height:22px;
+	padding-left:10px;
+	list-style:none;
+	margin-left:0px;;
+}
+.treeIcon{
+	background-image:url(image/icon.gif);
+	background-repeat : no-repeat ;
+	width:10px !important;
+	display:inline-block;
+	background-position: 1px 5px;
+}
+.treeIconExp{
+	background-image:url(image/icon.gif);
+	background-repeat : no-repeat ;
+	width:10px !important;
+	display:inline-block;
+	background-position: 1px -40px;
+}
+.treeIconNo{
+	width:10px !important;
+	display:inline-block;
+}
+.aIcon{
+	display:block;
+	text-decoration:none;
+}
+.treeText{
+	text-decoration:none;
+	color:#000;
+}

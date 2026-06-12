@@ -1,0 +1,223 @@
+/***顶部背景色***/
+.topDivBg{
+	background-color:#434343;
+}
+/**菜单Home背景**/
+.menuhomebg{
+	background-image:url(images/gray/menu_bg01.jpg);
+	height: 34px;
+	line-height: 34px;
+	border-bottom:solid 0px #A2B8DD;
+}
+.menuhomebg a{ 
+	color:#4C4C4C;
+}
+/***切换菜单大小颜色**/
+.menu-switch a{
+	color:#000;
+}
+/**菜单标题**/
+.menuTitle .title{
+	color:#000;
+}
+/**选中的菜单样式*/
+.menuSelected{
+	
+}
+/**菜单背景色**/
+.sidebar-color{
+	background-color:#EFEFEF;
+}
+/**大菜单条背景**/
+.menuTitle-bg{
+	background-image:url(images/gray/menu_bg01.jpg);
+	border-bottom:solid 1px #E6E6E6;
+	height: 34px;
+    line-height: 34px;
+}
+/**大菜单条背景-选中**/
+.menuTitle-bg-ok{
+	background-image:url(images/gray/menu_bg_hover01.jpg);
+	border-bottom:solid 1px #E6E6E6;
+	height: 34px;
+    line-height: 34px;
+}
+/***菜单鼠标滑过时候的背景色**/
+h3.menuTitle a:hover{
+	background-image:url(images/gray/menu_bg_hover01.jpg);
+	
+}
+
+/**子菜单标题颜色**/
+.subMenu{
+	background-color:#EFEFEF;
+	border-bottom:solid 1px #F7F7F7;
+}
+.subMenu a {
+	border-bottom:dotted 1px #DBDBEA;
+}
+.subMenu a span{color:#000;	}
+/**子菜单鼠标滑过背景色**/
+.subMenu a:hover{
+	background-color:#F7F7F7;
+}
+/*color of data table container begin*/
+/* data table container*/
+.page-content{
+	padding:0px 5px 0px 5px;
+	
+}
+.portlet{
+	border-width:0px;
+	border-style:solid; 
+}
+.portlet-title{
+	height:30px;
+	line-height:30px;
+	font-size:14px;
+	font-weight:bold;
+}
+.portlet-row{
+	padding:0px 0px 0px 0px;
+}
+
+
+.dataTable{
+	width:100%;
+	margin-bottom:0px;
+	border:1px solid #ddd;
+	border-spacing:0;
+	border-collapse:collapse;
+}
+.dataTable>thead>tr>th{
+	font-size:13px;
+	text-align:left;
+}
+.dataTable>thead>tr>th, .dataTable>tbody>tr>td{
+	/*border:1px solid #ddd;*/
+	height:24px;
+	line-height:24px;
+}
+.dataTable>tbody>tr>td{
+	height:32px;
+	line-height:32px;
+	font-size:13px;
+}
+.dataTable>tbody>tr>td>a{
+	color:#2578D3;
+}
+
+.dataTable .tdGreen{border-bottom:solid 1px #F6F6F6;height:26px;line-height:26px;background-color:#00BB00;}
+.dataTable .tdRed{border-bottom:solid 1px #F6F6F6;height:26px;line-height:26px;background-color:#ff0000;}
+
+
+.table-border>thead>tr>th, .table-border>tbody>tr>td{
+	border:1px solid #D9D9D9;
+}
+.table-striped tbody tr:nth-child(even),
+.table-striped tbody tr:nth-child(even){background-color:#ffffff;}
+.table-striped tbody tr:nth-child(odd),
+.table-striped tbody tr:nth-child(odd){background-color:#ffffff;}
+
+.tdTitle{background-color:#F9F9F9}
+
+.table-hover tbody tr:hover{
+	background-color:#FBFBFB;
+}
+
+.colors{
+	border-color:#E0E0E0;
+	border-top-width:1px;
+	background-color:#ffffff;
+}
+.colors>.portlet-title{
+	background-image:url(images/gray/tasklistbg.jpg);
+	color:#666666;
+}
+.colors table{
+	border-top-width:0px;
+}
+.colors table>thead>tr{
+	height:28px;
+	border-bottom:solid 1px #e1e1e1;
+	border-top:solid 1px #e1e1e1;
+	background-color:#F2F2F2;
+	color:#444444;
+	font-weight:normal;
+}
+.colors table>tbody>tr{
+	border-bottom:solid 1px #dfdfdf;
+}
+.colors table>tbody>tr a{
+	color:#F39931;
+}
+/* color of data table container end*/
+/*Button*/
+.btn1 {
+	border-width: 0;
+	padding: 7px 14px; 
+    font-size: 14px;
+    color:white;
+    background-color: #4d90fe;
+}
+.btnSmall{
+	height:25px;
+}
+
+.btn {
+	cursor:pointer;
+	border-width: 0;
+	margin-left:5px;
+	padding: 7px 14px; 	
+  font-size: 14px;  
+	outline: none !important;
+  -webkit-box-shadow: none !important;
+     -moz-box-shadow: none !important;
+          box-shadow: none !important;
+  -webkit-border-radius: 0 !important;
+     -moz-border-radius: 0 !important;
+          border-radius: 0 !important;
+          text-shadow: none;
+    padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: 'FontAwesome';
+  text-decoration:none;
+}
+.btn span{
+	padding-right:5px;
+}
+.btn.colors{
+  color: white;  
+  text-shadow: none;	
+  background-color: #AEAEB6;
+  height:25px;
+}
+
+.btn.green {
+  color: white;  
+  text-shadow: none;	
+  background-color: #35AA47;
+}
+
+.listUl{
+	
+}
+.listUl li{
+	list-style-type: none;
+    list-style-image: none;
+    background-image: url(images/arrow.jpg);	
+    background-repeat: no-repeat;
+    background-position: left center;
+    padding-left: 12px;
+    line-height:22px;
+    font-size:13px;
+}
+.listUl li a{
+	color:#444444;
+	text-decoration:none;
+	font-size:13px;
+}
+.listUl li a:hover{
+	color:#F39931;
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="RoleModel" showName="角色模块权限表" showNameKey="RoleModel" addButton="false" deleteButton="false">
+  <pkField>id</pkField>
+  <nameField>roleNameI18N</nameField>
+   <add>false</add>
+  <delete>false</delete>
+<fields>
+    <field name="roleID" showName="角色名称" showNameKey="RoleName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>role</enum>
+      <idField>roleId</idField>
+      <nameField>roleNameI18N</nameField>
+      <queriable>true</queriable> 
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="roleNameI18N" showName="角色名称" showNameKey="RoleName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="modelID" showName="模块名称" showNameKey="ModelName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>modelId</enum>
+      <idField>modelId</idField>
+      <nameField>modelNameI18N</nameField>
+      <queriable>true</queriable> 
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="modelNameI18N" showName="模块名称" showNameKey="ModelName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+<field name="auth" showName="操作权限" showNameKey="EditAuth">
+	<type>int</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>3</maxLength>
+	<nullable>true</nullable>
+    <enum>methodTonumber</enum>
+</field>
+</fields>
+<entityClass>workbench.entities.generated.RoleModel</entityClass>
+</meta>

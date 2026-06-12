@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="BlackList" showName="黑名单" showNameKey="BlackList">
+  <pkField>blID</pkField>
+  <fields>
+    <field name="blID" showName="黑名单ID" showNameKey="BlackListID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="nameCh" showName="中文名" showNameKey="ChineseName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="nameEn" showName="英文名" showNameKey="EnglishName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="birthDate" showName="出生日期" showNameKey="BirthDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>8</maxLength>
+    </field>
+    <field name="paperType" showName="证件类型" showNameKey="PaperType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+      <enum>paperType</enum>
+    </field>
+    <field name="paperID" showName="证件ID" showNameKey="PaperID">
+      <type>string</type>
+      <dataType>IdCard</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="marriageStatus" showName="婚否" showNameKey="MarriageStatus">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>Marriage</enum>
+    </field>
+    <field name="childrens" showName="子女" showNameKey="Childrens">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="educationLevel" showName="文化水平" showNameKey="EducationLevel">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+      <enum>education</enum>
+    </field>
+    <field name="gender" showName="性别" showNameKey="Gender">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>gender</enum>
+    </field>
+    <field name="nationality" showName="国籍" showNameKey="Nationality">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+      <enum>nationality</enum>
+    </field>
+    <field name="address" showName="地址" showNameKey="Address">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>200</maxLength>
+    </field>
+    <field name="homePhone" showName="家庭电话" showNameKey="HomePhone">
+      <type>string</type>
+      <dataType>Phone</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+   <field name="mobilePhone" showName="移动电话" showNameKey="MobilePhone">
+      <type>string</type>
+      <dataType>Mobile</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxlength>20</maxlength>
+    </field>
+   <field name="sourceFrom" showName="信息来源" showNameKey="SourceFrom">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>100</maxLength>
+    </field>
+   <field name="createTime" showName="创建日期" showNameKey="CreateTime">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+   <field name="overTime" showName="过期日期" showNameKey="OverTime">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <entityClass>app.workbench.aps.check.BlackList</entityClass>
+</meta>

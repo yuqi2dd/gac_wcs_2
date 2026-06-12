@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Triggers" table="QRTZ_TRIGGERS" >
+        <composite-id name="id" class="workbench.entities.generated.TriggersId">
+            <key-property name="triggerName" type="string">
+                <column name="TRIGGER_NAME" length="80" />
+            </key-property>
+            <key-property name="triggerGroup" type="string">
+                <column name="TRIGGER_GROUP" length="80" />
+            </key-property>
+        </composite-id>
+        <property name="jobName" type="string">
+            <column name="JOB_NAME" length="80" not-null="true" />
+        </property>
+        <property name="jobGroup" type="string">
+            <column name="JOB_GROUP" length="80" not-null="true" />
+        </property>
+        <property name="isVolatile" type="integer">
+            <column name="IS_VOLATILE" not-null="true" />
+        </property>
+        <property name="description" type="string">
+            <column name="DESCRIPTION" length="120" />
+        </property>
+        <property name="nextFireTime" type="java.lang.Long">
+            <column name="NEXT_FIRE_TIME" />
+        </property>
+        <property name="prevFireTime" type="java.lang.Long">
+            <column name="PREV_FIRE_TIME" />
+        </property>
+        <property name="triggerState" type="string">
+            <column name="TRIGGER_STATE" length="16" not-null="true" />
+        </property>
+        <property name="triggerType" type="string">
+            <column name="TRIGGER_TYPE" length="8" not-null="true" />
+        </property>
+        <property name="startTime" type="long">
+            <column name="START_TIME" not-null="true" />
+        </property>
+        <property name="endTime" type="java.lang.Long">
+            <column name="END_TIME" />
+        </property>
+        <property name="calendarName" type="string">
+            <column name="CALENDAR_NAME" length="80" />
+        </property>
+        <property name="misfireInstr" type="java.lang.Short">
+            <column name="MISFIRE_INSTR" />
+        </property>
+        <property name="jobData" type="blob">
+            <column name="JOB_DATA" />
+        </property>
+    </class>
+</hibernate-mapping>

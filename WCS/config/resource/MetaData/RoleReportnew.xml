@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="RoleReport" showName="用户报表权限" showNameKey="RoleReport">
+  <pkField>id</pkField>
+  <pkNullable>true</pkNullable>
+<fields>
+
+    <field name="id" showName="ID" showNameKey="ID">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+	<field name="roleId" showName="角色" showNameKey="RoleID">
+  		<type>string</type>
+  		<dataType>string</dataType>
+  		<addable>true</addable>
+  		<listable>true</listable>
+  		<editable>true</editable>
+  		<updatable>true</updatable>
+  		<visible>true</visible>
+  		<viewable>true</viewable>
+  		<nullable>false</nullable>
+  		<maxLength>10</maxLength>
+  		<enum>role</enum>
+  	</field>
+  	    <field name="reportCategoryId" showName="报表大类" showNameKey="ReportCategory">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <enum>reportCategory</enum>
+    </field> 
+      	<field name="reportTypeId" showName="报表类型" showNameKey="ReportType">
+		<type>string</type>
+	    <dataType>string</dataType>
+      	<addable>true</addable>
+      	<updatable>true</updatable>
+      	<showForEdit>true</showForEdit>
+      	<listable>true</listable>
+      	<viewable>true</viewable>
+	    <maxLength>4</maxLength>
+		<nullable>false</nullable>
+		<enum>reportTypeId</enum>
+	</field>
+  	<field name="reportNumber" showName="报表代码" showNameKey="reportNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>8</maxLength>
+      <enum>report</enum>
+    </field>
+
+
+</fields>
+<entityClass>workbench.entities.generated.RoleReport</entityClass>
+</Meta>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ModifyHistory"  showNameKey="ModifyHistory" addButton="false" deleteButton="false" editButton="false">
+  <pkField>id</pkField>
+  <fields>
+    <field name="entityType" showName="entityType" showNameKey="entityType">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="entityId" showName="entityId" showNameKey="entityId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="operation" showName="operation" showNameKey="operation">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="entityKey" showName="entityKey" showNameKey="entityKey">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="fieldName" showName="fieldName" showNameKey="fieldName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="oldValue" showName="oldValue" showNameKey="oldValue">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="newValue" showName="newValue" showNameKey="newValue">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="updaterId" showName="updaterId" showNameKey="updaterId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="updateDate" showName="updateDate" showNameKey="updateDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.ModifyHistory</entityClass>
+</meta>

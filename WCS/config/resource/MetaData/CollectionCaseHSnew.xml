@@ -1,0 +1,1601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="CollectionCaseHS" showName="催收案件信息" showNameKey="CollectionCaseInfo">
+<pkField>caseID</pkField>
+<nameField>name</nameField>
+<orderField>caseID</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+<!--帐户信息-->
+ <field name="customer.customerName" showName="姓名" showNameKey="CCMainCustomerName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerGender" showName="性别" showNameKey="Gender">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerID" showName="持卡人代号" showNameKey="CustomerID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerIdNumber" showName="证件号码" showNameKey="CustoemrIDNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.maritalStatus" showName="婚姻状况" showNameKey="MaritalStatus">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerOfficeTel" showName="公司电话" showNameKey="OfficeTelephone">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="customer.customerHomeTel" showName="家庭电话" showNameKey="HomeTelephone">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerMobileTel" showName="手提" showNameKey="MobilePhone">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerGuarantorPhone1" showName="联系电话(1)" showNameKey="GuarantorPhone1">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerGuarantorPhone2" showName="联系电话(2)" showNameKey="GuarantorPhone2">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="customer.dateOfBirth" showName="出生日期" showNameKey="Birthday">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="customer.customerProvince" showName="省市" showNameKey="Province">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="customer.customerCity" showName="城市" showNameKey="CustomerCity">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerCompany" showName="客户公司" showNameKey="Company">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="customer.customerGuarantorName" showName="联系人" showNameKey="Linkman">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.guarantorRelationship" showName="关系" showNameKey="Relationship">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerEmail" showName="电邮" showNameKey="EMail">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.employerName" showName="联系人公司" showNameKey="EmployerName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="customer.companyAddress" showName="公司地址" showNameKey="CompanyAddress">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.companyPostcode" showName="邮编" showNameKey="EmployerName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerAddress" showName="家庭地址" showNameKey="CustomerAddress">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerPostcode" showName="邮编" showNameKey="CustomerZip">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="customer.customerMailingAddress" showName="通讯地址" showNameKey="MailingAddress">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.customerMailingPostcode" showName="邮编" showNameKey="MailingPostCode">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--卡片信息-->
+ <field name="cardNumber" showName="卡号" showNameKey="CardNumber"> 
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="cardExpiryDate" showName="有效期" showNameKey="CardExpiryDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="cardType" showName="卡片类型" showNameKey="CardType">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="cardStatus" showName="卡片状态" showNameKey="CardStatus">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="cardBlockCode" showName="卡片标志" showNameKey="CardBlockCode">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="cardBlockCodeDate" showName="标志日期" showNameKey="BlockCodeDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="cardPickupCode" showName="领卡编号" showNameKey="PickupCode">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--帐户信息-->
+ <field name="accountNumber" showName="帐户号" showNameKey="AccountNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+  
+  
+  
+  
+ <field name="accountOpenDate" showName="开户日期" showNameKey="AccountOpenDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountBankNumber" showName="分行" showNameKey="BankNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountBranchNumber" showName="支行" showNameKey="BankNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountStatus" showName="帐户状态" showNameKey="AccountStatus">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+  
+  
+  
+  
+ <field name="accountBlockCode" showName="帐户标志" showNameKey="AccountBlockCode">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountBlockCodeDate" showName="标志日期" showNameKey="BlockCodeDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="chargeoffDate" showName="冻结日期" showNameKey="ChargeOffDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="chargeoffReason" showName="冻结原因" showNameKey="ChargeOffReason">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="customer.creditLimit" showName="客户总额度" showNameKey="CreditLimit">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="customer.cashLimit" showName="客户取现额" showNameKey="CashLimit">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountCreditLimit" showName="帐户信用额" showNameKey="AccountCreditLimit">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="cashLimit" showName="帐户取现额" showNameKey="AccountCashLimit">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="accountAuthorizationAmount" showName="授权额" showNameKey="AuthorizationAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountTotalAmountDeal" showName="应付总额" showNameKey="TotalAmountDeal">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountCurrentBalance" showName="当前余额" showNameKey="CurrentBalance">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="overlimitAmount" showName="超出金额" showNameKey="OverLimitAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+  
+  
+  
+  
+ <field name="overlimitPercent" showName="超出百分比" showNameKey="OverLimitPercent">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="accountDelinquentDays" showName="拖欠周期" showNameKey="DelinquentDay">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="ruleCategory" showName="案件分类" showNameKey="RuleCategory">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="ruleScorecard" showName="案件评分" showNameKey="RuleScoreCard">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="ruleRisk" showName="风险等级" showNameKey="RuleRisk">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="caseID" showName="案件索引号" showNameKey="CaseID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="recommendCollectionMethod" showName="催收方式" showNameKey="RecommendCollectionMethod">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="outerScore" showName="外部评分" showNameKey="OuterScore">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="createDatetime" showName="创建时间" showNameKey="CreateDateTime">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="distributionMethod" showName="案件分配" showNameKey="DistributionMethod">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<field name="accountLastPaymentAmount" showName="最后缴款额" showNameKey="LastPaymentAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="lastStatementDate" showName="上期帐单日" showNameKey="LastStatementDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="lastStatementAmount" showName="上期帐单金额" showNameKey="LastStatementAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="accountLastPaymentDate" showName="帐单缴款日" showNameKey="LastPaymentDay">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctLastRetailPurchaseDate" showName="最后零售日" showNameKey="LastRetailDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctLastRetailPurchaseAmt" showName="最后零售额" showNameKey="LastRetailAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctLastCashAdvanceDate" showName="最后取现日期" showNameKey="LastCashAdvanceDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctLastCashAdvanceAmount" showName="最后取现金额" showNameKey="LastCashAdvanceAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator1" showName="前1期" showNameKey="DelinquentIndicator1">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator2" showName="前2期" showNameKey="DelinquentIndicator2">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator3" showName="前3期" showNameKey="DelinquentIndicator3">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator4" showName="前4期" showNameKey="DelinquentIndicator4">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator5" showName="前5期" showNameKey="DelinquentIndicator5">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator6" showName="前6期" showNameKey="DelinquentIndicator6">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator7" showName="前7期" showNameKey="DelinquentIndicator7">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator8" showName="前8期" showNameKey="DelinquentIndicator8">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator9" showName="前9期" showNameKey="DelinquentIndicator9">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator10" showName="前10期" showNameKey="DelinquentIndicator10">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator11" showName="前11期" showNameKey="DelinquentIndicator11">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator12" showName="前12期" showNameKey="DelinquentIndicator12">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator13" showName="前13期" showNameKey="DelinquentIndicator13">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator14" showName="前14期" showNameKey="DelinquentIndicator14">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator15" showName="前15期" showNameKey="DelinquentIndicator15">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator16" showName="前16期" showNameKey="DelinquentIndicator16">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator17" showName="前17期" showNameKey="DelinquentIndicator17">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator18" showName="前18期" showNameKey="DelinquentIndicator18">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator19" showName="前19期" showNameKey="DelinquentIndicator19">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator20" showName="前20期" showNameKey="DelinquentIndicator20">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator21" showName="前21期" showNameKey="DelinquentIndicator21">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator22" showName="前22期" showNameKey="DelinquentIndicator22">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator23" showName="前23期" showNameKey="DelinquentIndicator23">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="acctDelinquentIndicator24" showName="前24期" showNameKey="DelinquentIndicator24">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!-- 交易信息-->
+ <field name="trans.transDate" showName="交易日期" showNameKey="TransDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="trans.hostTransType" showName="交易类型" showNameKey="HostTransType">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="trans.transAmount" showName="金额" showNameKey="TransAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="trans.transPostingDate" showName="入帐日" showNameKey="PostingDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="trans.transDescription" showName="交易地点" showNameKey="TransDescription">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="trans.merchantName" showName="商户名称" showNameKey="MerchantName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--备注信息-->
+<field name="note.createDatetime" showName="备注日期" showNameKey="CreateDateTime">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="note.user" showName="备注人" showNameKey="NoteUser">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="note.comment" showName="备注内容" showNameKey="NoteComment">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--任务信息-->
+<field name="task.id" showName="任务编号" showNameKey="TaskID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="task.name" showName="任务名称" showNameKey="TaskName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="task.startDate" showName="开始时间" showNameKey="StartDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="task.finishedDate" showName="结束时间" showNameKey="FinishedDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--Action 信息-->
+<field name="action.createDatetime" showName="创建时间" showNameKey="CreateDateTime">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.name" showName="行动名称" showNameKey="ActionName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.id" showName="行动编号" showNameKey="ActionID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.user" showName="催收员" showNameKey="CCLeaderUserID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.commitDate" showName="承诺日期" showNameKey="CommitDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.commitAmount" showName="承诺金额" showNameKey="CommitDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.notifyTime" showName="提醒时间" showNameKey="NotifyTime">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.contactPerson" showName="联系人" showNameKey="Linkman">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.result" showName="结果" showNameKey="Result">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="action.comment" showName="备注" showNameKey="CommitDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!--案件修改历史-->
+<field name="log.operation" showName="操作名称" showNameKey="Operation">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.entityType" showName="表名" showNameKey="EntityType">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.fieldName" showName="字段名称" showNameKey="FieldName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.oldValue" showName="原值" showNameKey="LogOldValue">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.newValue" showName="现值" showNameKey="LogNewValue">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.updaterName" showName="操作人员姓名" showNameKey="Operator">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="log.updateTime" showName="操作时间" showNameKey="OperationTime">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+</fields>
+<relations>
+	<relation name="TransInfo" showName="交易信息" type="to-many" showNameKey="TransInfo">
+		<relatedEntity>CollectionCaseATransHS</relatedEntity>
+		<relatedField>caseID</relatedField>
+		<allowOps>view</allowOps>
+	</relation>
+	<relation name="History" showName="催收历史" type="to-many" showNameKey="History">
+		<relatedEntity>CollectionCaseHS</relatedEntity>
+		<relatedField>caseID</relatedField>
+		<relatedNameField>caseID</relatedNameField>
+		<allowOps>view</allowOps>
+	</relation>	
+	<relation name="Field" showName="案件自定义字段" type="to-many" showNameKey="CustomizeField">
+		<relatedEntity>CollectionCaseFieldHS</relatedEntity>
+		<relatedField>caseID</relatedField>
+		<relatedNameField>caseID</relatedNameField>
+		<allowOps>view</allowOps>
+	</relation>	
+		<relation name="ModifyHistory" showName="案件修改历史" type="to-many" showNameKey="ModifyHistory">
+		<relatedEntity>CollectionCaseHS</relatedEntity>
+		<relatedField>caseID</relatedField>
+		<relatedNameField>caseID</relatedNameField>
+		<allowOps>view</allowOps>
+	</relation>	
+</relations>
+</Meta>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.infoRepairData.InfoRepairOutsoc" table="ct_info_repair_outsoc">
+        <id name="Id" type="java.lang.String">
+            <column name="id" length="32" />
+            <generator class="uuid.hex" />
+        </id>
+        <property name="caseId" type="java.lang.String">
+            <column name="case_Id" length="20" />
+        </property>
+        <property name="contractNo" type="java.lang.String">
+            <column name="contract_No" length="20"   />
+        </property>
+        <property name="outsocName" type="java.lang.String">
+            <column name="outsoc_name" length="100"   />
+        </property>
+        <property name="isValid" type="java.lang.String">
+            <column name="is_Valid"  length="6" />
+        </property>
+         <property name="remark" type="java.lang.String">
+            <column name="remark" length="1000" />
+        </property>
+          <property name="updateUser" type="java.lang.String">
+            <column name="update_User" length="20" />
+        </property>
+          <property name="updateTime" type="java.sql.Timestamp">
+            <column name="update_Time" length="20" />
+        </property>
+    </class>
+</hibernate-mapping>

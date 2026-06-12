@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessageHeader id="_CR00_" name="messageHeader" showName="客户端请求包" totalLength="46">
+<Field name="UserName" length="8" type="an"/>
+<Field name="Password" length="8" type="an"/>
+<Field name="FileName" length="20" type="an"/>
+<Field name="FileLength" length="10" type="n"/>
+</MessageHeader>

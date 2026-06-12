@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssFiles" table="KCSS_FILES">
+		<id name="id" type="java.lang.String">
+			<column name="ID" length="32" />
+		  	 <generator class="uuid.hex" />
+		</id>
+		<property name="dealerId" type="java.lang.String">
+			<column name="DEALER_ID" length="32"   />
+		</property>
+		<property name="createTime" type="java.util.Date">
+			<column name="CREATE_TIME"    />
+		</property>
+		<property name="updateTime" type="java.util.Date">
+			<column name="UPDATE_TIME"    />
+		</property>
+		<property name="deleteTime" type="java.util.Date">
+			<column name="DELETE_TIME"    />
+		</property>
+		<property name="isDelete" type="java.lang.String">
+			<column name="IS_DELETE" length="2"   />
+		</property>
+		<property name="createUserName" type="java.lang.String">
+			<column name="CREATE_USER_NAME" length="64"   />
+		</property>
+		<property name="createUser" type="java.lang.String">
+			<column name="CREATE_USER" length="64"   />
+		</property>
+		<property name="createPosition" type="java.lang.String">
+			<column name="CREATE_POSITION" length="64"   />
+		</property>
+		<property name="fileTitle" type="java.lang.String">
+			<column name="FILE_TITLE" length="256"   />
+		</property>
+		<property name="fileType" type="java.lang.String">
+			<column name="FILE_TYPE" length="32"   />
+		</property>
+		<property name="filePath" type="java.lang.String">
+			<column name="FILE_PATH" length="256"   />
+		</property>
+		<property name="fileSize" type="java.lang.Integer">
+			<column name="FILE_SIZE"    />
+		</property>
+		<property name="fileExt" type="java.lang.String">
+			<column name="FILE_EXT" length="32"   />
+		</property>
+	</class>
+</hibernate-mapping>
+

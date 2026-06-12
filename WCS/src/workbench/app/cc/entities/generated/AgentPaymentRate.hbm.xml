@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentPaymentRate" table="PM_PAYMENT_RATE" >
+        <composite-id name="id" class="workbench.app.cc.entities.generated.AgentPaymentRateId">
+            <key-property name="agentId" type="string">
+                <column name="POSITION_ID" length="10" />
+            </key-property>
+            <key-property name="branch" type="string">
+                <column name="BRANCH" length="4" />
+            </key-property>
+            <key-property name="hand" type="integer">
+                <column name="HAND" />
+            </key-property>
+            <key-property name="batchId" type="string">
+                <column name="BATCH_ID" length="10"  />
+            </key-property>
+            <key-property name="month" type="string">
+                <column name="RATE_MONTH" length="6"  />
+            </key-property>
+        </composite-id>
+        <property name="paymentRate" type="java.math.BigDecimal">
+            <column name="PAYMENT_RATE" precision="8" scale="4" />
+        </property>
+        <property name="payment" type="java.math.BigDecimal">
+            <column name="PAYMENT" scale="2" />
+        </property>
+        <property name="pendingAmt" type="java.math.BigDecimal">
+            <column name="PENDING_AMT" scale="2" />
+        </property>
+    </class>
+</hibernate-mapping>

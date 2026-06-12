@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    批量入账实体映射文件
+    作者：System
+    日期：2025-01-18
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.batchImportEntry.BatchImportEntry" table="bd_importentry_batch">
+        <id name="batchAccountId" type="java.lang.String">
+            <column name="batch_account_id" length="32" />
+            <generator class="uuid.hex" />
+        </id>
+        
+        <property name="importSeqNo" type="java.lang.String">
+            <column name="import_seq_no" length="20" not-null="false" />
+        </property>
+        
+        <property name="payAccountName" type="java.lang.String">
+            <column name="pay_account_name" length="200" not-null="false" />
+        </property>
+        
+        <property name="payAccount" type="java.lang.String">
+            <column name="pay_account" length="50" not-null="false" />
+        </property>
+        
+        <property name="transactionSeqNo" type="java.lang.String">
+            <column name="transaction_seq_no" length="50" not-null="false" />
+        </property>
+        
+        <property name="remittanceTimeSeqNo" type="java.lang.String">
+            <column name="remittance_time_seq_no" length="100" not-null="false" />
+        </property>
+        
+        <property name="amount" type="java.math.BigDecimal">
+            <column name="amount" precision="10" scale="2" not-null="false" />
+        </property>
+        
+        <property name="contractNo" type="java.lang.String">
+            <column name="contract_no" length="20" not-null="false" />
+        </property>
+        
+        <property name="customerName" type="java.lang.String">
+            <column name="customer_name" length="100" not-null="false" />
+        </property>
+        
+        <property name="cmsPerson" type="java.lang.String">
+            <column name="cms_person" length="50" not-null="false" />
+        </property>
+        
+        <property name="reviewerPerson" type="java.lang.String">
+            <column name="reviewer_person" length="50" not-null="false" />
+        </property>
+        
+        <property name="inputPerson" type="java.lang.String">
+            <column name="input_person" length="50" not-null="false" />
+        </property>
+        
+        <property name="payeeBankName" type="java.lang.String">
+            <column name="payee_bank_name" length="200" not-null="false" />
+        </property>
+        
+        <property name="payeeBranchName" type="java.lang.String">
+            <column name="payee_branch_name" length="200" />
+        </property>
+        
+        <property name="bsb" type="java.lang.String">
+            <column name="bsb" length="50" />
+        </property>
+        
+        <property name="payeeAccount" type="java.lang.String">
+            <column name="payee_account" length="50" />
+        </property>
+        
+        <property name="writeoffStatus" type="java.lang.String">
+            <column name="writeoff_status" length="1" not-null="false" />
+        </property>
+        
+        <property name="submitResult" type="java.lang.String">
+            <column name="submit_result" length="1" />
+        </property>
+        
+        <property name="entryResult" type="java.lang.String">
+            <column name="entry_result" length="1" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="1000" />
+        </property>
+        
+        <property name="entryDate" type="java.util.Date">
+            <column name="entry_date" />
+        </property>
+        
+        <property name="createUser" type="java.lang.String">
+            <column name="create_user" length="20" />
+        </property>
+        
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="create_time" />
+        </property>
+        
+        <property name="updateUser" type="java.lang.String">
+            <column name="update_user" length="20" />
+        </property>
+        
+        <property name="updateTime" type="java.sql.Timestamp">
+            <column name="update_time" />
+        </property>
+    </class>
+</hibernate-mapping>

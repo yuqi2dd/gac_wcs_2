@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ChargeOffReason" showName="冻结原因" showNameKey="ChargeOffReason">
+  <pkField>codeID</pkField>
+  <fields>
+    <field name="codeID" showName="冻结原因ID" showNameKey="ChargeOffReasonID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>2</maxLength>
+    </field>
+    <field name="description" showName="冻结原因描述" showNameKey="ChargeOffReasonDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.function.user.entities.ChargeOffReason</entityClass>
+</meta>

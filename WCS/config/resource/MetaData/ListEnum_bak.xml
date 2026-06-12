@@ -1,0 +1,1640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<enumlist>
+ <fields>
+ 	<enum>
+   	  <name>lmDelegRecStatus</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="O" value="open" />
+   	  	<item id="C" value="closed" />
+   	  	</data>
+   </enum>
+   <enum>
+   	  <name>lmLitiStage</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="1" value="unfiling" />
+   	  	<item id="2" value="filing" />
+   	  	<item id="3" value="lawsuit" />
+   	  	<item id="4" value="unjudgment" />
+   	  	<item id="5" value="judgment" />
+   	  	<item id="6" value="unexecution" />
+   	  	<item id="7" value="execution" />
+   	  </data>
+   </enum>
+   <enum>
+   	  <name>vatyp</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="R" value="vatrecord" />
+   	  	<item id="I" value="vatimage" />
+   	  </data>
+   </enum>
+    <enum>
+   	  <name>CPMActionType</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="00000001" value="userDefinedAction" />   	  
+   	  	<item id="00000100" value="systemAction" />
+   	  </data>
+   </enum> 
+    <enum cacheable="false"> 
+        <name>CPMActioncode</name>
+        <type>sql</type>
+        <sql>select action_code_id as codeId, action_code_name as codeName from cm_action_code</sql>        
+   </enum>
+ <enum cacheable="true">
+   	  <name>taskTypeCodeList</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="00" value="taskTypeCodeList.normal" />   	  
+   	  	<item id="01" value="taskTypeCodeList.smallAmount" />	  
+   	  	<item id="02" value="taskTypeCodeList.platinumCard" />	
+   	  </data>
+   </enum>
+ <enum cacheable="true"> 
+   	  <name>CaseHSSelect</name>
+   	  <type>ResourceManual</type>
+   	  <data>   	  	 
+   	  	<item id="CustAction" value="Cust.action" />
+   	  	<item id="System" value="System.action" />
+   	  	<item id="Other" value="Other.action" />
+   	  	<item id="SMS" value="SMS.action" />
+   	  	<item id="Letter" value="Letter.action" />
+   	  	<item id="All" value="All.action" />  
+   	  </data>
+   </enum> 
+   <enum>
+      <name>reasonTypeNew</name>
+      <type>sql</type>
+      <sql>select reason_id as id, reason_name as value from CT_REASON where ISVALID='Y' and reason_category!='TX'</sql>
+      <data></data>
+   </enum>
+   <enum>
+      <name>letterReason</name>
+      <type>sql</type>
+      <sql>select reason_id as id, reason_name as value from CT_REASON where ISVALID='Y' and reason_category='TX' </sql>
+      <data></data>
+   </enum>
+ <enum cacheable="true"> 
+   	  <name>FSMOKey</name>
+   	  <type>ResourceManual</type>
+   	  <data>   	  	
+   	  	<item id="*" value="fsmokey.*" />  
+   	  	<item id="account" value="fsmokey.account" />   	  
+   	  	<item id="card" value="fsmokey.card" />
+   	  	<item id="id" value="fsmokey.id" />
+   	  </data>
+   </enum> 
+    <enum cacheable="false">
+      <name>reasonTypeNew</name>
+      <type>sql</type>
+      <sql>select reason_id as id, reason_name as value from CT_REASON where ISVALID='Y' and reason_category!='TX'</sql>
+      <data></data>
+   </enum>
+ <enum>
+   	  <name>asceDesce</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="A" value="Asce" />   	  
+   	  	<item id="D" value="Desce" />
+   	  </data>
+   </enum> 
+   
+   <!-- Modified for TMF By Huanghm @2012-01-08 -->
+   <enum>
+   	  <name>caseOrderField</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  <item id="cc.LST_ACTION_STATUS_CODE" value="CaseSum.lstActionStatus" />
+   	  <item id="cc.ACT_TO_WORK_DATE,cc.ACT_APPOINT_TIME" value="CaseSum.actAppointTime" />
+   	  <item id="contract.CITY_NME" value="CaseSum.cityNme" />
+   	  <item id="cc.LST_ACTION_NAME" value="CaseSum.lstActionName" />
+   	  <item id="task.task_type_id" value="Task.taskName" />
+   	  <item id="cc.PAYMENT_STATUS" value="CaseSum.paymentStatus" />
+   	  <item id="cc.PTP_BROKEN" value="CaseSum.ptpBroken" />
+   	  <item id="cc.OD_1_DUE_DAYS" value="CaseSum.od1DueDays" />
+   	  <item id="cc.TOTAL_OD_AMT" value="CaseSum.totalOdAmt" />
+   	  <item id="contract.PAYMENT_DD" value="Contract.paymentDd" />
+   	  <item id="cc.OD_1_RENTAL_ID" value="CaseSum.od1RentalId" />
+   	  <item id="cc.LST_ACTION_TIME" value="CaseSum.lstActionTime" />
+   	  <item id="cc.TOTAL_OVERDUE_TERMS" value="CaseSum.totalOverdueTerms" />
+   	  
+   	  </data>
+   </enum> 
+   
+   <!-- Added for TMF By Lu Zhifeng @2012-01-20 -->
+   <enum>
+   	  <name>fieldCaseOrderField</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+	   	  <item id="cs.fieldPriority" value="CaseSum.fieldPriority" />
+	   	  <item id="cs.lstActionStatus" value="CaseSum.lstActionStatus" />
+	   	  <item id="cs.actToWorkDate,cs.actAppointTime" value="CaseSum.actAppointTime" />
+	   	  <item id="cs.cityNme" value="CaseSum.cityNme" />
+	   	  <item id="cs.lstActionName" value="CaseSum.lstActionName" />
+	   	  <item id="cs.currTaskTypeId" value="Task.taskName" />
+	   	  <item id="cs.paymentStatus" value="CaseSum.paymentStatus" />
+	   	  <item id="cs.lastdayPaidAmt" value="CaseSum.lastdayPaidAmt" />
+	   	  <item id="cs.od1DueDays" value="CaseSum.od1DueDays" />
+	   	  <item id="cs.totalOdAmt" value="CaseSum.totalOdAmt" />
+	   	  <item id="cs.contract.paymentDd" value="Contract.paymentDd" />
+	   	  <item id="cs.od1RentalId" value="CaseSum.od1RentalId" />
+	   	  <item id="cs.lstActionTime" value="CaseSum.lstActionTime" />
+	   	  <item id="cs.totalOverdueTerms" value="CaseSum.totalOverdueTerms" />
+   	  
+   	  </data>
+   </enum> 
+   
+   <enum cacheable="true">
+   	  <name>postList</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="1" value="EMS" />
+   	  	<item id="2" value="registeredLetter" />   	  	
+   	  	<item id="3" value="ordinaryMail" />
+   	  </data>
+   </enum>
+	<enum cacheable="true">
+   	  <name>ValueOfCodeType</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="CUSTPRO" value="customerPromise" />
+   	  	<item id="CUSTPHO" value="customerTelephoneLink" />
+   	  	<item id="CUSTSTA" value="customerActuality" />
+   	  	<item id="ACCTSTA" value="accountDealStatus" />
+   	  </data>
+   </enum>
+   	<enum cacheable="true">
+   	  <name>CustomerOrAccount</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="CUST" value="customer" />
+   	  	<item id="ACCT" value="account" />
+   	  </data>
+   </enum>
+   	<enum cacheable="true">
+   	  <name>IsOrUnOrDifContact</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="IC" value="incontact" />
+   	  	<item id="UC" value="uncontact"/>   	  	
+   	  	<item id="DC" value="difficultToContact"/>
+   	  	<item id="OT" value="other" />
+   	  </data>
+   </enum>   
+   <!-- Modified by Huanghm @2011-12-14 -->
+   <!-- 
+   <enum cacheable="true">
+   	  <name>DefaultContactPerson</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="UN" value="UN" />
+   	  	<item id="CUST" value="customerSelf" />   	  	
+   	  	<item id="CUSTREF" value="relativeLinkMan" />
+   	  	<item id="CUSTGLO" value="otherLinkMan" />
+   	  </data>
+   </enum>
+    -->
+    <enum cacheable="true">
+   	  <name>DefaultContactPerson</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="BORROWER" value="借款人" />
+   	  	<item id="COBORROWER" value="共同借款人" />   	  	
+   	  	<item id="GURANTOR" value="担保人" />
+   	  	<item id="ACTUALREPAYMENT" value="实际还款人" />
+   	  </data>
+   </enum>
+   
+   <!-- Add by Huanghm @2012-1-4 -->
+   <enum cacheable="true">
+   	  <name>PhoneTypeList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="00001" value="单位电话" />
+   	  	<item id="00002" value="家庭电话" />   	  	
+   	  	<item id="00003" value="手机" />   
+   	  	<item id="00004" value="传真" /> 
+   	  	<item id="00005" value="其他联系电话" />    
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>AddressTypeList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="00002" value="家庭地址" />   	  	
+   	  	<item id="00004" value="户口地址" />  
+   	  	<item id="00003" value="办公室地址" />  
+   	  	<item id="00001" value="其他地址" />   
+   	  </data>
+   </enum>
+   
+   <enum cacheable="true">
+   	  <name>roleList4Query</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="00003" value="借款人" />
+   	  	<item id="00004" value="共同借款人" />   	  	
+   	  	<item id="00005" value="担保人" />
+   	  </data>
+   </enum>
+   
+   <enum cacheable="true">
+   	  <name>DefaultContactType</name>
+   	  <type>manual</type>
+   	  <data>
+		<item id="00003" value="手机" />
+		<item id="00001" value="单位电话" />
+		<item id="00002" value="家庭电话" />
+		<item id="00005" value="其他联系电话" />
+		<item id="00004" value="传真" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>YesOrNo</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="Y" value="Y" />
+   	  	<item id="N" value="N" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>NoOrYes</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="N" value="N" />   	  
+   	  	<item id="Y" value="Y" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>NumOfYesOrNo</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="0" value="Y" />   	  
+   	  	<item id="1" value="N" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>TureOrFalse</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="T" value="T" />
+   	  	<item id="F" value="F" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>gender</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="M" value="Male" />   	  
+   	  	<item id="F" value="Female" />
+   	  </data>
+   </enum> 
+   <enum>
+   	  <name>haltReason</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="PL" value="reason.pwdlock" />   	  
+   	  	<item id="SH" value="reason.syshalt" />
+   	  	<item id="ML" value="reason.manualhalt"/>
+   	  </data>
+   </enum> 
+   <enum>
+   	  <name>methodTonumber</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="All" />   	  
+   	  	<item id="1" value="View,Query,ViewDetail,ViewRelation" />
+   	  	<item id="2" value="Update,PreUpdate,PreSetMapping,SetRelation"/>
+   	  	<item id="3" value="Delete,Remove"/>
+   	  	<item id="4" value="Add,PreAdd"/>
+   	  	<item id="5"  value="Add,PreAdd,Delete,Remove"/>
+   	  	<item id="6" value="Add,PreAdd,View,ViewRelation,Edit,Update,PreUpdate,Delete,Remove,Query,PreSetMapping,SetRelation"/>
+   	  	<item id="7"  value="View,Query,ViewDetail,ViewRelation,Update,PreUpdate,PreSetMapping,SetRelation,Add,PreAdd"/>
+   	  </data>
+   </enum> 
+   <enum>
+   <name>contentTypeCategory</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="O" value="tm.sort" />   	  
+   	  	<item id="S" value="tm.search" />
+   	  	<item id="E" value="tm.export"/>
+   	  	<item id="N" value="tm.channel"/>	
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>fieldType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="V" value="varchar" />   	  
+   	  	<item id="N" value="number" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>reportPeriod</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="dailyReport" />   	  
+   	  	<item id="1" value="weeklyReport" />	  
+   	  	<item id="2" value="monthlyReport" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>defaultAddress</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="custaddr1" />   	  
+   	  	<item id="1" value="custmaddr1" />	  
+   	  	<item id="2" value="custempa1" />
+   	  	<item id="3" value="customizeAddress"/>
+   	  </data>
+   </enum>
+    <enum cacheable="true">
+   	  <name>defaultPostCode</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="custzip" />   	  
+   	  	<item id="1" value="custmzip" />	  
+   	  	<item id="2" value="custgempaz" />
+   	  	<item id="3" value="customizePostcode"/>
+   	  </data>
+   </enum>
+    <enum cacheable="true">
+   	  <name>NotifyTimeUnit</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="d" value="Day" />   	  
+   	  	<item id="h" value="Hour" />	  
+   	  	<item id="m" value="Minute" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>indication</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="0" value="indicationDefault" />   	  
+   	  	<item id="1" value="indicationSccuess" />
+        <item id="2" value="indicationFailure" />   	  		  	  
+   	  </data>
+   </enum>
+     <enum cacheable="true">
+   	  <name>approveResult</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="P" value="bill.pending" />   	  
+   	  	<item id="Y" value="bill.pass" />
+        <item id="N" value="bill.reject" />   	  		  	  
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>agentStatus</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="agent.pending" />   	  
+   	  	<item id="1" value="agent.reback" />
+   	  	<item id="9" value="agent.wait"/>
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>rejectReason</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="NoAddress" value="No Address" />   	  
+   	  	<item id="Noperson" value="No person" /> 	  		  	  
+   	  </data>
+   </enum>
+
+     <enum cacheable ="true">
+        <name>exportAuth</name>
+        <type>manual</type>
+        <data>
+          	<item id="00" value="" />   	  
+   	  	    <item id="01" value="TXT" />
+            <item id="02" value="CSV" /> 
+            <item id="05" value="TXT、CSV" />  
+   	  	    <!-- no need other type for export
+            <item id="03" value="PDF" />   	  
+   	  	    <item id="04" value="PDF、TXT" />
+            <item id="06" value="PDF、CSV" />   	  
+   	  	    <item id="07" value="ALL" />
+   	  	     -->
+        </data>
+   </enum>
+   <enum cacheable ="true">
+        <name>filterType</name>
+        <type>manual</type>
+        <data>
+          	<item id="0" value="SMS" />   	  
+   	  	    <item id="1" value="LTR" />
+            <item id="2" value="MAIL" /> 
+            
+      <!--       <item id="3" value="SMS、LTR" />   	  
+   	  	    <item id="4" value="SMS、MAIL" />
+            <item id="5" value="LTR、MAIL" />   	 -->
+   	  	    <item id="6" value="ALL" />
+        </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>assignMethod</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="GROUP" value="GroupStyle" />   	  
+   	  	<item id="USER" value="UserStyle" />	  
+   	  </data>
+   </enum>
+   <enum>
+            <name>regionCode</name>
+            <type>sql</type>
+            <sql>select REGION_CODE as id,REGION_DESCRIPTION as value from CT_REGION</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>parentOrg</name>
+            <type>sql</type>
+            <sql>select org_id as id,org_name as value from sm_org</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>parentOrg_en</name>
+            <type>sql</type>
+            <sql>select org_id as id,org_name_en as value from sm_org</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>feeName</name>
+            <type>sql</type>
+            <sql>select field_name as id,field_desc as value from cm_case_field_item where agent_field='Y' 
+            </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>feeNameTemp</name>
+            <type>sql</type>
+            <sql>select field_name as id,field_desc as value from cm_case_field_item where agent_field='Y'</sql>
+            <data></data>
+   </enum>
+     <enum cacheable="false">
+            <name>AllOrgTree</name>
+            <type>sql</type>
+            <sql>select org_id as id,parent_org_id as parentId,org_name as name from sm_org</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>AllOrgTree_en</name>
+            <type>sql</type>
+            <sql>select org_id as id,parent_org_id as parentId,org_name_en as name from sm_org</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>parentPosition</name>
+            <type>sql</type>
+            <sql>select position_id as id,position_name as value from sm_position</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>modeltypelist</name>
+            <type>sql</type>
+            <sql>select model_type_id as id,MODELTYPE_NAME as value from CT_MODEL_TYPE</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>modeltypelist_en</name>
+            <type>sql</type>
+            <sql>select model_type_id as id,MODELTYPE_NAME_EN as value from CT_MODEL_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>modelId</name>
+            <type>sql</type>
+            <sql>select model_id as id,model_name as value from sm_model</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>modelId_en</name>
+            <type>sql</type>
+            <sql>select model_id as id,model_name_eng as value from sm_model</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>perspectiveList</name>
+            <type>sql</type>
+            <sql>select MODEL_URL as id,MODEL_NAME as value from SM_MODEL</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>perspectiveList_en</name>
+            <type>sql</type>
+            <sql>select MODEL_URL as id,MODEL_NAME_ENG as value from SM_MODEL</sql>
+            <data></data>
+   </enum>
+   
+   <enum cacheable="false">
+            <name>mllist</name>
+            <type>sql</type>
+            <sql>select ML_ID as id,ML_NAME as value from CT_MANAGEMENT_LEVEL</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>mllist_en</name>
+            <type>sql</type>
+            <sql>select ML_ID as id,ML_NAME_EN as value from CT_MANAGEMENT_LEVEL</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>mlid</name>
+            <type>sql</type>
+            <sql>select ML_ID as id,ML_NAME as value from CT_MANAGEMENT_LEVEL</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>mlid_en</name>
+            <type>sql</type>
+            <sql>select ML_ID as id,ML_NAME_EN as value from CT_MANAGEMENT_LEVEL</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>fieldItemType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="N" value="N" />   	  
+   	  	<item id="V" value="V" />
+   	  </data>
+   </enum> 
+   <enum>
+            <name>userMLlist</name>
+            <type>sql</type>
+            <sql>select ML_ID as id, as value from CT_MANAGEMENT_LEVEL</sql>
+            <data></data>
+   </enum>
+
+
+   <enum cacheable="true">
+            <name>actionType</name>
+            <type>sql</type>
+            <sql>select ACTION_TYPE_ID as id,ACTION_TYPE_DESC as value, ACTION_TYPE_DESC_EN AS valueEn, ACTION_TYPE_NAME as name,ML_ID as mlId,PERFORMANCE_ID as performanceId from CT_ACTION_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>actionTypeDesc</name>
+            <type>sql</type>
+            <sql>select ACTION_TYPE_ID as id,ACTION_TYPE_NAME as value,ML_ID as mlId from CT_ACTION_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>parentTaskType</name>
+            <type>sql</type>
+            <sql>select TASK_type_ID as id,TASK_type_NAME as value from CM_TASK_type</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>parentTaskType_en</name>
+            <type>sql</type>
+            <sql>select TASK_type_ID as id,TASK_type_NAME_EN as value from CM_TASK_type</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>agentTaskType</name>
+            <type>sql</type>
+            <sql>select TASK_TYPE_ID as id,TASK_TYPE_NAME as value from CM_TASK_TYPE where CATEGORY_ID ='AGTC'</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>performanceType</name>
+            <type>sql</type>
+            <sql>select PERFORMANCE_ID as id,PERFORMANCE_NAME as value from CT_PERFORMANCE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>projectCategory</name>
+            <type>sql</type>
+            <sql>select PROJECT_CATEGORY_ID as id,NAME as value from CM_PROJECT_CATEGORY</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>positionType</name>
+            <type>sql</type>
+            <sql>select POSITION_ID as id,POSITION_NAME as value from SM_POSITION</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>positionList</name>
+            <type>sql</type>
+            <sql>select POSITION_ID as id,POSITION_NAME as value from SM_POSITION</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>fieldTemplate</name>
+            <type>sql</type>
+            <sql>select field_template_id as id,field_template_description as value from CM_FIELD_TEMPLATE</sql>
+            <data></data>
+   </enum>
+   <enum >
+            <name>actionName</name>
+            <type>sql</type>
+            <sql>select action_id as id, action_name as value from CM_ACTION</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>collectionCode</name>
+            <type>sql</type>
+            <!--  <sql>SELECT ACTION_CODE_ID AS ID,ACTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,REORG_TIME_AMOUNT AS REMINDDAYS,MAX_REORG_AMOUNT AS MAXDAYS FROM CM_ACTION_CODE</sql>
+           -->
+             <sql>SELECT COLLECTION_CODE_ID AS ID,COLLECTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,
+            COLLECTION_CODE_COMMENT AS COLLECTIONCOMMENT FROM CT_COLLECTION_CODE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>collectionCode_en</name>
+            <type>sql</type>
+            <!--  <sql>SELECT ACTION_CODE_ID AS ID,ACTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,REORG_TIME_AMOUNT AS REMINDDAYS,MAX_REORG_AMOUNT AS MAXDAYS FROM CM_ACTION_CODE</sql>
+           -->
+             <sql>SELECT COLLECTION_CODE_ID AS ID,COLLECTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,
+            COLLECTION_CODE_COMMENT AS COLLECTIONCOMMENT_EN FROM CT_COLLECTION_CODE</sql>
+            <data></data>
+   </enum>   
+    <!-- Add by Huanghm @2011-12-14 -->
+   <enum>
+            <name>actionStatus</name>
+            <type>sql</type>
+            <sql>SELECT ACTION_STATUS_CODE AS CDE,ACTION_STATUS_DESCP AS DSC FROM CT_ACTION_STATUS</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>actionStatus_en</name>
+            <type>sql</type>
+            <sql>SELECT ACTION_STATUS_CODE AS CDE,ACTION_STATUS_DESCP_EN AS DSC FROM CT_ACTION_STATUS</sql>
+            <data></data>
+   </enum>
+   
+	<!-- added by Helen Jin on Nov 28, 2008 -->   
+	<enum>
+            <name>actionCompletionCode</name>
+            <type>sql</type>
+            <sql>SELECT A.ACTION_CODE_ID AS ID,A.ACTION_CODE_NAME AS NAME,A.IS_PTP_AMOUNT AS PTPAMOUNT,A.TIME_UNIT AS TIMEUNIT,A.REORG_TIME_AMOUNT AS REMINDDAYS,A.MAX_REORG_AMOUNT AS MAXDAYS, 
+            C.COMPLETION_CODE AS PDSCODE, C.DESCRIPTION AS PDSDESC, C.REPORT_HEADER AS PDSHDR FROM CM_ACTION_CODE A, CM_ACTION_COMPLETION B, CM_COMPLETION_CODE C 
+            WHERE A.ACTION_CODE_NAME = B.ACTION_CODE AND B.COMPLETION_CODE = C.COMPLETION_CODE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>actionCodeName</name>
+            <type>sql</type>
+            <sql>SELECT ACTION_CODE_NAME AS NAME,ACTION_CODE_ID AS ID,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,REORG_TIME_AMOUNT AS REMINDDAYS,MAX_REORG_AMOUNT AS MAXDAYS FROM CM_ACTION_CODE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>actionMethod</name>
+            <type>sql</type>
+            <sql>select action_method_id as id, action_method_desc as value from CT_ACTION_METHOD order by action_method_id</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>status</name>
+            <type>sql</type>
+            <sql>select status_id as id, status_desc as value from CT_STATUS</sql>
+            <data></data>
+   </enum>
+
+   <enum>
+            <name>exchangeRateList</name>
+            <type>sql</type>
+            <sql>select from_currency as id,exchange_rate as value,from_currency as from_, to_currency as to_, exchange_rate as rate_ from CT_CURRENCY_EXCHANGE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>reasonType</name>
+            <type>sql</type>
+            <sql>select reason_id as id, reason_name as value from CT_REASON</sql>
+            <data></data>
+   </enum>
+   
+   <enum>
+            <name>caseId</name>
+            <type>sql</type>
+            <sql>select case_id as id, case_id as value from CM_CASE</sql>
+            <data></data>
+   </enum>
+      
+   <enum>
+            <name>caseFieldItem</name>
+            <type>sql</type>
+            <sql>select FIELD_ITEM_ID as id,FIELD_DESC as value,FIELD_NAME as name,FIELD_TYPE as fieldType,AGENT_FIELD as agentField from CM_CASE_FIELD_ITEM</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>schemeName</name>
+            <type>sql</type>
+            <sql>select action_scheme_id as id, action_scheme_name as value from CM_ACTION_SCHEME</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>getIsLog</name>
+            <type>sql</type>
+            <sql>select distinct tablename as id, discription as value from SM_TABLE_LOG where ISVALID = 'Y' and islog='Y' </sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>fieldTemplateName</name>
+            <type>sql</type>
+            <sql>select field_template_id as id, field_template_name as value from CM_FIELD_TEMPLATE</sql>
+            <data></data>
+   </enum>
+   
+   <enum>
+            <name>statusSchemeName</name>
+            <type>sql</type>
+            <sql>select status_scheme_id as id, status_scheme_name as value from CM_STATUS_SCHEME</sql>
+            <data></data>
+   </enum>
+   
+   <enum>
+            <name>workflowName</name>
+            <type>sql</type>
+            <sql>select workflow_id as id, workflow_name as value from CM_WORKFLOW</sql>
+            <data></data>
+   </enum>
+   
+   <enum cacheable="false">
+            <name>userName</name>
+            <type>sql</type>
+            <sql>select USER_ID as id,user_name_cn as value,ML_ID as mlId from SM_USER</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>userListCache</name>
+            <type>sql</type>
+            <sql>select USER_ID as id,user_name_cn as value from SM_USER</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>ctType</name>
+            <type>sql</type>
+            <sql>select content_type_id as id,content_type_name as value,isxml from TM_CONTENT_TYPE</sql>
+            <data></data>
+   </enum>
+     <enum>
+            <name>ctType_en</name>
+            <type>sql</type>
+            <sql>select content_type_id as id,content_type_name_en as value,isxml from TM_CONTENT_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>ctList</name>
+            <type>sql</type>
+            <sql>select CONTENT_TEMPLATE_ID as id,CONTENT_TEMPLATE_NAME as value,CONTENT_TYPE_ID as type_id,CONTENT_TEMPLATE_DOCUMENT as doc from TM_CONTENT_TEMPLATE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>smsList</name>
+            <type>sql</type>
+            <sql>select CONTENT_TEMPLATE_ID as id,CONTENT_TEMPLATE_NAME as value,tt.CONTENT_TYPE_ID as type_id,tt.content_type_name as type_name,tt.isxml as isXML 
+                from tm_content_type tt left join tm_content_template tct on (tct.content_type_id=tt.content_type_id ) where tt.CONTENT_TYPE_ID='1003'
+            </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>searchTemplateList</name>
+            <type>sql</type>
+            <sql>
+            select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME as value 
+            from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b where (b.isxml='S' or b.isxml='E') and a.content_type_id=b.content_type_id 
+             </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>searchTemplateList_en</name>
+            <type>sql</type>
+            <sql>
+            select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME_EN as value 
+            from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b where (b.isxml='S' or b.isxml='E') and a.content_type_id=b.content_type_id 
+             </sql>
+            <data></data>
+   </enum>
+   
+   <enum cacheable="false">
+            <name>channelTemplateList</name>
+            <type>sql</type>
+            <sql>
+			select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME as value,a.content_type_id 
+			from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b 
+			where b.content_type_id in ('1001','1002','1003') and a.content_type_id=b.content_type_id
+			order by a.content_type_id,a.CONTENT_TEMPLATE_ID
+			</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>channelTemplateList_en</name>
+            <type>sql</type>
+            <sql>
+			select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME_EN as value,a.content_type_id 
+			from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b 
+			where b.content_type_id in ('1001','1002','1003') and a.content_type_id=b.content_type_id
+			order by a.content_type_id,a.CONTENT_TEMPLATE_ID
+			</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>sortTemplateList</name>
+            <type>sql</type>
+            <sql>
+            select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME as value 
+            from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b where b.isxml='O' and a.content_type_id=b.content_type_id 
+             </sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>channelCTList</name>
+            <type>sql</type>
+            <sql>select CONTENT_TEMPLATE_ID as id,CONTENT_TEMPLATE_NAME as value,CONTENT_TYPE_ID as type_id from TM_CONTENT_TEMPLATE where content_type_id in ('1001','1002','1003')</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>channelCTList4TMF</name>
+            <type>sql</type>
+            <sql>select CONTENT_TEMPLATE_ID as id,CONTENT_TEMPLATE_NAME as value,CONTENT_TYPE_ID as type_id from (select CONTENT_TEMPLATE_ID,CONTENT_TEMPLATE_NAME,CONTENT_TYPE_ID from TM_CONTENT_TEMPLATE where content_type_id ='1003' 
+union select TEMPLATE_CODE as CONTENT_TEMPLATE_ID,TEMPLATE_NAME as CONTENT_TEMPLATE_NAME,template_type as CONTENT_TYPE_ID  from tm_format_template where template_type='1002') tempContentTL WHERE 1=1 
+            </sql>
+            <data></data>
+   </enum>
+       <enum>
+            <name>ChannelFilter</name>
+            <type>sql</type>
+            <sql>
+(select '1003' as id,CUSTOM_FILTER,GOLD_CARD,PLATINUM,VIP from TM_CHANNEL_FILTER
+where FILTER_TYPE='0' or FILTER_TYPE='6'  fetch first 1 rows only )
+union all 
+(select '1002' as id,CUSTOM_FILTER,GOLD_CARD,PLATINUM,VIP from TM_CHANNEL_FILTER
+where FILTER_TYPE='1' or FILTER_TYPE='6'  fetch first 1 rows only)
+union all 
+(
+select '1001' as id,CUSTOM_FILTER,GOLD_CARD,PLATINUM,VIP from TM_CHANNEL_FILTER
+where FILTER_TYPE='2' or FILTER_TYPE='6'  fetch first 1 rows only )</sql>
+            <data></data>
+   </enum>
+    <enum>
+            <name>CustomizedFilter</name>
+            <type>sql</type>
+            <sql>(select '1003' as id,CUSTBANK||CUSTNBR as value from TM_CUSTOMIZED_FILTER
+where FILTER_TYPE='0' or FILTER_TYPE='6'  fetch first 1 rows only )
+union all 
+(select '1002' as id,CUSTBANK||CUSTNBR as value from TM_CUSTOMIZED_FILTER
+where FILTER_TYPE='1' or FILTER_TYPE='6'  fetch first 1 rows only)
+union all 
+(
+select '1001' as id ,CUSTBANK||CUSTNBR as value from TM_CUSTOMIZED_FILTER
+where FILTER_TYPE='2' or FILTER_TYPE='6'  fetch first 1 rows only )</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>invoiceNum</name>
+            <type>sql</type>
+            <sql>select invoice_number as id, invoice_number as value from CM_INVOICE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>invoiceDate</name>
+            <type>sql</type>
+            <sql>select invoice_number as id, invoice_date as value from CM_INVOICE</sql>
+            <data></data>
+   </enum>
+<enum cacheable="false">
+            <name>contentType</name>
+            <type>sql</type>
+            <sql>select CONTENT_TYPE_ID as id,CONTENT_TYPE_NAME as value from TM_CONTENT_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>channelType</name>
+            <type>sql</type>
+            <sql>select CONTENT_TYPE_ID as id,CONTENT_TYPE_NAME as value from TM_CONTENT_TYPE where CONTENT_TYPE_ID in('1001','1002','1003')</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>channelType4TMF</name>
+            <type>sql</type>
+            <sql>select CONTENT_TYPE_ID as id,CONTENT_TYPE_NAME as value from TM_CONTENT_TYPE where CONTENT_TYPE_ID in('1002','1003')</sql>
+            <data></data>
+   </enum>
+   
+  <enum cacheable="false">
+            <name>agentGroup</name>
+            <type>sql</type>
+            <sql>select AGENT_ID as id,AGENT_NAME as value from PM_AGENT</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>a1.RULE_CATEGORY</name>
+            <type>sql</type>
+            <sql>select  category_code as id,code_description as value from CT_CASE_CATEGORY</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>a1.CARD_TYPE</name>
+            <type>sql</type>
+            <sql>select  card_type_code as id,code_description as value from CT_CARD_TYPE</sql>
+            <data></data>
+   </enum>
+     <enum cacheable="false">
+            <name>cardTypeList</name>
+            <type>sql</type>
+            <sql>select  card_type_id as id,card_type_name as value from CT_CARD_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>cardCategoryList</name>
+            <type>sql</type>
+            <sql>select  card_category_id as id,card_category_name as value from CT_CARD_category</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>taskCategoryList</name>
+            <type>sql</type>
+            <sql>select  category_id as id,category_name as value from CT_TASK_category</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>taskCategoryList_en</name>
+            <type>sql</type>
+            <sql>select  category_id as id,category_name_en as value from CT_TASK_category</sql>
+            <data></data>
+   </enum>
+   
+   <!-- guiling 11.12.20 -->
+   <enum>
+            <name>cityRegionList</name>
+            <type>sql</type>
+            <sql>select  REGION_CODE as id,REGION_NAME as value from CT_REGION</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>cityRegionList_en</name>
+            <type>sql</type>
+            <sql>select  REGION_CODE as id,REGION_NAME_EN as value from CT_REGION</sql>
+            <data></data>
+   </enum>
+   
+   <!-- guiling 11.12.20 -->
+     <!-- xiangguang 12.03.19 -->     
+       <enum>
+            <name>cssLawflagList</name>
+            <type>manual</type>
+            <data>
+   	 	 	<item id="0" value="0未诉讼" />   	  	
+   	 	 	<item id="1" value="1申请" />   	  	
+   	  		<item id="2" value="2诉讼中" />
+            </data>
+   </enum>
+     <enum>
+            <name>writeoffList</name>
+            <type>manual</type>
+            <data>
+            <item id="0" value="0未核销" />   	  	
+            <item id="1" value="1审批" />   	  	
+   	  		<item id="2" value="2待核销" />
+   	  		<item id="3" value="3已核销" />
+            </data>
+   </enum>
+       <!-- xiangguang 12.03.19 -->
+   <!-- guiling 11.12.23 -->
+   <enum>
+            <name>userIdList</name>
+            <type>sql</type>
+            <sql>select USER_ID as id, user_id as value from SM_USER</sql>
+            <data></data>
+   </enum>
+     <enum cacheable="false">
+            <name>agentList</name>
+            <type>sql</type>
+            <sql>select AGENT_ID as id, AGENT_NAME as value from PM_AGENT</sql>
+            <data></data>
+   </enum>
+   
+   <!-- guiling 11.12.23 -->
+      <enum cacheable="false">
+            <name>cityList</name>
+            <type>sql</type>
+            <sql>select  city_id as id,city_name as value from ct_city</sql>
+            <data></data>
+   </enum>
+     <enum cacheable="false">
+            <name>cityInfoList</name>
+            <type>sql</type>
+            <sql>select  CITY_CODE as id,CITY_NAME as value from CT_CITY_INFO</sql>
+            <data></data>
+   </enum>
+     <enum cacheable="false">
+            <name>schemaList</name>
+            <type>sql</type>
+            <sql>select  schema_id as id,schema_desc as value from cm_schema</sql>
+            <data></data>
+   </enum>
+       <enum cacheable="false">
+            <name>chargeOffReason</name>
+            <type>sql</type>
+            <sql>select  chargeoff_code as id,code_description as value from CT_CHARGEOFF_REASON</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>a1.ACCOUNT_REASON_CODE</name>
+            <type>sql</type>
+            <sql>select  acount_reason_code as id,code_description as value from CT_ACOUNT_REASON</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>userList</name>
+            <type>sql</type>
+            <sql>select distinct su.user_id as id,su.user_name_cn as value from sm_user_position sup,sm_userinfo su where su.user_id=sup.user_id </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>userPositionList</name>
+            <type>sql</type>
+            <sql>  
+            select distinct su.user_id as id,su.user_name_cn as value,sup.position_id as pid,sp.position_name as pname from sm_user_position sup,sm_userinfo su,sm_position sp where su.user_id=sup.user_id and sp.position_id=sup.position_id order by su.user_id
+            </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+   	<name>parentAdditionType</name>
+   	<type>sql</type>
+   	<sql>select at.addition_type_id as id, at.addition_type_name as value from CT_ADDITION_TYPE</sql>
+   	<data></data>
+   </enum>
+    <enum>
+            <name>infoType</name>
+            <type>sql</type>
+            <sql>select INFO_TYPE_ID as id,INFO_TYPE_NAME as value from CT_INFO_TYPE</sql>
+            <data></data>
+   </enum>
+    <enum>
+            <name>additionType</name>
+            <type>sql</type>
+            <sql>select ADDITION_TYPE_ID as id,ADDITION_TYPE_NAME as value from CT_ADDITION_TYPE</sql>
+            <data></data>
+   </enum>
+    <enum>
+   	  <name>caseTypeList</name>
+   	  <type>sql</type>
+   	   <sql>select CASE_TYPE_ID as id,CASE_TYPE_NAME as value from CT_CASE_TYPE</sql>
+   	  <data></data>
+   </enum> 
+   <enum>
+   	  <name>priorityList</name>
+   	  <type>sql</type>
+   	   <sql>select priority_id as id,priority_name as value from ct_priority</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>contentTemplate</name>
+   	  <type>sql</type>
+   	   <sql>select content_template_id as id,content_template_name as value,tt.content_type_id as type_id,tt.content_type_name as type_name,tt.isxml as isXML 
+from tm_content_type tt left join tm_content_template tct on (tct.content_type_id=tt.content_type_id )
+ order by tct.content_type_id,tct.content_template_id</sql>
+   	  <data></data>
+   </enum>
+   
+      <enum cacheable="false">
+   	  <name>contentTemplate_en</name>
+   	  <type>sql</type>
+   	   <sql>select content_template_id as id,content_template_name_en as value,tt.content_type_id as type_id,tt.content_type_name_en as type_name,tt.isxml as isXML 
+from tm_content_type tt left join tm_content_template tct on (tct.content_type_id=tt.content_type_id )
+ order by tct.content_type_id,tct.content_template_id</sql>
+   	  <data></data>
+   </enum>
+   <enum>
+   	  <name>taskType</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   select task_type_id as id,task_type_name as value,category_id as taskCategoryId,task_type_assign_method as taskTypeAssignMethod,
+   	   AUTOTRANS_FLAG as autotransFlag,sort_template_id as sortTemplateId
+   	   from cm_task_type</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>ruleTaskType</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   select task_type_id as id,task_type_name as value,category_id as taskCategoryId,task_type_assign_method as taskTypeAssignMethod,
+   	   AUTOTRANS_FLAG as autotransFlag,sort_template_id as sortTemplateId
+   	   from cm_task_type where category_id != 'ENDC'</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>sysc_taskType</name>
+   	  <type>sql</type>
+   	   <sql>select task_type_id as id,task_type_name as value from cm_task_type where CATEGORY_ID='SYSC'</sql>
+   	  <data></data>
+   </enum>
+
+   <enum>
+   	  <name>currencyType</name>
+   	  <type>sql</type>
+   	   <sql>select currency_type_id as id, currency_type_symbol as value,currency_type_name as name from CT_CURRENCY_TYPE</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>Marriage</name>
+   	  <type>sql</type>
+   	  <sql>select MARRIAGE_STATUS_ID as id,MARRIAGE_STATUS_NAME as value from CT_MARRIAGE_STATUS</sql>
+   	  <data></data>
+   </enum>
+    <enum cacheable="false">
+   	  <name>paperType</name>
+       <type>sql</type>
+   	  <sql>select PAPER_TYPE_ID as id,PAPER_TYPE_NAME as value from CT_PAPER_TYPE</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>education</name>
+       <type>sql</type>
+   	   <sql>select EDUCATION_DEGREE_ID as id,EDUCATION_DEGREE_NAME as value from CT_EDUCATION_DEGREE</sql>
+   	   <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>houseStyle</name>
+      <type>sql</type>
+   	   <sql>select HOUSE_TYPE_ID as id,HOUSE_TYPE_NAME as value from CT_HOUSE_TYPE</sql>
+   	   <data></data>
+   </enum>
+    <enum cacheable="false">
+   	  <name>nationality</name>
+      <type>sql</type>
+   	   <sql>select nationality_id as id,nationality_name as value from ct_nationality</sql>
+   	   <data></data>
+   </enum>
+  <enum cacheable="false">
+   	  <name>apsconfig</name>
+      <type>sql</type>
+   	   <sql>select o.config_id as configId,o.config_name as configName from cm_config o</sql>
+   	   <data></data>
+   </enum>
+      <enum>
+            <name>bankCode</name>
+            <type>sql</type>
+            <sql>select BRANCH_BANK_CODE as id, BRANCH_NAME as value from CT_BRANCH_BANK_CODE</sql>
+            <data></data>
+   </enum>
+         <enum>
+            <name>branchCode</name>
+            <type>sql</type>
+            <sql>select BRANCH_BANK_CODE as id, BRANCH_NAME as value from CT_BRANCH_BANK_CODE</sql>
+            <data></data>
+   </enum>
+         <enum>
+            <name>accountBlockCode</name>
+            <type>sql</type>
+            <sql>select BLOCK_CODE as id, DESC as value from CT_CC_FLAG</sql>
+            <data></data>
+   </enum>
+       <enum>
+            <name>CCFlag</name>
+            <type>sql</type>
+            <sql>select BLOCK_CODE as id, DESC_ as value from CT_CC_FLAG where isvalid='Y'</sql>
+            <data></data>
+   </enum>
+      <enum>
+            <name>cardBlockCode</name>
+            <type>sql</type>
+            <sql>select BLOCK_CODE as id, DESC as value from CT_CARD_BLOCK_CODE where isvalid='Y'</sql>
+            <data></data>
+   </enum>
+          <enum>
+            <name>chargeoffReason</name>
+            <type>sql</type>
+            <sql>select ACOUNT_REASON_CODE as id, CODE_DESCRIPTION as value from CT_ACOUNT_REASON</sql>
+            <data></data>
+   </enum>
+      <enum>
+            <name>actionTemplateForAll</name>
+            <type>sql</type>
+            <sql>select action_template_id as id, relation as relation, contact_person as contactPerson, commit_date as commitDate, commit_amount as commitAmount, notify_time as notifyTime, apply_to_usercc as applyToAllCases from CT_ACTION_TEMPLATE where apply_to_usercc='Y'</sql>
+            <data></data>
+   </enum>
+   <enum>
+   			<name>CaseTypeId</name>
+   			<type>sql</type>
+   			<sql>select case_type_id as id, case_type_name as value from ct_case_type</sql>
+   			<data></data>
+   </enum>
+   <enum>
+   			<name>CutOver</name>
+   			<type>sql</type>
+   			<sql>select case_type_id as id, description as value from sm_cutover</sql>
+   			<data></data>
+   </enum>
+   <enum>
+            <name>reportTypeId</name>
+            <type>sql</type>
+            <sql>select report_type_id as id,report_type_name as value from rp_report_type</sql>
+            <data></data>
+   </enum>
+     <enum>
+            <name>reportTypeId_en</name>
+            <type>sql</type>
+            <sql>select report_type_id as id,report_type_name_en as value from rp_report_type</sql>
+            <data></data>
+   </enum>
+	
+	<enum>
+        <name>role</name>
+        <type>sql</type>
+        <sql>select role_id as id, role_name as value from sm_role</sql>
+        <data></data>
+   </enum>
+   <enum>
+        <name>role_en</name>
+        <type>sql</type>
+        <sql>select role_id as id, role_name_en as value from sm_role</sql>
+        <data></data>
+   </enum>
+   <enum cacheable="false">
+        <name>report</name>
+        <type>sql</type>
+        <sql>select REPORT_NUMBER as id,report_name as value, t2.report_type_id as reportTypeId,t2.report_type_name as reportTypeName,
+t3.report_category_id as reportCategoryId,t3.report_category_name as reportCategoryName
+from rp_report t1,rp_report_type t2,ct_report_category t3 where t1.report_type_id=t2.report_type_id and t2.report_category_id=t3.report_category_id</sql>
+        <data></data>
+   </enum>
+   
+      <enum cacheable="false">
+        <name>report_en</name>
+        <type>sql</type>
+        <sql>select REPORT_NUMBER as id,report_name_en as value, t2.report_type_id as reportTypeId,t2.report_type_name_en as reportTypeName,
+t3.report_category_id as reportCategoryId,t3.report_category_name_en as reportCategoryName
+from rp_report t1,rp_report_type t2,ct_report_category t3 where t1.report_type_id=t2.report_type_id and t2.report_category_id=t3.report_category_id</sql>
+        <data></data>
+   </enum>
+   
+   <enum cacheable="false">
+   	  <name>SerialNumber</name>
+   	  <type>manual</type>
+   	  <data>
+   	   	<item id="1" value="1" />   	  
+   	  	<item id="2" value="2" />
+        <item id="3" value="3" />   	  		  	  
+        <item id="4" value="4" />
+        <item id="5" value="5" />
+   	  </data>
+   </enum>
+    <enum cacheable="false">
+   	  <name>hxAdjustApproveResult</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	   	<item id="P" value="hxAdjust.pending" />   	  
+   	  	<item id="Y" value="hxAdjust.pass" />
+        <item id="N" value="hxAdjust.reject" />  		  	  
+   	  </data>
+   </enum>
+      <enum>
+        <name>reportCateogy</name>
+        <type>sql</type>
+        <sql>select report_category_id as id, report_category_name as value from ct_report_category</sql>        
+   </enum>
+   <enum>
+        <name>reportCateogy_en</name>
+        <type>sql</type>
+        <sql>select report_category_id as id, report_category_name_en as value from ct_report_category</sql>        
+   </enum>
+     <enum>
+   			<name>caseTypeId</name>
+   			<type>sql</type>
+   			<sql>select case_type_id as id, case_type_name as value from ct_case_type</sql>
+   			<data></data>
+   </enum>
+       <enum>
+   			<name>reportCategory</name>
+   			<type>sql</type>
+   			<sql>select report_category_id as id, report_category_name as value from ct_report_category</sql>
+   			<data></data>
+   </enum>
+       <enum>
+   			<name>reportCategory_en</name>
+   			<type>sql</type>
+   			<sql>select report_category_id as id, report_category_name_en as value from ct_report_category</sql>
+   			<data></data>
+   </enum>
+     <enum>
+   			<name>remindCodeList</name>
+   			<type>sql</type>
+   			<sql>select USER_REMIND_CODE as id, DESC as value from CT_REMIND_CODE where isvalid='Y'</sql>
+   			<data></data>
+   </enum>
+     <enum>
+   			<name>schemaType</name>
+   			<type>sql</type>
+   			<sql>select SCHEMA_TYPE_ID as id, SCHEMA_TYPE_DESC as value from CT_SCHEMA_TYPE where isvalid='Y'</sql>
+   			<data></data>
+   </enum>
+    <enum cache="false">
+   			<name>ActionSchemaList</name>
+   			<type>sql</type>
+   			<sql>select SCHEMA_ID as id, SCHEMA_DESC as value from CM_SCHEMA where SCHEMA_TYPE_ID='001'</sql>
+   			<data></data>
+   </enum>
+    <enum cache="false">
+   			<name>CaseFieldSchemaList</name>
+   			<type>sql</type>
+   			<sql>select SCHEMA_ID as id, SCHEMA_DESC as value from CM_SCHEMA where SCHEMA_TYPE_ID='002'</sql>
+   			<data></data>
+   </enum>
+     <enum cache="false">
+    <name>TaskTypeSchemaList</name>
+   			<type>sql</type>
+   			<sql>select SCHEMA_ID as id, SCHEMA_DESC as value from CM_SCHEMA where SCHEMA_TYPE_ID='003'</sql>
+   			<data></data>
+   </enum>
+        <enum>
+         <name>SysParamList</name>
+   			<type>sql</type>
+   			<sql>select org_id||task_type_id||param_name as id,org_id as orgId, task_type_id as taskTypeId,param_name as paramName,param_value as paramValue  
+   			from sm_system_param where isvalid='Y'
+   			order by param_name,org_id,task_type_id
+   			</sql>
+   			<data></data>
+   </enum>
+         <enum>
+         <name>AutoChannelStr</name>
+   			<type>sql</type>
+   			<sql>
+   			select task_type_id as id,task_type_id as taskTypeId,status as status,content_template_id as contentTemplateId,channel_type as channelType,
+   			FREQUENCY  as frequency,IS_NEED_FILTER as isNeedFilter
+   			from CM_AUTO_CHNL_STRY  where  status='Y' and isvalid='Y'
+   			</sql>
+   			<data></data>
+   </enum>
+    <enum>
+   <name>customerAddress</name>
+   			<type>sql</type>
+   			<sql>
+   		<![CDATA[
+select c.case_id as id,case when default_address='0' then custaddr1||custaddr2 else case when default_address='1' then custmaddr1||custmaddr2 else
+ case when default_address='2' then custempa1||custempa2 else customize_address  end end end  as value,case when default_address='0' then custzip else case when default_address='1' then custmzip else
+ case when default_address='2' then custgempaz else CUSOMIZE_POSTCODE  end end end  as postCode from cm_customer a,cm_auto_collection b,cm_case_sum c,sm_cutover d
+ where b.channel_type='1002' and date(b.next_runtime)<=curr_date and d.case_type_id='0001'   and b.case_id=c.case_id  and c.cust_entity_id=a.cust_entity_id
+ ]]>
+   			</sql>
+   			<data></data>
+   </enum>
+   <enum>
+      <name>cardProduct</name>
+   			<type>sql</type>
+   			<sql>
+   		 select CARD_PDT_ID as id,PDT_DESC as value,IS_GOLD as isGold,IS_PLATINUM as isPlatinum from CT_CARD_PRODUCT
+   			</sql>
+   			<data></data>
+   </enum>
+    <enum cacheable="false">
+      <name>orgForParam</name>
+   			<type>sql</type>
+   			<sql>
+   			select org_id as id,org_name as value from sm_org
+   			union all
+   			select distinct 'ALL       ' as id ,'ALL' as value from sm_org
+   			</sql>
+   			<data></data>
+   </enum>
+    <enum cacheable="false">
+      <name>orgForParam_en</name>
+   			<type>sql</type>
+   			<sql>
+   			select org_id as id,org_name_en as value from sm_org
+   			union all
+   			select distinct 'ALL       ' as id ,'ALL' as value from sm_org
+   			</sql>
+   			<data></data>
+   </enum>
+   <enum cacheable="false">
+      <name>taskTypeForParam</name>
+   			<type>sql</type>
+   			<sql>
+   		  select task_type_id as id,task_type_name as value from cm_task_type
+   		  union all select distinct 'ALL       ' as id ,'ALL' as value from cm_task_type
+   			</sql>
+   			<data></data>
+   </enum>
+    <enum cacheable="false">
+      <name>taskTypeForParam_en</name>
+   			<type>sql</type>
+   			<sql>
+   		  select task_type_id as id,task_type_name_en as value from cm_task_type
+   		  union all select distinct 'ALL       ' as id ,'ALL' as value from cm_task_type
+   			</sql>
+   			<data></data>
+   </enum>
+   
+   <enum cacheable="true">
+      <name>ReportProcList</name>
+   			<type>sql</type>
+   			<sql>
+   		 select reportProcName as id,desc_ as value from RP_REPORT_PROC_DEF where isvalid='Y'
+   			</sql>
+   			<data></data>
+   </enum>
+   <!-- Gaojing add 2008-11-27 -->
+   <enum>
+            <name>actResuletActionCode</name>
+            <type>sql</type>
+            <sql>select ACTION_CODE_ID as id,ACTION_CODE_NAME as value from CM_ACTION_CODE WHERE IS_EFFECTABLE ='Y'</sql>
+            <data></data>
+   </enum>
+    <!-- added by ma -->
+   <enum cacheable="flase">
+   	  <name>AssignPattern</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="SYSTEM" value="SYSTEM" />   	  
+   	  	<item id="MANUAL" value="MANUAL" />
+   	  </data>
+   </enum> 
+   
+   <enum cacheable="flase">
+   	  <name>Balance_Strategy</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="COUNT_AMOUNT_PROPORTION" value="countAmountProportion" />
+   	  	<item id="COUNT" value="countProportion" />   	     	  	
+   	  	<item id="AMOUNT_COUNT_PROPORTION" value="amountCountproportion" />
+   	  </data>
+   </enum> 
+   
+   <enum cacheable="true">
+   	  <name>primaryAcctReason</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="00" value="按照TRIAD策略确定主账户" />
+   	  	<item id="01" value="按照COLLC策略确定主账户(TRIAD策略当天无提供主账户)" />   	  	
+   	  	<item id="02" value="按照COLLC策略确定主账户(TRIAD策略当天提供主账户不存在)" />
+   	  	<item id="03" value="按照COLLC策略确定主账户(TRIAD策略当天提供主账户满意)" />
+   	  	<item id="04" value="按照COLLC策略确定主账户(催收强制调整)" />
+   	  	<item id="05" value="按照COLLC策略确定主账户(二级策略开放)" />
+   	  </data>
+   </enum>
+   
+   <enum cacheable="false"> 
+        <name>CITY4LEGAL</name>
+        <type>sql</type>
+        <sql>select distinct custcity as id, '' as value from cm_customer order by custcity</sql>        
+   </enum>
+   
+   <!-- end -->
+
+	<enum cacheable="true">
+   	  <name>vstage</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="D" value="vstageD" />
+   	  	<item id="F" value="vstageF" />
+   	  	<item id="C" value="vstageC" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>vaddrtyp</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="R" value="vaddrtypR" />
+   	  	<item id="E" value="vaddrtypE" />
+   	  	<item id="M" value="vaddrtypM" />
+   	  	<item id="H" value="vaddrtypH" />
+   	  </data>
+   </enum>
+    <enum cacheable="true">
+   	  <name>vcusttyp</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="vcusttyp0" />
+   	  	<item id="C" value="vcusttypC" />
+   	  	<item id="R" value="vcusttypR" />
+   	  	<item id="M" value="vcusttypM" />
+   	  	<item id="F" value="vcusttypF" />
+   	  </data>
+   </enum>
+    <enum cacheable="true">
+   	  <name>vresult</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="vresult0" />
+   	  	<item id="1" value="vresult1" />
+   	  	<item id="2" value="vresult2" />
+   	  	<item id="3" value="vresult3" />
+   	  </data>
+   </enum>
+   <enum cacheable="false">
+            <name>atmttyplist</name>
+            <type>sql</type>
+            <sql>select typ_id as id, typ_name as value from ct_atmt_type where isvalid='Y'</sql>
+   </enum>
+   <enum cacheable="false">
+      <name>letterTemplateList</name>
+   			<type>sql</type>
+   			<sql>
+   			   select t.template_code as templateCde, t.template_name as templateNme from tm_format_template t where t.template_type='1002'
+   			</sql>
+   			<data></data>
+   </enum>
+   
+   <enum cacheable="true">
+   	  <name>importance</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="3" value="FieldAssistTask.Importance.3" />   	  
+   	  	<item id="2" value="FieldAssistTask.Importance.2" />
+   	  	<item id="1" value="FieldAssistTask.Importance.1" />
+   	  </data>
+   </enum> 
+   
+   <enum cacheable="true">
+   	  <name>vroptyp</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="1" value="VehicleRepossession.Type.1" />
+   	  	<item id="2" value="VehicleRepossession.Type.2" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>tfscollectiongroups</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="TE" value="tfscollectiongroups.TC" />
+   	  	<item id="FI" value="tfscollectiongroups.FC" />
+   	  	<item id="AG" value="tfscollectiongroups.OS" />
+   	  	<item id="LI" value="tfscollectiongroups.LC" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>contractRelatedContactInfoRole</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="10001" value="代购人" />   	  
+   	  	<item id="10002" value="实际还款人" />
+   	  	<item id="10003" value="其他" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>specialCodePhase</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="DC" value="电催" />   	  
+   	  	<item id="SD" value="实地" />
+   	  	<item id="WB" value="外包" />
+   	  	<item id="FS" value="诉讼" />
+   	  	<item id="HX" value="核销" />
+   	  </data>
+   </enum> 
+    <enum cacheable="false">
+            <name>taskTypeName</name>
+            <type>sql</type>
+            <sql>select task_type_name as id, task_type_name as value from cm_task_type where category_id!='LEAC' and category_id !='AGTC' and  category_id!='ENDC'</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>fraudCodeList</name>
+            <type>sql</type>
+            <sql>select fraud_code as id,description as value from ct_fraud order by fraud_code</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>riskCodeList</name>
+            <type>sql</type>
+            <sql>select risk_code as id,description as value from ct_risk order by risk_code</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>workStatusList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="001" value="正常" />
+   	  	<item id="002" value="休假" />
+   	  </data>
+   </enum>
+   
+   <enum cacheable="true">
+   	  <name>remindChannelList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="0" value="提醒队列" />
+   	  	<item id="1" value="短信" />
+   	  	<item id="2" value="邮件" /> 
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>remindTypeList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="0" value="催收报告" />
+   	  	<item id="1" value="收车报告" />
+   	  	<item id="2" value="专员提醒" /> 
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>riskType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="H" value="高风险" />
+   	  	<item id="L" value="低风险" />
+   	  </data>
+   </enum>
+ </fields>
+</enumlist>
+

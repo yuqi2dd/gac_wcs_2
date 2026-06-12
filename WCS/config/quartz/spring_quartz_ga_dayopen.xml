@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<bean id="TfsDayOpenBatch" class="workbench.functions.quartznew.MultipleTaskJobDetail">
+		<property name="jobName" value="TfsBatch.TfsDayOpenBatch" />
+		<property name="caseTypeId" value="0001" />
+		<property name="bizDateRelated" value="true" />
+		<property name="tasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="updateWriteoffOverdueDayJob"/>
+				<ref bean="ImportDataJobTask" />
+				
+				<ref bean="UpdateDealerDataJobTask" /><!-- 批量更新经销商数据JOBAddByChaiLinglu20150508 -->
+				
+			    <ref bean="PrepareCollectJobTask"/>
+				<ref bean="CreateCaseJobTask" />
+				<ref bean="ResetCaseJobTask" />
+				
+				<!-- 
+				<ref bean="SummaryRentalJobTask" />
+				 -->
+				<ref bean="SummaryCaseJobTask" />
+				
+				<ref bean="UpdateCaseJobTask" /><!-- 更新案件信息JOB AddByChaiLinglu20150512 -->
+				
+				<ref bean="CollRecordReportJob" />
+				<ref bean="ptpMonitorJob" />
+				<ref bean="CmsWriteoffAutoJob" />
+				<ref bean="BeforeWriteOffAmtJob" /><!--  核销前案件还款记录批处理 -->
+				<ref bean="InterestAutoJob" />
+				<ref bean="ChargeAutoJob" /> 
+				<ref bean="satisfyCaseJob" />
+				<ref bean="RiskClassifyJob" />
+				<ref bean="EntrustmentAutoJob" />
+				<ref bean="reassignCase" />
+				<ref bean="SkipTraceReassignJob" />
+				<ref bean="UpdateTaskStatus" />
+				<ref bean="SkipTraceJob" />
+				<ref bean="remindbatch" />
+				<ref bean="SmsAutoRuleJob" />
+				<ref bean="LetterAutoRuleJob" />
+				<ref bean="GlEveryDayTaskJob" />
+				<ref bean="CmsLitigationBackAutoJob" />
+				<ref bean="AgentPartnerHandlerJob" />
+				<ref bean="CommissionJob" />
+				<ref bean="ImageDownAttachJob" />
+				<ref bean="BatchDateSwitchJobTask" />
+			</list>
+		</property>
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="message">
+					<value>
+						This is a message from the Spring configuration file!
+					</value>
+				</entry>
+			</map>
+		</property>
+	</bean>
+	
+	<bean id="DayOpenPreCheckJobTask" class="net.atos.wcs.batch.validate.DayOpenPreCheckJob">
+		<property name="seq" value="2011" />
+		<property name="taskName" value="TfsBatch.DayOpenPreCheckJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list></list>
+		</property>
+	</bean>
+	<bean id="updateWriteoffOverdueDayJob" class="net.atos.wcs.batch.writeoff.WriteoffOverdueDayJob">
+		<property name="seq" value="2021"></property>
+		<property name="taskName" value="Gac.WriteoffOverdueJob"/>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+		
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="CmsLitigationBackAutoJob" class="net.atos.wcs.batch.litigation.CmsLitigationBackAutoJob">
+		<property name="seq" value="2499" />
+		<property name="taskName" value="CmsLitigationBackAutoJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="GlEveryDayTaskJob"/>
+		    </list>
+		</property>
+	</bean>
+	<bean id="PrepareCollectJobTask" class="net.atos.wcs.batch.oddata.PrepareCollectJob">
+		<property name="seq" value="2041" />
+		<property name="taskName" value="TfsBatch.PrepareCollectJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="ImportDataJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="CreateCaseJobTask" class="net.atos.wcs.batch.oddata.CreateCaseJob">
+		<property name="seq" value="2051" />
+		<property name="taskName" value="TfsBatch.CreateCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="PrepareCollectJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="ResetCaseJobTask" class="net.atos.wcs.batch.oddata.ResetCaseJob">
+		<property name="seq" value="2061" />
+		<property name="taskName" value="TfsBatch.ResetCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="CreateCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 更新案件信息JOB AddByChaiLinglu20150512 -->
+	<bean id="UpdateCaseJobTask" class="net.atos.wcs.batch.oddata.UpdateCaseJob">
+		<property name="seq" value="2062" />
+		<property name="taskName" value="GacBatch.UpdateCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="ResetCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="SummaryRentalJobTask" class="net.atos.wcs.batch.oddata.SummaryRentalJob">
+		<property name="seq" value="2071" />
+		<property name="taskName" value="TfsBatch.SummaryRentalJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="ResetCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="SummaryCaseJobTask" class="net.atos.wcs.batch.oddata.SummaryCaseJob">
+		<property name="seq" value="2081" />
+		<property name="taskName" value="TfsBatch.SummaryCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="ImportDataJobTask" />
+				<!-- <ref bean="SummaryRentalJobTask" /> -->
+			</list>
+		</property>
+	</bean>
+	<bean id="CollRecordReportJob" class="net.atos.wcs.batch.report.CollRecordReportJob">
+		<property name="seq" value="3099" />
+		<property name="taskName" value="CollRecordReportJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="SummaryCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="ptpMonitorJob" class="net.atos.wcs.batch.ptp.PtpMonitorJob">
+		<property name="seq" value="2086" />
+		<property name="taskName" value="GacBatch.PtpMonitorJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="SummaryCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="CmsWriteoffAutoJob" class="net.atos.wcs.batch.writeoff.CmsWriteoffAutoJob">
+		<property name="seq" value="2287" />
+		<property name="taskName" value="CmsWriteoffAutoJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="ImportDataJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="InterestAutoJob" class="net.atos.wcs.batch.writeoff.InterestAutoJob">
+		<property name="seq" value="2206" />
+		<property name="taskName" value="InterestAutoJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="CmsWriteoffAutoJob"/>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="ChargeAutoJob" class="net.atos.wcs.batch.writeoff.ChargeAutoJob">
+		<property name="seq" value="2207" />
+		<property name="taskName" value="ChargeAutoJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="InterestAutoJob"/>
+			</list>
+		</property>
+	</bean>
+	
+	
+	
+	<bean id="satisfyCaseJob" class="net.atos.wcs.batch.satisfy.SatisfyCaseJob">
+		<property name="seq" value="2088" />
+		<property name="taskName" value="GacBatch.satisfyCaseJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="ptpMonitorJob" />
+				<ref bean="CmsWriteoffAutoJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="RiskClassifyJob" class="net.atos.wcs.batch.risk.RiskClassifyJob">
+		<property name="seq" value="2082" />
+		<property name="taskName" value="GacBatch.RiskClassifyJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="satisfyCaseJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="EntrustmentAutoJob" class="net.atos.wcs.batch.entrustment.EntrustmentAutoJob">
+		<property name="seq" value="2204" />
+		<property name="taskName" value="EntrustmentAutoJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="RiskClassifyJob"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="reassignCase" class="net.atos.wcs.batch.taskassign.TaskAssignmentJob">
+		<property name="seq" value="2121" />
+		<property name="maxThread" value="4" />
+		<property name="taskName" value="caseReassignTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="EntrustmentAutoJob"/>
+			</list>
+		</property>
+	</bean>
+	<!-- 任务状态更新 -->
+	<bean id="UpdateTaskStatus" class="net.atos.wcs.batch.taskstatus.UpdateTaskStatusJob">
+		<property name="seq" value="2030" />
+		<property name="taskName" value="Batch.UpdateTaskStatus" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="reassignCase" />
+				<ref bean="SkipTraceReassignJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="SkipTraceJob" class="net.atos.wcs.batch.skiptrace.SkipTraceJob">
+		<property name="seq" value="2085" />
+		<property name="taskName" value="GacBatch.SkipTraceJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="UpdateTaskStatus"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="remindbatch" class="net.atos.wcs.batch.remind.TaskRemindJob">
+		<property name="seq" value="3111" />
+		<property name="taskName" value="remindbatch" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="SkipTraceJob"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="BatchDateSwitchJobTask" class="net.atos.wcs.batch.validate.BatchDateSwitchJob">
+		<property name="seq" value="2201" />
+		<property name="taskName" value="TfsBatch.BatchDateSwitchJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="CmsLitigationBackAutoJob"/>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="SmsAutoRuleJob" class="net.atos.wcs.batch.sms.SmsAutoRuleJob">
+		<property name="seq" value="2202" />
+		<property name="taskName" value="SmsAutoRuleJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="remindbatch"/>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="LetterAutoRuleJob" class="net.atos.wcs.batch.letter.LetterAutoRuleJob">
+		<property name="seq" value="2203" />
+		<property name="taskName" value="LetterAutoRuleJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="SmsAutoRuleJob"/>
+			</list>
+		</property>
+	</bean>
+	
+	
+	
+	<bean id="GlEveryDayTaskJob" class="net.atos.wcs.batch.gl.GlEveryDayTaskJob">
+		<property name="seq" value="2209" />
+		<property name="taskName" value="GlEveryDayTaskJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="ChargeAutoJob"/>
+			</list>
+		</property>
+	</bean>
+	
+	
+	<bean id="ImportDataJobTask" class="net.atos.wcs.batch.importjob.ImportDataJob">
+		<property name="seq" value="2029" />
+		<property name="taskName" value="TfsBatch.ImportDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 批量更新经销商数据JOBAddByChaiLinglu20150508 -->
+	<bean id="UpdateDealerDataJobTask" class="net.atos.wcs.batch.dealer.UpdateDealerDataJobTask">
+		<property name="seq" value="2032" />
+		<property name="taskName" value="GacBatch.UpdateDealerDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="ImportDataJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<!--  核销前案件还款记录批处理 -->
+	<bean id="BeforeWriteOffAmtJob" class="net.atos.wcs.batch.writeoff.BeforeWriteOffAmtJob">
+		<property name="seq" value="2288" />
+		<property name="taskName" value="GacBatch.BeforeWriteOffAmtJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask"/>
+				<ref bean="CmsWriteoffAutoJob" />
+			</list>
+		</property>
+	</bean>
+	<!--  核销前案件还款记录批处理 -->
+	<bean id="AgentPartnerHandlerJob" class="net.atos.wcs.batch.agent.AgentPartnerHandlerJob">
+		<property name="seq" value="2090" />
+		<property name="taskName" value="GacBatch.AgentPartnerHandlerJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="CmsLitigationBackAutoJob"/>
+			</list>
+		</property>
+	</bean>
+
+<!-- 	<bean id="CheckDataJobTask" class="workbench.apps.css.job.CheckDataJobTask">
+		<property name="seq" value="2031" />
+		<property name="taskName" value="TfsBatch.CheckDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="ImportDataJobTask" />
+			</list>
+		</property>
+		</bean>
+		-->
+	<bean id="CommissionJob" class="net.atos.wcs.batch.commission.AgentCommissionJob">
+		<property name="seq" value="3011" />
+		<property name="taskName" value="CommissionJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="AgentPartnerHandlerJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="ImageDownAttachJob" class="net.atos.wcs.batch.downAttachment.DownAttachmentJob">
+		<property name="seq" value="3012" />
+		<property name="taskName" value="ImageDownAttachJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="CommissionJob" />
+			</list>
+		</property>
+	</bean>
+	<bean id="SkipTraceReassignJob" class="net.atos.wcs.batch.skiptrace.SkipTraceReassignJob">
+		<property name="seq" value="3013" />
+		<property name="taskName" value="SkipTraceReassignJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref bean="DayOpenPreCheckJobTask" />
+				<ref bean="reassignCase" />
+			</list>
+		</property>
+	</bean>
+</beans>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ContentTemplate" table="TM_CONTENT_TEMPLATE" >
+        <id name="contentTemplateId" type="string">
+            <column name="CONTENT_TEMPLATE_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="contentType" class="workbench.entities.generated.ContentType" fetch="select">
+            <column name="CONTENT_TYPE_ID" length="4" not-null="true" />
+        </many-to-one>
+        <property name="contentTemplateName" type="string">
+            <column name="CONTENT_TEMPLATE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="contentTemplateNameEn" type="string">
+            <column name="CONTENT_TEMPLATE_NAME_EN" length="60"  />
+        </property>
+        <property name="contentTemplateDocument" type="string">
+            <column name="CONTENT_TEMPLATE_DOCUMENT" />
+        </property>
+        <property name="contentTemplateDocumentEn" type="string">
+            <column name="CONTENT_TEMPLATE_DOCUMENT_EN" />
+        </property>
+        <property name="bizType" type="string">
+            <column name="BIZ_TYPE" length="5" />
+        </property>
+        <property name="disableFlag" type="string">
+            <column name="DISABLE_FLAG" length="1" />
+        </property>
+        <set name="taskCategorys" inverse="true">
+            <key>
+                <column name="CONTENT_TEMPLATE_ID" length="8" />
+            </key>
+            <one-to-many class="net.atos.wcs.entity.task.TaskCategory" />
+        </set>
+        <set name="roles" inverse="true" table="SM_TMPL_EXPT_AUTH">
+            <key>
+                <column name="CONTENT_TEMPLATE_ID" length="8" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Role">
+                <column name="ROLE_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+    
+    <query name="getContentTemplateByID">
+    	<![CDATA[
+    	select c.contentTemplateDocument from ContentTemplate c where c.contentTemplateId = ? 
+    	]]>
+    </query>
+        <query name="getAllCCByCCTypeID">
+    	<![CDATA[
+    	select c.contentTemplateId as id,c.contentTemplateName as name,c.disableFlag as disableFlag from ContentTemplate c where c.contentType = ? 
+    	]]>
+    </query>
+    <query name="getAllCCByCCTypeID2">
+    	<![CDATA[
+    	select c.contentTemplateId as id,c.contentTemplateName as value from ContentTemplate c where c.contentType.contentTypeId = ?  order by c.contentTemplateId
+    	]]>
+    </query>
+</hibernate-mapping>

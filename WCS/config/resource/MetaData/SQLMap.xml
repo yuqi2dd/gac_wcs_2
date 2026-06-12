@@ -1,0 +1,1210 @@
+<?xml version="1.0" encoding="GB2312"?>
+<SQLMeta DBType="Oracle">
+<DBFetch>
+<!--DB2:SELECT COLUMN FROM TABLE FETCH FIRST N ROWS ONLY -->
+<DB2>fetch first $N rows only</DB2>
+<!--Oracle:SELECT * FROM TABLE1 WHERE ROWNUM<=N -->
+<Oracle>rownum&lt;=$N</Oracle>
+<!--SQL Server:SELECT TOP N * FROM TABLE1  -->
+<MSSQL>TOP $N</MSSQL>
+<!--MySqL:SELECT * FROM TABLE1 LIMIT N -->
+<MySQL>LIMIT $N</MySQL>
+</DBFetch>
+<DBFunction>
+   <Function name="[[sysdate]]" paras="0" note="取得当前系统日期">
+      <DB2>current date</DB2>
+      <Oracle>sysdate</Oracle>
+      <MSSQL></MSSQL>
+      <MySQL></MySQL>
+   </Function>
+   <Function name="[[currenttimestamp]]" paras="0" note="当前系统时间">
+      <DB2>current timestamp</DB2>
+      <Oracle>current_timestamp</Oracle>
+      <MSSQL></MSSQL>
+      <MySQL></MySQL>
+   </Function>
+   <Function name="[[to_char0]]" paras="0" note="将(date 或者 timestamp 或者 数值型字段)的变量转变为默认格式的字符串">
+       <DB2>char</DB2>
+       <Oracle>to_char</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[ts_fmt1]]" paras="1" useage-style="ts_fmt1(timestamp variable)" note="将日期型的变量转变为相应格式的字符串">
+       <DB2>ts_fmt(&amp;va_riable_1,'yyyy-mm-dd')</DB2>
+       <Oracle>to_char(&amp;va_riable_1,'yyyy-mm-dd')</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[tsp_dt1]]" paras="1" useage-style="tsp_dt1(timestamp variable)" note="将日期时间型(timestamp)的变量转变为日期型（Date)">
+       <DB2>date(&amp;va_riable_1)</DB2>
+       <Oracle>cast(&amp;va_riable_1 as date)</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+    <Function name="[[to_number]]" paras="0" useage-style="to_number(varchar variable)" note="将varchar型的变量转变为数值型">
+       <DB2>double</DB2>
+       <Oracle>to_number</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+   <Function name="[[nvl]]" paras="0" useage-style="nvl(varchar variable,0)" note="nvl">
+       <DB2>value</DB2>
+       <Oracle>nvl</Oracle>
+       <MSSQL></MSSQL>
+       <MySQL></MySQL>
+   </Function>
+</DBFunction>
+<SQLClause>
+
+<SQL name="BATCH_RESET_CASE_QUERY" DBType="All" description="查询重复入催的案件信息">
+<![CDATA[
+SELECT COUNT(1) AS COUNT_NUMBER FROM CM_CASE_SUM CCS WHERE exists (
+    SELECT 1 FROM GAC_COLLECT_CONTRACT TCC WHERE CCS.CONTRACT_ID = TCC.CONTRACT_ID
+) AND CCS.OUTPUT_DATE IS NOT NULL
+ ]]>
+</SQL>
+<SQL name="BATCH_RESET_CASE_HANDLE" DBType="All" description="重置重复入催的案件信息">
+<![CDATA[
+UPDATE CM_CASE_SUM CCS SET 
+INPUT_DATE = (SELECT CURR_DATE FROM SM_CUTOVER WHERE CASE_TYPE_ID = '0001' ), 
+OUTPUT_DATE = NULL, UPDATE_FLAG = 'A', DISPLAY_FLAG = 'Y', COLLECT_SEQ = COLLECT_SEQ + 1 
+WHERE exists (
+    SELECT 1 FROM GAC_COLLECT_CONTRACT TCC WHERE CCS.CONTRACT_ID = TCC.CONTRACT_ID
+) AND CCS.OUTPUT_DATE IS NOT NULL
+ ]]>
+</SQL>
+
+<!-- 批量更新案件GAP标识  -->
+<SQL name="BATCH_UPDATE_CASEGAP" DBType="All" description="批量更新案件GAP标识">
+<![CDATA[
+update cm_case_sum t set t.gap_cost_ind = 'N' where t.overdue_dd >
+(SELECT t.param_value
+  FROM sm_system_param t
+ where t.param_name = 'MAX_DUE_DAYS')
+ ]]>
+</SQL>
+
+<!--获取机构下的岗位-->
+<SQL name="OrgtoPositionTree" DBType="All">
+select p.position_id as id, p.parent_position_id as parentId, p.position_name as name from sm_position p
+</SQL>
+<SQL name="OrgtoPositionTree_en" DBType="All">
+select p.position_id as id, p.parent_position_id as parentId, p.position_name_en as name from sm_position p
+</SQL>
+<SQL name="OutOperation_byDay" DBType="All" description="外包日常作业统计（日报）">
+<![CDATA[
+SELECT SP.POSITION_NAME AS POSITION_ID,TMP.CHECK_ACCOUNT,TMP.UNDO_ACCOUNT,TMP.END_ACCOUNT,TMP.DELAY_CASE FROM 
+(SELECT POSITION_ID,'' AS CHECK_ACCOUNT,SUM(CASE WHEN STATUS = 'A' THEN 1 END) AS UNDO_ACCOUNT,
+SUM(CASE WHEN STATUS = 'A' THEN 1 END) AS END_ACCOUNT,SUM(CASE WHEN DELAY_FLAG = 'Y' THEN 1 END)DELAY_CASE  
+FROM PM_OUTSOURCE_CASE WHERE TO_CHAR(DUE_DATE,'YYYY-MM-DD') = :record_date GROUP BY POSITION_ID,STATUS) TMP,
+SM_POSITION SP WHERE TMP.POSITION_ID = SP.POSITION_ID
+]]>
+</SQL>
+<SQL name="OutStatementDetail_byDay" DBType="All" description="外包结算明细报表（日报）">
+<![CDATA[
+SELECT BAI.AGENT_NAME AS AGENT_NAME,CCS.CITY_NME,CCS.BUSINESS_PARTNER_NME AS CUST_NAME,
+CCS.CONTRACT_NO,CCS.ASSET_MODEL_DSC,RP.RECEIPT_DTE,RP.RECEIPT_AMT,POC.PLAC_DATE,POC.DUE_DATE,'' AS PAY_PERCENT,
+'' AS STATUS,POC.PLAC_AMOUNT,'' AS PLAC_ITEMS,POC.OPERATOR,POC.HAND FROM PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS,
+RECEIVABLE_PAID RP,BD_AGENT_INFOMATION BAI WHERE POC.AGENT_CODE = BAI.AGENT_ID AND POC.CASE_ID = CCS.CASE_ID AND CCS.CONTRACT_ID = RP.CONTRACT_ID 
+AND RP.RECEIPT_DTE = TO_DATE(:record_date,'YYYY-MM-DD')
+]]>
+</SQL>
+<SQL name="CaseAssignTransMonitor_byDay" DBType="All" description="催收案件系统分配和转移监控报表">
+<![CDATA[
+SELECT TTC.TASK_CATEGORY_NAME_CN AS TASK_CATEGORY_ID,SP.POSITION_NAME AS POSITION_ID,TMP.USER_ID,TMP.TASK_COUNT,TMP.SUM_AMT  FROM (
+SELECT RUTASK.TASK_CATEGORY_ID,RUTASK.POSITION_ID,RUTASK.USER_ID,COUNT(RUTASK.TASK_CATEGORY_ID) AS TASK_COUNT,
+SUM(CASESUM.TOTAL_OD_AMT) AS SUM_AMT FROM TH_RU_TASK RUTASK,CM_CASE_SUM CASESUM WHERE RUTASK.CASE_ID = CASESUM.CASE_ID 
+AND RUTASK.CLOSED_TIME IS NOT NULL AND TO_CHAR(RUTASK.LAST_UPDATE_TIME,'YYYY-MM-DD') = :record_date 
+GROUP BY RUTASK.TASK_CATEGORY_ID,RUTASK.POSITION_ID,RUTASK.USER_ID ) TMP,
+TH_TASK_CATEGORY TTC,SM_POSITION SP WHERE TMP.TASK_CATEGORY_ID = TTC.TASK_CATEGORY_ID AND TMP.POSITION_ID = SP.POSITION_ID
+ORDER BY TTC.TASK_CATEGORY_NAME_CN DESC
+]]>
+</SQL>
+
+<SQL name="WriteoffAccountReport_byDay" DBType="All" description="零售呆账核销清单及核销后管理台账（日报）">
+<![CDATA[
+SELECT WO.contractno,WO.BUSINESS_PARTNER_NME,wo.CONTRACT_START_DTE,WO.CONTRACT_TRM,WO.due_dte,
+wo.CMSWRITEOFFDATE,WO.CMS_PACKAGE_PRINCIPAL,WO.CMS_PACKAGE_INTEREST,WO.CMS_PACKAGE_CHARGE,WO.SPECIFIC_PROVISION_AMT,WO.STATUS, 
+trunc(TO_DATE(:record_date, 'yyyy-mm-DD')-WO.due_dte) as dates,WO.WCS_INTEREST,WO.WCS_CHARGE,EY.ENTRY_TIME,EY.REPAYMENT_AMT,
+EY.PRINCIPAL,NVL(EY.PACKAGE_INTEREST1,0) + NVL(EY.PACKAGE_INTEREST2,0) AS INTEREST,
+NVL(EY.PACKAGE_CHARGE1,0) + NVL(EY.PACKAGE_CHARGE2,0) as CHARGE,EY.OTHER_CHARGE 
+from WRITEOFFVIEW2 wo LEFT JOIN ENTRYVIEW ey ON WO.CASE_ID = EY.CASE_ID
+]]>
+</SQL>
+
+
+<SQL name="addAccountDetailByDay" DBType="All" description="实地新增账号明细报表">
+<![CDATA[
+  select trt.user_id,trt.create_time, ccs.city_nme,ccs.contract_no,ccs.business_partner_nme,ccs.total_od_amt,
+ ccs.overdue_dd,ccs.payment_dd,ccs.curr_rental_id,ccs.asset_model_dsc 
+       from th_ru_task trt , cm_case_sum ccs where ccs.case_id=trt.case_id
+       AND  TO_DATE(to_char(trt.create_time,'YYYY-MM-DD') ,'YYYY-MM-DD') = TO_DATE(:record_date,'YYYY-MM-DD')
+      AND trt.task_category_id in (select ttc.task_category_id from th_task_category ttc where ttc.case_type_id='FIELD_COLL')
+                
+]]>
+</SQL>
+
+<SQL name="M_CustomerInfoModifyByUser" description="各催收员客户资料修改汇总报表(月报)" DBType="DB2">
+select userid as USERID,
+sum(mdf_addr) as MDF_ADDR,
+sum(mdf_tel) as MDF_TEL,
+sum(mdf_cust) as MDF_CUST,
+sum(mdy_others) as MDY_OTHERS
+from RP_D_CUST_INFO_MOD
+where record_date BETWEEN :beginDate AND :endDate
+group by userid
+</SQL>
+
+<SQL name="ExecutionCaseMonth" DBType="All" description="执行情况月报">
+<![CDATA[     
+         
+         select  t2.city_nme,t2.region_name, t3.total_current_apply, t3.total_execute_adjust,t3.total_ter_adjust,t3.total_apply,t2.total_cms_amt,t1.total_repayment_amt from 
+(select  ccs.city_cde,ccs.city_nme ,cr.region_name ,  
+sum(   bre.repayment_amt  ) as total_repayment_amt                    
+            from pm_litiga_detail pld    
+               left join cm_case_sum ccs        
+             on ccs.case_id = pld.case_id      
+             left join ct_region cr       
+               on  cr.region_code=ccs.region_cde        
+                left join BD_REPAY_ENTRY bre       
+                  on pld.case_id=bre.case_id   
+                  and bre.check_time  between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')            
+             group by ccs.city_cde,ccs.city_nme ,cr.region_name ) t1,
+             (select ccs.city_cde,ccs.city_nme,cr.region_name,        
+        sum(case when rp.receipt_dte  between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')   then rp.receipt_amt  else 0 end          ) as total_cms_amt 
+            from pm_litiga_detail pld    
+               left join cm_case_sum ccs        
+             on ccs.case_id = pld.case_id      
+             left join ct_region cr       
+               on  cr.region_code=ccs.region_cde           
+                      left join receivable_paid rp     
+                    on rp.contract_id=ccs.contract_id       
+                     join CONTRACT_RECEIVABLE_PAID crp        
+                     on  rp.RECEIPT_ID = crp.RECEIPT_ID          
+                         and  crp.CONTRACT_ID = rp.contract_id        
+                      AND   rp.RECEIPT_STS <> 'U'           
+             group by ccs.city_cde,ccs.city_nme ,cr.region_name) t2,
+                (select ccs.city_cde,ccs.city_nme,cr.region_name, 
+       sum(case when  pld.exe_arbitration_force_time between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')  then 1 else 0 end) as total_current_apply,    
+       sum(case when pld.Exe_Judgement_Time between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')  then 1 else 0 end) as total_execute_adjust, 
+       sum(case when pld.EXE_RESULT is not null then 1 else 0 end) as total_ter_adjust,
+       sum(case when pld.exe_arbitration_force_time <= to_date(:endDate, 'yyyy-mm-dd')   
+       then 1 else 0 end) as total_apply   
+            from pm_litiga_detail pld    
+               left join cm_case_sum ccs        
+             on ccs.case_id = pld.case_id      
+             left join ct_region cr       
+               on  cr.region_code=ccs.region_cde                                                               
+             group by ccs.city_cde,ccs.city_nme ,cr.region_name) t3       
+             where t1.city_cde = t2.city_cde
+             and t2.city_cde=t3.city_cde
+              order by t1.region_name asc  
+]]>
+</SQL>
+
+
+<SQL name="addAccountDetailPerformance" DBType="All" description="新增账户明细绩效表">
+<![CDATA[
+     select trt.user_id,trt.handler,cr.region_name,ccs.strawbuyer_flag,ccs.fraud_code,ccs.risk_level,ccs.input_date,ccs.city_nme,ccs.contract_no,
+      ccs.business_partner_nme,ccs.total_od_amt,ccs.overdue_dd,ccs.payment_dd,
+      ccs.curr_rental_id,ccs.asset_model_dsc from th_ru_task trt , cm_case_sum ccs  ,  ct_region cr 
+      where ccs.case_id=trt.case_id 
+      AND  TO_DATE(to_char(trt.create_time,'YYYY-MM-DD') ,'YYYY-MM-DD') = TO_DATE(:record_date,'YYYY-MM-DD')
+      AND trt.task_category_id in (select ttc.task_category_id from th_task_category ttc where ttc.case_type_id='FIELD_COLL')
+      and cr.region_code=ccs.region_cde
+]]>
+</SQL>
+<!--  OCA工作明细表-->
+<SQL name="OCA_work_detail_monthly" DBType="All" description="OCA工作明细表">
+<![CDATA[
+select t1.AGENT_NAME,t1.AGENT_CODE,t1.HAND,t1.CASE_ID_COUNT,t1.PLAC_AMOUNT_SUM,t2.RECEIPT_AMT_SUM,t3.CASE_ID_COUNT_T3,t4.RECEIPT_AMT_SUM_T4,t4.CASE_ID_COUNT_T4,t4.PLAC_AMOUNT_SUM_T4,round(t2.RECEIPT_AMT_SUM/t1.PLAC_AMOUNT_SUM*100,2) as RETURN_RATE_MO,   round(t4.RECEIPT_AMT_SUM_T4/t4.PLAC_AMOUNT_SUM_T4*100,2) as RETURN_RATE_TO,round(t3.CASE_ID_COUNT_T3/t1.PLAC_AMOUNT_SUM*100,2) as PAYMENT_PROPORT from 
+(
+select BAI.AGENT_NAME ,POC.HAND,count(POC.CASE_ID) as CASE_ID_COUNT ,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM,POC.AGENT_CODE
+from PM_OUTSOURCE_CASE POC,BD_AGENT_INFOMATION BAI 
+where (POC.DUE_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd'))  
+ and POC.PLAC_TYPE='A'  and POC.AGENT_CODE=BAI.AGENT_ID group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t1 
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM,POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from RECEIVABLE_PAID RP, CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+where RP.RECEIPT_DTE=POC.PLAC_DATE and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.CASE_ID=CCS.CASE_ID  and POC.PLAC_TYPE='A'
+and  (POC.PLAC_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) group by  POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t2 on t1.AGENT_CODE=t2.AGENT_CODE and t1.HAND=t2.HAND  and t1.AGENT_NAME=t2.AGENT_NAME 
+left join  
+(
+select count(POC.CASE_ID) as CASE_ID_COUNT_T3, POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+WHERE  CCS.CASE_ID = POC.CASE_ID AND CCS.overdue_DD < 30 AND POC.STATUS = 'C' and POC.PLAC_TYPE='A' group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t3 on   t1.AGENT_CODE=t3.AGENT_CODE and t1.HAND=t3.HAND  and t1.AGENT_NAME=t3.AGENT_NAME
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM_T4, POC.AGENT_CODE,POC.HAND, BAI.AGENT_NAME, COUNT(POC.CASE_ID) as CASE_ID_COUNT_T4,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM_T4
+from  RECEIVABLE_PAID RP,  PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS ,BD_AGENT_INFOMATION BAI 
+where  POC.STATUS = 'C' and CCS.CASE_ID=POC.CASE_ID and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.PLAC_TYPE='A' group by POC.AGENT_CODE, POC.HAND,BAI.AGENT_NAME) t4 on  t1.AGENT_CODE=t4.AGENT_CODE and t1.HAND=t4.HAND and t1.AGENT_NAME=t4.AGENT_NAME 
+order by case  when RETURN_RATE_TO is null then 0 else RETURN_RATE_TO  end  desc 
+]]>
+</SQL>
+<!--  ORA工作明细表-->
+<SQL name="ORA_work_detail_monthly" DBType="All" description="ORA工作明细表">
+<![CDATA[
+select t1.AGENT_NAME,t1.AGENT_CODE,t1.HAND,t1.CASE_ID_COUNT,t1.PLAC_AMOUNT_SUM,t2.RECEIPT_AMT_SUM,t3.CASE_ID_COUNT_T3,t4.RECEIPT_AMT_SUM_T4,t4.CASE_ID_COUNT_T4,t4.PLAC_AMOUNT_SUM_T4,round(t2.RECEIPT_AMT_SUM/t1.PLAC_AMOUNT_SUM*100,2) as RETURN_RATE_MO,   round(t4.RECEIPT_AMT_SUM_T4/case when t4.PLAC_AMOUNT_SUM_T4 = 0 then 1 else t4.PLAC_AMOUNT_SUM_T4 end *100,2) as RETURN_RATE_TO,round(t3.CASE_ID_COUNT_T3/case when t1.PLAC_AMOUNT_SUM = 0 then 1 else t1.PLAC_AMOUNT_SUM end *100,2) as PAYMENT_PROPORT from 
+(
+select BAI.AGENT_NAME ,POC.HAND,count(POC.CASE_ID) as CASE_ID_COUNT ,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM,POC.AGENT_CODE
+from PM_OUTSOURCE_CASE POC,BD_AGENT_INFOMATION BAI 
+where (POC.DUE_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd'))  
+ and POC.PLAC_TYPE='C'  and POC.AGENT_CODE=BAI.AGENT_ID group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t1 
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM,POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from RECEIVABLE_PAID RP, CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+where RP.RECEIPT_DTE=POC.PLAC_DATE and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.CASE_ID=CCS.CASE_ID  and POC.PLAC_TYPE='C'
+and  (POC.PLAC_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) group by  POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t2 on t1.AGENT_CODE=t2.AGENT_CODE and t1.HAND=t2.HAND  and t1.AGENT_NAME=t2.AGENT_NAME 
+left join  
+(
+select count(POC.CASE_ID) as CASE_ID_COUNT_T3, POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+WHERE  CCS.CASE_ID = POC.CASE_ID AND CCS.overdue_DD < 30 AND POC.STATUS = 'C' and POC.PLAC_TYPE='C' group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t3 on   t1.AGENT_CODE=t3.AGENT_CODE and t1.HAND=t3.HAND  and t1.AGENT_NAME=t3.AGENT_NAME
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM_T4, POC.AGENT_CODE,POC.HAND, BAI.AGENT_NAME, COUNT(POC.CASE_ID) as CASE_ID_COUNT_T4,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM_T4
+from  RECEIVABLE_PAID RP,  PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS ,BD_AGENT_INFOMATION BAI 
+where  POC.STATUS = 'C' and CCS.CASE_ID=POC.CASE_ID and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.PLAC_TYPE='C' group by POC.AGENT_CODE, POC.HAND,BAI.AGENT_NAME) t4 on  t1.AGENT_CODE=t4.AGENT_CODE and t1.HAND=t4.HAND and t1.AGENT_NAME=t4.AGENT_NAME 
+order by case  when RETURN_RATE_TO is null then 0 else RETURN_RATE_TO  end  desc  
+]]>
+</SQL>  
+
+<SQL name="FieldManagerCollect_byDay" DBType="All" description="实地管理室催收（日报）">
+<![CDATA[
+SELECT * FROM (SELECT CS.CONTRACT_ID,ct.PROPOSAL_NBR as CustomerNo,
+CS.BUSINESS_PARTNER_NME as CustomerName,
+CS.STATE_NME as Province,
+CS.CITY_NME as City,
+TT.CREATE_TIME as EnterQueue,
+TT.CREATE_TIME as TaskDate,
+'' AS FieldDateOne,
+'' AS FiledDateTwo,
+'' AS FiledDateThree,
+tt.CLOSED_TIME AS FinishDate,
+TT.USER_ID AS Controller,
+'' AS PlanFinishDate,
+ceil(tt.CLOSED_TIME-TT.CREATE_TIME) AS ActualFinishDate,
+cs.TOTAL_OD_AMT AS OverdueAmt,
+'' AS ValidAddress,
+'' AS SeemCustomer,
+'' AS RepaymentStatus
+from TH_RU_TASK tt LEFT JOIN CM_CASE_SUM cs ON TT.CASE_ID = CS.CASE_ID LEFT JOIN CONTRACT ct ON cs.CONTRACT_ID
+= ct.CONTRACT_ID where tt.TASK_CATEGORY_ID 
+in(SELECT TASK_CATEGORY_ID FROM TH_TASK_CATEGORY WHERE case_Type_id='FIELD_COLL')
+AND CS.INPUT_DATE = to_date(:record_date, 'YYYY-MM-DD')) ta LEFT JOIN (
+(SELECT cs.CONTRACT_ID,
+sum(RP.receipt_amt) as collectedAmt
+FROM TH_RU_TASK Tr
+LEFT JOIN CM_CASE_SUM cs
+ ON Tr.case_id = cs.case_id
+JOIN receivable_paid rp 
+on cs.CONTRACT_ID = rp.CONTRACT_ID 
+WHERE Tr.TASK_CATEGORY_ID in
+	(SELECT TASK_CATEGORY_ID FROM TH_TASK_CATEGORY WHERE case_Type_id='FIELD_COLL')
+	AND RP.receipt_dte = to_date(:record_date, 'YYYY-MM-DD')
+group by cs.CONTRACT_ID)) tb ON ta.CONTRACT_ID = tb.CONTRACT_ID
+]]>
+</SQL>
+
+<SQL name="LitigationBusiness_byWeek" DBType="All" description="诉讼零售信贷业务报表（周报）">
+<![CDATA[
+select tmp1.*, nvl(tmp2.WaitCount,0) as WaitCount, nvl(tmp2.WaitMoneyCount,0) as WaitMoneyCount, 
+nvl(tmp3.newWeekCount,0) as newWeekCount, nvl(tmp3.newWeekMoneyCount,0) as newWeekMoneyCount,
+nvl(tmp4.closeCount,0) as closeCount, nvl(tmp4.CloseMoneyCount,0) as CloseMoneyCount,
+nvl(tmp5.totalCount,0) as totalCount, nvl(tmp5.totalMoneyCount,0) as totalMoneyCount,
+nvl(tmp6.monthCount,0) as monthCount
+from
+ (select distinct CS.REGION_CDE, CS.CITY_NME from CM_CASE_SUM cs , th_ru_task task where cs.CASE_ID = task.CASE_ID 
+   and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL') ORDER BY cs.REGION_CDE, cs.CITY_NME) tmp1
+ left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(task.task_id) AS WaitCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS WaitMoneyCount
+FROM th_ru_task task, CM_CASE_SUM cs  where cs.CASE_ID = task.CASE_ID and 
+task.task_category_id='PRE_LITIGA' and closed_time is null 
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp2
+on tmp1.REGION_CDE = tmp2.REGION_CDE and tmp1.CITY_NME = tmp2.CITY_NME
+left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS newWeekCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS newWeekMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID and 
+trunc(lcd.DOCS2_COURT_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='A'
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp3
+on tmp1.REGION_CDE = tmp3.REGION_CDE and tmp1.CITY_NME = tmp3.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lc.status) AS closeCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS CloseMoneyCount
+FROM PM_LITIGA_CASE lc, CM_CASE_SUM cs, th_ru_task task where lc.CASE_ID = cs.CASE_ID and lc.task_id= task.task_id and 
+trunc(task.closed_time) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='Q'
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp4
+on tmp1.REGION_CDE = tmp4.REGION_CDE and tmp1.CITY_NME = tmp4.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS totalCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS totalMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID  and 
+lcd.DOCS2_COURT_TIME is not null and (lc.status='A' or lc.status='Q')
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp5
+on tmp1.REGION_CDE = tmp5.REGION_CDE and tmp1.CITY_NME = tmp5.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(distinct CS.CASE_ID) AS monthCount
+FROM th_ru_task task, CM_CASE_SUM cs  where task.CASE_ID = cs.CASE_ID and 
+trunc(cs.LAST_COLLECTION_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') 
+and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL')
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp6
+on tmp1.REGION_CDE = tmp6.REGION_CDE and tmp1.CITY_NME = tmp6.CITY_NME
+]]>
+</SQL>
+
+<SQL name="LitigationBusiness_byMonth" DBType="All" description="诉讼零售信贷业务报表（月报）">
+<![CDATA[
+select tmp1.*, nvl(tmp2.WaitCount,0) as WaitCount, nvl(tmp2.WaitMoneyCount,0) as WaitMoneyCount, 
+nvl(tmp3.newWeekCount,0) as newWeekCount, nvl(tmp3.newWeekMoneyCount,0) as newWeekMoneyCount,
+nvl(tmp4.closeCount,0) as closeCount, nvl(tmp4.CloseMoneyCount,0) as CloseMoneyCount,
+nvl(tmp5.totalCount,0) as totalCount, nvl(tmp5.totalMoneyCount,0) as totalMoneyCount,
+nvl(tmp6.monthCount,0) as monthCount
+from
+ (select distinct CS.REGION_CDE, CS.CITY_NME from CM_CASE_SUM cs , th_ru_task task where cs.CASE_ID = task.CASE_ID 
+   and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL') ORDER BY cs.REGION_CDE, cs.CITY_NME) tmp1
+ left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(task.task_id) AS WaitCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS WaitMoneyCount
+FROM th_ru_task task, CM_CASE_SUM cs  where cs.CASE_ID = task.CASE_ID and 
+task.task_category_id='PRE_LITIGA' and closed_time is null 
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp2
+on tmp1.REGION_CDE = tmp2.REGION_CDE and tmp1.CITY_NME = tmp2.CITY_NME
+left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS newWeekCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS newWeekMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID and 
+trunc(lcd.DOCS2_COURT_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='A' 
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp3
+on tmp1.REGION_CDE = tmp3.REGION_CDE and tmp1.CITY_NME = tmp3.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lc.status) AS closeCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS CloseMoneyCount
+FROM PM_LITIGA_CASE lc, CM_CASE_SUM cs, th_ru_task task where lc.CASE_ID = cs.CASE_ID and lc.task_id= task.task_id and 
+trunc(task.closed_time) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='Q'
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp4
+on tmp1.REGION_CDE = tmp4.REGION_CDE and tmp1.CITY_NME = tmp4.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS totalCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS totalMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID  and 
+lcd.DOCS2_COURT_TIME is not null and (lc.status='A' or lc.status='Q')
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp5
+on tmp1.REGION_CDE = tmp5.REGION_CDE and tmp1.CITY_NME = tmp5.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(distinct CS.CASE_ID) AS monthCount
+FROM th_ru_task task, CM_CASE_SUM cs  where task.CASE_ID = cs.CASE_ID and 
+trunc(cs.LAST_COLLECTION_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') 
+and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL')
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp6
+on tmp1.REGION_CDE = tmp6.REGION_CDE and tmp1.CITY_NME = tmp6.CITY_NME
+]]>
+</SQL>
+
+<SQL name="LitigationRank_byDay" DBType="All" description="诉讼专员业绩排名报表（日报）">
+<![CDATA[
+
+select decode(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0) + nvl(INNER_OD_TABLE.INNER_OD_AMT,0),0,0,
+(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0))/(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0) + nvl(INNER_OD_TABLE.INNER_OD_AMT,0)))/0.5*0.6
++ decode(nvl(LIT_REPOSSED_SUM.LIT_REPOSSED_SUM_COUNT,0),0,0,(nvl(OUTTER_REPOSSED_TABLE.OUTTER_REPOSSED_COUNT,0) + nvl(INNER_REPOSSED_TABLE.INNER_REPOSSED_COUNT,0))/nvl(LIT_REPOSSED_SUM.LIT_REPOSSED_SUM_COUNT,0))*0.3 as ranking,
+LITIG_TABLE.user_id,
+nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) as OLFCASHAMT,
+nvl(decode(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0),0,0,nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0)/(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0))),0) as OLFODAMTDAY,
+nvl(OUTTER_REPOSSED_TABLE.OUTTER_REPOSSED_COUNT,0) as OLFREPOSSNUM,
+nvl(OUTTER_LITCOUNTS_TABLE.OUTTER_LIT_COUNT,0) as OLFREGISTERNUM,
+
+nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0) as DONECASHAMT,
+nvl(decode(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT + INNER_OD_TABLE.INNER_OD_AMT,0,0,INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT/(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT + INNER_OD_TABLE.INNER_OD_AMT)),0) as DONEODAMTDAY,
+nvl(INNER_REPOSSED_TABLE.INNER_REPOSSED_COUNT,0) as DONEREPOSSNUM,
+nvl(INNER_LIT_TABLE.INNER_LIT_COUNT,0) as DONEREGISTERNUM,
+
+nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT ,0)as TOTALAMT,
+nvl(decode(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0) + nvl(INNER_OD_TABLE.INNER_OD_AMT,0),0,0,
+(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) +nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0))/(nvl(OUTTER_RECEIPT_TABLE.OUTTER_RECEIPT_AMT,0) + nvl(INNER_RECEIPT_TABLE.INNER_RECEIPT_AMT,0) + nvl(OUTTER_OD_TABLE.OUTTER_OD_AMT,0) + nvl(INNER_OD_TABLE.INNER_OD_AMT,0))),0) as TOTALAMTDAY,
+nvl(OUTTER_REPOSSED_TABLE.OUTTER_REPOSSED_COUNT,0) + nvl(INNER_REPOSSED_TABLE.INNER_REPOSSED_COUNT,0) as TOTALREPOSSNUM,
+nvl(INNER_LIT_TABLE.INNER_LIT_COUNT,0)+nvl(OUTTER_LITCOUNTS_TABLE.OUTTER_LIT_COUNT,0) as TOTALREGISTERNUM
+from
+(select distinct user_position.user_id from sm_position position,sm_user_position user_position,sm_role_position role_position ,sm_system_param param 
+where position.position_id=user_position.position_id  and role_position.position_id=position.position_id and role_position.role_id=param.param_value and param.param_name='CS_LITIGA_ROLE') LITIG_TABLE
+left join
+----------------------------本月到查询日期专员外包案件处理队列扣款流水总和------------------------------------------
+(
+     select userarea.user_id,sum(receive.receipt_amt) as OUTTER_RECEIPT_AMT
+     from ct_csuser_area userarea 
+     inner join CM_CASE_SUM cc  on userarea.area_code = cc.region_cde 
+     inner join PM_LITIGA_CASE poc on poc.case_id = cc.case_id 
+     inner join
+     (select user_id,case_id,create_time,closed_time from th_ru_task ru_task where   ru_task.task_category_id ='OUT_LAWYER'
+     group by user_id,case_id,create_time,closed_time 
+         ) ru_task on ru_task.case_id = cc.case_id 
+     inner join CONTRACT_RECEIVABLE_PAID crp on crp.contract_id = cc.contract_id
+     inner join receivable_paid receive on receive.receipt_id = crp.receipt_id and receive.RECEIPT_STS <> 'U' 
+     and receive.RECEIPT_DTE between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and receive.RECEIPT_DTE between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time) 
+     and userarea.task_category = 'LITIG_COLL'
+     group by userarea.user_id
+) OUTTER_RECEIPT_TABLE on LITIG_TABLE.user_id = OUTTER_RECEIPT_TABLE.user_id
+left join
+-----------------------------上月底专员外包案件处理队列逾期应收款总额------------------------------------------------
+(
+     select userarea.user_id,sum(cc.total_od_amt) as OUTTER_OD_AMT from 
+     ct_csuser_area userarea
+     inner join CM_CASE_SUM cc on userarea.area_code = cc.region_cde
+     inner join TH_RU_TASK ru_task on  cc.case_id=ru_task.case_id and ru_task.task_category_id ='OUT_LAWYER'
+     and ru_task.create_time <= trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) 
+     and (ru_task.closed_time > trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) +1 or ru_task.closed_time is null)
+     and userarea.task_category = 'LITIG_COLL'
+     group by userarea.user_id
+) OUTTER_OD_TABLE on LITIG_TABLE.user_id = OUTTER_OD_TABLE.user_id
+left join
+----------------------------本月专员外包案件处理队列累计收车数--------------------------------------------------------
+(
+    select userarea.user_id, count(bre.case_id) as OUTTER_REPOSSED_COUNT 
+     from ct_csuser_area userarea inner join CM_CASE_SUM cc on userarea.area_code = cc.region_cde
+     inner join th_ru_task ru_task on ru_task.case_id =cc.case_id and ru_task.task_category_id ='OUT_LAWYER'
+     inner join BD_REPOSS_ENTRY bre on bre.case_id = cc.case_id
+     and bre.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and bre.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time) 
+     and userarea.task_category = 'LITIG_COLL'
+     group by userarea.user_id
+) OUTTER_REPOSSED_TABLE on LITIG_TABLE.user_id = OUTTER_REPOSSED_TABLE.user_id
+ left join
+----------------------------本月专员外包案件处理队列立案数------------------------------------------------------------
+(
+     select userarea.user_id,count(lit_detail.case_id) as OUTTER_LIT_COUNT  from TH_RU_TASK task, 
+     CM_CASE_SUM cc,ct_csuser_area userarea,PM_LITIGA_DETAIL lit_detail
+     where task.case_id = cc.case_id
+     and cc.case_id = lit_detail.case_id
+     and task.task_category_id = 'OUT_LAWYER'
+     and userarea.area_code = cc.region_cde
+     and userarea.task_category = 'LITIG_COLL'
+     and lit_detail.CASE_ACCEPTED_TIME between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     group by userarea.user_id 
+) OUTTER_LITCOUNTS_TABLE on LITIG_TABLE.user_id = OUTTER_LITCOUNTS_TABLE.user_id
+----------------------------本月到查询日期内部诉讼队列扣款流水总和----------------------------------------------------
+left join
+(
+     select ru_task.user_id as user_id,sum(receive.receipt_amt) as INNER_RECEIPT_AMT
+     from receivable_paid receive,CONTRACT_RECEIVABLE_PAID crp, CM_CASE_SUM casesum,    
+     (select case_id,user_id,create_time,closed_time from TH_RU_TASK where TASK_CATEGORY_ID ='LIT_INTRNL' group by case_id,user_id,create_time,closed_time
+     union all
+     select case_id,user_id,create_time,closed_time from TH_hi_TASK where TASK_CATEGORY_ID ='LIT_INTRNL' group by case_id,user_id,create_time,closed_time
+     ) ru_task
+     where  receive.RECEIPT_STS <> 'U'  and  crp.contract_id = casesum.contract_id and receive.receipt_id = crp.receipt_id and ru_task.case_id = casesum.case_id
+     and receive.RECEIPT_DTE  between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and receive.RECEIPT_DTE between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time) 
+     group by ru_task.user_id
+) INNER_RECEIPT_TABLE on LITIG_TABLE.user_id = INNER_RECEIPT_TABLE.user_id
+----------------------------上月底内部诉讼逾期应收款总额---------------------------------------------------------------
+left join
+(
+     select law.user_id as user_id,sum(casesum.TOTAL_OD_AMT ) as INNER_OD_AMT
+     from CM_CASE_SUM casesum,
+      (select case_id,user_id from TH_RU_TASK  
+       where task_category_id='LIT_INTRNL' and create_time <= trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) and (closed_time >trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) or closed_time is null) 
+  group by case_id,user_id 
+  union all
+  select case_id,user_id from TH_HI_TASK  
+ where task_category_id='LIT_INTRNL' and create_time <= trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) and closed_time > trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) 
+  group by case_id,user_id) law
+      where  law.case_id = casesum.case_id
+      group by law.user_id
+) INNER_OD_TABLE on LITIG_TABLE.user_id = INNER_OD_TABLE.user_id
+----------------------------本月内部诉讼队列累计收车数--------------------------------------------------------------------
+left join
+(
+     select law.user_id as user_id,
+     count(br_entry.case_id) as INNER_REPOSSED_COUNT
+     from  CM_CASE_SUM casesum,
+      (select user_id,case_id,create_time,closed_time from TH_RU_TASK ru_task where  ru_task.task_category_id = 'LIT_INTRNL'
+     group by case_id,create_time,closed_time,user_id
+     union all
+     select user_id,case_id,create_time,closed_time from th_hi_task ru_task where   ru_task.task_category_id ='LIT_INTRNL'
+     group by case_id,create_time,closed_time,user_id) law,BD_REPOSS_ENTRY br_entry
+      where  law.case_id = casesum.case_id
+      and  br_entry.case_id = casesum.case_id
+       and br_entry.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and  br_entry.reposs_date between law.create_time and decode(law.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,law.closed_time)
+      group by user_id
+) INNER_REPOSSED_TABLE on LITIG_TABLE.user_id = INNER_REPOSSED_TABLE.user_id
+----------------------------本月到查询日期内部诉讼队列立案数---------------------------------------------------------------
+left join
+(
+     select law.user_id as user_id,count(law.case_id) as INNER_LIT_COUNT
+     from       CM_CASE_SUM casesum,   
+      (select case_id,user_id from TH_RU_TASK where TASK_CATEGORY_ID ='LIT_INTRNL' group by case_id,user_id
+      union all
+      select case_id,user_id from TH_hi_TASK where TASK_CATEGORY_ID ='LIT_INTRNL' group by case_id,user_id) law ,PM_LITIGA_DETAIL lit_detail
+      where  lit_detail.case_id = casesum.case_id
+      and  law.case_id = casesum.case_id
+      and lit_detail.CASE_ACCEPTED_TIME between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+      group by law.user_id
+) INNER_LIT_TABLE on LITIG_TABLE.user_id = INNER_LIT_TABLE.user_id
+
+---------------------------本月到查询日期诉讼专员收车总数---------------------------------------------------------------
+left join
+(
+  select count(reposs_entry.case_id) as LIT_REPOSSED_SUM_COUNT
+  from (
+  select case_id,create_time,closed_time from TH_RU_TASK where TASK_CATEGORY_ID in ('LIT_INTRNL','OUT_LAWYER') group by case_id,create_time,closed_time
+     union all
+     select case_id,create_time,closed_time from TH_HI_TASK where TASK_CATEGORY_ID in ('LIT_INTRNL','OUT_LAWYER') group by case_id,create_time,closed_time
+  ) law,BD_REPOSS_ENTRY reposs_entry    
+  where  law.case_id = reposs_entry.case_id
+  and reposs_entry.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+   and  reposs_entry.reposs_date between law.create_time and decode(law.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,law.closed_time)
+) LIT_REPOSSED_SUM on 1=1
+
+---------------------------本月到查询日期诉讼专员立案总数----------------------------------------------------------------
+left join
+(
+ select count(lit_detail.case_id) as LITED_SUM_COUNT
+     from       CM_CASE_SUM casesum,   
+      (select case_id,user_id,create_time,closed_time from TH_RU_TASK where TASK_CATEGORY_ID in ('LIT_INTRNL','OUT_LAWYER','PRE_LIGITA') and closed_time is null group by case_id,user_id,create_time,closed_time
+      union all
+      select case_id,user_id,create_time,closed_time from TH_hi_TASK where TASK_CATEGORY_ID in ('LIT_INTRNL','OUT_LAWYER') and closed_time is null group by case_id,user_id,create_time,closed_time) law ,PM_LITIGA_DETAIL lit_detail
+      where  lit_detail.case_id = casesum.case_id
+      and  law.case_id = casesum.case_id
+       
+) LITED_SUM on 1=1
+order by ranking desc
+  
+  
+]]>
+</SQL>
+
+<SQL name="OutsoutrcingRank_byDay" DBType="All" description="委外专员业绩排名报表（日报）">
+<![CDATA[
+select 
+decode(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0),0,0,
+         (nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0))
+         /(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0)) ) /0.5* 0.6
+         + decode(nvl(TOTAL_REPOSSED_TABLE.OUT_REPOSSED_SUM_COUNT,0),0,0,
+         (nvl(OUTER_REPOSSED_TABLE.OCA_REPOSS_COUNT,0) + nvl(OUTER_REPOSSED_TABLE.ORA_REPOSS_COUNT,0) + nvl(PRE_REPOSSED_TABLE.PRE_REPOSSED_COUNT,0))/nvl(TOTAL_REPOSSED_TABLE.OUT_REPOSSED_SUM_COUNT,0)) * 0.3  as ranking,
+OUTSR_TABLE.user_id,
+
+nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) AS OCACASHAMT,
+nvl(OUTER_REPOSSED_TABLE.OCA_REPOSS_COUNT,0) AS OCAREPOSSNUM,
+decode(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0),0,0,nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0)/(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0))) AS OCAODAMTDAY,
+
+nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) AS ORACASHAMT,
+nvl(OUTER_REPOSSED_TABLE.ORA_REPOSS_COUNT,0) AS ORAREPOSSNUM,
+decode(nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0),0,0,nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0)/(nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0))) AS ORAODAMTDAY,
+decode(nvl(OUTER_REPOSSED_TABLE.ORA_REPOSS_COUNT,0) + nvl(OUTER_REPOSSED_LASTMON_TABLE.ORA_REPOSS_COUNT,0),0,0,nvl(OUTER_REPOSSED_TABLE.ORA_REPOSS_COUNT,0)/(nvl(OUTER_REPOSSED_TABLE.ORA_REPOSS_COUNT,0) +nvl( OUTER_REPOSSED_LASTMON_TABLE.ORA_REPOSS_COUNT,0))) AS ORAREPOSSEDPERCENT,
+
+nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) AS PRECASHAMT,
+nvl(PRE_REPOSSED_TABLE.PRE_REPOSSED_COUNT,0) AS PREREPOSSNUM,
+decode(nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0),0,0,nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0)/(nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0))) AS PREAMTDAY,
+
+decode(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0),0,0,
+         (nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) +nvl( OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0))
+         /(nvl(OUTER_RECEIPT_TABLE.OCA_RECEIPT_AMT,0) + nvl(OUTER_RECEIPT_TABLE.ORA_RECEIPT_AMT,0) + nvl(PRE_OUTER_RECEIPT_TABLE.PREOUT_RECEIPT_AMT,0) + nvl(OUTER_OD_AMT_TABLE.OCA_OD_AMT,0) + nvl(OUTER_OD_AMT_TABLE.ORA_OD_AMT,0) + nvl(PRE_OUTER_OD_AMT_TABLE.PREOUT_OD_AMT,0)) ) as TOTALAMTDAY
+
+from
+(select distinct user_position.user_id from sm_position position,sm_user_position user_position,sm_role_position role_position ,sm_system_param param 
+where position.position_id=user_position.position_id  and role_position.position_id=position.position_id and role_position.role_id=param.param_value and param.param_name='CS_OUTSOURCE_ROLE') OUTSR_TABLE
+-----------------------------专员负责的OCA,ORA案件，本月的付款流水--------------------------------------------
+left join
+(
+     select userarea.user_id,sum(case when POC.PLAC_TYPE in ('O,A') then receive.receipt_amt else 0 end) as OCA_RECEIPT_AMT,
+     sum(case when POC.PLAC_TYPE in ('C') then receive.receipt_amt else 0 end) as ORA_RECEIPT_AMT 
+     from ct_csuser_area userarea 
+     inner join CM_CASE_SUM cc  on userarea.area_code = cc.region_cde 
+     inner join PM_OUTSOURCE_CASE poc on poc.case_id = cc.case_id 
+     inner join
+     (select user_id,case_id,create_time,closed_time from th_ru_task ru_task where  ru_task.task_category_id in('OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV')
+     group by user_id,case_id,create_time,closed_time 
+     ) ru_task on ru_task.case_id = cc.case_id 
+     inner join CONTRACT_RECEIVABLE_PAID crp on crp.contract_id = cc.contract_id
+     inner join receivable_paid receive on receive.receipt_id = crp.receipt_id and receive.RECEIPT_STS <> 'U' 
+     and receive.RECEIPT_DTE between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and receive.RECEIPT_DTE between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time) 
+     and userarea.task_category = 'OUTSR_COLL'
+     group by userarea.user_id
+) OUTER_RECEIPT_TABLE on OUTSR_TABLE.user_id = OUTER_RECEIPT_TABLE.user_id
+-----------------------------专员负责的OCA,ORA案件，上月低逾期应收款------------------------------------------
+left join
+(    
+     select userarea.user_id,sum(case when POC.PLAC_TYPE in ('O,A') then cc.total_od_amt else 0 end) as OCA_OD_AMT,
+     sum(case when POC.PLAC_TYPE in ('C') then cc.total_od_amt else 0 end) as ORA_OD_AMT from 
+     ct_csuser_area userarea,
+     CM_CASE_SUM cc ,
+     PM_OUTSOURCE_CASE poc ,
+      TH_RU_TASK ru_task
+     where poc.case_id=cc.case_id and  userarea.area_code = cc.region_cde and ru_task.case_id = poc.case_id and ru_task.task_category_id in('OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV')
+     and ru_task.create_time <= trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) 
+     and (ru_task.closed_time > trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) +1 or ru_task.closed_time is null)
+     and userarea.task_category = 'OUTSR_COLL'
+     group by userarea.user_id
+) OUTER_OD_AMT_TABLE on OUTSR_TABLE.user_id = OUTER_OD_AMT_TABLE.user_id
+-----------------------------截止查询日期，该专员的"专员外包案件处理队列"下的外包收车案件在本月的累计收车案件的数目*---------------------------------------------------
+left join
+(    
+     select userarea.user_id,sum(case when POC.PLAC_TYPE in ('O,A') then 1 else 0 end) as OCA_REPOSS_COUNT,
+     sum(case when POC.PLAC_TYPE in ('C') then 1 else 0 end) as ORA_REPOSS_COUNT 
+     from ct_csuser_area userarea inner join CM_CASE_SUM cc on userarea.area_code = cc.region_cde
+     inner join PM_OUTSOURCE_CASE poc on poc.case_id = cc.case_id 
+     inner join th_ru_task ru_task on ru_task.case_id =poc.task_id and ru_task.task_category_id in('OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV')
+     inner join BD_REPOSS_ENTRY bre on bre.case_id = cc.case_id
+     and bre.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and bre.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+     and userarea.task_category = 'OUTSR_COLL' 
+     group by userarea.user_id
+) OUTER_REPOSSED_TABLE on OUTSR_TABLE.user_id = OUTER_REPOSSED_TABLE.user_id
+-----------------------------上月底，该专员的"专员外包案件处理队列"下的所有外包收车案件的数目*----------
+left join
+(
+     select userarea.user_id,sum(case when POC.PLAC_TYPE in ('O,A') then 1 else 0 end) as OCA_REPOSS_COUNT,
+     sum(case when POC.PLAC_TYPE in ('C') then 1 else 0 end) as ORA_REPOSS_COUNT 
+     from ct_csuser_area userarea inner join CM_CASE_SUM cc on userarea.area_code = cc.region_cde
+     inner join PM_OUTSOURCE_CASE poc on  poc.case_id = cc.case_id
+     inner join TH_RU_TASK ru_task on poc.case_id = ru_task.case_id  and ru_task.task_category_id in('OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV')
+     inner join BD_REPOSS_ENTRY bre on (bre.case_id = cc.case_id and ru_task.create_time <= trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) 
+     and (ru_task.closed_time > trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) +1 or ru_task.closed_time is null))
+     and userarea.task_category = 'OUTSR_COLL'
+     group by userarea.user_id
+) OUTER_REPOSSED_LASTMON_TABLE on OUTSR_TABLE.user_id = OUTER_REPOSSED_LASTMON_TABLE.user_id
+-----------------------------外包专员处理的待外包队列案件，本月付款流水-----------------------------------------------
+left join
+(
+     select user_position.user_id,sum(receive.receipt_amt) as PREOUT_RECEIPT_AMT
+     from sm_user_position user_position,
+     (select case_id,position_id,create_time,closed_time from TH_RU_TASK ru_task where  ru_task.task_category_id = 'PRE_OUTSOC'
+     group by case_id,create_time,closed_time,position_id
+     union all
+     select case_id,position_id,create_time,closed_time from th_hi_task ru_task where   ru_task.task_category_id ='PRE_OUTSOC'
+     group by case_id,create_time,closed_time,position_id
+      ) ru_task , CM_CASE_SUM cc  , CONTRACT_RECEIVABLE_PAID crp , receivable_paid receive 
+     where ru_task.position_id=user_position.position_id 
+     and cc.case_id =ru_task.case_id 
+     and cc.contract_id=crp.contract_id
+     and receive.receipt_id = crp.receipt_id
+     and receive.RECEIPT_STS <> 'U'
+     and receive.RECEIPT_DTE between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and receive.RECEIPT_DTE between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time) 
+     group by user_id
+) PRE_OUTER_RECEIPT_TABLE on OUTSR_TABLE.user_id = PRE_OUTER_RECEIPT_TABLE.user_id
+-----------------------------外包专员处理的待外包队列案件，上月低案件逾期金额总计-----------------------------------------------
+left join
+(    
+     select user_position.user_id,sum(cc.total_od_amt) as PREOUT_OD_AMT from  sm_user_position user_position,
+     (select case_id,position_id,create_time,closed_time from TH_RU_TASK ru_task where  ru_task.task_category_id = 'PRE_OUTSOC'
+     group by case_id,create_time,closed_time,position_id
+     union all
+     select case_id,position_id,create_time,closed_time from th_hi_task ru_task where   ru_task.task_category_id ='PRE_OUTSOC'
+     group by case_id,create_time,closed_time,position_id) task,CM_CASE_SUM cc
+     where user_position.position_id = task.position_id
+     and cc.case_id = task.case_id
+     and task.create_time <= trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1))) 
+     and task.closed_time >= trunc(last_day(add_months(to_date(:record_date,'yyyy-MM-dd'), -1)))
+     group by user_position.user_id
+) PRE_OUTER_OD_AMT_TABLE on OUTSR_TABLE.user_id = PRE_OUTER_OD_AMT_TABLE.user_id
+-----------------------------专员待外包队列下，本月累计收车数-------------------------------------------------
+left join
+(    
+     select user_position.user_id,count(br_entry.case_id) as PRE_REPOSSED_COUNT
+     from sm_user_position user_position, CM_CASE_SUM cc ,
+     (
+     select case_id,create_time,closed_time,position_id from TH_RU_TASK task  where task_category_id = 'PRE_OUTSOC' 
+     group by case_id,create_time,closed_time,position_id
+     union all
+     select case_id,create_time,closed_time,position_id from TH_HI_TASK task  where task_category_id = 'PRE_OUTSOC'
+     group by case_id,create_time,closed_time,position_id
+     ) ru_task ,BD_REPOSS_ENTRY br_entry where  cc.case_id = ru_task.case_id and user_position.position_id = ru_task.position_id
+    and  br_entry.case_id = cc.case_id
+     and br_entry.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and  br_entry.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+     group by user_position.user_id     
+) PRE_REPOSSED_TABLE on OUTSR_TABLE.user_id = PRE_REPOSSED_TABLE.user_id
+-----------------------------待外包队列与外包队列下，累计收车数------------------------------------------------
+left join
+(
+     select count(reposs_entry.case_id) as OUT_REPOSSED_SUM_COUNT
+     from (select case_id,create_time,closed_time from TH_RU_TASK where TASK_CATEGORY_ID in ('PRE_OUTSOC','OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV') group by case_id,create_time,closed_time
+     union all
+     select case_id,create_time,closed_time from TH_HI_TASK where TASK_CATEGORY_ID in ('PRE_OUTSOC','OUTSOC_ONE','OUTSOC_TWO','OUTSOC_THR','OUTSOC_FOR','OUTSOC_FIV') and closed_time is null group by case_id,create_time,closed_time
+     ) ru_task,BD_REPOSS_ENTRY reposs_entry    
+     where  ru_task.case_id = reposs_entry.case_id
+         and  reposs_entry.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+     
+) TOTAL_REPOSSED_TABLE on 1=1
+order by ranking desc
+
+]]>
+</SQL>
+
+<SQL name="PhoneCollectionDetail_byDay_bak" DBType="All" description="电话催收明细表（日报）">
+<![CDATA[
+SELECT * FROM (SELECT tt.user_id,count(*),
+sum(cs.RESIDE_DUE_PRINCIPAL_AMT) as remainingPrincipal,
+sum(cs.RESIDUAL_TOTAL_AMT) as AllOutstandingAmount,
+sum(cs.TOTAL_OD_AMT) as TotalOdAmt,'' AS TotalSettledAmount,sum(case when cs.TOTAL_OD_AMT>0  then 1 else 0 end) AS ContractNum,
+sum(case when to_char(tt.CREATE_TIME,'YYYY-mm-dd') = :record_date then cs.RESIDE_DUE_PRINCIPAL_AMT else 0 end) AS remainPrincipalMonth,
+sum(case when to_char(tt.CREATE_TIME,'YYYY-mm-dd') = :record_date then cs.RESIDUAL_TOTAL_AMT else 0 end) AS AllOutAmtMonth,
+sum(case when to_char(tt.CREATE_TIME,'YYYY-mm-dd') = :record_date then cs.TOTAL_OD_AMT else 0 end) AS TotalOdAmtMonth,
+sum(case when to_char(tt.CREATE_TIME,'YYYY-mm-dd') = :record_date then 1 else 0 end) AS ContractNumMonth,
+'' as NextAllOutAmt,
+'' as NextTotalOdAmt,
+'' as NextContractNum
+FROM TH_RU_TASK tt LEFT JOIN CM_CASE_SUM CS ON tt.CASE_ID = cs.CASE_ID 
+LEFT JOIN TH_TASK_CATEGORY tc ON Tt.TASK_CATEGORY_ID = TC.TASK_CATEGORY_ID 
+ WHERE tt.user_id is NOT NULL and tt.IS_ENTRUSTMENT != 'Y' 
+and TT.CLOSED_TIME IS NULL AND TC.CASE_TYPE_ID = 'PHONE_COLL'
+ GROUP BY tt.user_id) ta LEFT JOIN (select t1.user_id,count(1) as PayOffContractCount,
+sum(case when cs.TOTAL_OD_AMT=0 then RP.receipt_amt else 0 end) as PayOffTotalSelAmount from (select * FROM TH_RU_TASK
+UNION
+select * FROM TH_HI_TASK) t1 
+LEFT JOIN TH_TASK_CATEGORY tc ON t1.TASK_CATEGORY_ID = tc.TASK_CATEGORY_ID 
+LEFT JOIN CM_CASE_SUM cs ON T1.case_id = cs.case_id
+LEFT JOIN CONTRACT_RECEIVABLE_PAID crp
+ON cs.CONTRACT_ID = crp.CONTRACT_ID 
+LEFT JOIN receivable_paid rp 
+on crp.RECEIPT_ID = RP.RECEIPT_ID, 
+ (SELECT case_id, max(closed_time) as max_closed_time FROM (select * FROM TH_RU_TASK
+UNION
+select * FROM TH_HI_TASK) WHERE TASK_CATEGORY_ID in 
+(SELECT TASK_CATEGORY_ID FROM TH_TASK_CATEGORY WHERE case_Type_id='PHONE_COLL') AND CLOSED_TIME IS NOT NULL group by case_id) t2
+where t1.case_id=t2.case_id and t1.closed_time = t2.max_closed_time AND T1.CLOSED_TIME IS NOT NULL AND tc.case_Type_id='PHONE_COLL'
+AND RP.receipt_dte = to_date(:record_date, 'YYYY-MM-DD')
+AND CS.TOTAL_OD_AMT=0 AND cs.WRITE_OFF_FLAG!='Y'
+group by t1.user_id) tb ON ta.user_id = TB.user_id 
+]]>
+</SQL>
+
+<SQL name="PhoneCollectionDetail_byDay" DBType="All" description="电话催收明细表（日报）">
+<![CDATA[
+SELECT * FROM PHONE_COLL_RECORD_HIS where biz_date=to_date(:record_date, 'YYYY-MM-DD')
+]]>
+</SQL>
+
+<SQL name="PhoneCollectionRank_byDay" DBType="All" description="电话催收绩效报表（日报）">
+<![CDATA[
+SELECT * FROM PHONE_COLL_PERFORMANCE_HIS where biz_date=to_date(:record_date, 'YYYY-MM-DD')
+]]>
+</SQL>
+
+<SQL name="RepossReport" DBType="All" description="收车绩效报表">
+<![CDATA[
+select t2.user_id,t4.contract_no,t1.reposs_date,t2.CAR_SELL_TIME,(t2.CAR_SELL_TIME - t1.reposs_date) as duration,
+t2.CLINCH_PRICE,t2.SELL_DEBT_AGIO,t2.REDUCE_INT,t2.REDUCE_FEES,t2.WRITE_OFF_BALANCE,t.avg_assess_price,
+t3.avg_buyer_price ,t3.highest_price,(t2.CLINCH_PRICE/t.avg_assess_price) as priceA,
+(t2.CLINCH_PRICE/t4.RESIDUAL_TOTAL_AMT) as shouhuibili,(t2.CLINCH_PRICE/t4.RESIDE_DUE_PRINCIPAL_AMT) as shouhuibilibenjin 
+from bd_reposs_entry t1 left join (select case_id,avg(assess_price) as avg_assess_price  
+from  BD_ASSESS_ESTIMATE where assess_company != 'Red BooK' group by case_id ) t on t1.case_id=t.case_id 
+left join bd_reposs_process t2 on t1.case_id=t2.case_id left join (select case_id,avg(buyer_price) as avg_buyer_price,max(buyer_price) as 
+highest_price  from  BD_BUYER_PRICE group by case_id ) t3 on t1.case_id=t3.case_id left join cm_case_sum t4 on t1.case_id=t4.case_id
+where t1.reposs_date = TO_DATE(:record_date,'YYYY-MM-DD')
+]]>
+</SQL>
+
+<SQL name="RepossReportRange" DBType="All" description="收车绩效报表(周报/月报)">
+<![CDATA[
+select t2.user_id,t1.case_id,t1.reposs_date,t2.CAR_SELL_TIME,(t2.CAR_SELL_TIME - t1.reposs_date) as duration, t4.contract_no, 
+t2.CLINCH_PRICE,t2.SELL_DEBT_AGIO,t2.REDUCE_INT,t2.REDUCE_FEES,t2.WRITE_OFF_BALANCE,t.avg_assess_price,
+t3.avg_buyer_price ,t3.highest_price,(t2.CLINCH_PRICE/case when t.avg_assess_price = 0 then 1 else t.avg_assess_price end) as priceA,
+(t2.CLINCH_PRICE/case when t4.RESIDUAL_TOTAL_AMT = 0 then 1 else t4.RESIDUAL_TOTAL_AMT end ) as shouhuibili,(case when t2.CLINCH_PRICE = 0 then 1 else t2.CLINCH_PRICE end / case when t4.RESIDE_DUE_PRINCIPAL_AMT = 0 then 1 else t4.RESIDE_DUE_PRINCIPAL_AMT end) as shouhuibilibenjin 
+from bd_reposs_entry t1 left join (select case_id,avg(assess_price) as avg_assess_price  
+from  BD_ASSESS_ESTIMATE where assess_company != 'Red BooK' group by case_id ) t on t1.case_id=t.case_id 
+left join bd_reposs_process t2 on t1.case_id=t2.case_id left join (select case_id,avg(buyer_price) as avg_buyer_price,max(buyer_price) as 
+highest_price  from  BD_BUYER_PRICE group by case_id ) t3 on t1.case_id=t3.case_id left join cm_case_sum t4 on t1.case_id=t4.case_id
+where t1.reposs_date BETWEEN TO_DATE(:beginDate,'YYYY-MM-DD') and TO_DATE(:endDate,'YYYY-MM-DD') order by t1.reposs_date desc
+]]>
+</SQL>
+
+<SQL name="LoginReport" DBType="All" description="用户登陆日志">
+<![CDATA[
+select t.user_id,t.login_time,t.logout_time,t.client_ip from SM_LOGON_HIS t
+where to_date(to_char(t.login_time,'yyyy-mm-dd'),'yyyy-mm-dd') =  TO_DATE(:record_date,'YYYY-MM-DD') order by t.login_time asc
+]]>
+</SQL>
+
+<SQL name="VehicleHanderRank_byDay" DBType="All" description="车辆处置专员业绩排名报表（日报）">
+<![CDATA[
+select  decode(
+        (nvl(receive_total.receipt_amt,0) + nvl(od_amt_table.total_od_amt,0)),0,0,
+    nvl(receive_total.receipt_amt,0)/(nvl(receive_total.receipt_amt,0) + nvl(od_amt_table.total_od_amt,0))/0.5*0.6)
+ +
+  ( (
+ 1-decode(nvl(unreposs_lastmon_table.unreposs_num_lastmon,0),0,0,nvl(reposs_table.reposs_num,0)/nvl(unreposs_lastmon_table.unreposs_num_lastmon,0)) ) * 0.3) AS ranking,
+ 
+ reposs_main.user_id as operator,
+ 
+nvl(receive_total.receipt_amt,0) AS total_paid,
+
+decode(
+(nvl(receive_total.receipt_amt,0) + nvl(od_amt_table.total_od_amt,0)),0,0,
+nvl(receive_total.receipt_amt,0)/(nvl(receive_total.receipt_amt,0) + nvl(od_amt_table.total_od_amt,0))
+) AS total_Od_Amt,
+
+nvl(reposs_table.reposs_num,0) AS RepossProcess,
+
+nvl(unreposs_table.unreposs_num_curr,0) AS RepossNoProcess,
+
+decode(nvl(unreposs_lastmon_table.unreposs_num_lastmon,0),0,0,nvl(reposs_table.reposs_num,0)/nvl(unreposs_lastmon_table.unreposs_num_lastmon,0)) AS NoProcessPrecent
+
+from (select distinct user_position.user_id from sm_position position,sm_user_position user_position,sm_role_position role_position ,sm_system_param param 
+where position.position_id=user_position.position_id  and role_position.position_id=position.position_id and role_position.role_id=param.param_value and param.param_name='REPOSS_ROLE') reposs_main
+------------该专员卖车对应案件，截止查询日期，本月所有扣款流水的总和----------------------
+left join (
+select bd_process.user_id,sum(receive.receipt_amt) receipt_amt
+from BD_REPOSS_PROCESS bd_process,CM_CASE_SUM cc,receivable_paid receive,CONTRACT_RECEIVABLE_PAID crp
+where bd_process.case_id = cc.case_id and receive.receipt_id = crp.receipt_id
+and crp.contract_id = cc.contract_id
+and receive.RECEIPT_STS <> 'U'
+and receive.RECEIPT_DTE between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+and bd_process.car_sell_time is not null
+group by bd_process.user_id
+) receive_total on reposs_main.user_id = receive_total.user_id
+-------------上月底(指查询日期的上月底那一天)，该专员卖车对应案件的逾期应收款总和---------
+left join (
+select bd_process.user_id as user_id,sum(cc.total_od_amt) as total_od_amt
+from BD_REPOSS_PROCESS bd_process,CM_CASE_SUM cc
+where bd_process.case_id = cc.case_id 
+and trunc(bd_process.car_sell_time) <= trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1)))+1
+group by bd_process.user_id
+) od_amt_table on reposs_main.user_id = od_amt_table.user_id
+---------------处理车辆数目：截止查询日期，该专员本月所有的卖车数；------------------------
+left join (
+select bd_process.user_id as user_id,count(bd_process.case_id) as reposs_num
+from BD_REPOSS_PROCESS bd_process
+where bd_process.car_sell_time between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and trunc(last_day(TO_DATE(:record_date,'YYYY-MM-DD')))+1
+group by bd_process.user_id
+) reposs_table on reposs_main.user_id = reposs_table.user_id
+-------------- 上月底(指查询日期的上月底那一天)，库存车辆数目。---------------------------
+left join (
+select count(bd_entry.case_id) as unreposs_num_lastmon
+from BD_REPOSS_ENTRY bd_entry
+where bd_entry.case_id not in (select brp.case_id from BD_REPOSS_PROCESS brp where brp.car_sell_time < trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1)))+1)
+and bd_entry.reposs_date < trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1)))+1
+) unreposs_lastmon_table on 1=1
+---------------未处理车辆：截止查询日期，库存车辆数目；----------------------
+left join (
+select count(bd_entry.case_id) as unreposs_num_curr
+from BD_REPOSS_ENTRY bd_entry
+where bd_entry.case_id not in (select brp.case_id from BD_REPOSS_PROCESS brp where brp.car_sell_time is not null)
+) unreposs_table on 1=1 
+order by ranking desc
+]]>
+</SQL>
+<SQL name="mitigationRpt" DBType="All" description="减免罚款罚息记录登记表">
+<![CDATA[
+select  rownum as serialNumber,theDate ,contractNo, nameOfBorrower,
+ collectionFeeWaiveOff,  overdueInterestWaiveOff,  etFeeWaiveOff,  interestWaiveOff, principalWaiveOff,
+ carRepossessionFeeWaiveOff,litigationFeeWaiveOff,
+ (collectionFeeWaiveOff+overdueInterestWaiveOff+etFeeWaiveOff+interestWaiveOff+principalWaiveOff+carRepossessionFeeWaiveOff+litigationFeeWaiveOff) as total,
+writtenOff,applicant,department,stageOfWaiveOff,reasonForWaiveOff,moreThan90DaysOverdue
+from
+(
+select to_char(bfw.CREATE_DT, 'yyyy-mm-dd') as theDate, ccs.contract_no as contractNo,ccs.BUSINESS_PARTNER_NME as nameOfBorrower,
+ decode(bfw.WAIVE_TYPE, '1', bfw.WAIVE_AMT, 0) as collectionFeeWaiveOff, 
+ decode(bfw.WAIVE_TYPE, '2', bfw.WAIVE_AMT, 0) as overdueInterestWaiveOff,
+ 0 as etFeeWaiveOff,
+ decode(bfw.WAIVE_TYPE, '3', bfw.WAIVE_AMT, 0) as interestWaiveOff,
+ decode(bfw.WAIVE_TYPE, '4', bfw.WAIVE_AMT, 0) as principalWaiveOff,
+ 0 as carRepossessionFeeWaiveOff,
+ 0 as litigationFeeWaiveOff,
+ nvl(ccs.WRITE_OFF_FLAG,'N') as writtenOff,
+ NVL(bfw.PROPOSER,' ') as applicant,
+ NVL(pos.position_name,' ') as department,
+ NVL(task.task_category_name,'')  as stageOfWaiveOff,
+ NVL(bfw.WAIVE_REASON,' ') as reasonForWaiveOff,
+(CASE WHEN ccs.OVERDUE_DD > 90 THEN 'Y' ELSE 'N' END) as moreThan90DaysOverdue
+ from  cm_case_sum ccs left join BD_FEE_WAIVEOFF bfw on ccs.CASE_ID = bfw.CASE_ID
+ left join sm_position pos on bfw.proposer_pos_id = pos.position_id
+ left join th_ru_task task on bfw.task_id = task.task_id
+ where ccs.case_id in (select case_id from BD_FEE_WAIVEOFF where trunc(CREATE_DT) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and is_syn='Y') 
+ union all
+ select to_char(ctrcr.execution_dte, 'yyyy-mm-dd') as theDate, ccs.contract_no as contractNo,ccs.BUSINESS_PARTNER_NME as nameOfBorrower,
+0 as collectionFeeWaiveOff,
+0 as overdueInterestWaiveOff,
+ CHARGE_AMT as etFeeWaiveOff,
+0 as interestWaiveOff,
+0 as principalWaiveOff,
+0 as carRepossessionFeeWaiveOff,
+0 as litigationFeeWaiveOff,
+nvl(ccs.WRITE_OFF_FLAG,'N') as writtenOff,
+nvl(ctrcr.inserted_by,' ') as applicant,
+'' as department,
+''  as stageOfWaiveOff,
+'' as reasonForWaiveOff,
+(CASE WHEN ccs.OVERDUE_DD > 90 THEN 'Y' ELSE 'N' END) as moreThan90DaysOverdue
+from  cm_case_sum ccs left join CTR_CHARGE_RECEIVABLE ctrcr on ccs.contract_id = ctrcr.contract_id
+ where ccs.contract_id in 
+ (select contract_id from CTR_CHARGE_RECEIVABLE 
+   where CHARGE_CDE='00016' and CHARGE_AMT>0 and trunc(execution_dte) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) 
+ order by theDate asc)]]>
+</SQL>
+<SQL name="FieldResultsRank_byDay" DBType="All" description="实地业绩排名报表（日报）">
+<![CDATA[
+select (nvl(decode(nvl(RECEIVE_TABLE.RECEIPT_AMT,0)+ nvl(OD_AMT_TABLE.total_od_amt,0),0,0,
+nvl(RECEIVE_TABLE.RECEIPT_AMT,0)/(nvl(RECEIVE_TABLE.RECEIPT_AMT,0) + nvl(OD_AMT_TABLE.total_od_amt,0))),0)/0.5*0.6
++nvl(decode(nvl(REPOSSED_TABLE.repossed_count,0),0,0,nvl(REPOSSED_TABLE.repossed_count,0)/nvl(ALL_REPOSSED_TABLE.all_repossed_count,0)),0) * 0.3) ranking,
+nvl(RECEIVE_TABLE.RECEIPT_AMT,0) AS COLLECTED_AMOUNT,
+nvl(REPOSSED_TABLE.repossed_count,0) AS REPOSSED_NUM,
+FIELD_TABLE.user_id as operator,
+nvl(decode(nvl(RECEIVE_TABLE.RECEIPT_AMT,0) + nvl(OD_AMT_TABLE.total_od_amt,0),0,0,
+nvl(RECEIVE_TABLE.RECEIPT_AMT,0)/(nvl(RECEIVE_TABLE.RECEIPT_AMT,0) + nvl(OD_AMT_TABLE.total_od_amt,0))),0)
+AS COLLECTED_PERCENT
+  from 
+ -------------------------------获取实地专员人员表--------------------------------------- 
+
+(select distinct user_position.user_id from sm_position position,sm_user_position user_position,sm_role_position role_position ,sm_system_param param 
+where position.position_id=user_position.position_id  and role_position.position_id=position.position_id and role_position.role_id=param.param_value and param.param_name='CFV_ROLE') FIELD_TABLE
+-------------------------------该专员"任务处理"的个人队列下案件，截止查询日期，本月所有扣款流水的总和---------------------
+left join
+( select ru_task.user_id as user_id,sum(decode(receive.receipt_amt,null,0,receive.receipt_amt)) as RECEIPT_AMT from
+(select user_id,case_id,create_time,closed_time from th_ru_task task where  task_category_id='CFV_FIELD' 
+group by user_id,case_id,create_time,closed_time 
+union all
+select user_id,case_id,create_time,closed_time from th_hi_task task where  task_category_id='CFV_FIELD' 
+group by user_id,case_id,create_time,closed_time 
+) ru_task
+ inner join CM_CASE_SUM casesum on ru_task.case_id = casesum.case_id
+ left join CONTRACT_RECEIVABLE_PAID crp on  crp.contract_id = casesum.contract_id
+ left join receivable_paid receive on receive.RECEIPT_ID = crp.RECEIPT_ID and receive.RECEIPT_STS <> 'U' 
+ and receive.RECEIPT_DTE between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+ and  receive.RECEIPT_DTE between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+ group by user_id
+ ) RECEIVE_TABLE on FIELD_TABLE.user_id = RECEIVE_TABLE.user_id
+ -------------------------------实地专员查询日期上个月最后一天的个人队列下案件的逾期应收款总和----------------------------------
+left join
+(
+ select task.user_id as user_id,sum(casesum.TOTAL_OD_AMT) as total_od_amt
+ from CM_CASE_SUM casesum,
+ (select case_id,user_id from TH_RU_TASK  
+ where task_category_id='CFV_FIELD' and create_time <= trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) and (closed_time >trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) or closed_time is null) 
+  group by case_id,user_id 
+  union all
+  select case_id,user_id from TH_HI_TASK  
+ where task_category_id='CFV_FIELD'  and create_time <= trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) and closed_time > trunc(last_day(add_months(TO_DATE(:record_date,'YYYY-MM-DD'), -1))) 
+  group by case_id,user_id
+  ) task
+ where casesum.case_id = task.case_id
+ group by task.user_id
+) OD_AMT_TABLE on FIELD_TABLE.user_id =  OD_AMT_TABLE.user_id 
+
+   -------------------------------------------收车数：截止查询日期，该专员本月所有的收车数；---------------------------------
+left join
+(
+select ru_task.user_id as user_id,
+     count(br_entry.case_id) as REPOSSED_COUNT
+     from  CM_CASE_SUM casesum,
+      (select user_id,case_id,create_time,closed_time from TH_RU_TASK ru_task where  ru_task.task_category_id = 'CFV_FIELD'
+     group by case_id,create_time,closed_time,user_id
+     union all
+     select user_id,case_id,create_time,closed_time from th_hi_task ru_task where   ru_task.task_category_id ='CFV_FIELD'
+     group by case_id,create_time,closed_time,user_id) ru_task,BD_REPOSS_ENTRY br_entry
+      where  ru_task.case_id = casesum.case_id
+      and  br_entry.case_id = casesum.case_id
+       and br_entry.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and  br_entry.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+      group by user_id
+) REPOSSED_TABLE on FIELD_TABLE.user_id = REPOSSED_TABLE.user_id
+------------------------------------------收车数：截止查询日期，所有专员本月所有的收车数-----------------------------
+left join
+(
+select      count(br_entry.case_id) as all_REPOSSED_COUNT
+     from  CM_CASE_SUM casesum,
+      (select user_id,case_id,create_time,closed_time from TH_RU_TASK ru_task where  ru_task.task_category_id = 'CFV_FIELD'
+     group by case_id,create_time,closed_time,user_id
+     union all
+     select user_id,case_id,create_time,closed_time from th_hi_task ru_task where   ru_task.task_category_id ='CFV_FIELD'
+     group by case_id,create_time,closed_time,user_id) ru_task,BD_REPOSS_ENTRY br_entry
+      where  ru_task.case_id = casesum.case_id
+      and  br_entry.case_id = casesum.case_id
+       and br_entry.reposs_date between trunc(TO_DATE(:record_date,'YYYY-MM-DD'), 'month')  and TO_DATE(:record_date,'YYYY-MM-DD')+1
+     and  br_entry.reposs_date between ru_task.create_time and decode(ru_task.closed_time,null,TO_DATE(:record_date,'YYYY-MM-DD')+1,ru_task.closed_time)
+      
+) ALL_REPOSSED_TABLE on 1=1
+order by ranking desc
+
+]]>
+</SQL>
+
+<SQL name="mitigationDurationRpt" DBType="All" description="减免罚款罚息记录登记表(duration)">
+<![CDATA[
+select  rownum as serialNumber,theDate ,contractNo, nameOfBorrower,
+ collectionFeeWaiveOff,  overdueInterestWaiveOff,  etFeeWaiveOff,  interestWaiveOff, principalWaiveOff,
+ carRepossessionFeeWaiveOff,litigationFeeWaiveOff,
+ (collectionFeeWaiveOff+overdueInterestWaiveOff+etFeeWaiveOff+interestWaiveOff+principalWaiveOff+carRepossessionFeeWaiveOff+litigationFeeWaiveOff) as total,
+writtenOff,applicant,department,stageOfWaiveOff,reasonForWaiveOff,moreThan90DaysOverdue
+from
+(
+select to_char(bfw.CREATE_DT, 'yyyy-mm-dd') as theDate, ccs.contract_no as contractNo,ccs.BUSINESS_PARTNER_NME as nameOfBorrower,
+ decode(bfw.WAIVE_TYPE, '1', bfw.WAIVE_AMT, 0) as collectionFeeWaiveOff, 
+ decode(bfw.WAIVE_TYPE, '2', bfw.WAIVE_AMT, 0) as overdueInterestWaiveOff,
+ 0 as etFeeWaiveOff,
+ decode(bfw.WAIVE_TYPE, '3', bfw.WAIVE_AMT, 0) as interestWaiveOff,
+ decode(bfw.WAIVE_TYPE, '4', bfw.WAIVE_AMT, 0) as principalWaiveOff,
+ 0 as carRepossessionFeeWaiveOff,
+ 0 as litigationFeeWaiveOff,
+ nvl(ccs.WRITE_OFF_FLAG,'N') as writtenOff,
+ NVL(bfw.PROPOSER,' ') as applicant,
+ NVL(pos.position_name,' ') as department,
+ NVL(task.task_category_name,'')  as stageOfWaiveOff,
+ NVL(bfw.WAIVE_REASON,' ') as reasonForWaiveOff,
+(CASE WHEN ccs.OVERDUE_DD > 90 THEN 'Y' ELSE 'N' END) as moreThan90DaysOverdue
+ from  cm_case_sum ccs left join BD_FEE_WAIVEOFF bfw on ccs.CASE_ID = bfw.CASE_ID
+ left join sm_position pos on bfw.proposer_pos_id = pos.position_id
+ left join th_ru_task task on bfw.task_id = task.task_id
+ where ccs.case_id in (select case_id from BD_FEE_WAIVEOFF where trunc(CREATE_DT) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and is_syn='Y') 
+ union all
+ select to_char(ctrcr.execution_dte, 'yyyy-mm-dd') as theDate, ccs.contract_no as contractNo,ccs.BUSINESS_PARTNER_NME as nameOfBorrower,
+0 as collectionFeeWaiveOff,
+0 as overdueInterestWaiveOff,
+ CHARGE_AMT as etFeeWaiveOff,
+0 as interestWaiveOff,
+0 as principalWaiveOff,
+0 as carRepossessionFeeWaiveOff,
+0 as litigationFeeWaiveOff,
+nvl(ccs.WRITE_OFF_FLAG,'N') as writtenOff,
+nvl(ctrcr.inserted_by,' ') as applicant,
+'' as department,
+''  as stageOfWaiveOff,
+'' as reasonForWaiveOff,
+(CASE WHEN ccs.OVERDUE_DD > 90 THEN 'Y' ELSE 'N' END) as moreThan90DaysOverdue
+from  cm_case_sum ccs left join CTR_CHARGE_RECEIVABLE ctrcr on ccs.contract_id = ctrcr.contract_id
+ where ccs.contract_id in 
+ (select contract_id from CTR_CHARGE_RECEIVABLE 
+   where CHARGE_CDE='00016' and CHARGE_AMT>0 and trunc(execution_dte) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) 
+ order by theDate asc)]]>
+</SQL>
+<SQL name="addAccountDetail_du" DBType="All" description="新增账户明细绩效表(区间报表)">
+<![CDATA[
+     select trt.user_id,trt.handler,cr.region_name,ccs.strawbuyer_flag,ccs.fraud_code,ccs.risk_level,ccs.input_date,ccs.city_nme,ccs.contract_no,
+      ccs.business_partner_nme,ccs.total_od_amt,ccs.overdue_dd,ccs.payment_dd,
+      ccs.curr_rental_id,ccs.asset_model_dsc from th_ru_task trt , cm_case_sum ccs  ,  ct_region cr 
+      where ccs.case_id=trt.case_id 
+      AND  trunc(trt.create_time) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')
+      AND trt.task_category_id in (select ttc.task_category_id from th_task_category ttc where ttc.case_type_id='FIELD_COLL')
+      and cr.region_code=ccs.region_cde
+]]>
+</SQL>
+<!--  OCA工作明细表-->
+<SQL name="OCA_work_detail_du" DBType="All" description="OCA工作明细表(区间报表)">
+<![CDATA[
+select t1.AGENT_NAME,t1.AGENT_CODE,t1.HAND,t1.CASE_ID_COUNT,t1.PLAC_AMOUNT_SUM,t2.RECEIPT_AMT_SUM,t3.CASE_ID_COUNT_T3,t4.RECEIPT_AMT_SUM_T4,t4.CASE_ID_COUNT_T4,t4.PLAC_AMOUNT_SUM_T4,round(t2.RECEIPT_AMT_SUM/t1.PLAC_AMOUNT_SUM*100,2) as RETURN_RATE_MO,   round(t4.RECEIPT_AMT_SUM_T4/t4.PLAC_AMOUNT_SUM_T4*100,2) as RETURN_RATE_TO,round(t3.CASE_ID_COUNT_T3/t1.PLAC_AMOUNT_SUM*100,2) as PAYMENT_PROPORT from 
+(
+select BAI.AGENT_NAME ,POC.HAND,count(POC.CASE_ID) as CASE_ID_COUNT ,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM,POC.AGENT_CODE
+from PM_OUTSOURCE_CASE POC,BD_AGENT_INFOMATION BAI 
+where (POC.DUE_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd'))  
+ and POC.PLAC_TYPE='A'  and POC.AGENT_CODE=BAI.AGENT_ID group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t1 
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM,POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from RECEIVABLE_PAID RP, CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+where RP.RECEIPT_DTE=POC.PLAC_DATE and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.CASE_ID=CCS.CASE_ID  and POC.PLAC_TYPE='A'
+and  (POC.PLAC_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) group by  POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t2 on t1.AGENT_CODE=t2.AGENT_CODE and t1.HAND=t2.HAND  and t1.AGENT_NAME=t2.AGENT_NAME 
+left join  
+(
+select count(POC.CASE_ID) as CASE_ID_COUNT_T3, POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+WHERE  CCS.CASE_ID = POC.CASE_ID AND CCS.overdue_DD < 30 AND POC.STATUS = 'C' and POC.PLAC_TYPE='A' group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t3 on   t1.AGENT_CODE=t3.AGENT_CODE and t1.HAND=t3.HAND  and t1.AGENT_NAME=t3.AGENT_NAME
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM_T4, POC.AGENT_CODE,POC.HAND, BAI.AGENT_NAME, COUNT(POC.CASE_ID) as CASE_ID_COUNT_T4,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM_T4
+from  RECEIVABLE_PAID RP,  PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS ,BD_AGENT_INFOMATION BAI 
+where  POC.STATUS = 'C' and CCS.CASE_ID=POC.CASE_ID and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.PLAC_TYPE='A' group by POC.AGENT_CODE, POC.HAND,BAI.AGENT_NAME) t4 on  t1.AGENT_CODE=t4.AGENT_CODE and t1.HAND=t4.HAND and t1.AGENT_NAME=t4.AGENT_NAME 
+order by case  when RETURN_RATE_TO is null then 0 else RETURN_RATE_TO  end  desc 
+]]>
+</SQL>
+<!--  ORA工作明细表-->
+<SQL name="ORA_work_detail_du" DBType="All" description="ORA工作明细表(区间报表)">
+<![CDATA[
+select t1.AGENT_NAME,t1.AGENT_CODE,t1.HAND,t1.CASE_ID_COUNT,t1.PLAC_AMOUNT_SUM,t2.RECEIPT_AMT_SUM,t3.CASE_ID_COUNT_T3,t4.RECEIPT_AMT_SUM_T4,t4.CASE_ID_COUNT_T4,t4.PLAC_AMOUNT_SUM_T4,round(t2.RECEIPT_AMT_SUM/t1.PLAC_AMOUNT_SUM*100,2) as RETURN_RATE_MO,   round(nvl(t4.RECEIPT_AMT_SUM_T4,0)/case when t4.PLAC_AMOUNT_SUM_T4 = 0 then 1 else t4.PLAC_AMOUNT_SUM_T4 end *100,2) as RETURN_RATE_TO,round(nvl(t3.CASE_ID_COUNT_T3,0)/case when t1.PLAC_AMOUNT_SUM = 0 then 1 else t1.PLAC_AMOUNT_SUM end *100,2) as PAYMENT_PROPORT from 
+(
+select BAI.AGENT_NAME ,POC.HAND,count(POC.CASE_ID) as CASE_ID_COUNT ,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM,POC.AGENT_CODE
+from PM_OUTSOURCE_CASE POC,BD_AGENT_INFOMATION BAI 
+where (POC.DUE_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd'))  
+ and POC.PLAC_TYPE='C'  and POC.AGENT_CODE=BAI.AGENT_ID group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t1 
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM,POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from RECEIVABLE_PAID RP, CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+where RP.RECEIPT_DTE=POC.PLAC_DATE and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.CASE_ID=CCS.CASE_ID  and POC.PLAC_TYPE='C'
+and  (POC.PLAC_DATE between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd')) group by  POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t2 on t1.AGENT_CODE=t2.AGENT_CODE and t1.HAND=t2.HAND  and t1.AGENT_NAME=t2.AGENT_NAME 
+left join  
+(
+select count(POC.CASE_ID) as CASE_ID_COUNT_T3, POC.AGENT_CODE ,BAI.AGENT_NAME ,POC.HAND
+from CM_CASE_SUM CCS, PM_OUTSOURCE_CASE POC ,BD_AGENT_INFOMATION BAI 
+WHERE  CCS.CASE_ID = POC.CASE_ID AND CCS.overdue_DD < 30 AND POC.STATUS = 'C' and POC.PLAC_TYPE='C' group by POC.HAND, POC.AGENT_CODE,BAI.AGENT_NAME) t3 on   t1.AGENT_CODE=t3.AGENT_CODE and t1.HAND=t3.HAND  and t1.AGENT_NAME=t3.AGENT_NAME
+left join 
+(
+select SUM(RP.RECEIPT_AMT) as RECEIPT_AMT_SUM_T4, POC.AGENT_CODE,POC.HAND, BAI.AGENT_NAME, COUNT(POC.CASE_ID) as CASE_ID_COUNT_T4,SUM(POC.PLAC_AMOUNT) as PLAC_AMOUNT_SUM_T4
+from  RECEIVABLE_PAID RP,  PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS ,BD_AGENT_INFOMATION BAI 
+where  POC.STATUS = 'C' and CCS.CASE_ID=POC.CASE_ID and CCS.CONTRACT_ID=RP.CONTRACT_ID and POC.PLAC_TYPE='C' group by POC.AGENT_CODE, POC.HAND,BAI.AGENT_NAME) t4 on  t1.AGENT_CODE=t4.AGENT_CODE and t1.HAND=t4.HAND and t1.AGENT_NAME=t4.AGENT_NAME 
+order by case  when RETURN_RATE_TO is null then 0 else RETURN_RATE_TO  end  desc  
+]]>
+</SQL>  
+<SQL name="LitigationBusiness_du" DBType="All" description="诉讼零售信贷业务报表（区间报表）">
+<![CDATA[
+select tmp1.*, nvl(tmp2.WaitCount,0) as WaitCount, nvl(tmp2.WaitMoneyCount,0) as WaitMoneyCount, 
+nvl(tmp3.newWeekCount,0) as newWeekCount, nvl(tmp3.newWeekMoneyCount,0) as newWeekMoneyCount,
+nvl(tmp4.closeCount,0) as closeCount, nvl(tmp4.CloseMoneyCount,0) as CloseMoneyCount,
+nvl(tmp5.totalCount,0) as totalCount, nvl(tmp5.totalMoneyCount,0) as totalMoneyCount,
+nvl(tmp6.monthCount,0) as monthCount
+from
+ (select distinct CS.REGION_CDE, CS.CITY_NME from CM_CASE_SUM cs , th_ru_task task where cs.CASE_ID = task.CASE_ID 
+   and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL') ORDER BY cs.REGION_CDE, cs.CITY_NME) tmp1
+ left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(task.task_id) AS WaitCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS WaitMoneyCount
+FROM th_ru_task task, CM_CASE_SUM cs  where cs.CASE_ID = task.CASE_ID and 
+task.task_category_id='PRE_LITIGA' and closed_time is null 
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp2
+on tmp1.REGION_CDE = tmp2.REGION_CDE and tmp1.CITY_NME = tmp2.CITY_NME
+left join
+ (SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS newWeekCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS newWeekMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID and 
+trunc(lcd.DOCS2_COURT_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='A'
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp3
+on tmp1.REGION_CDE = tmp3.REGION_CDE and tmp1.CITY_NME = tmp3.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lc.status) AS closeCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS CloseMoneyCount
+FROM PM_LITIGA_CASE lc, CM_CASE_SUM cs, th_ru_task task where lc.CASE_ID = cs.CASE_ID and lc.task_id= task.task_id and 
+trunc(task.closed_time) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') and lc.status='Q'
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp4
+on tmp1.REGION_CDE = tmp4.REGION_CDE and tmp1.CITY_NME = tmp4.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(lcd.DOCS2_COURT_TIME) AS totalCount,  SUM(cs.RESIDE_DUE_PRINCIPAL_AMT) AS totalMoneyCount
+FROM PM_LITIGA_CASE lc, PM_LITIGA_DETAIL lcd, CM_CASE_SUM cs  where lc.CASE_ID = lcd.CASE_ID and lcd.CASE_ID = cs.CASE_ID  and 
+lcd.DOCS2_COURT_TIME is not null and (lc.status='A' or lc.status='Q')
+GROUP BY cs.REGION_CDE, cs.CITY_NME) tmp5
+on tmp1.REGION_CDE = tmp5.REGION_CDE and tmp1.CITY_NME = tmp5.CITY_NME
+left join
+(SELECT CS.REGION_CDE, CS.CITY_NME, count(distinct CS.CASE_ID) AS monthCount
+FROM th_ru_task task, CM_CASE_SUM cs  where task.CASE_ID = cs.CASE_ID and 
+trunc(cs.LAST_COLLECTION_TIME) between to_date(:beginDate, 'yyyy-mm-dd') and to_date(:endDate, 'yyyy-mm-dd') 
+and task.task_category_id in (select task_category_id from TH_TASK_CATEGORY where case_type_id='LITIG_COLL')
+GROUP BY cs.REGION_CDE, cs.CITY_NME ) tmp6
+on tmp1.REGION_CDE = tmp6.REGION_CDE and tmp1.CITY_NME = tmp6.CITY_NME
+]]>
+</SQL>
+<SQL name="WriteoffAccountReport_du" DBType="All" description="零售呆账核销清单及核销后管理台账（区间报表）">
+<![CDATA[
+SELECT WO.contractno,WO.BUSINESS_PARTNER_NME,wo.CONTRACT_START_DTE,WO.CONTRACT_TRM,WO.due_dte,
+wo.CMSWRITEOFFDATE,WO.CMS_PACKAGE_PRINCIPAL,WO.CMS_PACKAGE_INTEREST,WO.CMS_PACKAGE_CHARGE,WO.SPECIFIC_PROVISION_AMT,WO.STATUS, 
+trunc(sysdate-WO.due_dte) as dates,WO.WCS_INTEREST,WO.WCS_CHARGE,EY.ENTRY_TIME,EY.REPAYMENT_AMT,
+EY.PRINCIPAL,NVL(EY.PACKAGE_INTEREST1,0) + NVL(EY.PACKAGE_INTEREST2,0) AS INTEREST,
+NVL(EY.PACKAGE_CHARGE1,0) + NVL(EY.PACKAGE_CHARGE2,0) as CHARGE,EY.OTHER_CHARGE 
+from WRITEOFFVIEW2 wo LEFT JOIN ENTRYVIEW ey ON WO.CASE_ID = EY.CASE_ID where 
+WO.CMSWRITEOFFDATE > to_date(:beginDate||' 00:00:00', 'yyyy-MM-dd HH24:mi:ss') and WO.CMSWRITEOFFDATE < to_date(:endDate||' 23:59:59', 'yyyy-MM-dd HH24:mi:ss')
+]]>
+</SQL>
+<SQL name="OutStatementDetail_du" DBType="All" description="外包结算明细报表（区间报表）">
+<![CDATA[
+SELECT BAI.AGENT_NAME AS AGENT_NAME,CCS.CITY_NME,CCS.BUSINESS_PARTNER_NME AS CUST_NAME,
+CCS.CONTRACT_NO,CCS.ASSET_MODEL_DSC,RP.RECEIPT_DTE,RP.RECEIPT_AMT,POC.PLAC_DATE,POC.DUE_DATE,'' AS PAY_PERCENT,
+'' AS STATUS,POC.PLAC_AMOUNT,'' AS PLAC_ITEMS,POC.OPERATOR,POC.HAND FROM 
+RECEIVABLE_PAID RP,PM_OUTSOURCE_CASE POC,CM_CASE_SUM CCS,BD_AGENT_INFOMATION BAI 
+WHERE POC.AGENT_CODE = BAI.AGENT_ID AND POC.CASE_ID = CCS.CASE_ID AND CCS.CONTRACT_ID = RP.CONTRACT_ID 
+AND  RP.RECEIPT_DTE > to_date(:beginDate||' 00:00:00', 'yyyy-MM-dd HH24:mi:ss') and RP.RECEIPT_DTE < to_date(:endDate||' 23:59:59', 'yyyy-MM-dd HH24:mi:ss')
+]]>
+</SQL>
+<SQL name="OutOperation_du" DBType="All" description="外包日常作业统计（区间报表）">
+<![CDATA[
+SELECT SP.POSITION_NAME AS POSITION_ID,TMP.CHECK_ACCOUNT,TMP.UNDO_ACCOUNT,TMP.END_ACCOUNT,TMP.DELAY_CASE FROM 
+(SELECT POSITION_ID,'' AS CHECK_ACCOUNT,SUM(CASE WHEN STATUS = 'A' THEN 1 END) AS UNDO_ACCOUNT,
+SUM(CASE WHEN STATUS = 'A' THEN 1 END) AS END_ACCOUNT,SUM(CASE WHEN DELAY_FLAG = 'Y' THEN 1 END)DELAY_CASE  
+FROM PM_OUTSOURCE_CASE WHERE 
+DUE_DATE > to_date(:beginDate||' 00:00:00', 'yyyy-MM-dd HH24:mi:ss') and DUE_DATE < to_date(:endDate||' 23:59:59', 'yyyy-MM-dd HH24:mi:ss')
+GROUP BY POSITION_ID) TMP,
+SM_POSITION SP WHERE TMP.POSITION_ID = SP.POSITION_ID
+]]>
+</SQL>
+</SQLClause>
+</SQLMeta>

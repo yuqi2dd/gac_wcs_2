@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<import resource="spring_customization.xml" />
+	<import resource="spring_hibernate.xml" />
+	<import resource="workbenchContext.xml" />
+	<import resource="spring_web.xml" />
+	<import resource="spring_handler.xml" />
+	<import resource="spring_reui.xml" />
+	<import resource="spring_report.xml" />
+	<import resource="spring_handler_wcs.xml" />
+	<import resource="spring_web_wcs.xml" />
+	<import resource="spring_rule_wcs.xml" />
+	<import resource="spring_report_wcs.xml" />
+	<import resource="operationContext.xml" />
+	
+	<import resource="quartz/spring_quartz_ga_dayopen.xml" />
+	<import resource="quartz/spring_quartz_ga_dayend.xml" />
+	<import resource="quartz/spring_quartz_ga_sumarry.xml" />
+	<import resource="quartz/spring_quartz_ga_app.xml" />
+	
+	<import resource="spring_query_gac.xml" />
+	<import resource="spring_task_cfg.xml" />
+	<import resource="spring_web_ga.xml" />
+	<import resource="spring_web_app.xml" />
+	<import resource="spring_web_sme.xml" />
+	<import resource="spring_query_sme.xml"/>
+	
+</beans>

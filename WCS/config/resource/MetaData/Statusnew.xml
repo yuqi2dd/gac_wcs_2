@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.Status" showName="status" showNameKey="Status">
+  <pkField>statusId</pkField>
+  <nameField>statusName</nameField>
+  <fields>
+  <field name="statusId" showName="StatusID" showNameKey="StatusID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+	  <minLength>4</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="statusName" showName="statusName" showNameKey="StatusName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="statusDesc" showName="statusDesc" showNameKey="StatusDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.Status</entityClass>
+</meta>

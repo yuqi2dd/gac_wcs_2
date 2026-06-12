@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="WCS_LEGAL">
+        <wb-resource deploy-path="/" source-path="/war"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/config"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/frame"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/sso"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/css_src"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/test"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/app_src"/>
+        <property name="context-root" value="/workbench"/>
+        <property name="java-output-path" value="/WCS_LEGAL/war/WEB-INF/classes"/>
+    </wb-module>
+</project-modules>

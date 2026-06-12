@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.SchemaType" showNameKey="SchemaType">
+  <pkField>schemaTypeId</pkField>
+  <nameField>schemaTypeId</nameField>
+  <fields>
+  <field name="schemaTypeId" showName="schemaTypeId" showNameKey="schemaTypeId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>3</maxLength>
+	  <minLength>3</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="schemaTypeDesc" showName="schemaTypeDesc" showNameKey="schemaTypeDesc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.SchemaType</entityClass>
+</meta>

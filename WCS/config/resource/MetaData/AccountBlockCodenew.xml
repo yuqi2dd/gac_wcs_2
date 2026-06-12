@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AccountBlockCode" showName="帐户标志" showNameKey="AccountBlockCode" addButton="true" deleteButton="true">
+  <pkField>blockcode</pkField>
+  <fields>
+    <field name="blockcode" showName="帐户标志ID" showNameKey="BlockCodeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+    </field>
+    <field name="description" showName="帐户标志描述" showNameKey="BlockCodeDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.cc.entity.system.AccountBlockCode</entityClass>
+</meta>

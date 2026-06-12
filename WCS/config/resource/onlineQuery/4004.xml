@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4004" name="CardHolder" showName="持卡人资料实时查询" showNameKey="CardHolderSearch" totalLength="160" resultSetType="1">
+     <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"                    length="4"         type="n" iotype="io"></Field>   
+    <Field name="BankNo"                  showName="银行代号"                  showNameKey="BankNo"                       length="4"        type="n" iotype="io"></Field>
+    <Field name="CustomerNo"              showName="持卡人代号"                showNameKey="CustomerNo"                   length="16"       type="an" iotype="io"></Field>
+    <Field name="CustomerName"              showName="持卡人姓名"                showNameKey="CustomerName"               length="30"       type="ans" ></Field>
+    <Field name="CustomerID"              showName="持卡人证件号"                showNameKey="CustomerID"                 length="18"       type="an" ></Field>
+    <Field name="CustomerSex"              showName="持卡人性别"                showNameKey="CustomerSex"                 length="1"        type="a" ></Field>
+    <Field name="CustomerType"              showName="持卡人类型"                showNameKey="CustomerType"               length="2"        type="a" ></Field>
+    <Field name="HomePhone"                showName="持卡人住宅电话"                showNameKey="HomePhone"               length="15"       type="an" ></Field>
+    <Field name="CustCellPhone"              showName="持卡人手机"                showNameKey="CustCellPhone"             length="15"       type="an" ></Field>
+    <Field name="EmployerName"              showName="持卡人公司名称"          showNameKey="EmployerName"                 length="30"       type="ans" ></Field>
+    <Field name="EmployerPhone"              showName="持卡人公司电话"          showNameKey="EmployerPhone"               length="15"       type="an" ></Field>
+    <Field name="CustMailAddr1"              showName="帐单通讯地址1"          showNameKey="CustMailAddr1"                length="30"       type="ans" ></Field>
+    <Field name="CustMailAddr2"              showName="帐单通讯地址2"          showNameKey="CustMailAddr2"                length="30"       type="ans" ></Field>
+    <Field name="CustMailCity"              showName="帐单通讯城市"           showNameKey="CustMailCity"                  length="20"       type="ans" ></Field>
+    <Field name="CustMailPrv"              showName="帐单通讯省"               showNameKey="CustMailPrv"                  length="20"       type="ans" ></Field>
+    <Field name="CustMailZip"              showName="帐单通讯邮政编码"        showNameKey="CustMailZip"                   length="6"        type="an" ></Field>
+    <Field name="CustAddr1"                showName="持卡人地址1"             showNameKey="CustAddr1"                     length="30"       type="ans" ></Field>
+    <Field name="CustAddr2"                showName="持卡人地址2"             showNameKey="CustAddr2"                     length="30"       type="ans" ></Field>
+    <Field name="CustCity"                showName="持卡人城市"               showNameKey="CustCity"                      length="20"       type="ans" ></Field>
+    <Field name="CustPrvn"                showName="持卡人省"                 showNameKey="CustPrvn"                      length="20"       type="ans" ></Field>
+    <Field name="CustZip"                showName="持卡人邮政编码"            showNameKey="CustZip"                       length="6"        type="an" ></Field>
+    <Field name="EmployerAddr1"              showName="持卡人公司地址1"        showNameKey="EmployerAddr1"                length="30"       type="ans" ></Field>
+    <Field name="EmployerAddr2"              showName="持卡人公司地址2"        showNameKey="EmployerAddr2"                length="30"       type="ans" ></Field>
+    <Field name="EmployerZipCode"              showName="持卡人公司邮政编码"     showNameKey="EmployerZipCode"            length="6"        type="an" ></Field>
+    <Field name="GuarantorName"              showName="联系人姓名"               showNameKey="GuarantorName"              length="30"       type="ans" ></Field>
+    <Field name="Relationhip"              showName="联系人与持卡人关系"        showNameKey="Relationhip"                 length="30"       type="ans" ></Field>
+    <Field name="GuarantorPhone"              showName="联系人住宅电话"         showNameKey="GuarantorPhone"              length="15"       type="an" ></Field>
+    <Field name="GuarantorAddr1"              showName="联系人地址1"            showNameKey="GuarantorAddr1"              length="30"       type="ans" ></Field>
+    <Field name="GuarantorAddr2"              showName="联系人地址2"            showNameKey="GuarantorAddr2"              length="30"       type="ans" ></Field>
+    <Field name="GuarantorCity"              showName="联系人城市"              showNameKey="GuarantorCity"               length="20"       type="ans" ></Field>
+    <Field name="GuarantorPrvn"              showName="联系人省"                showNameKey="GuarantorPrvn"               length="20"       type="ans" ></Field>
+    <Field name="GuarantorZip"              showName="联系人邮政编码"           showNameKey="GuarantorZip"                length="6"        type="an" ></Field>
+    <Field name="GuarantorCmpyName"            showName="联系人公司名称"        showNameKey="GuarantorCmpyName"           length="30"       type="ans" ></Field>  
+    <Field name="GuarantorCmpyPnone"           showName="联系人公司电话"        showNameKey="GuarantorCmpyPnone"          length="15"       type="an" ></Field>
+    <Field name="GuarantorCmpyAddr1"           showName="联系人公司地址1"       showNameKey="GuarantorCmpyAddr1"          length="30"       type="ans" ></Field>
+    <Field name="GuarantorCmpyAddr2"           showName="联系人公司地址2"       showNameKey="GuarantorCmpyAddr2"          length="30"       type="ans" ></Field>
+    <Field name="GuarantorCmpyZip"              showName="联系人公司邮政编码"     showNameKey="GuarantorCmpyZip"          length="6"        type="an" ></Field>
+    <Field name="CustomerEmail"              showName="持卡人电邮"               showNameKey="CustomerEmail"              length="40"       type="an" ></Field>
+    <Field name="MemoCAMM"                 showName="备忘事项"                   showNameKey="MemoCAMM"                   length="76"       type="ans" ></Field>
+    <Field name="MemoColl"                 showName="催收备注"                   showNameKey="MemoColl"                   length="40"       type="ans" ></Field>
+    <Field name="VIP"                      showName="VIP代码"                   showNameKey="VIP"                         length="4"       type="a" ></Field>
+    <Field name="OPS"                      showName="OPS活动订货标志"           showNameKey="OPS"                         length="3"       type="n" ></Field>
+    <Field name="CompanyName"              showName="公司名称"                   showNameKey="CompanyName"                length="30"       type="ans" ></Field>
+    <Field name="CompanyType"              showName="公司企业特性"              showNameKey="CompanyType"                 length="16"       type="a" ></Field>
+    <Field name="CmpyRegstDate"              showName="公司注册日期"             showNameKey="CmpyRegstDate"              length="8"       type="n" ></Field>
+    <Field name="CmpyRegstNo"              showName="公司注册号码"               showNameKey="CmpyRegstNo"                length="16"       type="a" ></Field>
+    <Field name="ContactPerson"              showName="公司联络人"               showNameKey="ContactPerson"              length="22"       type="ans" ></Field>
+    <Field name="CmpyPhone"                showName="公司电话"                    showNameKey="CmpyPhone"                 length="15"       type="an " ></Field>
+    <Field name="CmpyAcctBank"             showName="公司基本账户开户银行"       showNameKey="CmpyAcctBank"               length="20"       type="a" ></Field>
+    <Field name="CmpyAcctNo"                showName="公司基本账户"               showNameKey="CmpyAcctNo"                length="25"       type="a" ></Field>
+    <Field name="CmpyFrgnCurrBank"           showName="公司外汇账户开户银行"     showNameKey="CmpyFrgnCurrBank"           length="20"       type="a" ></Field>
+    <Field name="CmpyFrgnCurrAcct"           showName="公司外汇账户"                showNameKey="CmpyFrgnCurrAcct"        length="25"       type="a" ></Field>
+    <Field name="PermCreditLimit"              showName="永久信用额"                showNameKey="PermntCreditLmt"         length="11.2"       type="n" ></Field>
+    <Field name="TemporaryLimit"              showName="临时信用额"                showNameKey="TemporaryLimit"           length="11.2"       type="n" ></Field>
+    <Field name="CashLimit"                  showName="提现额度"                  showNameKey="CashLimit"                 length="11.2"       type="n" ></Field>
+    <Field name="CustomerSalary"              showName="持卡人年薪"                showNameKey="CustomerSalary"           length="9"       type="n" ></Field>
+    <Field name="CustTotalAmtDue"              showName="持卡人未付总额"          showNameKey="CustTotalAmtDue"           length="11.2"       type="n" ></Field>
+    <Field name="CustomerAvailLmt"            showName="持卡人可用信用额"          showNameKey="CustomerAvailLmt"        length="11.2"       type="n" ></Field>
+    <Field name="CustomerAvailCashLmt"        showName="持卡人可用提款额"          showNameKey="CustomerAvailCashLmt"     length="11.2"       type="n" ></Field>
+    <Field name="CustEngName"              showName="持卡人英文名"              showNameKey="CustEngName"                 length="30"       type="ans" ></Field>
+    <Field name="CustPosition"              showName="联系人职务"              showNameKey="CustPosition"                 length="14"       type="a" ></Field>
+                                                                                       
+                                                                                        
+    <input>                                                                             
+       <part id="1" name="" showName="Search:BankNo+CustomerNo"    showNameKey="Search:BankNo+CustomerNo" >
+            <item dataType="int"   inputLength="4" length="4"   name="BankNo"      showName="BankNo"  showNameKey="BankNo" nullable="false" value="_$custbank"></item> 
+            <item dataType="AN"   inputLength="16" length="16"   name="CustomerNo"      showName="CustomerNo"  showNameKey="CustomerNo" value="_$custnbr" nullable="false"></item>  
+       </part>
+    </input>
+   
+    <output>
+		<Detail>
+		     ===============持卡人资料实时查询结果==============
+             BankNo CustomerNo CustomerName CustomerID CustomerSex CustomerType              
+             HomePhone CustCellPhone EmployerName EmployerPhone CustMailAddr1 CustMailAddr2             
+             CustMailCity CustMailPrv CustMailZip CustAddr1 CustAddr2  CustCity                  
+             CustPrvn  CustZip  EmployerAddr1 EmployerAddr2  EmployerZipCode  GuarantorName             
+             Relationhip GuarantorPhone  GuarantorAddr1 GuarantorAddr2 GuarantorCity  GuarantorPrvn                 
+             GuarantorZip GuarantorCmpyName GuarantorCmpyPnone GuarantorCmpyAddr1  GuarantorCmpyAddr2 GuarantorCmpyZip          
+             CustomerEmail MemoCAMM MemoColl VIP OPS  CompanyName CompanyType               
+             CmpyRegstDate  CmpyRegstNo ContactPerson  CmpyPhone   CmpyAcctBank  CmpyAcctNo                
+             CmpyFrgnCurrBank CmpyFrgnCurrAcct PermCreditLimit  TemporaryLimit  CashLimit  CustomerSalary            
+             CustTotalAmtDue  CustomerAvailLmt CustomerAvailCashLmt CustEngName CustPosition  
+		</Detail>
+	</output>
+</OLQuery>

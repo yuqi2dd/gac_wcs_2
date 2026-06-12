@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="HouseProperty"  showName="房屋属性" showNameKey="HouseProperty">
+  <pkField>housePropertyID</pkField>
+  <fields>
+    <field name="housePropertyID" showName="房屋属性ID" showNameKey="HousePropertyID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="housePropertyName" showName="名称" showNameKey="HousePropertyName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    <field name="description" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>100</maxLength>
+    </field>
+  </fields>
+  <entityClass>app.workbench.aps.entities.HouseProperty</entityClass>
+</meta>

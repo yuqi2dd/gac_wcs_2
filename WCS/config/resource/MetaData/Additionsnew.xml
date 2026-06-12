@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Additions" showName="申请件附件" showNameKey="Additions">
+  <pkField>additionsPK</pkField>
+  <fields>
+  	<field name="additionsPK">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+    <field name="caseID" showName="案件ID" showNameKey="CaseID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="additionTypeID" showName="附件类型" showNameKey="AdditionTypeID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>parentAdditionType</enum>
+    </field>
+    <field name="description" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="isProvided" showName="是否已提供" showNameKey="IsProvided">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+    </field>
+    
+  </fields>
+  <entityClass>app.workbench.aps.entities.Additions</entityClass>
+</meta>

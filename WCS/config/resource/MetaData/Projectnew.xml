@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Project"  showName="项目" showNameKey="Project">
+  <pkField>projectId</pkField>
+  <fields>
+    <field name="projectId" showName="项目ID" showNameKey="ProjectID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="projectCode" showName="项目代码" showNameKey="ProjectCode">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="projectName" showName="项目名称" showNameKey="ProjectName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="projectDesc" showName="项目描述" showNameKey="ProjectDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.Project</entityClass>
+</meta>

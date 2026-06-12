@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:38:42 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CaseFieldSchema" table="CM_CASE_FIELD_SCHEMA" >
+        <composite-id name="id" class="workbench.entities.generated.CaseFieldSchemaId">
+            <key-property name="fieldItemId" type="string">
+                <column name="FIELD_ITEM_ID" length="10" />
+            </key-property>
+            <key-property name="schemaId" type="string">
+                <column name="SCHEMA_ID" length="10" />
+            </key-property>
+        </composite-id>
+        <many-to-one name="schema" class="workbench.entities.generated.Schema" update="false" insert="false" fetch="select">
+            <column name="SCHEMA_ID" length="10" not-null="true" />
+        </many-to-one>
+        <many-to-one name="caseField" class="workbench.entities.generated.CaseFieldItem" update="false" insert="false" fetch="select">
+            <column name="FIELD_ITEM_ID" length="10" not-null="true" />
+        </many-to-one>
+    </class>
+</hibernate-mapping>

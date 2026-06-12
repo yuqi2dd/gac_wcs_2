@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-22 13:32:02 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.JobTaskInfo" table="BM_JOB_TASK_INFO" >
+        <composite-id name="id" class="workbench.entities.generated.JobTaskInfoId">
+            <key-property name="jobFullName" type="string">
+                <column name="JOB_FULL_NAME" length="30" />
+            </key-property>
+            <key-property name="bizDate" type="date">
+                <column name="BIZ_DATE"/>
+            </key-property>
+            <key-property name="taskKey" type="string">
+                <column name="TASK_KEY" length="30" />
+            </key-property>
+        </composite-id>
+        <property name="startTime" type="timestamp">
+            <column name="START_TIME"/>
+        </property>
+        <property name="stopTime" type="timestamp">
+            <column name="STOP_TIME"/>
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="20" />
+        </property>
+        <set name="jobTaskLogs" inverse="true"  order-by="LOG_TIME">
+            <key>
+                <column name="JOB_FULL_NAME" length="50" not-null="true" />
+                <column name="BIZ_DATE" not-null="true" />
+                <column name="TASK_KEY" length="50" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.JobTaskLog" />
+        </set>
+    </class>
+</hibernate-mapping>

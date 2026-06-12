@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CmPhone" showName="CmPhone" showNameKey="Phone">
+  <pkField>seq</pkField>
+  <fields>
+     <field name="bpName" showName="bpName" showNameKey="fullName">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>75</maxLength>
+      <queriable>false</queriable>
+    </field>
+     <field name="phoneTypeCde" showName="phoneTypeCde" showNameKey="phoneType">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>PhoneTypeList</enum>
+      <showForEdit>true</showForEdit>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="areaCde" showName="areaCde" showNameKey="areaCde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="phoneNbr" showName="phoneNbr" showNameKey="phoneNbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>11</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="extensionNbr" showName="extensionNbr" showNameKey="extensionNbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="modifyUser" showName="最后一次修改的用户编号" showNameKey="modifyUser">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum> 
+      <maxLength>10</maxLength>      
+     </field>
+	  <field name="modifyDatetime" showName="修改时间" showNameKey="modifyDatetime">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.CmPhone</entityClass>
+</meta>

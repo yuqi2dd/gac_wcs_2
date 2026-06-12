@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-21 12:21:14 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.hs.CaseSumHS" table="CM_CASE_SUM_HS">
+    <cache usage="read-only"/>
+        <id name="caseId" type="string">
+            <column name="CASE_ID" length="20" />
+            <generator class="foreign">
+                <param name="property">myCase</param>
+            </generator>
+        </id>
+        <many-to-one name="myCaseHS" class="workbench.app.cc.entities.hs.MyCaseHS" update="false" insert="false" fetch="select">
+            <column name="CASE_ID" length="20" not-null="true" unique="true" />
+        </many-to-one>
+        <many-to-one name="customerHS" class="workbench.app.cc.entities.hs.CustomerHS" update="false" insert="false" fetch="select">
+            <column name="CUST_ENTITY_ID" length="20" not-null="true" />
+        </many-to-one>
+        <property name="totalAmountDue" type="java.math.BigDecimal">
+            <column name="TOTAL_AMOUNT_DUE" precision="15" />
+        </property>
+        <property name="currBalance" type="java.math.BigDecimal">
+            <column name="TOTAL_OD_AMT" precision="15" />
+        </property>
+        <property name="caseRuleScore" type="integer">
+            <column name="CASE_RULE_SCORE" />
+        </property>
+        <property name="caseCustcrlmtp" type="java.math.BigDecimal">
+            <column name="CASE_CUSTCRLMTP" precision="15" />
+        </property>
+        <property name="caseAcctcycdue" type="string">
+            <column name="CASE_ACCTCYCDUE" length="1" />
+        </property>
+        <property name="caseAcctstat" type="string">
+            <column name="CASE_ACCTSTAT" length="1" />
+        </property>
+        <property name="caseAcctnbr" type="string">
+            <column name="CASE_ACCTNBR" length="19" />
+        </property>
+        <property name="caseAcctbank" type="string">
+            <column name="CASE_ACCTBANK" length="4" />
+        </property>
+        <property name="caseStartDate" type="date">
+            <column name="CASE_START_DATE" length="10" />
+        </property>
+        <property name="caseAcctrsncde" type="string">
+            <column name="CASE_ACCTRSNCDE" length="2" />
+        </property>
+        <property name="caseAcctdtopen" type="date">
+            <column name="CASE_ACCTDTOPEN" length="10" />
+        </property>
+        <property name="caseAcctblk" type="string">
+            <column name="CASE_ACCTBLK" length="2" />
+        </property>
+        <property name="updateFlag" type="string">
+            <column name="UPDATE_FLAG" length="1" />
+        </property>
+        <property name="updateDate" type="date">
+            <column name="UPDATE_DATE" length="10" />
+        </property>
+     	<!-- gaojing add lstActionName,lstActionId,lstActionStrategy 2008-11-25 -->
+        <property name="lstActionName" type="string">
+            <column name="LST_ACTION_NAME" length="60" />
+        </property>
+        <property name="lstActionId" type="string">
+            <column name="LST_ACTION_ID" length="20" />
+        </property>
+        <set name="accountsHS" inverse="false" table="CM_CASE_ACCT_HS" lazy="true">
+            <key>
+                <column name="CASE_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.AccountHS"/>        
+        </set>
+        <set name="modifyHistorysHS" inverse="true"
+			order-by="UPDATE_DATE desc" lazy="true" fetch="select">
+			<key column="ENTITY_KEY"></key>
+			<one-to-many class="workbench.app.cc.entities.hs.ModifyHistoryHS" />
+		</set>
+		  <many-to-one name="userRemindCode" class="workbench.app.cc.entities.generated.RemindCode" fetch="select">
+            <column name="USER_REMIND_CODE" length="4" />
+        </many-to-one>
+        
+        <property name="platCardFlag" type="string"><column name="PLAT_CARD_FLAG" length="1" /></property>
+		<property name="foreCurrFlag" type="string"><column name="FORE_CURR_FLAG" length="1" /></property>
+		<property name="smallAmtFlag" type="string"><column name="SMALL_AMT_FLAG" length="1" /></property>
+		<property name="acctEntityId" type="string"><column name="ACCT_ENTITY_ID" /></property>
+		<property name="triadAcctId" type="string"><column name="TRIAD_ACCT_ID" /></property>
+		<property name="collcAcctId" type="string"><column name="COLLC_ACCT_ID" /></property>
+		<property name="primAcctRsn" type="string"><column name="PRIM_ACCT_RSN" length="2" /></property>
+		<property name="custEntityId" type="string"><column name="CUST_ENTITY_ID" not-null="true" /></property>
+		<property name="custnbr" type="string"><column name="CUSTNBR" /></property>
+		<property name="prevTaskTypeId" type="string"><column name="PREV_TASK_TYPE_ID" /></property>
+		<property name="prevTaskId" type="string"><column name="PREV_TASK_ID" /></property>
+		<property name="prevPositionId" type="string"><column name="PREV_POSITION_ID" /></property>
+		<property name="prevUserId" type="string"><column name="PREV_USER_ID" /></property>
+		<property name="currTaskTypeId" type="string"><column name="CURR_TASK_TYPE_ID" /></property>
+		<property name="currTaskId" type="string"><column name="CURR_TASK_ID" /></property>
+		<property name="currPositionId" type="string"><column name="CURR_POSITION_ID" /></property>
+		<property name="currUserId" type="string"><column name="CURR_USER_ID" /></property>
+		<property name="triadLoadDate" type="date"><column name="TRIAD_LOAD_DATE" /></property>
+		<property name="triadScenId" type="integer"><column name="TRIAD_SCEN_ID" /></property>
+		<property name="triadTaskType" type="string"><column name="TRIAD_TASK_TYPE" /></property>
+		<property name="isTrdTtChanged" type="string"><column name="IS_TRD_TT_CHANGED" /></property>
+		<property name="lstActionTime" type="java.sql.Timestamp"><column name="LST_ACTION_TIME" /></property>
+		<property name="actToWorkDate" type="date"><column name="ACT_TO_WORK_DATE" /></property>
+		<property name="actAppointTime" type="java.sql.Time"><column name="ACT_APPOINT_TIME" /></property>
+		<property name="prevAgentId" type="string"><column name="PREV_AGENT_ID" /></property>
+		<property name="currAgentId" type="string"><column name="CURR_AGENT_ID" /></property>
+		<property name="lastSmsTmt" type="string"><column name="LAST_SMS_TMT" /></property>
+		<property name="lastSmsTime" type="java.sql.Timestamp"><column name="LAST_SMS_TIME" /></property>
+		<property name="lastSmsUser" type="string"><column name="LAST_SMS_USER" /></property>
+		<property name="lastLetterTmt" type="string"><column name="LAST_LETTER_TMT" /></property>
+		<property name="lastLetterTime" type="java.sql.Timestamp"><column name="LAST_LETTER_TIME" /></property>
+		<property name="lastLetterUser" type="string"><column name="LAST_LETTER_USER" /></property>
+		<property name="lastEmailTmt" type="string"><column name="LAST_EMAIL_TMT" /></property>
+		<property name="lastEmailTime" type="java.sql.Timestamp"><column name="LAST_EMAIL_TIME" /></property>
+		<property name="lastEmailUser" type="string"><column name="LAST_EMAIL_USER" /></property>
+		<property name="ptpBroken" type="string"><column name="PTP_BROKEN" /></property>
+		<property name="actDateForUnlo" type="date"><column name="ACT_DATE_FOR_UNLO" /></property>
+		<property name="countNumForUnlo" type="int"><column name="COUNT_NUM_FOR_UNLO" /></property>
+		<property name="lastRcDate" type="date"><column name="LAST_RC_DATE" /></property>
+		<property name="todayRcFlag" type="string"><column name="TODAY_RC_FLAG" /></property>
+		<property name="caseCustCstcls" type="string"><column name="CASE_CUST_CSTCLS" /></property>
+		<property name="caseAcctDlqdays" type="integer"><column name="CASE_ACCT_DLQDAYS" /></property>
+		<property name="caseAcctStmtCyc" type="integer"><column name="CASE_ACCT_STMTCYC" /></property>
+		<property name="casePrdCode" type="string"><column name="CASE_PRD_CODE" /></property>
+		<property name="corpCaseFlag" type="string"><column name="CORP_CASE_FLAG" /></property>
+		<property name="justFeeFlag" type="string"><column name="JUST_FEE_FLAG" /></property>
+		<property name="lastUnloDate" type="date"><column name="LAST_UNLO_DATE" /></property>
+		<property name="caseCustidtype" type="string"><column name="CASE_CUSTIDTYPE" length="1" /></property>
+		<property name="caseCustidnbr" type="string"><column name="CASE_CUSTIDNBR" length="18" /></property>
+		
+		<property name="ptpBrokenDate" type="date"><column name="PTP_BROKEN_DATE" /></property>
+		
+		<property name="legalRebackCode" type="string"><column name="LEGAL_REBACK_CODE" length="1" /></property>
+		<property name="legalRebackReason" type="string"><column name="LEGAL_REBACK_REASON" length="20" /></property>
+		<property name="regWarnFlag" type="string"><column name="REG_WARN_FLAG" length="1" /></property>
+		<property name="exeWarnFlag" type="string"><column name="EXE_WARN_FLAG" length="1" /></property>
+		<property name="npWarnFlag" type="string"><column name="NP_WARN_FLAG" length="1" /></property>
+		<property name="lastSaleTime" type="java.sql.Timestamp"><column name="LAST_SALE_TIME" /></property>
+		<property name="lastPaymentTime" type="java.sql.Timestamp"><column name="LAST_PAYMENT_TIME" /></property>
+		<property name="lastWithdrawTime" type="java.sql.Timestamp"><column name="LAST_WITHDRAW_TIME" /></property>
+		<property name="deadFlag" type="string"><column name="DEAD_FLAG" length="1" /></property>
+		<property name="missingFlag" type="string"><column name="MISSING_FLAG" length="1" /></property>
+		
+		<property name="chargeOffStatus" type="string"><column name="CHARGE_OFF_STATUS" length="1" /></property>
+		<property name="chargeOffReason" type="string"><column name="CHARGE_OFF_REASON" length="200" /></property>
+		<property name="chargeOffDate" type="java.util.Date"><column name="CHARGE_OFF_DATE" length="10" /></property>
+		
+	    <!-- <property name="caseRuleScoreO" type="integer"><column name="CASE_RULE_SCORE_O" /></property> -->
+		<!-- <property name="caseScoreO" type="integer" not-null="true"><column name="CASE_SCORE_O" /></property> -->
+		<!-- <property name="caseActionO" type="string" not-null="true"><column name="CASE_ACTION_O" /></property> -->
+		<!-- <property name="caseCrdsts" type="string"><column name="CASE_CRDSTS" length="1" /></property> -->
+		<!-- <property name="caseCrdblk" type="string"><column name="CASE_CRDBLK" length="2" /></property> -->
+		<!-- <property name="caseCrddtusr1" type="string"><column name="CASE_CRDDTUSR1" length="8" /></property> -->
+		<!-- <property name="caseCrddtopen" type="date"><column name="CASE_CRDDTOPEN" length="10" /></property> -->
+		<!-- <property name="caseCustvip" type="string"><column name="CASE_CUSTVIP" length="4" /></property> -->
+		<!-- <property name="caseCustopscnt" type="string"><column name="CASE_CUSTOPSCNT" length="3" /></property> -->
+		<!-- <property name="alertFlag" type="string"><column name="ALERT_FLAG" length="4" /></property> -->
+		<!-- <property name="alertFlagDate" type="date"><column name="ALERT_FLAG_DATE" length="10" /></property> -->
+		<!-- <property name="collMethod" type="string"><column name="COLL_METHOD" length="30" /></property> -->
+		
+		<!-- <property name="caseRuleRisk" type="integer"><column name="CASE_RULE_RISK" /></property> -->
+		<!-- <property name="caseRuleCategory" type="string"><column name="CASE_RULE_CATEGORY" length="10" /></property> -->
+		<!-- <property name="actionScore" type="integer"><column name="ACTION_SCORE" /></property> -->
+		<!-- <property name="lstActionTatdue" type="java.math.BigDecimal"><column name="LST_ACTION_TATDUE" precision="15" /></property> -->
+		<!-- <property name="lstActionCurBal" type="java.math.BigDecimal"><column name="LST_ACTION_CUR_BAL" precision="15" /></property> -->
+		<!-- <property name="caseAcctpdt" type="string"><column name="CASE_ACCTPDT" length="3" /></property> -->
+		<!-- <property name="caseAcct24sts" type="string"><column name="CASE_ACCT24STS" length="24" /></property> -->
+		<!-- <property name="caseAcctpdcnt" type="integer"><column name="CASE_ACCTPDCNT" /></property> -->
+		<!-- <property name="caseAcct030cnt" type="integer"><column name="CASE_ACCT030CNT" /></property> -->
+		<!-- <property name="caseAcct060cnt" type="integer"><column name="CASE_ACCT060CNT" /></property> -->
+		<!-- <property name="caseAcct090cnt" type="integer"><column name="CASE_ACCT090CNT" /></property> -->
+		<!-- <property name="caseAcct120cnt" type="integer"><column name="CASE_ACCT120CNT" /></property> -->
+		<!-- <property name="caseAcct150cnt" type="integer"><column name="CASE_ACCT150CNT" /></property> -->
+		<!-- <property name="caseAcct180cnt" type="integer"><column name="CASE_ACCT180CNT" /></property> -->
+		<!-- <property name="caseAcct210cnt" type="integer"><column name="CASE_ACCT210CNT" /></property> -->
+		<!-- <property name="caseCustannsal" type="java.math.BigDecimal"><column name="CASE_CUSTANNSAL" precision="15" /></property> -->
+		<!-- <property name="caseCustsex" type="string"><column name="CASE_CUSTSEX" length="1" /></property> -->
+		<!-- <property name="caseAcctdtlsmt" type="date"><column name="CASE_ACCTDTLSMT" length="10" /></property> -->
+		<!-- <property name="caseAcctbrch" type="string"><column name="CASE_ACCTBRCH" length="5" /></property> -->
+		<!-- <property name="caseAcctchlmt" type="java.math.BigDecimal"><column name="CASE_ACCTCHLMT" precision="15" /></property> -->
+		<!-- <property name="caseAcctcrlmt" type="java.math.BigDecimal"><column name="CASE_ACCTCRLMT" precision="15" /></property> -->
+		<!-- <property name="caseAcctdlttyp" type="string"><column name="CASE_ACCTDLTTYP" length="2" /></property> -->
+		<!-- <property name="lstActionStrategy" type="string"><column name="LST_ACTION_STRATEGY" length="3" /></property> -->
+    
+    </class>
+</hibernate-mapping>

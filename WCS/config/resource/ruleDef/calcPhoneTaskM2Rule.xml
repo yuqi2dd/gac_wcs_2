@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="phoneTask">
+	<entitys>
+		<entity note="collectionCaseInfo" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="caseinfo.overdueDD" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="caseinfo.firstInputFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.m2RiskLevel" note="m2RiskLevel" description="" unit="null" enumKey="m2RiskType" />
+			
+			<attribute attr="caseSumNew.totalOdAmt" note="TotalODAmt" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.reasonCode" note="CaseSumNew.reasonCode" description="" unit="null" enumKey="collType" />
+			
+			<attribute attr="caseSumNew.specialCode" note="SpecialCode" description="" unit="null" enumKey="mandatoryStage" />
+			<!-- ADD BY 20151026 -->
+			<attribute attr="caseSumNew.outStatus" note="outsourcingStatus" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20160505 -->
+			<attribute attr="caseSumNew.overdueInterestInd" note="overdueInterestInd" description="" unit="null" enumKey="tfStatusList" />
+			<!-- ADD BY 20161025 -->
+			<attribute attr="caseSumNew.manWriteoffColl" note="manWriteoffColl" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20161206 -->
+			<attribute attr="caseSumNew.repossStatus" note="repossStatus" description="" unit="null" enumKey="RepossStatus" />
+			<!-- ADD BY 20170329 -->
+			<attribute attr="caseSumNew.lowRiskFlag" note="lowRiskFlag" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20170523 -->
+			<attribute attr="caseSumNew.smeFlag" note="smeFlag" description="" unit="null" enumKey="YesOrNo" />
+			<!--“是否联合贷”-->
+			<attribute attr="caseSumNew.jlFlag" note="jlFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="taskType" description="" unit="null" enumKey="ruleTaskType">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

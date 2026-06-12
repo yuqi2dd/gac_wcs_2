@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="tmpTaskTypeAuth" showName="渠道模板权限管理" showNameKey="TmpChannelAuth">
+	<pkField>id</pkField>
+	<nameField>taskCategoryNameCn</nameField>
+	<orderField>taskCategory.taskCategoryNameCn</orderField>
+    <defaultOrder>desc</defaultOrder>
+	<fields>
+		<field name="id">
+			<addable>false</addable>
+			<listable>false</listable>
+			<updatable>false</updatable>
+			<visible>false</visible>
+			<viewable>false</viewable>
+		</field>
+		<field name="taskCategoryId" showName="任务队列名称" showNameKey="taskTypeName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>true</addable>
+			<updatable>false</updatable>
+			<listable>false</listable>
+			<viewable>false</viewable>
+			<nullable>false</nullable>
+			<enum>taskTypeName</enum>
+			<idField>taskCategoryId</idField>
+			<nameField>taskCategoryNameCn</nameField>
+		</field>
+		<field name="taskCategoryNameCn" showName="任务队列名称" showNameKey="taskTypeName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>false</addable>
+			<updatable>true</updatable>
+			<showForEdit>false</showForEdit>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<nullable>false</nullable>
+			<queriable>false</queriable>
+		</field>
+		<field name="contentTypeId" showName="模板类型" showNameKey="ContentType">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>true</addable>
+			<updatable>true</updatable>
+			<listable>false</listable>
+			<viewable>true</viewable>
+			<nullable>true</nullable>
+			<enum>ctType</enum>
+			<!-- <i18n>true</i18n>
+			<idField>taskTypeId</idField>
+			<nameField>taskTypeName</nameField>
+			 -->
+		</field>
+		<field name="contentTemplateId" showName="模板名称" showNameKey="TemplateName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>true</addable>
+			<updatable>true</updatable>
+			<listable>false</listable>
+			<viewable>false</viewable>
+			<nullable>false</nullable>
+			<enum>channelTemplateList</enum>
+		</field>
+		<field name="contentTemplateName" showName="模板名称" showNameKey="TemplateName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>false</addable>
+			<updatable>false</updatable>
+			<showForEdit>false</showForEdit>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<nullable>false</nullable>
+		</field>
+	</fields>
+	<entityClass>
+		workbench.app.cc.entities.generated.TmpTaskTypeAuth
+	</entityClass>
+</meta>

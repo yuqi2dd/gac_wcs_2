@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta>
+	<!-- ========================customer information==================== -->
+	<fields>
+	<!-- ================collection case customer information============ -->
+		<field name="customerID" showName="持卡人代码" selector="customer" showNameKey="CustomerID" />
+		<field name="customerName" showName="持卡人姓名" selector="customer" showNameKey="BatchExportCustomerName" />
+		<field name="customerIdNumber" showName="证件号码" selector="customer" showNameKey="CustoemrIDNumber" />
+		<field name="customerGender" showName="性别" selector="customer" showNameKey="Gender" />
+		<field name="maritalStatus" showName="婚姻状况" selector="customer" showNameKey="MaritalStatus" />
+		<field name="dateOfBirth" showName="出生日期" selector="customer" showNameKey="Birthday" />
+		<field name="customerAddress" showName="住址" selector="customer" showNameKey="BatchExportCustomerAddress" />
+		<field name="customerCity" showName="持卡人城市" selector="customer" showNameKey="CustomerCity" />
+		<field name="customerProvince" showName="持卡人省市" selector="customer" showNameKey="Province" />
+		<field name="customerPostcode" showName="持卡人邮编" selector="customer" showNameKey="PostCode" />
+		<field name="customerMailingAddress" showName="通信地址" selector="customer" showNameKey="MailingAddress" />
+		<field name="customerMailingCity" showName="通信城市" selector="customer" showNameKey="MailingCity" />
+		<field name="customerMailingProvince" showName="通信省市" selector="customer" showNameKey="MailingProvince" />
+		<field name="customerMailingPostcode" showName="通信邮编" selector="customer" showNameKey="MailingPostCode" />
+		<field name="customerHomeTel" showName="家庭电话" selector="customer" showNameKey="HomeTelephone" />
+		<field name="customerOfficeTel" showName="办公电话" selector="customer" showNameKey="OfficeTelephone" />
+		<field name="customerMobileTel" showName="移动电话" selector="customer" showNameKey="MobilePhone" /> 
+		<field name="customerEmail" showName="电子邮件" selector="customer" showNameKey="EMail" />
+		<field name="customerCompany" showName="持卡人公司" selector="customer" showNameKey="Company" />
+		<field name="companyAddress" showName="公司地址" selector="customer" showNameKey="CompanyAddress" />
+		<field name="companyPostcode" showName="公司邮编" selector="customer" showNameKey="CompanyPostCode" />
+    	<field name="customerGuarantorName" showName="联系人姓名" selector="customer" showNameKey="GuarantorName" />
+		<field name="customerGuarantorPhone1" showName="联系人电话1" selector="customer" showNameKey="GuarantorPhone1" />
+		<field name="customerGuarantorPhone2" showName="联系人电话2" selector="customer" showNameKey="GuarantorPhone2" />
+		<field name="creditLimit" showName="信用额度" selector="customer" showNameKey="CreditLimit" />
+		<field name="cashLimit" showName="现金信用额度" selector="customer" showNameKey="CashLimit" />
+		<field name="guarantorRelationship" showName="持卡人与联系人关系" selector="customer" showNameKey="Relationship" />
+		<field name="employerName" showName="雇主姓名" selector="customer" showNameKey="EmployerName" />
+		<!-- ================aps customer information==================== -->
+		<field name="nameCh" showName="申请人中文姓名" showNameKey="NameCh" selector ="customer" />
+		<field name="nameEn" showName="申请人英文姓名" showNameKey="NameEn" selector = "customer" />
+		<field name="nationality" showName="申请人国籍" showNameKey="Nationality" selector = "customer" />
+		<field name="p_Gender" showName="性别" showNameKey="Gender" selector = "customer" />
+		<field name="city" showName="城市" showNameKey="City" selector = "customer" />
+		<field name="marriage" showName="婚姻状况" showNameKey="MaritalStatus" selector = "customer" />
+		<field name="paperType" showName="证件类型" showNameKey="PaperType" selector = "customer" />
+		<field name="p_PaperId" showName="证件号码" showNameKey="CustoemrIDNumber" selector = "customer" />
+		<field name="hukou" showName="户口所在地" showNameKey="HuKou" selector = "customer" />
+		<field name="birthday" showName="出生日期" showNameKey="Birthday" selector = "customer" />
+		<field name="education" showName="教育程度" showNameKey="EducationLevel" selector = "customer" />
+		<field name="p_Postcode" showName="邮编" showNameKey="PostCode" selector = "customer" /> 
+		<field name="houseType" showName="住房类型" showNameKey="HouseType" selector = "customer" />
+		<field name="houseCategory" showName="住房性质" showNameKey="HouseCategory" selector = "customer" />
+		<field name="p_PhoneHome" showName="家庭电话" showNameKey="HomePhone" selector = "customer" />
+		<field name="phoneMobile" showName="手机" showNameKey="MobileNumber" selector = "customer" />
+		<field name="email" showName="电子邮件" showNameKey="EmailAddress" selector = "customer" />
+		<field name="w_CoName" showName="公司名称" showNameKey="CompanyName" selector ="customer" />
+		<field name="w_Department" showName="部门" showNameKey="Department" selector = "customer" />
+		<field name="coAddress" showName="公司地址" showNameKey="CompanyAddress" selector = "customer" />
+		<field name="w_Postcode" showName="公司邮编" 	showNameKey="CompanyPostCode" selector = "customer" />
+		<field name="position" showName="职位" showNameKey="Position2" selector = "customer" />
+		<field name="title" showName="职称" showNameKey="Title" selector = "customer" />
+		<field name="coType" showName="公司类型" showNameKey="CompanyType" selector = "customer" />
+		<field name="w_Phone" showName="工作电话" showNameKey="WorkPhone" selector = "customer"/>
+		<field name="yearIncomeLevel" showName="年薪水平" showNameKey="IncomeAnnual" selector = "customer" />
+		<field name="r_NameCh" showName="联系人姓名" showNameKey="GuarantorNameCh" selector = "customer" />
+		<field name="r_PaperId" showName="证件号码" showNameKey="GuarantorPaperID" selector = "customer" />
+		<field name="relation" showName="与申请人关系" showNameKey="Relation1" selector = "customer" />
+		<field name="homeAddr" showName="联系人住址" showNameKey="GuarantorHomeAddress" selector = "customer" />
+		<field name="homePostcode" showName="联系人邮编" showNameKey="GuarantorPostCode" selector = "customer" />
+		<field name="r_PhoneHome" showName="联系人家庭电话" showNameKey="GuarantorHomePhone" selector = "customer" />
+		<field name="r_CoName" showName="联系人公司" showNameKey="GuarantorCompany" selector = "customer" />
+		<field name="r_MobilePhone" showName="联系人手机" showNameKey="GuarantorMobile" selector ="customer" />
+		<field name="r_CoPhone" showName="联系人工作电话" showNameKey="GuarantorCompanyPhone" selector = "customer" />
+		<!-- ========================case information==================== -->
+		<!-- ==============collection case information=================== -->
+		<field name="cardNumber" showName="卡号" selector="case" showNameKey="CardNumber" />
+		<field name="cardStatus" showName="卡片状态" selector="case" showNameKey="CardStatus" />
+		<field name="cardType" showName="卡类型" selector="case" showNameKey="CardType" />
+		<field name="cardExpiryDate" showName="有效日期" selector="case" showNameKey="CardExpiryDate" />
+		<field name="cardBlockCode" showName="卡标志代号" selector="case" showNameKey="CardBlockCode" />
+		<field name="cardBlockCodeDate" showName="卡标志日期" selector="case" showNameKey="BlockCodeDate" />
+		<field name="accountBranchNumber" showName="分行代码" selector="case" showNameKey="BranchNumber" />
+		<field name="accountBankNumber" showName="银行代码" selector="case" showNameKey="BankNumber" />
+		<field name="accountNumber" showName="户口号" selector="case" showNameKey="AccountNumber" />
+		<field name="accountOpenDate" showName="开户日期" selector="case" showNameKey="AccountOpenDate" />
+		<field name="accountLastPaymentDate" showName="最后缴款日" selector="case" showNameKey="LastPaymentDay" />
+		<field name="accountLastPaymentAmount" showName="最后缴款额" selector="case" showNameKey="LastPaymentAmount" /> 
+		<field name="acctLastCashAdvanceDate" showName="最后提现日" selector="case" showNameKey="LastAdvanceDate" />
+		<field name="acctLastCashAdvanceAmount" showName="最后提现额" selector="case" showNameKey="LastAdvanceAmount" />
+		<field name="acctLastRetailPurchaseDate" showName="最后零售日" selector="case" showNameKey="LastRetailDate" />
+		<field name="acctLastRetailPurchaseAmt" showName="最后零售额" selector="case" showNameKey="LastRetailAmount" />
+		<field name="accountDelinquentDays" showName="拖欠周期" selector="case" showNameKey="DelinquentDay" />
+		<field name="accountStatus" showName="帐户状态" selector="case" showNameKey="accountStatus" />
+		<field name="accountBlockCode" showName="标志代号" selector="case" showNameKey="AccountBlockCode" />
+		<field name="accountBlockCodeDate" showName="标志日期" selector="case" showNameKey="BlockCodeDate" />
+		<field name="accountReasonCode" showName="原因" selector="case" showNameKey="Reason" />
+		<field name="accountCreditLimit" showName="信用限额" selector="case" showNameKey="CreditLimit" />
+
+		<field name="accountAuthorizationAmount" showName="授权额" selector="case" showNameKey="AuthorizationAmount" />
+		<field name="accountCurrentBalance" showName="当前余额" selector="case" showNameKey="CurrentBalance" />
+		<field name="accountTotalAmountDeal" showName="应付总额" selector="case" showNameKey="TotalAmountDeal" />
+		<field name="overlimitAmount" showName="超限额度" selector="case" showNameKey="OverLimitAmount" /> 
+		<field name="overlimitPercent" showName="超限百分比" selector="case" showNameKey="OverLimitPercent" />
+		<field name="ruleCategory" showName="分类" selector="case" showNameKey="RuleCategory" />
+		<field name="ruleRisk" showName="等级" selector="case" showNameKey="RuleRisk" />
+		<field name="ruleScorecard" showName="分值" selector="case" showNameKey="RuleScoreCard" />
+		<field name="customer.customerID" showName="客户代码" selector="case" showNameKey="CustomerID" />
+		<field name="distributionMethod" showName="案件转移方法" selector="case" showNameKey="DistributionMethod" />
+		<field name="toHostsystemBlkcde" showName="SemaCard处理标识" selector="case" showNameKey="toHostSystemBlockCode" />
+		<field name="userRemindCode" showName="用户自定义信息提示符" selector="case" showNameKey="UserReminderCode" />
+		<field name="recommendCollectionMethod" showName="建议催收方法" selector="case" showNameKey="RecommendCollectionMethod" />
+		<field name="outerScore" showName="外部评分" selector="case" showNameKey="OuterScore" />
+		<field name="cashLimit" showName="提现信用额" selector="case" showNameKey="CashLimit" /> 
+		<field name="chargeoffDate" showName="冻结日期" selector="case" showNameKey="ChargeOffDate" />
+		<field name="chargeoffReason" showName="冻结原因" selector="case" showNameKey="ChargeOffReason" />
+		<field name="lastStatementDate" showName="上期帐单日" selector="case" showNameKey="LastStatementDate" />
+		<field name="lastStatementAmount" showName="上期帐单金额" selector="case" showNameKey="LastStatementAmount" />
+		<field name="accountCurrency" showName="币种" selector="case" showNameKey="AccountCurrency" />
+		<field name="cardPickupCode" showName="领卡编号" selector="case" showNameKey="CardPickupCode" />
+		<field name="caseID" showName="催收索引号" selector="case" showNameKey="CaseID" />
+		<field name="c.name" showName="案件名称" selector="case" showNameKey="Name" />
+		<field name="c.description" showName="案件描述" selector="case" showNameKey="CaseDescription" />
+		<field name="c.createDatetime" showName="创建日期" selector="case" showNameKey="CreateDateTime" /> 
+		<field name="c.modifyUser" showName="修改人员" selector="case" showNameKey="ModifyUser" />
+		<field name="c.modifyDatetime" showName="修改日期" selector="case" showNameKey="ModifyDateTime" />
+		<field name="c.caseTypeID" showName="案件类型代码" selector="case" showNameKey="CaseTypeID" />
+		<field name="c.wfWfid" showName="工作流代码" selector="case" showNameKey="WorkflowID" />
+		<field name="c.projectID" showName="项目代码" selector="case" showNameKey="ProjectID" />
+		<field name="maxDelinquentAmount" showName="最大拖欠金额" selector="case" showNameKey="MaxDelinquentAmount" />
+		<!-- ======================aps case information=====================-->
+		<field name="payType" showName="还款方式" showNameKey="PayType" selector = "case" />
+		<field name="autoPayMethod" showName="自动还款方式" showNameKey="AutoPayMethod" selector = "case" />
+		<field name="csAddr" showName="对帐单寄送地址" showNameKey="CsAddress" selector = "case" />
+		<field name="currenceType" showName="币种" showNameKey="CurrencyType" selector = "case" />
+		<field name="accountRmb" showName="人民币还款帐号" showNameKey="AccountRMB" selector = "case" />	
+		<field name="accountUs" showName="美元还款帐号" showNameKey="AccountUSD" selector = "case" />	
+		<field name="isUrrgent" showName="是否加急" showNameKey="IsUrgent" selector = "case" />
+		<field name="consumeType" showName="刷卡方式" showNameKey="ConsumeType" selector = "case" />
+		<field name="caseCreateTime" showName="案件创建时间" showNameKey="CreateTime" selector = "case" />
+		<field name="caseImageIndex" showName="影像索引" showNameKey="ImageIndex" selector = "case" />
+		<field name="caseDescription" showName="案件描述" showNameKey="Description" selector = "case" />
+		<field name="isSupplementaryApp" showName="是否申请附属卡" showNameKey="IsSupplementaryApply" selector = "case" />
+		<field name="primaryCardNumber" showName="主卡卡号" showNameKey="PrimaryCardNumber" selector = "case" />
+		<field name="issueCardDate" showName="发卡日期" showNameKey="IssueCardDate" selector = "case" />
+		<field name="cardExpireDate" showName="过期时间" showNameKey="CardExpireDate" selector = "case" />
+		<field name="caseImageId" showName="影像索引号" showNameKey="CaseImageID" selector = "case" />
+		<field name="isInfoCompleted" showName="信息是否完全" 	showNameKey="IsInfoCompleted" selector = "case" />
+		<field name="isAddtionCompleted" showName="补件是否齐全" showNameKey="IsAdditionCompleted" selector = "case" />
+		<field name="actualScore" showName="实际评分" showNameKey="ActualScore" selector = "case" />
+		<field name="autoScore" showName="自动评分" showNameKey="AutoScore" selector = "case" />
+		<field name="recommendRmb" showName="人民币推荐额度" showNameKey="RecommendRmb" selector = "case" />
+		<field name="recommendRmbCash" showName="人民币取现推荐额度" showNameKey="RecommendRMBCash" selector = "case" />
+		<field name="recommendUsd" showName="推荐美元额度" showNameKey="RecommendUSD" selector = "case" />
+		<field name="recommendUsdCash" showName="推荐美元取现额度" showNameKey="RecommendUSDCash" selector = "case" />
+		<field name="rmb" showName="人民币额度" showNameKey="RMB" selector = "case" />
+		<field name="rmbCash" showName="人民币取现额度" showNameKey="RMBCash" selector = "case" />
+		<field name="usd" showName="美元额度" showNameKey="USD" selector ="case" />
+		<field name="usdCash" showName="美元取现额度" showNameKey="USDCash" selector = "case" />
+		<field name="approvalDate" showName="批准日期" showNameKey="ApprovalDate" selector = "case" />
+		<field name="cardCategory.cardCategoryId" showName="卡类" showNameKey="cardCategory" selector = "case" />
+		<field name="apsCaseType.apsCaseTypeID" showName="卡别" showNameKey="apsCaseType" selector = "case" />
+		<field name="status.statusID" showName="申请进度" showNameKey="ProcessingStatus" selector = "case" />
+		<!-- ======================collectionCaseTrans info================= -->
+		<field name="collectionCaseATransID" showName="交易代码" selector="trans" showNameKey="TransID" />
+		<field name="collectionCase.caseID" showName="催收索引号" selector="trans" showNameKey="CaseID" />
+		<field name="hostTransCode" showName="交易代码" selector="trans" showNameKey="HostTransCode" />
+		<field name="accountNumber" showName="帐户号码" selector="trans" showNameKey="CaseAccountNumber" />
+		<field name="hostTransType" showName="交易类型" selector="trans" showNameKey="TransType" />
+		<field name="transAmount" showName="交易数量" selector="trans" showNameKey="TransAmount" />
+		<field name="transDate" showName="交易日" selector="trans" showNameKey="TransDate" />
+		<field name="transPostingDate" showName="入帐日" selector="trans" showNameKey="PostingDate" />
+		<field name="transDescription" showName="交易描述" selector="trans" showNameKey="TransDescription" />
+		<field name="merchantName" showName="商户名称" selector="trans" showNameKey="MerchantName" />
+		<!-- ====================history information======================= -->
+		<!-- ===================task information in history================= -->
+		<field name="taskID" showName="任务代码" selector="task" showNameKey="TaskID" />
+		<field name="lock" showName="是否加锁" selector="task" showNameKey="Lock" />
+		<field name="name" showName="任务名称" selector="task" showNameKey="TaskName" />
+		<field name="description" showName="任务描述" selector="task" showNameKey="TaskDescription" />
+		<field name="notifyTime" showName="提醒时间" selector="task" showNameKey="NotifyTime" />
+		<field name="wfStepID" showName="工作流步骤代码" selector="task" showNameKey="WorkflowStep" />
+		<field name="statusID" showName="状态代码" selector="task" showNameKey="StatusID" />
+		<field name="startDate"  showName = "案件进入时间" showNameKey="StartDate" selector ="task" />
+		<field name="finishedDate" showName="案件结束时间" showNameKey="FinishedDate" selector = "task" />
+		<field name="dueDate" showName="过期时间" showNameKey="DueDate" selector="task" />
+		<field name="hidden" showName="是否隐藏" showNameKey="Hidden" selector= "task" />
+		<field name="taskType.taskTypeID" showName="任务类型" selector="task" showNameKey="TaskTypeID" />
+		<field name="myCase.caseID" showName="催收案件" selector="task" showNameKey="CaseID" />
+		<field name="position.positionID" showName="任务组" selector="task" showNameKey="PositionID" />
+		<field name="user.userID" showName="操作人员" selector="task" showNameKey="BasicExportUserID" />
+		<!-- =========================action related========================== -->
+		<field name="actionID" showName="行动代码" selector="action" showNameKey="ActionID" />
+		<field name="name" showName="名称" selector="action" showNameKey="ActionName" />
+		<field name="user" showName="行动操作人员" selector="action" showNameKey="User" />
+		<field name="createDatetime" showName="创建时间" selector="action" showNameKey="CreateDateTime" />
+		<field name="modifyDatetime" showName="修改时间" selector="action" showNameKey="ModifyDateTime" />
+		<field name="comment" showName="备注" selector="action" showNameKey="Comment" />
+		<field name="result" showName="任务结果" selector="action" showNameKey="Result" />
+		<field name="redoCount" showName="重做次数" selector="action" showNameKey="RedoCount" />
+		<field name="isFinished" showName="是否完成" selector="action" showNameKey="isFinished" />
+		<field name="performanceID" showName="绩效代码" selector="action" showNameKey="PerformanceID" />
+		<field name="actionType.actionTypeID" showName="行动类型" selector="action" showNameKey="ActionType" />
+		<field name="task.taskID" showName="任务代码" selector="action" showNameKey="Task" />
+	</fields>
+</Meta>

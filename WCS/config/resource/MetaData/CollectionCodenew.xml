@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CollectionCode" showName="催收代码" showNameKey="ActionCode">
+  <pkField>collectionCodeId</pkField>
+  <fields>
+    <field name="collectionCodeId" id="collectionCodeId" showName="行动类型ID" showNameKey="actionCodeId">
+    <id>collectionCodeId</id>
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>8</maxLength>
+	  <minLength>8</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>  
+    <field name="collectionCodeName" showName="actionCodeName" showNameKey="actionCodeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field><!--
+    <field name="actionCodeNameEn" showName="actionCodeName" showNameKey="actionCodeNameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>15</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    --><field name="collectionCodeNameI18N" showName="actionCodeName" showNameKey="actionCodeNamei18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="collectionCodeComment" showName="行动代码注释" showNameKey="actionCodeComment">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field><!--
+    <field name="actionCodeCommentEn" showName="行动代码注释" showNameKey="actionCodeCommentEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    --><field name="collectionCodeCommentI18N" showName="行动代码注释" showNameKey="actionCodeCommentI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    <field name="score" showName="行动代码分值" showNameKey="score">
+      <type>int</type>
+	  <dataType>int</dataType>
+	  <visible>false</visible>  
+	  <listable>false</listable>
+	  <viewable>false</viewable>
+	  <editable>false</editable>
+	  <updatable>false</updatable>
+	  <addable>false</addable>	
+	  <nullable>false</nullable>
+	  <enum></enum>
+	  <maxLength>3</maxLength>
+    </field>
+    <field name="isContactable" showName="是否可联系" showNameKey="isContactable">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="isEffectable" showName="是否有效" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="isPtpAmount" showName="是否具有承诺金额属性" showNameKey="isPtpAmount">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="isStatble" showName="是否统计工作量" showNameKey="isStatble">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="timeUnit" showName="重排时间单位" showNameKey="timeUnit">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>NotifyTimeUnit</enum>
+    </field>
+    <field name="appointmentDay" showName="约会天数" showNameKey="appointDays">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>5</maxLength>                                                                                                                                                                   
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+	 <field name="modifyUser" showName="最后一次修改的用户编号" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum> 
+      <maxLength>10</maxLength>      
+     </field>
+	  <field name="modifyDatetime" showName="修改时间" showNameKey="updateDt">
+      <type>DateTime</type>
+      <dataType>DateTime</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field> 
+      
+  </fields>
+  
+  <entityClass>net.atos.wcs.entity.collectioncode.CollectionCode</entityClass>
+</meta>

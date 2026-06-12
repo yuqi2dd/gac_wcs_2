@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!-- 任务查询 -->
+    <bean id="SMETaskQueryWebAction" 
+    class="net.atos.wcs.SMETaskQuery.web.SMETaskQueryWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<!-- 合同查询 -->
+	
+	<!-- 案件查询 -->
+	<bean id="SMECaseQueryWebAction"
+		class="workbench.apps.css.functions.SMECaseQuery.web.SMECaseQueryWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<!-- 外包查询 -->
+	<bean id="SMEAgentCaseQueryWebAction"
+		class="workbench.apps.css.functions.query.web.SMEAgent.SMEAgentCaseQueryWebaction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<!-- 诉讼案件查询 -->
+	<bean id="SMELitigationQueryWebAction"
+		class="net.atos.wcs.SMELitigationQuery.SMELitigationQueryWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<!-- 任务重分配 -->
+	<bean id="SMEReassignTaskWebAction" class="net.atos.wcs.SMEReassignTask.web.SMEReassignTaskWebAction" parent="QueryWebAction"></bean>
+	
+	<bean id="SMEOutsourceAssignWebAction" class="net.atos.wcs.outsorc.smeweb.SMEOutsourceAssignWebAction" parent="DaoWebAction"></bean>
+	
+</beans>
+

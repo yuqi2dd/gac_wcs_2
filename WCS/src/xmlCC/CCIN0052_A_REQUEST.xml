@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0052>
+	<base>CCIN0052</base>
+	<node>
+		<name>C0052I-RTN-FLAG</name>
+		<size>1</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0052I-A-BANK-NO</name>
+		<size>4</size>
+		<isBean>N</isBean>
+		<addFlagLeft>Y</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>N</addFlagRight>
+	</node>
+	<node>
+		<name>C0052I-A-CARD-NO</name>
+		<size>19</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0052I-A-CARD-NO</name>
+		<size>19</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0052I-A-RESERVE</name>
+		<size>1000</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+</MTCCIN0052>

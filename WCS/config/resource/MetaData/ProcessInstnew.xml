@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.proc.WfProcInst" readOnly="true">
+  <pkField>procInstId</pkField>
+  <fields>
+	<field name="procInstId" showName="ID" showNameKey="caseId">
+	    <type>string</type>
+		<visible>true</visible>
+		<listable>false</listable>
+		<viewable>false</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+	     <addable>false</addable>
+		 <maxLength>32</maxLength>
+	    <minLength>32</minLength>
+	  	<dataType>string</dataType>	
+		 <nullable>false</nullable>
+		 <queriable>true</queriable>
+		<enum></enum>
+	</field>
+  </fields>
+
+  <entityClass>net.atos.wcs.entity.proc.WfProcInst</entityClass>
+</meta>

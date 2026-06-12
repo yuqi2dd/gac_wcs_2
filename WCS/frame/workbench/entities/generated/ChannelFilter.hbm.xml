@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ChannelFilter" table="TM_CHANNEL_FILTER" >
+        <id name="filterId" type="string">
+            <column name="FILTER_ID" length="4" />
+            <generator class="assigned" />
+        </id>
+        <property name="customFilter" type="string">
+            <column name="CUSTOM_FILTER" length="1" />
+        </property>
+        <property name="goldCard" type="string">
+            <column name="GOLD_CARD" length="1" />
+        </property>
+        <property name="platinum" type="string">
+            <column name="PLATINUM" length="1" />
+        </property>
+        <property name="vip" type="string">
+            <column name="VIP" length="1" />
+        </property>
+        <property name="filterType" type="string">
+            <column name="FILTER_TYPE" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

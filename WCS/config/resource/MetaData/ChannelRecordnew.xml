@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.sms.DBChannelRecord" readOnly="true">
+  <pkField>recordId</pkField>
+  <fields>
+    <!-- <field name="CASE_ID" showName="过滤序号" showNameKey="caseId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <visible>true</visible>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <queriable>true</queriable>
+    </field> -->
+     <field name="CONTRACT_NO" showName="合同号" showNameKey="contractNo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <visible>true</visible>
+      <nullable>false</nullable>
+    </field>
+    <field name="SEND_TIME" showName="发送时间" showNameKey="sendTime">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="BP_FULLNAME" showName="发送人" showNameKey="bpFullname">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="TEMPLATE_ID" showName="模板编号" showNameKey="TemplateID">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <field name="TEMPLATE_NAME" showName="模板名称" showNameKey="TemplateName">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="SMS_PHONE" showName="发送号码" showNameKey="phoneNo">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="SEND_TYPE" showName="发送类型" showNameKey="sendType">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+  </fields>
+  <entityClass>net.atos.wcs.entity.sms.DBChannelRecord</entityClass>
+</meta>

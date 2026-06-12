@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.ChannelApprovalInfo" table="CM_ACTION_APPROVAL" lazy="true">
+        <id name="approvalId" type="java.lang.Long">
+            <column name="ACTION_APPROVAL_ID" />
+            <generator class="sequence">
+                <param name="sequence">ACTION_APPLY_SEQUENCE</param>
+            </generator>
+        </id>
+        
+        <many-to-one name="channelApply" class="workbench.app.cc.entities.generated.ChannelApplyInfo" insert="false" update="false" fetch="select">
+            <column name="ACTION_APPLY_ID"  />
+        </many-to-one>              
+        <property name="applyId" type="java.lang.Long">
+            <column name="ACTION_APPLY_ID" not-null="true" />
+        </property>
+        <property name="approvalUserId" type="string">
+            <column name="APPROVAL_USERID" not-null="false"/>
+        </property>
+        <property name="approvalDate" type="java.sql.Timestamp">
+            <column name="APPROVAL_DATE" not-null="false"/>
+        </property>
+        <property name="approvalState" type="string">
+            <column name="APPROVAL_STATE" length="1" not-null="true" />
+        </property>
+        <property name="approvalContent" type="string">
+            <column name="APPROVAL_CONTENT" length="600" not-null="false" />
+        </property>
+        <property name="applyContent" type="string">
+            <column name="APPLY_CONTENT" length="600" not-null="false" />
+        </property>        
+        <property name="formerlyTaskTypeId" type="string">
+            <column name="FORMERLY_TASK_TYPE_ID" length="10" not-null="false" />
+        </property> 
+        <property name="aimTaskTypeId" type="string">
+            <column name="AIM_TASK_TYPE_ID" length="10" not-null="false" />
+        </property> 
+        <property name="actionCodeId" type="string">
+            <column name="ACTION_CODE_ID" length="8" not-null="false" />
+        </property>                         
+    </class>
+</hibernate-mapping>

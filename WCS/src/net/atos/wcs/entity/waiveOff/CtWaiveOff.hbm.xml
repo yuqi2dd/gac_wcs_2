@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.waiveOff.CtWaiveOff" table="CT_WAIVE_OFF">
+    		<id name="seq" type="java.lang.String">
+	            <column name="SEQ" length="32" />
+	            <generator class="uuid.hex" />
+        	</id>
+            <property name="caseTypeId" type="java.lang.String">
+                <column name="CASE_TYPE_ID" length="32" />
+            </property>
+            <property name="userType" type="java.lang.String">
+                <column name="USER_TYPE" length="32" />
+            </property>
+            <property name="positionId" type="java.lang.String">
+                <column name="POSITION_ID" length="32" />
+            </property>
+            <property name="isvalid" type="java.lang.String">
+                <column name="ISVALID" length="1" />
+            </property>
+            <property name="createDt" type="java.util.Date">
+                <column name="CREATE_DT" length="7" />
+            </property>
+            <property name="maxWaiveAmt" type="java.lang.Double">
+            	<column name="MAX_WAIVE_AMT" precision="18" scale="2" />
+            </property>
+    </class> 
+</hibernate-mapping>

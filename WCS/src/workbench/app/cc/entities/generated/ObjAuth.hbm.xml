@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.ObjAuth" table="CM_OBJ_AUTH" >
+        <id name="id" type="integer">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="userId" type="string">
+            <column name="USER_ID" not-null="true" />
+        </property>
+        <property name="objType" type="string">
+            <column name="OBJ_TYPE" length="30" not-null="true" />
+        </property>
+        <property name="objId" type="string">
+            <column name="OBJ_ID" length="30" not-null="true" />
+        </property>
+        <property name="operation" type="string">
+            <column name="OPERATION" length="30" not-null="true" />
+        </property>
+        <property name="description" type="string">
+            <column name="DESCRIPTION" length="300" />
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_TIME" length="26" not-null="true" />
+        </property>
+        <property name="expireTime" type="java.sql.Timestamp">
+            <column name="EXPIRE_TIME" length="26" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

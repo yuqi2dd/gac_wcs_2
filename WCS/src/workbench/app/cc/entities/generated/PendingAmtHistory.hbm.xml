@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.PendingAmtHistory" table="PM_PENDING_AMT_HISTORY" >
+        <composite-id name="id" class="workbench.app.cc.entities.generated.PendingAmtHistoryId">
+            <key-property name="acctEntityId" type="string">
+                <column name="ACCT_ENTITY_ID" length="20" />
+            </key-property>
+            <key-property name="recordDate" type="date">
+                <column name="RECORD_DATE" length="10" />
+            </key-property>
+        </composite-id>
+        <property name="plcPendingAmt" type="java.math.BigDecimal">
+            <column name="PLC_PENDING_AMT" precision="15" />
+        </property>
+        <property name="number" type="integer">
+            <column name="NUMBER"/>
+        </property>
+        <property name="payment" type="java.math.BigDecimal">
+            <column name="PAYMENT" precision="15" />
+        </property>
+        <property name="debitNumber" type="integer">
+            <column name="DEBIT_NUMBER"/>
+        </property>
+        <property name="debitAmount" type="java.math.BigDecimal">
+            <column name="DEBIT_AMOUNT" precision="15" />
+        </property>
+    </class>
+</hibernate-mapping>

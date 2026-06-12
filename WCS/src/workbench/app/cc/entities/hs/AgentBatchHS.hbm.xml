@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.AgentBatchHS" table="PM_AGENT_BATCH_HS" >
+        <cache usage="read-only"/>
+        <id name="batchId" type="string">
+            <column name="BATCH_ID" length="10" />
+            <generator class="assigned"/>
+        </id>
+        <many-to-one name="agent" class="workbench.app.cc.entities.generated.Agent" fetch="select">
+            <column name="AGENT_ID" length="10" not-null="true" />
+        </many-to-one>
+        <property name="batchNumber" type="integer">
+            <column name="BATCH_NUMBER" not-null="true" />
+        </property>
+        <property name="exportStatus" type="string">
+            <column name="EXPORT_STATUS" length="10" not-null="true" />
+        </property>
+        <property name="exportTime" type="timestamp">
+            <column name="EXPORT_TIME" length="26" />
+        </property>
+        <set name="agentCasesHS" inverse="true">
+            <key>
+                <column name="BATCH_ID" length="10" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.AgentCaseHS" />
+        </set>
+    </class>
+</hibernate-mapping>

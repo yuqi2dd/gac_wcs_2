@@ -1,0 +1,958 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<!-- Scheduler Definitions -->
+
+	<bean id="jobDefinitions" class="workbench.functions.quartznew.JobDefinitions" singleton="false">
+		<property name="jobs">
+			<list>
+				<ref local="TfsDayEndBatch" />
+				<ref local="TfsDayOpenBatch" />
+				<!-- 
+				<ref local="TfsDataMigration" />
+				 -->
+			</list>
+		</property>
+	</bean>
+
+	<bean id="cronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0/10 8-20 * * ?</value></property>
+	</bean>
+
+	<bean id="checkAliTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0/2 * * * ?</value></property>
+	</bean>
+
+	<bean id="dayCronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 5 22 * * ?</value></property>
+	</bean>
+
+	<bean id="nightCronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0 5 * * ?</value></property>
+	</bean>
+
+	<bean id="runStatsTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 30 20 ? * 1</value></property>
+	</bean>
+
+	<bean id="schedulerFactory" class="org.springframework.scheduling.quartz.SchedulerFactoryBean"></bean>
+
+	<!-- DayEnd Batch List -->
+
+	<bean id="TfsDayEndBatch" class="workbench.functions.quartznew.MultipleTaskJobDetail">
+		<property name="jobName" value="TfsBatch.TfsDayEndBatch" />
+		<property name="caseTypeId" value="0001" />
+		<property name="bizDateRelated" value="true" />
+		<property name="tasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+				<ref local="colleRecordGen" /> <!-- add by wang shuguan 生成催收记录 -->
+				<ref local="smsRecordGen" /><!-- add by wang shuguan 生成短信记录 -->
+				<ref local="mailRecordGen" /><!-- add by wang shuguan 生成信函记录 -->
+				<ref local="DataCleanJob"/>
+				<ref local="deployRuleset" />
+				<ref local="agentReback" />
+				<ref local="callingStatHSInfoJob" /> <!--added by jayce 获取坐席话务量历史统计信息 -->
+			    <ref local="ReportProcedureBatchJob2" />
+			    <ref local="UpdateCaseUser4KPIJobTask"/>
+			    <ref local="BackupTableDataJobTask" />
+				<ref local="BusinessDateSwitchJobTask" />
+			</list>
+		</property>
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="message">
+					<value>
+						This is a message from the Spring configuration file!
+					</value>
+				</entry>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="TfsDayOpenBatch" class="workbench.functions.quartznew.MultipleTaskJobDetail">
+		<property name="jobName" value="TfsBatch.TfsDayOpenBatch" />
+		<property name="caseTypeId" value="0001" />
+		<property name="bizDateRelated" value="true" />
+		<property name="tasks">
+			<list>
+				<ref local="DayOpenPreCheckJobTask"/>
+				<ref local="ImportDataJobTask" />
+				<ref local="CheckDataJobTask"/>
+			    <ref local="PrepareCollectJobTask"/>
+				<ref local="CreateCaseJobTask" />
+				<ref local="ResetCaseJobTask" />
+				<ref local="SummaryRentalJobTask" />
+				<ref local="SummaryCaseJobTask" />
+				<ref local="CalcScoreCaseJob" /><!-- 内部评分 -->
+				<ref local="CheckCaseStatusJobTask" />
+				<ref local="paymentResultCheck" />
+				<ref local="ptpResultCheck" />
+				<ref local="reassignCase" />
+				<ref local="EndEscrowCaseJob" /><!-- 案件代管截止 -->
+				<ref local="generateTaskList"/>
+				<ref local="kpiAcctlpmtUpdate"/>
+				<ref local="ChargeOffInterest" /><!-- 核销冲账 -->
+				<ref local="AutoChargeOff" /><!-- css自动核销 -->
+				<ref local="calcAgentEt"/><!-- 外包et金额计算 -->
+				<ref local="AutoLawsuit" /><!--css自动诉讼 -->
+				<ref local="CalcFieldPriority" />
+				<ref local="smsFailedRecord" />
+				<ref local="batchSMS" />
+				<ref local="batchLetter" />
+				<ref local="ReportProcedureBatchJob1" />
+				<ref local="BatchDateSwitchJobTask" />
+			</list>
+		</property>
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="message">
+					<value>
+						This is a message from the Spring configuration file!
+					</value>
+				</entry>
+			</map>
+		</property>
+	</bean>
+
+	<!-- Day End Batch Now -->
+
+	<bean id="DayEndPreCheckJobTask" class="workbench.apps.css.job.DayEndPreCheckJobTask">
+		<property name="seq" value="1011" />
+		<property name="taskName" value="TfsBatch.DayEndPreCheckJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list></list>
+		</property>
+	</bean>
+
+    <bean id="batchSMS" class="workbench.apps.css.functions.channel.batch.TMFSMSBatchSendJobTask">
+		<property name="seq" value="1035" />
+		<property name="taskName" value="batchSMS" />
+		<property name="caseTypeId" value="0001" />
+		<property name="batchCommitSize" value="500" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="AutoChargeOff" />
+			</list>
+		</property>
+	</bean>
+	<bean id="batchLetter" class="workbench.apps.css.functions.channel.batch.TMFLetterBatchSendJobTask">
+		<property name="seq" value="1036" />
+		<property name="taskName" value="batchLetter" />
+		<property name="caseTypeId" value="0001" />
+		<property name="batchCommitSize" value="500" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="AutoChargeOff" />
+			</list>
+		</property>
+	</bean>
+<!-- shuguan -->
+	<bean id="colleRecordGen" class="workbench.apps.css.job.TMFColleRecordGen">
+		<property name="seq" value="1037" />
+		<property name="taskName" value="colleRecordGen" />
+		<property name="caseTypeId" value="0001" />
+		<!-- 
+		<property name="batchCommitSize" value="500" />
+		 -->
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="smsRecordGen" class="workbench.apps.css.job.TMFSmsRecordGen">
+		<property name="seq" value="1038" />
+		<property name="taskName" value="smsRecordGen" />
+		<property name="caseTypeId" value="0001" />
+		<!-- 
+		<property name="batchCommitSize" value="500" />
+		 -->
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="mailRecordGen" class="workbench.apps.css.job.TMFMailRecordGen">
+		<property name="seq" value="1039" />
+		<property name="taskName" value="mailRecordGen" />
+		<property name="caseTypeId" value="0001" />
+		<!-- 
+		<property name="batchCommitSize" value="500" />
+		 -->
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+<!-- shuguan -->
+
+
+	<bean id="DataCleanJob" class="workbench.apps.cc.functions.job.DataCleanJob">
+		<property name="seq" value="1041" />
+		<property name="taskName" value="DataCleanJob" />
+		<property name="caseTypeId" value="0001" />
+		<property name="taskLockAndFetchHandler" ref="taskLockAndFetchHandler"/>
+		<property name="exceptUserList">
+			<list>
+		 		<value>CS0101A001</value>
+		 	</list>
+		</property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="deployRuleset" class="workbench.functions.reui.task.DeployRuleSetTask">
+		<property name="seq" value="1051" />
+		<property name="taskName" value="deployRuleset" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="agentReback" class="workbench.apps.cc.functions.agent.task.RebackAgentCaseTask">
+		<property name="seq" value="1071" />
+		<property name="taskName" value="autoRebackAgentCase" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ReportProcedureBatchJob2" class="workbench.apps.cc.functions.job.ReportProcedureBatchJob1">
+		<property name="seq" value="1091" />
+		<property name="taskName" value="generateCaseReportData2" />
+		<property name="procedures">
+			<list>
+				<!-- 催收代码明细统计报表 -->
+				<!--<value>PRC_ACTIONCODE_COUNT_BYDAY</value>-->
+				<!-- 手工分案，转案，调案数据获取 -->
+			    <!--<value>PRC_MANUAL_ASSIGN_RESULT</value>-->	
+				<!-- 催收员管理报表 -->
+				<!--<value>PRC_DUN_MANAGE_SUM</value>-->				
+				<!--  策略效果分析表 -->
+				<!--<value>PRC_RP_STRATEGY_ANALYSIS</value>-->
+                <!--  诉讼中间数据 -->
+				<value>PROC_LAW_PAYMENT</value>	
+				<!--  实地新增明细月报 -->
+				<value>proc_fieldnew_detail_extract</value>
+				<!--  留置车辆明细 -->
+				<value>proc_vrr_detail_extract</value>
+				<!--  电话催收绩效报表(处理)
+				<value>PROC_TELEPHONE_KPI_WQ_D</value>-->
+				<!--  绩效基础数据 -->
+				<value>PROC_KPI_BASICDATA</value>
+				<!-- 绩效数据处理案件量统计added by jayce -->
+				<value>PROC_KPI_DEAL_CASE</value>
+				<!--  外包日常作业统计报表 -->
+				<value>PROC_AGT_TASK_STATISTICS_DAILY</value>
+				<!-- 全部诉讼案件情况表（周报） -->
+				<value>PROC_LAWSUIT_MONITOR_ALL</value>
+				<!--  区域诉讼案件情况表（周报） -->
+				<value>PROC_LAWSUIT_MONITOR_LOCAL</value>
+				<!--  诉讼零售信贷业务(周报) -->
+				<value>PROC_LAW_BIZ_WEEK</value>
+				
+			</list>
+		</property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="BackupTableDataJobTask" class="workbench.apps.css.job.BackupTableDataJobTask">
+		<property name="seq" value="1100" />
+		<property name="taskName" value="TfsBatch.BackupTableDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+				<!--<ref local="batchSMS" />-->
+				<!--<ref local="batchLetter" />-->
+				<ref local="colleRecordGen" />
+				<ref local="smsRecordGen" />
+				<ref local="mailRecordGen" />
+				<ref local="DataCleanJob"/>
+				<ref local="deployRuleset" />
+				<ref local="agentReback" />
+			    <ref local="ReportProcedureBatchJob2" />
+			    <ref local="UpdateCaseUser4KPIJobTask" />
+			    <ref local="callingStatHSInfoJob" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="BusinessDateSwitchJobTask" class="workbench.apps.css.job.BusinessDateSwitchJobTask">
+		<property name="seq" value="1101" />
+		<property name="taskName" value="TfsBatch.BusinessDateSwitchJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayEndPreCheckJobTask" />
+				<!--<ref local="batchSMS" />-->
+				<!--<ref local="batchLetter" />-->
+				<ref local="colleRecordGen" />
+				<ref local="smsRecordGen" />
+				<ref local="mailRecordGen" />
+				<ref local="DataCleanJob"/>
+				<ref local="deployRuleset" />
+				<ref local="agentReback" />
+			    <ref local="ReportProcedureBatchJob2" />
+			    <ref local="UpdateCaseUser4KPIJobTask" />
+			    <ref local="callingStatHSInfoJob" />
+			    <ref local="BackupTableDataJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<!-- Day Open Batch Now -->
+
+	<bean id="DayOpenPreCheckJobTask" class="workbench.apps.css.job.DayOpenPreCheckJobTask">
+		<property name="seq" value="2011" />
+		<property name="taskName" value="TfsBatch.DayOpenPreCheckJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list></list>
+		</property>
+	</bean>
+
+	<bean id="ImportDataJobTask" class="workbench.apps.css.job.ImportDataDirectlyJobTask">
+		<property name="seq" value="2021" />
+		<property name="taskName" value="TfsBatch.ImportDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayOpenPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="CheckDataJobTask" class="workbench.apps.css.job.CheckDataJobTask">
+		<property name="seq" value="2031" />
+		<property name="taskName" value="TfsBatch.CheckDataJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="ImportDataJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="PrepareCollectJobTask" class="workbench.apps.css.job.PrepareCollectJobTask">
+		<property name="seq" value="2041" />
+		<property name="taskName" value="TfsBatch.PrepareCollectJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="CheckDataJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="CreateCaseJobTask" class="workbench.apps.css.job.CreateCaseJobTask">
+		<property name="seq" value="2051" />
+		<property name="taskName" value="TfsBatch.CreateCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="PrepareCollectJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ResetCaseJobTask" class="workbench.apps.css.job.ResetCaseJobTask">
+		<property name="seq" value="2061" />
+		<property name="taskName" value="TfsBatch.ResetCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="CreateCaseJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="SummaryRentalJobTask" class="workbench.apps.css.job.SummaryRentalJobTask">
+		<property name="seq" value="2071" />
+		<property name="taskName" value="TfsBatch.SummaryRentalJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="ResetCaseJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="SummaryCaseJobTask" class="workbench.apps.css.job.SummaryCaseJobTask">
+		<property name="seq" value="2081" />
+		<property name="taskName" value="TfsBatch.SummaryCaseJobTask" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="SummaryRentalJobTask"/>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="CalcScoreCaseJob" class="workbench.apps.css.job.CalcScoreCaseJob">
+		<property name="seq" value="2211" />
+		<property name="taskName" value="CalcScoreCaseJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="SummaryCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="EndEscrowCaseJob" class="workbench.apps.css.job.EndEscrowCaseJob">
+		<property name="seq" value="2221" />
+		<property name="taskName" value="EndEscrowCaseJob" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="SummaryCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="CheckCaseStatusJobTask" class="workbench.apps.css.job.CheckCaseStatusByProcJobTask">
+		<property name="seq" value="2091" />
+		<property name="taskName" value="TfsBatch.CheckCaseStatusJobTask" />
+		<property name="taskLockAndFetchHandler" ref="taskLockAndFetchHandler"/>
+		<property name="dependentTasks">
+			<list>
+				<ref local="SummaryCaseJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="paymentResultCheck" class="workbench.apps.css.job.TFSPaymentResultCheckJob">
+		<property name="seq" value="2101" />
+		<property name="taskName" value="paymentResultCheck" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="CheckCaseStatusJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="ptpResultCheck" class="workbench.apps.css.job.TFSPTPCheckJob">
+		<property name="seq" value="2111" />
+		<property name="taskName" value="ptpResultCheck" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="paymentResultCheck" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="reassignCase" class="workbench.apps.cc.functions.data.ReassignCaseMultipleThreadTask">
+		<property name="seq" value="2121" />
+		<property name="maxThread" value="4" />
+		<property name="taskName" value="caseReassignTask" />
+		<property name="dependentTasks">
+			<list>
+				<!--<ref local="ptpResultCheck" />
+			--></list>
+		</property>
+	</bean>
+
+	<bean id="generateTaskList" class="workbench.apps.cc.functions.autodial.job.GenerateTaskListJob">
+		<property name="seq" value="2131" />
+		<property name="taskName" value="generateTaskList" />
+		<property name="outCallIP" value="21.104.136.32" />
+		<property name="outCallPort" value="21" />
+		<property name="outCallUserName" value="craft" />
+		<property name="outCallPassword" value="craft01" />
+		<property name="outCallRemoteFolder" value="public" /> 
+		<property name="remoteFileName" value="rcvfile9.raw" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="reassignCase" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="kpiAcctlpmtUpdate" class="workbench.apps.cc.functions.kpi.UpdateAcctInforOfKpi">
+		<property name="seq" value="2141" />
+		<property name="taskName" value="kpiAcctlpmtUpdate" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="reassignCase" />
+			</list>
+		</property>
+		<property name="updateAcctInforOfKpiHandler" ref="updateAcctInforOfKpiHandler"></property>
+	</bean>
+
+	<bean id="ReportProcedureBatchJob1" class="workbench.apps.cc.functions.job.ReportProcedureBatchJob1">
+		<property name="seq" value="2151" />
+		<property name="taskName" value="generateCaseReportData1" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="reassignCase" />
+				<ref local="ChargeOffInterest" />
+			</list>
+		</property>
+		<property name="procedures">
+			<list>
+				
+				<!--1- 案件分配结果汇总报表 -->
+				<value>PRC_SYS_CASE_ASSIGN_RESULT</value>
+				<!-- 还款所属队列明细报表 -->
+				<!--<value>PRC_ACCT_PAYMENT_BYDAY</value>-->
+				<!-- 回退报表 -->
+				<!--<value>PRC_ACCT_BACK_DETAIL</value>-->
+				<!-- 催收员管理报表中的缴款字段 -->
+				<!--<value>PRC_DUN_MANAGE_TRANS</value>-->
+				<!-- 外包还款明细报表 -->
+				<value>PROC_CALC_AGT_DAILY_PAYMENT</value>
+				<!--  电话催收绩效报表(处理)-->
+				<value>PROC_TELEPHONE_KPI_WQ_D</value> 
+				<!--  电话催收绩效报表(还款) -->
+				<value>PROC_TELEPHONE_KPI_PAYMENT_D</value>
+				<!--  生成执行案件情况月报 -->
+				<value>PROC_LAW_EXECUTEINFO</value>
+				<!--  诉讼零售信贷业务月报 -->
+				<value>PROC_LAW_BIZ_MONTH</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ChargeOffInterest" class="workbench.apps.css.job.ChargeOffInterestJob">
+		<property name="seq" value="2161" />
+		<property name="taskName" value="ChargeOffInterest" />
+		<property name="dependentTasks">
+			<list>
+			    <ref local="reassignCase" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="AutoChargeOff" class="workbench.apps.css.job.AutoChargeOffJob">
+		<property name="seq" value="2171" />
+		<property name="taskName" value="AutoChargeOff" />
+		<property name="dependentTasks">
+			<list>
+			    <ref local="reassignCase" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="calcAgentEt" class="workbench.apps.cc.functions.agent.task.CalcEtAmtTask">
+		<property name="seq" value="2032" />
+		<property name="taskName" value="calcAgentEt" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="ChargeOffInterest" />
+			</list>
+		</property>
+	</bean>
+<!-- modify by wang shugaun,reference to DayOpenPreCheckJobTask -->
+	<bean id="AutoLawsuit" class="workbench.apps.css.job.AutoLawsuitJob">
+		<property name="seq" value="2181" />
+		<property name="taskName" value="AutoLawsuit" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayOpenPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="CalcFieldPriority" class="workbench.apps.css.functions.field.job.CalcFieldPriorityJobTask">
+		<property name="seq" value="2191" />
+		<property name="taskName" value="CalcFieldPriority" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="reassignCase" />
+			</list>
+		</property>
+	</bean>
+	<!-- add by wang shuguan  -->
+	<bean id="smsFailedRecord" class="workbench.apps.css.job.TMFFailedSMSRecord">
+		<property name="seq" value="2040" />
+		<property name="taskName" value="smsFailedRecord" />
+		<property name="caseTypeId" value="0001" />
+		<!-- 
+		<property name="batchCommitSize" value="500" />
+		 -->
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayOpenPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="UpdateCaseUser4KPIJobTask" class="workbench.apps.cc.functions.kpi.UpdateCaseUser4KPIJobTask">
+		<property name="seq" value="3240" />
+		<property name="taskName" value="dataLoad" />
+		<property name="dependentTasks">
+			<list>
+				<ref local="ReportProcedureBatchJob2" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="BatchDateSwitchJobTask" class="workbench.apps.css.job.BatchDateSwitchJobTask">
+		<property name="seq" value="2201" />
+		<property name="taskName" value="TfsBatch.BatchDateSwitchJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="DayOpenPreCheckJobTask"/>
+				<ref local="ImportDataJobTask" />
+				<ref local="CheckDataJobTask"/>
+			    <ref local="PrepareCollectJobTask"/>
+				<ref local="CreateCaseJobTask" />
+				<ref local="ResetCaseJobTask" />
+				<ref local="SummaryRentalJobTask" />
+				<ref local="SummaryCaseJobTask" />
+				<ref local="CalcScoreCaseJob" />
+				<ref local="CheckCaseStatusJobTask" />
+				<ref local="ptpResultCheck" />
+				<ref local="reassignCase" />
+				<ref local="generateTaskList"/>
+				<ref local="kpiAcctlpmtUpdate"/>
+				<ref local="ChargeOffInterest" /><!-- 核销冲账 -->
+				<ref local="AutoChargeOff" /><!-- css自动核销 -->
+				<ref local="AutoLawsuit" /><!--css自动诉讼 -->
+				<ref local="CalcFieldPriority" />
+				<ref local="smsFailedRecord" />
+				<ref local="batchSMS" />
+				<ref local="ReportProcedureBatchJob1" />
+				<ref local="batchLetter" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="TfsDataMigration" class="workbench.functions.quartznew.MultipleTaskJobDetail">
+		<property name="jobName" value="TfsBatch.TfsDataMigration" />
+		<property name="caseTypeId" value="0001" />
+		<property name="bizDateRelated" value="true" />
+		<property name="tasks">
+			<list>
+				<ref local="ConvPreCheckJobTask" />
+				<ref local="ConvImportDataJobTask" />
+				<ref local="ConvDataMigrationJobTask" />
+				<ref local="ConvCheckDataJobTask" />
+				<ref local="ConvInputContractJobTask" />
+				<ref local="ConvPrepareCollectJobTask" />
+				<ref local="ConvCreateCaseJobTask" />
+				<ref local="ConvResetCaseJobTask" />
+				<ref local="ConvSummaryRentalJobTask" />
+				<ref local="ConvSummaryCaseJobTask" />
+				<ref local="ConvCalcScoreCaseJob" />
+				<ref local="ConvCheckCaseStatusJobTask" />
+				<ref local="ConvPaymentResultCheck" />
+				<ref local="ConvPtpResultCheck" />
+				<ref local="ConvHandleContract" />
+				<ref local="ConvReassignCase" />
+				<ref local="ConvGenerateTaskList" />
+				<ref local="ConvkpiAcctlpmtUpdate" />
+				<ref local="ConvReportProcedureBatchJob1" />
+				<ref local="ConvAutoChargeOff" />
+				<ref local="ConvcalcAgentEt" />
+				<ref local="ConvAutoLawsuit" />
+				<ref local="ConvCalcFieldPriority" />
+				<ref local="ConvOutputContractJobTask" />
+			</list>
+		</property>
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="message">
+					<value>
+						This is a message from the Spring configuration file!
+					</value>
+				</entry>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="ConvPreCheckJobTask" class="workbench.apps.css.job.ConvPreCheckJobTask">
+		<property name="seq" value="3011" />
+		<property name="taskName" value="TfsBatch.ConvPreCheckJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list></list>
+		</property>
+	</bean>
+
+	<bean id="ConvImportDataJobTask" class="workbench.apps.css.job.ImportDataDirectlyJobTask">
+		<property name="seq" value="3021" />
+		<property name="taskName" value="TfsBatch.ImportDataJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvPreCheckJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvDataMigrationJobTask" class="workbench.apps.css.job.ConvDataMigrationJobTask">
+		<property name="seq" value="3031" />
+		<property name="taskName" value="TfsBatch.ConvDataMigrationJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvImportDataJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvCheckDataJobTask" class="workbench.apps.css.job.ConvCheckDataJobTask">
+		<property name="seq" value="3041" />
+		<property name="taskName" value="TfsBatch.CheckDataJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvDataMigrationJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvInputContractJobTask" class="workbench.apps.css.job.ConvInputContractJobTask">
+		<property name="seq" value="3051" />
+		<property name="taskName" value="TfsBatch.ConvInputContractJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvCheckDataJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvPrepareCollectJobTask" class="workbench.apps.css.job.PrepareCollectJobTask">
+		<property name="seq" value="3061" />
+		<property name="taskName" value="TfsBatch.PrepareCollectJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvInputContractJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvCreateCaseJobTask" class="workbench.apps.css.job.CreateCaseJobTask">
+		<property name="seq" value="3071" />
+		<property name="taskName" value="TfsBatch.CreateCaseJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvPrepareCollectJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvResetCaseJobTask" class="workbench.apps.css.job.ResetCaseJobTask">
+		<property name="seq" value="3081" />
+		<property name="taskName" value="TfsBatch.ResetCaseJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvCreateCaseJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvSummaryRentalJobTask" class="workbench.apps.css.job.SummaryRentalJobTask">
+		<property name="seq" value="3091" />
+		<property name="taskName" value="TfsBatch.SummaryRentalJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvResetCaseJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvSummaryCaseJobTask" class="workbench.apps.css.job.SummaryCaseJobTask">
+		<property name="seq" value="3101" />
+		<property name="taskName" value="TfsBatch.SummaryCaseJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvSummaryRentalJobTask"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvCalcScoreCaseJob" class="workbench.apps.css.job.CalcScoreCaseJob">
+		<property name="seq" value="3111" />
+		<property name="taskName" value="CalcScoreCaseJob" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvSummaryCaseJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvCheckCaseStatusJobTask" class="workbench.apps.css.job.CheckCaseStatusByProcJobTask">
+		<property name="seq" value="3121" />
+		<property name="taskName" value="TfsBatch.CheckCaseStatusJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvCalcScoreCaseJob"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvPaymentResultCheck" class="workbench.apps.css.job.TFSPaymentResultCheckJob">
+		<property name="seq" value="3131" />
+		<property name="taskName" value="paymentResultCheck" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvCheckCaseStatusJobTask" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvPtpResultCheck" class="workbench.apps.css.job.TFSPTPCheckJob">
+		<property name="seq" value="3141" />
+		<property name="taskName" value="ptpResultCheck" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvPaymentResultCheck" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvHandleContract" class="workbench.apps.css.job.ConvHandleContractJobTask">
+		<property name="seq" value="3151" />
+		<property name="taskName" value="TfsBatch.ConvHandleContract" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvPtpResultCheck" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvReassignCase" class="workbench.apps.cc.functions.data.ReassignCaseMultipleThreadTask">
+		<property name="seq" value="3161" />
+		<property name="maxThread" value="4" />
+		<property name="taskName" value="caseReassignTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvHandleContract" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvGenerateTaskList" class="workbench.apps.cc.functions.autodial.job.GenerateTaskListJob">
+		<property name="seq" value="3171" />
+		<property name="taskName" value="generateTaskList" />
+		<property name="outCallIP" value="21.104.136.32" />
+		<property name="outCallPort" value="21" />
+		<property name="outCallUserName" value="craft" />
+		<property name="outCallPassword" value="craft01" />
+		<property name="outCallRemoteFolder" value="public" /> 
+		<property name="remoteFileName" value="rcvfile9.raw" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvReassignCase" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvkpiAcctlpmtUpdate" class="workbench.apps.cc.functions.kpi.UpdateAcctInforOfKpi">
+		<property name="seq" value="3181" />
+		<property name="taskName" value="kpiAcctlpmtUpdate" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvGenerateTaskList" />
+			</list>
+		</property>
+		<property name="updateAcctInforOfKpiHandler" ref="updateAcctInforOfKpiHandler"></property>
+	</bean>
+
+	<bean id="ConvReportProcedureBatchJob1" class="workbench.apps.cc.functions.job.ReportProcedureBatchJob1">
+		<property name="seq" value="3191" />
+		<property name="taskName" value="generateCaseReportData1" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvkpiAcctlpmtUpdate" />
+			</list>
+		</property>
+		<property name="procedures">
+			<list>
+				<!--1- 案件分配结果汇总报表 -->
+				<value>PRC_SYS_CASE_ASSIGN_RESULT</value>
+				<!-- 还款所属队列明细报表 -->
+				<value>PRC_ACCT_PAYMENT_BYDAY</value>
+				<!-- 回退报表 -->
+				<value>PRC_ACCT_BACK_DETAIL</value>
+				<!-- 催收员管理报表中的缴款字段 -->
+				<value>PRC_DUN_MANAGE_TRANS</value>
+				<!-- 外包还款明细报表 -->
+				<value>PROC_CALC_AGT_DAILY_PAYMENT</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvAutoChargeOff" class="workbench.apps.css.job.AutoChargeOffJob">
+		<property name="seq" value="3201" />
+		<property name="taskName" value="AutoChargeOff" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+			    <ref local="ConvReportProcedureBatchJob1" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvcalcAgentEt" class="workbench.apps.cc.functions.agent.task.CalcEtAmtTask">
+		<property name="seq" value="3211" />
+		<property name="taskName" value="calcAgentEt" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvAutoChargeOff" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvAutoLawsuit" class="workbench.apps.css.job.AutoLawsuitJob">
+		<property name="seq" value="3221" />
+		<property name="taskName" value="AutoLawsuit" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvcalcAgentEt" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvCalcFieldPriority" class="workbench.apps.css.functions.field.job.CalcFieldPriorityJobTask">
+		<property name="seq" value="3231" />
+		<property name="taskName" value="CalcFieldPriority" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvAutoLawsuit" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="ConvOutputContractJobTask" class="workbench.apps.css.job.ConvOutputContractJobTask">
+		<property name="seq" value="3241" />
+		<property name="taskName" value="TfsBatch.ConvOutputContractJobTask" />
+		<property name="holidayJobTask" value="true"></property>
+		<property name="dependentTasks">
+			<list>
+				<ref local="ConvCalcFieldPriority" />
+			</list>
+		</property>
+	</bean>
+	
+
+</beans>

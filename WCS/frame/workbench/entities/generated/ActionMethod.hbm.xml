@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:35 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ActionMethod" table="CT_ACTION_METHOD" >
+        <id name="actionMethodId" type="string">
+            <column name="ACTION_METHOD_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <property name="actionMethodName" type="string">
+            <column name="ACTION_METHOD_NAME" length="20" not-null="true" />
+        </property>
+        <property name="actionMethodDesc" type="string">
+            <column name="ACTION_METHOD_DESC" length="40" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

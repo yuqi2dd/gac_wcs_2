@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ReportProcEntity" table="RP_REPORT_PROC_EITY" >
+        <id name="id" type="string">
+            <generator class="uuid.hex"/>
+        </id>
+        <property name="reportProcName" type="string">
+            <column name="reportProcName" />
+        </property>
+        <property name="bizDate" type="date">
+            <column name="bizDate"/>
+        </property>
+         <property name="executeTime" type="java.sql.Timestamp">
+            <column name="executeTime"/>
+        </property>
+        <property name="result" type="string">
+            <column name="Result"/>
+        </property>
+    </class>
+</hibernate-mapping>

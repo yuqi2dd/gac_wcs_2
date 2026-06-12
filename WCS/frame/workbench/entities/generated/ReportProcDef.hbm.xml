@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ReportProcDef" table="RP_REPORT_PROC_DEF" >
+        <id name="reportProcName" type="string">
+            <column name="ReportProcName" length="40" />
+            <generator class="assigned" />
+        </id>
+        <property name="errorHandleType" type="string">
+            <column name="errorHandleType" length="1"  />
+        </property>
+         <property name="desc" type="string">
+            <column name="desc_"  />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="isvalid" length="1" />
+        </property>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="workbench.entities.generated">
+
+	<class name="RuleSetTypeInfo" table="RM_RuleSet_Type">
+		<id name="seq" type="string" column="SEQ" />
+		<property name="ruleSetName" type="string" column="RULESET_NAME" />
+		<property name="description" type="string" column="DESCRIPTION" />
+		<property name="descriptionEn" type="string" column="DESCRIPTION_EN" />
+		<property name="curRuleSetSeq" type="string" column="CUR_RULESET_SEQ" />
+		<property name="preRuleSetSeq" type="string" column="PRE_RULESET_SEQ" />
+		<property name="scriptContent" type="string" column="SCRIPT_CONTENT" />
+		<set name="ruleSets" inverse="true" cascade="all" >
+			<key column="RULESET_TYPE_SEQ" />
+			<one-to-many class="workbench.entities.generated.RuleSetInfo" />
+		</set>
+	</class>
+
+</hibernate-mapping>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4114" name="CorpAccountSearch"  showName="法人持卡人户口列表查询" showNameKey="CorpAccountSearch" totalLength="160" resultSetType="3">
+       <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"      iotype="io"              length="4"         type="n" ></Field>
+        <Field name="BankNo"                    showName="银行代号"            showNameKey="BankNo"       iotype="io"           length="4"     type="n" />
+        <Field name="CustomerNo"                showName="持卡人代号"          showNameKey="CustomerNo"    iotype="io"          length="16"    type="an" />
+        <Field name="CompanyName"               showName="公司名称"            showNameKey="CompanyName"   iotype="io"          length="30"    type="ans" />
+        <Field name="RegisterNo"                showName="注册号码"            showNameKey="RegisterNo"    iotype="io"          length="16"    type="a" />
+        <Field name="CurrPoints"                showName="积分"                showNameKey="CurrPoints"              length="13"     type="n" />
+        <Field name="CreditLimit"               showName="信用限额"            showNameKey="CreditLimit"             length="11.2"  type="n" />
+        <Field name="AvailCreditLmt"            showName="可用信用额"          showNameKey="AvailCreditLmt"          length="11.2"  type="n" />
+        <Field name="CashLimit"                 showName="提款信用额"          showNameKey="CashLimit"               length="11.2"  type="n" />
+        <Field name="AvailCashLmt"              showName="可用提款金额"        showNameKey="AvailCashLmt"            length="11.2"  type="n" />
+        <Field name="RMBUnmatchedOutstdBal"     showName="RMB未被对消余额"     showNameKey="RMBUnmatchedOutstdBal"   length="11.2"  type="n" />
+        <Field name="RMBUnmatchedAuthBal"       showName="RMB未被对消授权"     showNameKey="RMBUnmatchedAuthBal"     length="11.2"  type="n" />
+        <Field name="RMBOutstdBal"              showName="RMB应付额"           showNameKey="RMBOutstdBal"            length="11.2"  type="n" />
+        <Field name="USDUnmatchedOutstdBal"     showName="USD未被对消余额"     showNameKey="USDUnmatchedOutstdBal"   length="11.2"  type="n" />
+        <Field name="USDUnmatchedAuthBal"       showName="USD未被对消授权"     showNameKey="USDUnmatchedAuthBal"     length="11.2"  type="n" />
+        <Field name="USDOutstdBal"              showName="USD应付额"           showNameKey="USDOutstdBal"            length="11.2"  type="n" />
+        <Field name="HKDUnmatchedOutstdBal"     showName="HKD未被对消余额"     showNameKey="HKDUnmatchedOutstdBal"   length="11.2"  type="n" />
+        <Field name="HKDUnmatchedAuthBal"       showName="HKD未被对消授权"     showNameKey="HKDUnmatchedAuthBal"     length="11.2"  type="n" />
+        <Field name="HKDOutstdBal"              showName="HKD应付额"           showNameKey="HKDOutstdBal"            length="11.2"  type="n" />
+         <Field name="DetailNum"             showName="明细笔数"   showNameKey="DetailNum"    length="2"       type="n" ></Field>                                                                                      
+        <Field name="CardNo"                   showName="卡片"                 showNameKey="CardNo"                   length="19" type="an" isDetail="true" isListItem="true"/>
+        <Field name="Account"                   showName="户口"                showNameKey="Account"                   length="19" type="an" isDetail="true" isListItem="true"/>
+        <Field name="Currency"                 showName="币种"                 showNameKey="Currency"                 length="3" type="n" isDetail="true"/>
+        <Field name="CreditLimit"              showName="信用限额"             showNameKey="CreditLimit"               length="11.2" type="n" isDetail="true" isListItem="true"/>
+        <Field name="UnmatchedAuthRetailBal"   showName="未被对消余额"         showNameKey="UnmatchedAuthRetailBal"   length="11.2" type="n" isDetail="true"/>
+        <Field name="AvailCreditLmt"           showName="可用信用额"           showNameKey="AvailCreditLmt"           length="11.2" type="n" isDetail="true" isListItem="true"/>
+        <Field name="CashLimit"                showName="提款限额"             showNameKey="CashLimit"                length="11.2" type="n" isDetail="true"/>
+        <Field name="UnmatchedAuthCashBal"     showName="未被对消提现余额"     showNameKey="UnmatchedAuthCashBal"      length="11.2" type="n" isDetail="true"/>
+        <Field name="AvailCashLmt"            showName="可用提款信用额"        showNameKey="AvailCashLmt"             length="11.2" type="n" isDetail="true"/>
+        <Field name="CurrBalance"             showName="当前应付"              showNameKey="CurrBalance"             length="11.2" type="n" isDetail="true"/>
+        <Field name="Overlimit"               showName="透支"                  showNameKey="Overlimit"                length="11.2" type="n" isDetail="true"/>
+        <Field name="MinPay"                  showName="最低还款额"            showNameKey="MinPay"                   length="11.2" type="n" isDetail="true" isListItem="true"/>
+     <input>
+       <part id="1" name="" showName="Search:BankNo+CardHolder"    showNameKey="Search:BankNo+CardHolder" >
+            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$acctbank"></item>  
+            <item dataType="AN" inputLength="16" length="16" name="CustomerNo" showName="custNo"  showNameKey="CustomerNo" value="_$custnbr"></item>
+       </part>
+       <part id="2" name="" showName="Search:BankNo+RegisterNo"    showNameKey="Search:BankNo+RegisterNo" >
+            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>            
+            <item dataType="AN"   inputLength="16" length="16"   name="RegisterNo"  showName="RegisterNo"  showNameKey="RegisterNo" nullable="false"></item>
+       </part>
+       <part id="3" name="" showName="Search:BankNo+CorpName"    showNameKey="Search:BankNo+CorpName" >
+            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>  
+            <item dataType="string" inputLength="30" length="30" name="CompanyName" showName="公司名称" showNameKey="CompanyName" nullable="false"></item>        
+        </part>
+    </input>
+    <output>
+        <nonDetail>
+            BankNo CustomerNo CompanyName RegisterNo CurrPoints CreditLimit
+            AvailCreditLmt CashLimit AvailCashLmt RMBUnmatchedOutstdBal RMBUnmatchedAuthBal RMBOutstdBal
+            USDUnmatchedOutstdBal USDUnmatchedAuthBal USDOutstdBal HKDUnmatchedOutstdBal HKDUnmatchedAuthBal HKDOutstdBal
+        </nonDetail>
+        <List columnsize="5">
+            CardNo;Account;CreditLimit;AvailCreditLmt;MinPay
+        </List>
+        <Detail length="158">
+            CardNo Account Currency CreditLimit UnmatchedAuthRetailBal AvailCreditLmt
+            CashLimit UnmatchedAuthCashBal AvailCashLmt CurrBalance Overlimit MinPay 
+        </Detail>
+   </output>
+</OLQuery>

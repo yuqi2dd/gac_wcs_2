@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Agent" showName="委外机构" showNameKey="Agent">
+<pkField>agentId</pkField>
+<fields>
+<!-- add  -->
+<field name="agentId" showName="委外机构ID" showNameKey="AgentId">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>10</maxLength>	
+	<addable>false</addable>
+	<queriable>true</queriable>
+</field>
+<field name="agentId" showName="岗位" showNameKey="Position">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>10</maxLength>	
+	<enum>positionType</enum>
+	<addable>true</addable><queriable>true</queriable>
+</field>
+<field name="agentCode" showName="委外机构代码" showNameKey="AgentId">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>false</nullable>
+	<maxLength>10</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+
+<field name="agentName" showName="委外机构名称" showNameKey="AgentName">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<maxLength>25</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="agentType" showName="委外类型" showNameKey="AgentType">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<maxLength>10</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="address" showName="地址" showNameKey="Address">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<maxLength>50</maxLength>	
+	<enum></enum>
+</field>
+<field name="city" showName="城市" showNameKey="cityName">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<maxLength>10</maxLength><queriable>true</queriable>			
+	<enum></enum>
+</field>
+<field name="postcode" showName="邮编" showNameKey="PostCode"> 
+	<type>string</type>
+	<dataType>Zip</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<maxLength>6</maxLength>		
+	<enum></enum>
+</field>
+<field name="corporationName" showName="法人代表姓名" showNameKey="AgentNumber">
+	<type>string</type>
+	<dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>10</maxLength>			
+	<enum></enum>
+</field>
+<field name="enrolFund" showName="注册资金" showNameKey="EnrolFund">
+	<dataType>Currency</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<enum></enum>
+</field>
+<field name="contactPerson" showName="联系人" showNameKey="contactPerson">
+	<type>string</type>
+	<dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>15</maxLength>			
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="contactPhone" showName="联系电话" showNameKey="ContactPhone">
+	<type>string</type>
+	<!-- Phone -->
+	<dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>20</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="email" showName="电邮" showNameKey="EmailAddress">
+	<dataType>Email</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>40</maxLength>	
+	<enum></enum>
+</field>
+<field name="startDate" showName="开始时间" showNameKey="StartDate">
+	<dataType>Date</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<field name="endDate" showName="结束时间" showNameKey="EndDate">
+	<dataType>Date</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<field name="manageCity" showName="负责城市" showNameKey="ManageCith">
+	<dataType>String</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>25</maxLength>	
+	<enum></enum>
+</field>
+
+<field name="memo" showName="备注" showNameKey="memo">
+	<dataType>String</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>50</maxLength>	
+	<enum></enum>
+</field>
+
+<!-- <field name="feeDate" showName="佣金计算日" showNameKey="FeeDate">
+	<type>int</type>
+	<dataType max="31" min="1">Range</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>false</nullable>
+	<maxLength>2</maxLength>
+	<enum></enum><queriable>true</queriable>
+</field> -->
+
+<field name="lastFeeDate" showName="上次佣金计算日" showNameKey="LastFeeDate">
+	<type>date</type>
+	<dataType>Date</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<nullable>true</nullable>
+	<addable>false</addable>
+	<enum></enum><queriable>true</queriable>
+</field>
+
+<field name="numofcases" showName="委外案件数量" showNameKey="AgentCaseNum">
+	<dataType>int</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<nullable>true</nullable>
+	<addable>false</addable>
+	<enum></enum>
+</field>
+
+<field name="totalPlacementAmt" showName="总委外金额" showNameKey="TotalAgentAmount">
+	<dataType>Decimal</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<nullable>true</nullable>
+	<addable>false</addable>
+	<enum></enum>
+</field>
+
+<field name="numofrebackcases" showName="退案案件数" showNameKey="RebackCaseNum">
+	<dataType>int</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<nullable>true</nullable>
+	<addable>false</addable>
+	<enum></enum>
+</field>
+
+<field name="totalRebackAmt" showName="退案总金额" showNameKey="RecallAmt">
+	<dataType>Decimal</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<nullable>true</nullable>
+	<addable>false</addable>
+	<enum></enum>
+</field>
+<field name="status" showName="状态" showNameKey="Status">
+	<type>string</type>
+	<dataType>String</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<nullable>true</nullable>
+	<maxLength>1</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.generated.Agent</entityClass>
+</Meta>

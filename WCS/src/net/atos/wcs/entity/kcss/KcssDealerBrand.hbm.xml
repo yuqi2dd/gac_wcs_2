@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssDealerBrand" table="WCS_DEALER_BRAND_DIM">
+		<composite-id>
+			<key-property name="dlrId" type="java.lang.Long">
+				<column name="DLR_ID" />
+			</key-property>
+			<key-property name="dlrCode" type="java.lang.String">
+				<column name="DLR_CODE" length="200" not-null="true" />
+			</key-property>
+		</composite-id>
+		<property name="dlrName" type="java.lang.String">
+			<column name="DLR_NAME" length="200"   />
+		</property>
+		<property name="latestActiveDate" type="java.util.Date">
+			<column name="LATEST_ACTIVE_DATE"    />
+		</property>
+
+	</class>
+</hibernate-mapping>
+

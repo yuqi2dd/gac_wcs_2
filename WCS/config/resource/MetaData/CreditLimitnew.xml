@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CreditLimit" showName="信用额度" showNameKey="CreditLimit">
+  <pkField>positionID</pkField>
+  <fields>
+    <field name="positionID" showName="任务组" showNameKey="PositionID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <enum>positionType</enum>
+    </field>
+    <field name="positionName" showName="任务组" showNameKey="PositionID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <showForEdit>true</showForEdit>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+    </field>
+    <field name="lowLimit" showName="最低额度" showNameKey="LowLimit">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>53</maxLength>
+    </field>
+    <field name="highLimit" showName="最高额度" showNameKey="HighLimit">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>53</maxLength>
+    </field>
+  </fields>
+<!--   <relations>
+  	<relation name="Position" showName="岗位" type="to-one" showNameKey="Position">
+		<relatedEntity>Position</relatedEntity>
+		<relatedField>positionID</relatedField>
+		<relatedNameField>positionName</relatedNameField>
+		<allowOps></allowOps>
+	</relation>
+  </relations>-->
+  <entityClass>app.workbench.aps.credit.CreditLimit</entityClass>
+  
+</meta>

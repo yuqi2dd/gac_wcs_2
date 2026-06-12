@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CustomerField" showName="自定义字段" showNameKey="CustomerField">
+  <pkField>id</pkField>
+  <fields>
+  <field name="id">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  
+    <field name="custnbr" showName="客户号" showNameKey="custnbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>16</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>  
+    <field name="banknbr" showName="银行号" showNameKey="banknbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>4</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>  
+    <field name="actionUser" showName="催收员" showNameKey="actionUser">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="modifyDatetime" showName="日期" showNameKey="modifyDatetime">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="customerComment" showName="详细内容" showNameKey="customerComment">
+      <type>string</type>
+	  <dataType>string</dataType>
+	  <visible>true</visible>  
+	  <listable>true</listable>
+	  <viewable>true</viewable>
+	  <editable>true</editable>
+	  <updatable>true</updatable>
+	  <addable>true</addable>	
+	  <nullable>false</nullable>
+	  <maxLength>750</maxLength>
+    </field>   
+  </fields>
+  
+  <layouts>
+	<layout name="mainInfo.customerField">
+	modifyDatetime
+	actionUser
+	customerComment
+	</layout>
+</layouts>
+    <entityClass>workbench.entities.generated.CustomerField</entityClass>
+</meta>

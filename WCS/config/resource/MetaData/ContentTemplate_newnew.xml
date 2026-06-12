@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ContentTemplate" showName="模板" showNameKey="ContentTemplate">
+  <pkField>id</pkField>
+  <fields>
+    <field name="id" showName="模板ID" showNameKey="TemplateID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="name" showName="模板名称" showNameKey="TemplateName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="type" showName="模板类型" showNameKey="TemplateType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>contentType</enum>
+      <idField>id</idField>
+    </field>
+    <field name="typeName" showName="模板类型" showNameKey="TemplateType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="document" showName="模板内容" showNameKey="TemplateDocument">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+ 
+  <relations>
+  	<relation name="type" showName="模板类型" type="to-one">
+  		<relatedEntity>ContentType</relatedEntity>
+  		<relatedField>id</relatedField>
+  	</relation>
+  </relations>
+    
+<entityClass>workbench.function.content.entities.ContentTemplate</entityClass>
+</meta>

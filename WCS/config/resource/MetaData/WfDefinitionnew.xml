@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="WfDefinition" showName="工作流" showNameKey="Workflow">
+  <pkField>wfdefId</pkField>
+  <fields>
+    <field name="wfdefId" showName="工作流ID" showNameKey="WorkflowID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+      
+    <field name="wfName" showName="工作流名称" showNameKey="WorkflowName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>30</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="wfDesc" showName="工作流描述" showNameKey="WorkflowDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="wfdefContent" showName="工作流定义内容" showNameKey="WorkflowContent">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>-1</maxLength>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.WfDefinition</entityClass>
+</meta>

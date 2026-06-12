@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<!-- 要调用的工作类 -->
+	<bean id="cfvquartzJob" class="net.atos.wcs.app.operation.web.CfvMonitorJob"></bean>
+
+	<!-- 定义调用对象和调用对象的方法 -->
+	<bean id="cfvjobtask"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<!-- 调用的类 -->
+		<property name="targetObject">
+			<ref bean="cfvquartzJob" />
+		</property>
+		<!-- 调用类中的方法 -->
+		<property name="targetMethod">
+			<value>cfvMonitorDistance</value>
+		</property>
+	</bean>
+	<bean id="cfvjobtask2"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<!-- 调用的类 -->
+		<property name="targetObject">
+			<ref bean="cfvquartzJob" />
+		</property>
+		<!-- 调用类中的方法 -->
+		<property name="targetMethod">
+			<value>cfvMonitorSign</value>
+		</property>
+	</bean>
+
+	<!-- 定义触发时间 -->
+	<bean id="cfvdoTime" class="org.springframework.scheduling.quartz.CronTriggerBean">
+
+		<property name="jobDetail">
+			<ref bean="cfvjobtask" />
+		</property>
+
+		<!-- cron表达式 -->
+		<property name="cronExpression">
+			<!-- 早上10时——下午5时59分 每10分钟执行一次 -->
+			<value>0 0,10,20,30,40,50 9-18 * * ?</value>
+			 <!-- <value>*/20 * * * * ?</value> -->
+		</property>
+	</bean>
+	<!-- 定义触发时间 -->
+	<bean id="cfvdoTime2" class="org.springframework.scheduling.quartz.CronTriggerBean">
+
+		<property name="jobDetail">
+			<ref bean="cfvjobtask2" />
+		</property>
+
+		<!-- cron表达式 -->
+		<property name="cronExpression">
+			<!-- 每日早上9时30分执行一次-->
+			<value>0 30 9 * * ?</value> 
+			 <!-- <value>*/20 * * * * ?</value> -->
+		</property>
+	</bean>
+
+	<!-- 总管理类 如果将lazy-init='false'那么容器启动就会执行调度程序 -->
+	<bean id="cfvStartQuertz2" lazy-init="false" autowire="no"
+		class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="triggers">
+			<list>
+				<ref bean="cfvdoTime" />
+				  <ref bean="cfvdoTime2" />  
+			</list>
+		</property>
+	</bean>
+</beans>
+

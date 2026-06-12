@@ -1,0 +1,1083 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.app.cc.entities.hs.AccountHS" showName="Account" showNameKey="Account" readOnly="true">
+  <pkField>acctEntityId</pkField>
+  <fields>
+  <field name="updflag" showName="updflag" showNameKey="updflag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="updflagDate" showName="updflagDate" showNameKey="updflagDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctbank" showName="acctbank" showNameKey="acctbank">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctbrch" showName="acctbrch" showNameKey="acctbrch">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctnbr" showName="acctnbr" showNameKey="acctnbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcust" showName="acctcust" showNameKey="acctcust">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcorcus" showName="acctcorcus" showNameKey="acctcorcus">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctblk" showName="acctblk" showNameKey="acctblk">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctblkdte" showName="acctblkdte" showNameKey="acctblkdte">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctstat" showName="acctstat" showNameKey="acctstat">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctpdt" showName="acctpdt" showNameKey="acctpdt">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtopen" showName="acctdtopen" showNameKey="acctdtopen">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdlttyp" showName="acctdlttyp" showNameKey="acctdlttyp">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcrlmt" showName="acctcrlmt" showNameKey="acctcrlmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctchlmt" showName="acctchlmt" showNameKey="acctchlmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctoutbal" showName="acctoutbal" showNameKey="acctoutbal">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcurblc" showName="acctcurblc" showNameKey="acctcurblc">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctamtoau" showName="acctamtoau" showNameKey="acctamtoau">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcsaoau" showName="acctcsaoau" showNameKey="acctcsaoau">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctavcr" showName="acctavcr" showNameKey="acctavcr">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+
+    <field name="acctavcash" showName="acctavcash" showNameKey="acctavcash">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcurblr" showName="acctcurblr" showNameKey="acctcurblr">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtcrl" showName="acctdtcrl" showNameKey="acctdtcrl">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtlcrl" showName="acctdtlcrl" showNameKey="acctdtlcrl">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtlsmt" showName="acctdtlsmt" showNameKey="acctdtlsmt">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtdued" showName="acctdtdued" showNameKey="acctdtdued">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctsmtblc" showName="acctsmtblc" showNameKey="acctsmtblc">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="accttatdue" showName="accttatdue" showNameKey="accttatdue">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctddpmt" showName="acctddpmt" showNameKey="acctddpmt">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctddacc" showName="acctddacc" showNameKey="acctddacc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctolaccr" showName="acctolaccr" showNameKey="acctolaccr">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctolamt" showName="acctolamt" showNameKey="acctolamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctupamt" showName="acctupamt" showNameKey="acctupamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctlpmta" showName="acctlpmta" showNameKey="acctlpmta">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtlpmt" showName="acctdtlpmt" showNameKey="acctdtlpmt">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtldlq" showName="acctdtldlq" showNameKey="acctdtldlq">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctamtlad" showName="acctamtlad" showNameKey="acctamtlad">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtladv" showName="acctdtladv" showNameKey="acctdtladv">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctamtlpu" showName="acctamtlpu" showNameKey="acctamtlpu">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtlpur" showName="acctdtlpur" showNameKey="acctdtlpur">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctchgoc" showName="acctchgoc" showNameKey="acctchgoc">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctchgor" showName="acctchgor" showNameKey="acctchgor">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtpdlq" showName="acctdtpdlq" showNameKey="acctdtpdlq">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcycdue" showName="acctcycdue" showNameKey="acctcycdue">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctpastd" showName="acctpastd" showNameKey="acctpastd">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct30day" showName="acct30day" showNameKey="acct30day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct60day" showName="acct60day" showNameKey="acct60day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct90day" showName="acct90day" showNameKey="acct90day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct120day" showName="acct120day" showNameKey="acct120day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct150day" showName="acct150day" showNameKey="acct150day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct180day" showName="acct180day" showNameKey="acct180day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct210day" showName="acct210day" showNameKey="acct210day">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctpdcnt" showName="acctpdcnt" showNameKey="acctpdcnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct030cnt" showName="acct030cnt" showNameKey="acct030cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct060cnt" showName="acct060cnt" showNameKey="acct060cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct090cnt" showName="acct090cnt" showNameKey="acct090cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct120cnt" showName="acct120cnt" showNameKey="acct120cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct150cnt" showName="acct150cnt" showNameKey="acct150cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct180cnt" showName="acct180cnt" showNameKey="acct180cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct210cnt" showName="acct210cnt" showNameKey="acct210cnt">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct24sts" showName="acct24sts" showNameKey="acct24sts">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtlage" showName="acctdtlage" showNameKey="acctdtlage">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctrsncde" showName="acctrsncde" showNameKey="acctrsncde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcurr" showName="acctcurr" showNameKey="acctcurr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="accttbal1" showName="accttbal1" showNameKey="accttbal1">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctann" showName="acctann" showNameKey="acctann">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdeq" showName="acctdeq" showNameKey="acctdeq">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctsvc" showName="acctsvc" showNameKey="acctsvc">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctint1" showName="acctint1" showNameKey="acctint1">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctoth" showName="acctoth" showNameKey="acctoth">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdspamt" showName="acctdspamt" showNameKey="acctdspamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctdtwrto" showName="acctdtwrto" showNameKey="acctdtwrto">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctupamtOri" showName="acctupamtOri" showNameKey="acctupamtOri">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctupamtLst" showName="acctupamtLst" showNameKey="acctupamtLst">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctDlqDays" showName="acctDlqDays" showNameKey="acctDlqDays">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="createDate" showName="createDate" showNameKey="createDate">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="satisfyDate" showName="satisfyDate" showNameKey="satisfyDate">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionTatdue" showName="lstActionTatdue" showNameKey="lstActionTatdue">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionCurBal" showName="lstActionCurBal" showNameKey="lstActionCurBal">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctEntityId" showName="acctEntityId" showNameKey="acctEntityId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="crdnbr" showName="crdnbr" showNameKey="crdnbr">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="card.crdblk" showName="crdblk" showNameKey="crdblk">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- Add by jayce 20100613 -->
+  <field name="acctsmtbil" showName="acctsmtbil" showNameKey="acctsmtbil">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="acctddbank" showName="acctddbank" showNameKey="acctddbank">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bilrtlamt" showName="bilrtlamt" showNameKey="bilrtlamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bilcshamt" showName="bilcshamt" showNameKey="bilcshamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="intrtlamt" showName="intrtlamt" showNameKey="intrtlamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="intcshamt" showName="intcshamt" showNameKey="intcshamt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cardnbr" showName="crdacct.card.nbr" showNameKey="crdacct.card.nbr">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+      <field name="dlqdate" showName="dlqdate" showNameKey="dlqdate">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="acctestmti" showName="acctestmti" showNameKey="acctestmti">
+      <type>string</type>
+     <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="acctsmsi" showName="acctsmsi" showNameKey="acctsmsi">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="acctstdaln" showName="acctstdaln" showNameKey="acctstdaln">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="acctStmtCyc" showName="acctStmtCyc" showNameKey="acctStmtCyc">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct24sts6" showName="acct24sts6" showNameKey="acct24sts6">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct24sts12" showName="acct24sts12" showNameKey="acct24sts12">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct24sts18" showName="acct24sts18" showNameKey="acct24sts18">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acct24sts24" showName="acct24sts24" showNameKey="acct24sts24">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="tatBilAmt" showName="tatBilAmt" showNameKey="tatBilAmt">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="acctcracc" showName="acctcracc" showNameKey="acctcracc">
+      <type>java.math.BigDecimal</type><dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>9</maxLength>
+    </field>
+    <field name="currDue" showName="currDue" showNameKey="currDue">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- Add by jayce -end -->
+  </fields>
+  
+  <layouts>
+  <layout name="dtLy">
+  ======================帐户明细================
+  crdnbr acctdtopen currDue acct24sts6
+acctnbr acctcrlmt acctpastd acct24sts12
+acctcust acctchlmt acct30day acct24sts18
+acctcorcus acctavcr acct60day acct24sts24
+acctbank acctavcash acct90day acctcycdue
+acctbrch acctoutbal acct120day acctStmtCyc
+acctstat acctcurblc acct150day acctdtdued 
+acctblk acctamtoau acct180day acctdtlsmt 
+acctblkdte acctcsaoau acct210day acctrsncde 
+acctdtlpmt acctlpmta accttatdue acctddpmt
+acctdtladv acctamtlad acctpdcnt acctsmtbil
+acctdtlpur acctamtlpu acct030cnt acctddacc
+acctolamt acctolaccr acct060cnt acctddbank
+intrtlamt intcshamt acct090cnt acctdtcrl 
+acctcracc acctcurr acct120cnt acctestmti
+acctpdt,3 acct150cnt acctsmsi
+acctstdaln,3 acct180cnt updflag
+cardnbr,3 acct210cnt updflagDate
+  </layout> 
+  <layout name="mainAccountList">
+ acctnbr
+ acctblk
+ acctcrlmt
+ acctchlmt
+ acctoutbal   
+ acctcurblc
+ acctamtoau
+ acctcsaoau
+ acctavcr
+ acctavcash
+ acctpastd
+ accttatdue
+ acctStmtCyc
+ acctcycdue
+ acctddpmt
+ acctsmtbil
+   </layout>
+<layout name="letter.accountInfo">
+  =========帐户信息====================
+ acctEntityId acctcrlmt acctolamt
+</layout>
+<layout name="mail.accountInfo">
+  =========帐户信息====================
+ acctEntityId acctcrlmt acctolamt
+</layout>
+<layout name="sms.accountInfo">
+  =========帐户信息====================
+ acctEntityId acctcrlmt acctolamt
+</layout>
+  </layouts>
+  <entityClass>workbench.app.cc.entities.hs.AccountHS</entityClass>
+  
+</meta>

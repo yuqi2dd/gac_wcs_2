@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.hs.CardHS" table="CM_CARD_HS" >
+        <cache usage="read-only"/>
+        <id name="acctEntityId" type="string">
+            <column name="ACCT_ENTITY_ID" length="20" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="accountHS" class="workbench.app.cc.entities.hs.AccountHS" update="false" insert="false" fetch="select">
+            <column name="ACCT_ENTITY_ID" length="20" not-null="true" unique="true" />
+        </many-to-one>
+        <property name="crdnbr" type="string">
+            <column name="CRDNBR" length="19" />
+        </property>
+        <property name="crdbank" type="string">
+            <column name="CRDBANK" length="4" not-null="true" />
+        </property>
+        <property name="crdacct" type="string">
+            <column name="CRDACCT" length="19" not-null="true" />
+        </property>
+        <property name="crdembl1" type="string">
+            <column name="CRDEMBL1" length="26" not-null="true" />
+        </property>
+        <property name="crdblk" type="string">
+            <column name="CRDBLK" length="2" not-null="true" />
+        </property>
+        <property name="crdblkdte" type="date">
+            <column name="CRDBLKDTE" length="10" not-null="true" />
+        </property>
+        <property name="crddtopen" type="date">
+            <column name="CRDDTOPEN" length="10" />
+        </property>
+        <property name="crdexpdte" type="string">
+            <column name="CRDEXPDTE" length="4" not-null="true" />
+        </property>
+        <property name="crdprvblk" type="string">
+            <column name="CRDPRVBLK" length="2" />
+        </property>
+        <property name="crdprvbldt" type="date">
+            <column name="CRDPRVBLDT" length="10" />
+        </property>
+        <property name="crdprvbdte" type="date">
+            <column name="CRDPRVBDTE" length="10" />
+        </property>
+        <property name="crdnewnbr" type="string">
+            <column name="CRDNEWNBR" length="19" />
+        </property>
+        <property name="crddtusr1" type="string">
+            <column name="CRDDTUSR1" length="10" not-null="true" />
+        </property>
+        <property name="crdsts" type="string">
+            <column name="CRDSTS" length="1" not-null="true" />
+        </property>
+        <property name="createDate" type="date">
+            <column name="CREATE_DATE" length="10" />
+        </property>
+        <property name="updateDate" type="date">
+            <column name="UPDATE_DATE" length="10" />
+        </property>
+        <property name="updateFlag" type="string">
+            <column name="UPDATE_FLAG" length="1" not-null="true" />
+        </property>
+        
+        <!-- <property name="crdrrind" type="string"><column name="CRDRRIND" length="1" not-null="true" /></property> -->
+		<!-- <property name="crdncolldt" type="date"><column name="CRDNCOLLDT" length="10" /></property> -->
+		<!-- <property name="crdccolldt" type="date"><column name="CRDCCOLLDT" length="10"/></property> -->
+		<!-- <property name="crdguar" type="string"><column name="CRDGUAR" length="10" not-null="true" /></property> -->
+        
+        <property name="crdpinbase" type="string"><column name="CRDPINBASE" length="1" not-null="true" /></property>
+		<property name="crddtmemb" type="date"><column name="CRDDTMEMB" /></property>
+		<property name="crdpdtnbr" type="string"><column name="CRDPDTNBR" length="3" not-null="true" /></property>
+		<property name="crdfmtid" type="string"><column name="CRDFMTID" length="4" not-null="true" /></property>
+		<property name="cardcpgcde" type="string"><column name="CARDCPGCDE" length="8" not-null="true" /></property>
+		<property name="cardsrccde" type="string"><column name="CARDSRCCDE" length="8" not-null="true" /></property>
+		<property name="relationship" type="string"><column name="RELATIONSHIP" length="1" not-null="true" /></property>
+		<property name="chineseName" type="string"><column name="CHINESENAME" length="100" not-null="true" /></property>
+		<property name="productCode" type="string"><column name="PRODUCT_CODE" length="1" not-null="true" /></property>
+		<property name="recordNumber" type="int"><column name="RECORD_NUMBER" /></property>
+        
+    </class>
+</hibernate-mapping>

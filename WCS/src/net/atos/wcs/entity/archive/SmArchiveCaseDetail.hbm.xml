@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.SmArchiveCaseDetail" table="SM_ARCHIVE_CASE_DETAIL">
+        <id name="id" type="java.lang.String">
+            <column name="ID" length="32" />
+            <generator class="uuid.hex"></generator>
+        </id>
+        
+        <property name="caseId" type="java.lang.String">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        
+        <property name="contractId" type="java.lang.String">
+            <column name="CONTRACT_ID" length="20" />
+        </property>
+        
+        <property name="contractNo" type="java.lang.String">
+            <column name="CONTRACT_NO" length="50" />
+        </property>
+        
+        <property name="archiveRestoreFlag" type="java.lang.String">
+            <column name="ARCHIVE_RESTORE_FLAG" length="10" />
+        </property>
+        
+        <property name="archiveRestoreDate" type="java.util.Date">
+            <column name="ARCHIVE_RESTORE_DATE" length="7" not-null="true" />
+        </property>
+        
+        <property name="tableName" type="java.lang.String">
+            <column name="TABLE_NAME" length="20" />
+        </property>
+        
+        <property name="databaseName" type="java.lang.String">
+            <column name="DATABASE_NAME" length="20" />
+        </property>
+        
+        <property name="restoreType" type="java.lang.String">
+            <column name="RESTORE_TYPE" length="20" />
+        </property>
+        
+        <property name="archiveRestoreRecordCount" type="java.lang.Integer">
+            <column name="ARCHIVE_RESTORE_RECORD_COUNT" />
+        </property>
+        
+        <property name="status" type="java.lang.String">
+            <column name="STATUS" length="10" />
+        </property>
+        
+        <property name="createTime" type="java.util.Date">
+            <column name="CREATE_TIME" length="7" />
+        </property>
+        
+        <property name="updateTime" type="java.util.Date">
+            <column name="UPDATE_TIME" length="7" />
+        </property>
+
+        <property name="remark" type="java.lang.String">
+            <column name="REMARK" length="500" />
+        </property>
+
+        <property name="batchId" type="java.lang.String">
+            <column name="BATCH_ID" length="32" />
+        </property>
+    </class>
+</hibernate-mapping>

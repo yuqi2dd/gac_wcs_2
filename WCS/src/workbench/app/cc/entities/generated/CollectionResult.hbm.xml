@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2008-1128 21:06:43 by Helen Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+	<class name="workbench.app.cc.entities.generated.CollectionResult" table="CM_COLLECTION_RESULT">
+		<id name="resultSeq" type="integer">
+			<column name="RESULT_SEQUENCE" />
+            <generator class="sequence">
+                <param name="sequence">RESULT_SEQUENCE</param>
+            </generator>
+		</id>
+		<property name="bizDate" type="date">
+			<column name="BIZ_DATE" length="10" not-null="true" />
+		</property>
+		<property name="taskId" type="string">
+			<column name="TASK_ID" length="20" not-null="true" />
+		</property>
+		<property name="taskTypeId" type="string">
+			<column name="TASK_TYPE_ID" length="10" not-null="true" />
+		</property>
+		<property name="positionId" type="string">
+			<column name="POSITION_ID" length="10" />
+		</property>
+		<property name="phone1" type="string">
+			<column name="PHONE1" length="20" />
+		</property>
+		<property name="phone2" type="string">
+			<column name="PHONE2" length="20" />
+		</property>
+		<property name="phone3" type="string">
+			<column name="PHONE3" length="20" />
+		</property>
+		<property name="phone4" type="string">
+			<column name="PHONE4" length="20" />
+		</property>
+		<property name="phone5" type="string">
+			<column name="PHONE5" length="20" />
+		</property>
+		<property name="phone6" type="string">
+			<column name="PHONE6" length="20" />
+		</property>
+		<property name="agentId" type="string">
+			<column name="AGENT_ID" length="10" />
+		</property>
+		<property name="date" type="date">
+			<column name="DTE" length="10" />
+		</property>
+		<property name="time" type="string">
+			<column name="TME" length="8" />
+		</property>
+		<property name="code" type="string">
+			<column name="CODE" length="3" />
+		</property>
+		<property name="timestamp" type="integer">
+			<column name="TME_STAMP" length="12" />
+		</property>
+		<property name="dialerId" type="string">
+			<column name="DAILER_ID" length="3" />
+		</property>
+		<property name="abdndte" type="date">
+			<column name="ABDN_DTE" length="10" />
+		</property>
+		<property name="abdntme" type="string">
+			<column name="ABDN_TME" length="8" />
+		</property>
+		<property name="abdncode" type="string">
+			<column name="ABDN_CODE" length="3" />
+		</property>
+		<property name="jobName" type="string">
+			<column name="JOB_NAME" length="20" />
+		</property>
+		<property name="counter" type="integer">
+			<column name="COUNTER" length="3" />
+		</property>
+		<property name="entryDate" type="date">
+			<column name="ENTRY_DATE" length="10" />
+		</property>
+		<property name="statusFlag" type="string">
+			<column name="STATUS_FLAG" length="1" />
+		</property>
+		<property name="recallName" type="string">
+			<column name="RECALL_NAME" length="30" />
+		</property>
+		<property name="recallDate" type="date">
+			<column name="RECALL_DATE" length="10" />
+		</property>
+		<property name="recallTime" type="string">
+			<column name="RECALL_TIME" length="8" />
+		</property>
+		<property name="recallPhone" type="string">
+			<column name="RECALL_PHONE" length="2" />
+		</property>
+		<property name="recallNumber" type="string">
+			<column name="RECALL_NUMBER" length="20" />
+		</property>
+		<property name="dayscnt" type="integer">
+			<column name="DAYS_CNT" length="3" />
+		</property>
+		<property name="jobId" type="string">
+			<column name="JOB_ID" length="8" />
+		</property>
+		<property name="shadowJob" type="string">
+			<column name="SHADOW_JOB" length="20" />
+		</property>
+		<property name="masterZone" type="string">
+			<column name="MASTER_ZONE" length="1" />
+		</property>
+		<property name="recallNumber2" type="string">
+			<column name="RECALL_NUMBER2" length="12" />
+		</property>
+		<property name="duperec" type="string">
+			<column name="DUPE_REC" length="10" />
+		</property>
+		<property name="lastDate1" type="date">
+			<column name="lAST_DATE1" length="10" />
+		</property>
+		<property name="lastTime1" type="string">
+			<column name="LAST_TIME1" length="8" />
+		</property>
+		<property name="lastStat1" type="string">
+			<column name="LAST_STAT1" length="3" />
+		</property>
+		<property name="lastDate2" type="date">
+			<column name="lAST_DATE2" length="10" />
+		</property>
+		<property name="lastTime2" type="string">
+			<column name="LAST_TIME2" length="8" />
+		</property>
+		<property name="lastStat2" type="string">
+			<column name="LAST_STAT2" length="3" />
+		</property>
+		<property name="lastDate3" type="date">
+			<column name="lAST_DATE3" length="10" />
+		</property>
+		<property name="lastTime3" type="string">
+			<column name="LAST_TIME3" length="8" />
+		</property>
+		<property name="lastStat3" type="string">
+			<column name="LAST_STAT3" length="3" />
+		</property>
+		<property name="lastDate4" type="date">
+			<column name="lAST_DATE4" length="10" />
+		</property>
+		<property name="lastTime4" type="string">
+			<column name="LAST_TIME4" length="8" />
+		</property>
+		<property name="lastStat4" type="string">
+			<column name="LAST_STAT4" length="3" />
+		</property>
+		<property name="lastDate5" type="date">
+			<column name="lAST_DATE5" length="10" />
+		</property>
+		<property name="lastTime5" type="string">
+			<column name="LAST_TIME5" length="8" />
+		</property>
+		<property name="lastStat5" type="string">
+			<column name="LAST_STAT5" length="3" />
+		</property>
+		<property name="lastDate6" type="date">
+			<column name="lAST_DATE6" length="10" />
+		</property>
+		<property name="lastTime6" type="string">
+			<column name="LAST_TIME6" length="8" />
+		</property>
+		<property name="lastStat6" type="string">
+			<column name="LAST_STAT6" length="3" />
+		</property>
+	</class>
+</hibernate-mapping>

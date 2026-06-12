@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4002" name="AccountSearch" showNameKey="AccountSearch" showName="户口资料实时查询" totalLength="160" resultSetType="1">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"                    length="4"         type="n" iotype="io"></Field>
+    <Field name="CardNo"                 showNameKey="CardNo"                   showName="卡号"                    length="19"         type="an" iotype="io"></Field>
+    <Field name="Currency"                 showNameKey="Currency"               showName="货币"                    length="3"         type="n" iotype="io"></Field>
+    <Field name="BankNo"                 showNameKey="BankNo"                   showName="银行代号"                length="4"         type="n" iotype="io"></Field>
+    <Field name="Account"                   showNameKey="Account"               showName="户口号"                  length="19"         type="an" iotype="io"></Field>
+    <Field name="Branch"                 showNameKey="Branch"                   showName="支行"                    length="5"         type="n" ></Field>
+    <Field name="CustomerNo"             showNameKey="CustomerNo"               showName="持卡人代码"               length="16"         type="an" ></Field>
+    <Field name="CorpCustNo"                 showNameKey="CorpCustNo"           showName="法人持卡人代码"           length="16"         type="an" ></Field>
+    <Field name="CurrentBlkCode"          showNameKey="CurrentBlkCode"          showName="户口当前标志"             length="2"       type="an" ></Field>
+    <Field name="AcctStatus"             showNameKey="AcctStatus"                showName="户口状态"               length="1"       type="a" ></Field>
+    <Field name="Product"                showNameKey="Product"                   showName="卡类"                   length="3"       type="n" ></Field>
+    <Field name="OpenDate"                showNameKey="OpenDate"                showName="开户日期"                length="8"       type="n" ></Field>
+    <Field name="AutoPayType"             showNameKey="AutoPayType"             showName="自动转帐缴款类型"         length="1"       type="a" ></Field>
+    <Field name="AutoPayAcct"             showNameKey="AutoPayAcct"             showName="自动转帐帐号"            length="20"       type="a" ></Field>
+    <Field name="OldBlkCodeEndDate"       showNameKey="OldBlkCodeEndDate"       showName="旧标志截止日期"            length="8"       type="n" ></Field>
+    <Field name="CreditLimit"            showNameKey="CreditLimit"              showName="账户信用额度"            length="11.2"       type="n" ></Field>
+    <Field name="CashLimit"              showNameKey="CashLimit"                showName="户口提现限额"            length="11.2"       type="n" ></Field>
+    <Field name="AvailCreditLmt"            showNameKey="AvailCreditLmt"       showName="户口可用额度"             length="11.2"       type="n" ></Field>
+    <Field name="AvailCashLmt"            showNameKey="AvailCashLmt"             showName="户口可用提现额度"       length="11.2"       type="n" ></Field>
+    <Field name="UncancelledAuthBal"      showNameKey="UncancelledAuthBal"       showName="户口未被对消余额"         length="11.2"       type="n" ></Field>
+    <Field name="UncancelAuthCashBal"     showNameKey="UncancelAuthCashBal"       showName="户口未被对消提现余额"    length="11.2"       type="n" ></Field>
+    <Field name="UncancelAuthRetailBal"   showNameKey="UncancelAuthRetailBal"    showName="户口未被对消零售余额"     length="11.2"       type="n" ></Field>
+    <Field name="CreditLmtExpireDate"       showNameKey="CreditLmtExpireDate"    showName="有效信用额度日期"         length="8"       type="n" ></Field>
+    <Field name="LastCreditLmtDate"       showNameKey="LastCreditLmtDate"       showName="对上信用限额日期"         length="8"        type="n" ></Field>
+    <Field name="LastStmtDate"            showNameKey="LastStmtDate"                showName="最后发单日期"         length="8"        type="n" ></Field>
+    <Field name="PaymentDate"             showNameKey="PaymentDate"              showName="缴款日期"                length="8"        type="n" ></Field>
+    <Field name="LastStmtAmount"             showNameKey="LastStmtAmount"           showName="上期帐单金额"         length="11.2"       type="n" ></Field>
+    <Field name="MininumPay"             showNameKey="MininumPay"                    showName="最低缴款额"         length="11.2"       type="n" ></Field>
+    <Field name="OverlimitFee"             showNameKey="OverlimitFee"                showName="超限金费用"         length="11.2"       type="n" ></Field>
+    <Field name="Overlimit"             showNameKey="Overlimit"                      showName="超限金额"           length="11.2"       type="n" ></Field>
+    <Field name="TotalAmtDue"            showNameKey="TotalAmtDue"                  showName="应还总额"             length="11.2"       type="n" ></Field>
+    <Field name="LastPaymentAmt"            showNameKey="LastPaymentAmt"           showName="最后缴款金额"           length="11.2"       type="n" ></Field>
+    <Field name="LastPaymentDate"            showNameKey="LastPaymentDate"           showName="最后缴款日期"           length="8"       type="n" ></Field>
+    <Field name="LastDelqtDate"            showNameKey="LastDelqtDate"           showName="最后拖欠日期"           length="8"       type="n" ></Field>
+    <Field name="LastAdvCashAmt"            showNameKey="LastAdvCashAmt"           showName="最后提现金额"           length="11.2"       type="n" ></Field>
+    <Field name="LastAdvCashDate"            showNameKey="LastAdvCashDate"           showName="最后提现日期"           length="8"       type="n" ></Field>
+    <Field name="LastRetailAmt"            showNameKey="LastRetailAmt"            showName="最后零售金额"           length="11.2"       type="n" ></Field>
+    <Field name="LastRetailDate"            showNameKey="LastRetailDate"           showName="最后零售日期"           length="8"       type="n" ></Field>
+    <Field name="CashBadAcctAmt"            showNameKey="CashBadAcctAmt"           showName="提款呆账金额"           length="11.2"       type="n" ></Field>
+    <Field name="RetailFreezeAmt"            showNameKey="RetailFreezeAmt"           showName="零售冻结金额"           length="11.2"       type="n" ></Field>
+    <Field name="LastDelinqDate"            showNameKey="LastDelinqDate"           showName="前期拖欠日期"           length="8"       type="n" ></Field>
+    <Field name="DelinqCycle"            showNameKey="DelinqCycle"                    showName="拖欠周期"           length="1"       type="n" ></Field>
+    <Field name="XDaysDelinqAmt"           showNameKey="XDaysDelinqAmt"                 showName="X天延滞金额"         length="11.2"       type="n" ></Field>
+    <Field name="30DaysDelinqAmt"          showNameKey="30DaysDelinqAmt"           showName="30天延滞金额"           length="11.2"       type="n" ></Field>
+    <Field name="60DaysDelinqAmt"         showNameKey="60DaysDelinqAmt"           showName="60天延滞金额"           length="11.2"       type="n" ></Field>
+    <Field name="90DaysDelinqAmt"         showNameKey="90DaysDelinqAmt"           showName="90天延滞金额"           length="11.2"       type="n" ></Field>
+    <Field name="120DaysDelinqAmt"         showNameKey="120DaysDelinqAmt"          showName="120天延滞金额"         length="11.2"       type="n" ></Field>
+    <Field name="150DaysDelinqAmt"         showNameKey="150DaysDelinqAmt"          showName="150天延滞金额"         length="11.2"       type="n" ></Field>
+    <Field name="180DaysDelinqAmt"         showNameKey="180DaysDelinqAmt"          showName="180天延滞金额"         length="11.2"       type="n" ></Field>
+    <Field name="210DaysDelinqAmt"         showNameKey="210DaysDelinqAmt"          showName="210天延滞金额"         length="11.2"       type="n" ></Field>
+    <Field name="Cycle24"                 showNameKey="Cycle24"                   showName="24期状况"               length="24"       type="a" ></Field>
+    <Field name="XDaysDelinqTimes"         showNameKey="XDaysDelinqTimes"          showName="X天延滞期数"           length="11.2"       type="n" ></Field>
+    <Field name="30DaysDelinqTimes"       showNameKey="30DaysDelinqTimes"          showName="30天延滞期数"           length="3"       type="n" ></Field>
+    <Field name="60DaysDelinqTimes"       showNameKey="60DaysDelinqTimes"          showName="60天延滞期数"           length="3"       type="n" ></Field>
+    <Field name="90DaysDelinqTimes"       showNameKey="90DaysDelinqTimes"          showName="90天延滞期数"           length="3"       type="n" ></Field>
+    <Field name="120DaysDelinqTimes"       showNameKey="120DaysDelinqTimes"          showName="120天延滞期数"         length="3"       type="n" ></Field>
+    <Field name="150DaysDelinqTimes"       showNameKey="150DaysDelinqTimes"          showName="150天延滞期数"         length="3"       type="n" ></Field>
+    <Field name="180DaysDelinqTimes"       showNameKey="180DaysDelinqTimes"          showName="180天延滞期数"        length="3"       type="n" ></Field>
+    <Field name="210DaysDelinqTimes"       showNameKey="210DaysDelinqTimes"          showName="210天延滞期数"        length="3"       type="n" ></Field>
+    <Field name="O/SAuthAmt"               showNameKey="O/SAuthAmt"                 showName="户口未被对消授权"        length="11.2"       type="n" ></Field>
+    <Field name="O/SCashAuthAmt"           showNameKey="O/SCashAuthAmt"              showName="户口未被对消提款授权"   length="11.2"       type="n" ></Field>
+    <Field name="cashDispute"              showNameKey="CashDispute"                 showName="提款争端"               length="11.2"       type="n" ></Field>
+    <Field name="retailDispute"           showNameKey="RetailDispute"               showName="零售争端"               length="11.2"       type="n" ></Field>
+    <Field name="BonusPoint"              showNameKey="BonusPoint"                   showName="积分总额"               length="11.2"       type="n" ></Field>
+    <Field name="RetailInterest"           showNameKey="RetailInterest"              showName="零售利息"               length="11.4"       type="n" ></Field>  
+    <Field name="CashInterest"            showNameKey="CashInterest"               showName="现金利息"                length="11.4"       type="n" ></Field>
+    <Field name="DailyInterest"           showNameKey="DailyInterest"              showName="每日利息"                length="11.4"       type="n" ></Field>
+    <Field name="TotalInterest"           showNameKey="TotalInterest"               showName="利息累积"                length="11.4"       type="n" ></Field>
+    <Field name="BlkCodeDate"            showNameKey="BlkCodeDate"                 showName="户口标志日期"             length="8"       type="n" ></Field>
+    
+  <input>
+		<part id="1" name="Search1" showName="Search1:CardNo + Currency" showNameKey="Search1:CardNo + Currency">
+			<item dataType="AN" inputLength="19" name="CardNo"  value="_$crdnbr"></item>
+			<item dataType="int" inputLength="3" name="Currency" value="_$acctcurr" enumName="currencyType"></item>
+		</part>
+		<part id="2" name="Search2" showName="Search:BankNo+Account" showNameKey="Search:BankNo+Account">
+			<item dataType="int" inputLength="4" name="BankNo"  nullable="false" value="_$acctbank"></item>
+			<item dataType="AN" inputLength="19" name="Account" nullable="false" value="_$acctnbr"></item>
+		</part>	
+	</input>
+	<output >
+	   <Detail>
+	    ================户口资料实时查询结果==============
+	    CardNo Currency BankNo Account Branch CustomerNo CorpCustNo                                                               
+	    CurrentBlkCode AcctStatus Product OpenDate AutoPayType AutoPayAcct                                                        
+	    OldBlkCodeEndDate  CreditLimit  CashLimit  AvailCreditLmt  AvailCashLmt                                                   
+	    UncancelledAuthBal UncancelAuthCashBal UncancelAuthRetailBal CreditLmtExpireDate                                          
+	    LastCreditLmtDate  LastStmtDate  PaymentDate LastStmtAmount MininumPay OverlimitFee                                       
+	    Overlimit TotalAmtDue LastPaymentAmt LastPaymentDate LastDelqtDate LastAdvCashAmt LastAdvCashDate                         
+	    LastRetailAmt LastRetailDate CashBadAcctAmt RetailFreezeAmt LastDelinqDate DelinqCycle XDaysDelinqAmt                         
+	    30DaysDelinqAmt 60DaysDelinqAmt 90DaysDelinqAmt 120DaysDelinqAmt 150DaysDelinqAmt 180DaysDelinqAmt 210DaysDelinqAmt                            
+	    Cycle24 XDaysDelinqTimes 30DaysDelinqTimes 60DaysDelinqTimes 90DaysDelinqTimes 120DaysDelinqTimes  150DaysDelinqTimes     
+	    180DaysDelinqTimes 210DaysDelinqTimes  O/SAuthAmt O/SCashAuthAmt CashDispute  RetailDispute BonusPoint                    
+	    RetailInterest CashInterest DailyInterest TotalInterest BlkCodeDate                                                       
+	   </Detail>
+	</output>
+</OLQuery>

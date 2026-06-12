@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.EfficiencyTotal" showName="EfficiencyTotal" showNameKey="EfficiencyTotal" readOnly="true">
+  <pkField>efficiencyId</pkField>
+  <fields>
+    <field name="positionId" showName="userId" showNameKey="userId">
+    </field>
+    <field name="positionName" showName="positionName" showNameKey="positionName">
+    </field>
+    <field name="sonPositionCount" showName="sonPositionCount" showNameKey="sonPositionCount">
+    </field>
+    <field name="caseCount" showName="caseCount" showNameKey="caseCount">
+    </field>
+    <field name="accountCount" showName="accountCount" showNameKey="accountCount">
+    </field>
+    <field name="caseAmount" showName="caseAmount" showNameKey="caseAmount">
+    </field>
+    <field name="dealCount" showName="dealCount" showNameKey="dealCount">
+    </field>
+    <field name="dealAcctCount" showName="dealAcctCount" showNameKey="dealAcctCount">
+    </field>
+    <field name="dealAmount" showName="dealAmount" showNameKey="dealAmount">
+    </field>
+    <field name="dealAcctAmount" showName="dealAcctAmount" showNameKey="dealAcctAmount">
+    </field>
+     <field name="unDealCount" showName="unDealCount" showNameKey="unDealCount">
+    </field>
+    <field name="noDealAcctCount" showName="noDealAcctCount" showNameKey="noDealAcctCount">
+    </field>
+    <field name="unDealAmount" showName="unDealAmount" showNameKey="unDealAmount">
+    </field>
+    <field name="noDealAcctAmount" showName="noDealAcctAmount" showNameKey="noDealAcctAmount">
+    </field>
+    <field name="dealCountByPercapita" showName="dealCountByPercapita" showNameKey="dealCountByPercapita">
+    </field>
+    <field name="effectableCountByPercapita" showName="effectableCountByPercapita" showNameKey="effectableCountByPercapita">
+    </field>
+    <field name="unEffectableCountByPercapita" showName="unEffectableCountByPercapita" showNameKey="unEffectableCountByPercapita">
+    </field>
+    <field name="dealAmountByPercapita" showName="dealAmountByPercapita" showNameKey="dealAmountByPercapita">
+    </field>
+    <field name="dealEffectableAmountByPercapita" showName="dealEffectableAmountByPercapita" showNameKey="dealEffectableAmountByPercapita">
+    </field>
+    <field name="dealNoneffectiveAmountByPercapita" showName="dealNoneffectiveAmountByPercapita" showNameKey="dealNoneffectiveAmountByPercapita">
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.EfficiencyTotal</entityClass>
+  
+</meta>

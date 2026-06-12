@@ -1,0 +1,44 @@
+/***顶部背景色***/
+.topDivBg{
+	background-color:#434343;
+}
+/**菜单Home背景**/
+.menuhomebg{
+	background-color:#28B779;
+}
+.menuhomebg a{ 
+	color:#000;
+}
+/***切换菜单大小颜色**/
+.menu-switch a{
+	color:#000;
+}
+/**菜单标题**/
+.menuTitle .title{
+	color:#000;
+}
+/**选中的菜单样式*/
+.menuSelected{
+	background:#EEEEEE;
+}
+/**菜单背景色**/
+.sidebar-color{
+	background-color:#FAFAFA;
+}
+/**大菜单条背景**/
+.menuTitle-bg{
+	border-top:solid 1px #A2B8DD;
+	height: 32px;
+    line-height: 32px;
+}
+/***菜单鼠标滑过时候的背景色**/
+h3.menuTitle a:hover{
+	background-color:#EEEEEE;
+}
+/**子菜单标题颜色**/
+.subMenu a span{color:#000;}
+/**子菜单鼠标滑过背景色**/
+.subMenu a:hover{
+	background-color:#EEEEEE;
+}
+

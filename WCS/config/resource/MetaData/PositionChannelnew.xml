@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="PositionChannel" showName="岗位渠道" showNameKey="PositionChannel">
+  <pkField>queSeq</pkField>
+  <nameField></nameField>
+  <fields>
+  <field name="queSeq" showName="岗位渠道序号" showNameKey="queSeq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field><!--
+    <field name="taskTypeName" showName="提醒队列名称" showNameKey="taskTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <enum>remindQueList</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    --><field name="positionId" showName="岗位" showNameKey="Position">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <enum>positionType</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="channel" showName="提醒渠道" showNameKey="channel">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>remindChannelList</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <!--<field name="remindType" showName="提醒类型" showNameKey="remindType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>remindTypeList</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    --><field name="isvalid" showName="是否有效" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+      </fields>
+  <entityClass>net.atos.wcs.entity.remind.RoleChannel</entityClass>
+</meta>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="QualificationLevel"  showName="能力级别" showNameKey="QualificationLevel">
+  <pkField>qualificationLevelId</pkField>
+  <fields>
+    <field name="qualificationLevelId" showName="能力级别ID" showNameKey="QulificationLevelID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>6</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="qualificationLevelName" showName="能力级别名称" showNameKey="QualificationLevelName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>40</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.function.user.entities.QualificationLevel</entityClass>
+</meta>

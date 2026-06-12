@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:35 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CurrencyExchange" table="CT_CURRENCY_EXCHANGE" >
+        <id name="id" type="string">
+            <column name="ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <property name="fromCurrency" type="string">
+            <column name="FROM_CURRENCY" length="4" not-null="true" />
+        </property>
+        <property name="toCurrency" type="string">
+            <column name="TO_CURRENCY" length="4" not-null="true" />
+        </property>
+        <property name="exchangeRate" type="java.math.BigDecimal">
+            <column name="EXCHANGE_RATE" precision="15" scale="6" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

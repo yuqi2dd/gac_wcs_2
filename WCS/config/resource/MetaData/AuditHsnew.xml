@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AuditHs" showName="审核历史" showNameKey="AuditHistory">
+  <pkField>auditHsID</pkField>
+  <fields>
+    <field name="auditHsID" showName="审核历史ID" showNameKey="AuditHsID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>  
+    <field name="auditCategory" showName="审核种类" showNameKey="AuditCategory">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>90</maxLength>
+    </field>
+    <field name="auditType" showName="审核类型" showNameKey="AuditType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="auditResult" showName="审核结果" showNameKey="AuditResult">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+    </field>
+    <field name="auditComment" showName="审核备注" showNameKey="AuditComment">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="auditTime" showName="审核时间" showNameKey="AuditTime">
+      <type>string</type>
+      <dataType>Date</dataType>
+      <visible>false</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="auditPerson" showName="审核人" showNameKey="AuditPerson">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="IN_FRAUD" showName="欺诈检查" showNameKey="FraudCheck">
+    	<viewable>true</viewable>
+    </field> 
+    <field name="IN_BLACK_LIST" showName="黑名单检查" showNameKey="BlackListCheck">
+    	<viewable>true</viewable>
+    </field>
+    <field name="IN_SAME_PRODUCT_LIST" showName="重复申请同一产品" showNameKey="SameProductApply">
+    	<viewable>true</viewable>
+    </field>
+    <field name="IN_REJECT_LIST" showName="60天内重复申请" showNameKey="RepeatApplyIn60Days">
+    	<viewable>true</viewable>
+    </field>
+  </fields>
+  <layouts>
+  	<layout name="autoCheckInfo">
+  	=====================Auto Check Information(自动检查信息)=========================
+  	IN_BLACK_LIST IN_REJECT_LIST IN_SAME_PRODUCT_LIST IN_FRAUD
+  	</layout>
+  </layouts>
+  <entityClass>app.workbench.aps.entities.AuditHs</entityClass>
+</meta>

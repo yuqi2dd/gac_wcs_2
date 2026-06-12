@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CaseOrder" table="CM_CASE_ORDER" >
+        <id name="orderId" type="long">
+            <column name="ORDER_ID" />
+            <generator class="identity" />
+        </id>
+        <property name="orderUser" type="string">
+            <column name="ORDER_USER" not-null="true" />
+        </property>
+        <property name="orderTaskId" type="string">
+            <column name="ORDER_TASK_ID" length="10" not-null="true"  />
+        </property>
+        <property name="orderField" type="string">
+            <column name="ORDER_FIELD" length="20" not-null="true" />
+        </property>
+        <property name="asceDesce" type="string">
+            <column name="ASCE_DESCE" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

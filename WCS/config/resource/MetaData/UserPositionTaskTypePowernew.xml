@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.UserPosition" showName="岗位用户" showNameKey="UserPosition">
+  <pkField>id</pkField>
+
+  <fields>
+  	<field name="id" >
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	<field name="0.user.userId" showName="用户id" showNameKey="userId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+    </field> 
+     <field name="0.position.positionId" showName="岗位id" showNameKey="positionId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+    </field> 
+  
+  
+   <field name="0.power" showName="分配权重" showNameKey="power">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="userId" showName="用户id" showNameKey="userId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+	  <enum>userName</enum>
+    </field> 
+     <field name="positionId" showName="岗位id" showNameKey="positionId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+	  <enum>positionType</enum>
+	  </field> 
+  
+  
+   <field name="power" showName="分配权重" showNameKey="power">
+      <type>integer</type>
+      <datatType>int</datatType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+   <field name="position.positionName" showName="positionName" showNameKey="positionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <field name="user.userNameCn" showName="userName" showNameKey="userNameCn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <!-- 列表显示用-->
+     <field name="0.id.userId" showName="userId" showNameKey="userId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="0.user.userNameCn" showName="userNameCn" showNameKey="userNameCn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="0.position.positionId" showName="positionId" showNameKey="positionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="0.position.positionName" showName="positionName" showNameKey="positionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="0.power" showName="power" showNameKey="userpower">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="1.id.taskTypeId" showName="taskTypeId" showNameKey="TaskTypeID1">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="1.taskType.taskTypeName" showName="taskTypeName" showNameKey="TaskTypeName1">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="1.power" showName="positionpower" showNameKey="positionpower">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <layouts>
+  <layout name="pList">
+ 0.position.positionId 0.position.positionName  0.id.userId 0.user.userNameCn  0.power 1.id.taskTypeId 1.taskType.taskTypeName 1.power
+  </layout>
+  <layout name="tList">
+ 1.id.taskTypeId 1.taskType.taskTypeName 0.position.positionId 0.position.positionName 1.power 0.id.userId 0.user.userNameCn  0.power 
+  </layout>
+  <layout name="uList">
+ 0.id.userId 0.user.userNameCn 0.position.positionId 0.position.positionName 0.power 1.id.taskTypeId 1.taskType.taskTypeName 1.power
+  </layout>
+  
+ </layouts>
+  <!--<relations>
+    <relation name="user" type="to-one">
+      <relatedEntity>workbench.entities.generated.User</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+    <relation name="position" type="to-one">
+      <relatedEntity>workbench.entities.generated.Position</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+  </relations>-->
+  <entityClass>workbench.entities.generated.UserPosition</entityClass>
+</meta>

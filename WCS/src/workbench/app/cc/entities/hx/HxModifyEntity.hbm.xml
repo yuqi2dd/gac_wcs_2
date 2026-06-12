@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hx">
+
+
+    <class name="HxModifyEntity" table="CM_HX_MODIFY_ENTITY">
+        <id name="editNo"  type="java.lang.String">
+			<column name=" MODIFY_NO" length="10"/>
+			<generator class="sequence">
+                <param name="sequence">HX_MODIFY_SEQUENCE</param>
+            </generator>
+		</id>
+		<property name="acctEntityId" column="ACCT_ENTITY_ID" type="string" not-null="false"/>
+ 		<property name="entityName" column="ENTITY_NAME" type="string" />
+        <property name="columnName" column="COLUMN_NAME" type="string"  not-null="false" />
+        <property name="columnOrgValue" column="COLUMN_ORG_VALUE" type="string"  not-null="false" />
+        <property name="columnNewValue" column="COLUMN_NEW_VALUE" type="string"  not-null="false" />
+        <property name="modifierId" column="MODIFIER_ID" type="string"  not-null="false" />
+        <property name="modifyTime" column="MODIFY_TIME" type="date"  not-null="false" />
+        <property name="transactionType" column="TRANSACTION_TYPE" type="string"  not-null="false" />
+        <property name="note" column="NOTE" type="string"  not-null="false" />
+    </class>
+    
+</hibernate-mapping>

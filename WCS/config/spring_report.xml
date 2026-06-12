@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!--	  Jasper Report Manager	-->
+	<bean id="reportManager"
+		class="workbench.functions.report.services.JasperReportManager" >
+	</bean>
+	<bean id="reportExporter"
+		class="workbench.functions.report.exporter.DefaultReportExport">
+		<property name="output">
+			<map>
+				<entry key="outputPath" value="/report" />
+				<entry key="outputType" value="txt" /><!--txt或者pdf-->
+				<entry key="outputChart" value="false" /><!-- 是否可以导出图表的条件，如导出图表一定为xls格式-->
+				<entry key ="dailyReportFolder" value="日报" />
+				<entry key = "weekReportFolder" value="周报" />
+				<entry key = "monthReportFolder" value="月报" />
+			</map>
+		</property>
+	</bean>
+	<bean id="defaultParams" class="workbench.functions.report.services.DefaultReportParams" singleton="false"/>
+	<bean id ="reportBatchManager" class="workbench.functions.report.services.ReportBatchManager" />
+	<!--<bean id ="SysParamManageParams" class="workbench.functions.report.SysParamManageParams" singleton="false"/>-->
+	<!--<bean id ="LogonHsParams" class="workbench.functions.report.LogonHsParams" singleton="false"/>-->
+	<!--<bean id ="AuthManageParams" class="workbench.functions.report.AuthManageParams" singleton="false"/>-->
+	
+	
+</beans>

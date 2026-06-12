@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ComplementHs" showName="申请件补件历史" showNameKey="ComplementHs">
+  <pkField>additionTypeID</pkField>
+  <fields>
+    <field name="complementID" showName="补件ID" showNameKey="ComplementID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="caseID" showName="案件ID" showNameKey="Case">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="complementTime" showName="提供补件时间" showNameKey="ComplementTime">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="complementMethod" showName="补件方式" showNameKey="ComplementMethod">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+    
+  </fields>
+  <entityClass>app.workbench.aps.entities.ComplementHs</entityClass>
+</meta>

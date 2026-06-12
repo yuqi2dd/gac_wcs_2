@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CaseFieldItem" table="CM_CASE_FIELD_ITEM" >
+        <id name="fieldItemId" type="string">
+            <column name="FIELD_ITEM_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <property name="fieldName" type="string">
+            <column name="FIELD_NAME" length="60" not-null="true" />
+        </property>
+        <property name="fieldDesc" type="string">
+            <column name="FIELD_DESC" length="90" />
+        </property>
+        <property name="fieldType" type="string">
+            <column name="FIELD_TYPE" length="10" not-null="true" />
+        </property>
+        <property name="agentField" type="string">
+            <column name="AGENT_FIELD" length="1"/>
+        </property>
+        <set name="schemas" inverse="true" table="CM_CASE_FIELD_SCHEMA">
+            <key>
+                <column name="FIELD_ITEM_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Schema">
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>

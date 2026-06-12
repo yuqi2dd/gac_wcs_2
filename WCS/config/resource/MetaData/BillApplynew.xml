@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="BillApply" showName="申请工单" showNameKey="BillApply">
+<pkField>applySysId</pkField>
+<nameField>applySysId</nameField>
+<orderField>applySysId</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="approveResult" showName="审批结果" showNameKey="bill.approveResult">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum>approveResult</enum>
+ </field>
+ <field name="applySysId" showName="申请工单编号" showNameKey="bill.applySysId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="lockUser" showName="当前操作者" showNameKey="bill.lockUser">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="caseId" showName="催收索引号" showNameKey="CaseID">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <!-- <field name="accountId" showName="帐户号" showNameKey="bill.accountId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+  
+	<nullable>true</nullable>
+	<enum></enum>
+</field>-->
+
+ <field name="customerId" showName="客户号" showNameKey="customerId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="customer.custnbr" showName="客户号" showNameKey="custnbr">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="customer.custlname" showName="客户姓名" showNameKey="custlname">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+ <field name="applier" showName="申请者编号" showNameKey="bill.applier">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>  
+ <field name="applyTime" showName="申请时间" showNameKey="bill.applyTime">
+	<type>DateTime</type>
+    <dataType>DateTime</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+ <field name="approverId" showName="审批人" showNameKey="bill.approverId">
+	<type>string</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+
+
+ <field name="approveTime" showName="审批时间" showNameKey="bill.approveTime">
+	<type>DateTime</type>
+    <dataType>DateTime</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<!-- <field name="editEntities" showName="修改实体信息" showNameKey="bill.editEntities">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable></viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>-->
+<field name="editEntityStr" showName="修改实体信息" showNameKey="bill.editEntities">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyNo" showName="修正编号" showNameKey="bill.modifyNo">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modiyEntity" showName="修正实体" showNameKey="bill.modiyEntity">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyCol" showName="修正实体属性" showNameKey="bill.modifyCol">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyValue" showName="修正属性值" showNameKey="bill.modifyValue">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyUser" showName="修正人" showNameKey="bill.modifyUser">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyTime" showName="修正时间" showNameKey="bill.modifyTime">
+	<type>DateTime</type>
+    <dataType>DateTime</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="editNo" showName="修改编号" showNameKey="bill.editNo">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="modifyNote" showName="修正备注" showNameKey="bill.modifyNote">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<!-- Edit Entity Information-->
+<field name="editEntityID" showName="修改实体ID" showNameKey="bill.editEntityID">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<field name="editCol" showName="修改列信息" showNameKey="bill.editCol">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="editValue" showName="修改实体值" showNameKey="bill.editValue">
+	<type>String</type>
+    <dataType></dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+</fields>
+<relations>
+	<relation name="Customer" showName="客户信息" type="to-one" showNameKey="CustomerInfo">
+		<relatedEntity>Customer</relatedEntity>
+		<relatedField>customerId</relatedField>
+		<relatedNameField>customerId</relatedNameField>
+		<allowOps>view</allowOps>
+	</relation>	
+</relations>
+</Meta>

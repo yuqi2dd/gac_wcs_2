@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4116" name="BuziCardStatementSearch" showName="商务卡帐单查询" showNameKey="BuziCardStatementSearch" totalLength="160" resultSetType="3">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"          iotype="io"          length="4"         type="n" ></Field>
+    <Field name="BankNo"                    showName="银行代号"            showNameKey="BankNo"           iotype="io" length="4"       type="n" ></Field>
+    <Field name="CustomerNo"                showName="持卡人代号"          showNameKey="CustomerNo"        iotype="io" length="16"       type="an" ></Field>
+    <Field name="Currency"                  showName="货币"               showNameKey="Currency"         iotype="io" length="3"       type="n" ></Field>
+    <Field name="fromDte"                   showName="起始帐单日期"         showNameKey="fromDte"         iotype="io" length="8"       type="n" ></Field>
+    <Field name="toDate"                    showName="截至帐单日期"         showNameKey="toDate"     iotype="io" length="8"       type="n" ></Field>
+    <Field name="CompanyName"                  showName="公司名称 "         showNameKey="CompanyName"      length="30"       type="ans" ></Field>
+    <Field name="ContactPerson"              showName="公司联络人"         showNameKey="ContactPerson"    length="22"       type="ans" ></Field>
+    <Field name="DetailNum"                showName="明细笔数"              showNameKey="DetailNum"         length="2"       type="n" ></Field>
+    <Field name="StmtDate"                  showName="帐单日"               showNameKey="StmtDate"       length="8"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="CreditLimit"               showName="信用额"              showNameKey="CreditLimit"      length="11.2"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="AvailCreditLmt"            showName="信用限额余额 "        showNameKey="AvailCreditLmt"    length="11.2"       type="n" isDetail="true"  isListItem="true" ></Field>
+    <Field name="Currency"                  showName="信用额币种"         showNameKey="Currency"          length="3"       type="a" isDetail="true"></Field>
+    <Field name="PaymtDueDte"               showName="缴款日"            showNameKey="PaymtDueDte"      length="8"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="LastBalance"              showName="前期结余"           showNameKey="LastBalance"         length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="CurrBalance "              showName="本期结余"          showNameKey="CurrBalance"       length="11.2"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="MinPay"                  showName="最低还款"            showNameKey="MinPay"             length="11.2"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="TotalOut"                showName="本期支出总计"           showNameKey="TotalOut"      length="11.2"       type="n" isDetail="true" ></Field>
+    <Field name="RetailTxn"                showName="零售交易"            showNameKey="RetailTxn"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="OtherTxn"                showName="其它零售"            showNameKey="OtherTxn"       length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="CashAdvn"                showName="预支现金"            showNameKey="CashAdvn"       length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="OtherCash"              showName="其他提款"              showNameKey="OtherCash"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="RetailInt"              showName="零售利息"             showNameKey="RetailInt"       length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="CashInt"                showName="现金利息"              showNameKey="CashInt"        length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="TotalDeposit"              showName="本期存入总计"         showNameKey="TotalDeposit"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="Payment"                   showName="缴款"              showNameKey="Payment"          length="11.2"       type="n" isDetail="true" isListItem="true" ></Field>
+    <Field name="RetailCR"                  showName="零售减项"          showNameKey="RetailCR"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="CashCR"                    showName="提款减项"          showNameKey="CashCR"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="RetailDispute"             showName="零售争端"     showNameKey="RetailDispute"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="CashDispute"               showName="提款争端"          showNameKey="CashDispute"    length="11.2"       type="n" isDetail="true"></Field>
+    <Field name="LastPoints"               showName="前期结余积分"          showNameKey="LastPoints"    length="13"       type="n" isDetail="true"></Field>
+    <Field name="CurrGainPoints"            showName="本期所得积分"         showNameKey="CurrGainPoints"    length="13"       type="n" isDetail="true"></Field>
+    <Field name="MinusPoints"              showName="本期所用积分"         showNameKey="MinusPoints"    length="13"       type="n" isDetail="true"></Field>  
+    <Field name="CurrPoints"              showName="本期结余积分"         showNameKey="CurrPoints"    length="13"       type="n" isDetail="true"></Field>                                                        
+   <input>            
+       <part id="1" name="" showName="Search:BankNo+CardHolder+Currency+BeginDate+EndDate"    showNameKey="Search:BankNo+CardHolder+Currency+BeginDate+EndDate" >
+            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>  
+            <item dataType="AN" inputLength="16" length="16" name="CustomerNo" showName="持卡人代号"  showNameKey="CustomerNo" nullable="false" value="_$custnbr"></item>
+            <item dataType="int" inputLength="19" length="19" name="Currency" showName="货币" showNameKey="Currency" enumName="currencyType"></item>
+            <item dataType="mainDate" format="yyyymmdd"  inputLength="8" length="8" name="fromDte" showName="起始帐单日期" showNameKey="fromDte" ></item>
+            <item dataType="mainDate" format="yyyymmdd"  inputLength="8" length="8" name="toDate" showName="截至帐单日期" showNameKey="toDate" ></item>
+            
+       </part>
+    </input>
+    <output>
+        <nonDetail>
+            BankNo CustomerNo Currency fromDte toDate CompanyName ContactPerson
+        </nonDetail>
+        <List>
+           StmtDate;CreditLimit;AvailCreditLmt;paymtDueDte;CurrBalance;MinPay;Payment
+        </List>
+		<Detail size="305">
+         StmtDate CreditLimit AvailCreditLmt Currency paymtDueDte LastBalance        
+         CurrBalance MinPay TotalOut RetailTxn OtherTxn CashAdvn                     
+         OtherCash RetailInt CashInt TotalDeposit Payment   RetailCR                 
+         CashCR RetailDispute CashDispute  LastPoints CurrGainPoints                   
+         MinusPoints CurrPoints                                                        
+           
+		</Detail>
+	  </output>
+    
+    
+</OLQuery>

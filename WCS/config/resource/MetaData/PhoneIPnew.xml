@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="PhoneIP" showName="PhoneIP" showNameKey="phIp.PhoneIP">
+  <pkField>seq</pkField>
+  <pkNullable>true</pkNullable>
+  	<fields>
+  	<field name="seq" showName="序列号" showNameKey="seq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+  	</field>
+    <field name="ipAddress" showName="ipAddress" showNameKey="phIp.ipAddress">
+      <type>string</type>
+      <addable>ture</addable>
+      <updatable>true</updatable>
+      <listable>ture</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="phoneNum" showName="phoneNum" showNameKey="phIp.phoneNum">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="modifyUser" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <enum></enum>
+      <nullable>false</nullable>
+    </field>
+    <field name="modifyDatetime" showName="最后更新时间" showNameKey="updateDt">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+  </fields>
+ 
+  <entityClass>workbench.apps.css.entities.generated.PhoneIP</entityClass>
+</meta>

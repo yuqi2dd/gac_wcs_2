@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.MyCase" table="CM_CASE" >
+        <id name="caseId" type="string">
+            <column name="CASE_ID" length="20" />
+            <!-- generator class="sequence">
+                <param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator-->
+            <generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">SEQUENCE_CASE</param>
+			</generator>
+        </id>
+        <many-to-one name="project" class="workbench.entities.generated.Project" fetch="select">
+            <column name="PROJECT_ID" length="8" />
+        </many-to-one>
+        <property name="wfid" type="integer">
+            <column name="WFID" />
+        </property>
+        <property name="createDate" type="java.sql.Timestamp">
+            <column name="CREATE_DATE" length="26" />
+        </property>
+        <property name="closeDate" type="java.sql.Timestamp">
+            <column name="CLOSE_DATE" length="26" />
+        </property>
+        <property name="statusId" type="string">
+            <column name="STATUS_ID" length="4" />
+        </property>
+        <property name="caseTypeId" type="string">
+            <column name="CASE_TYPE_ID" length="4" />
+        </property>
+        <property name="updateFlag" type="string">
+            <column name="UPDATE_FLAG" length="1" />
+        </property>
+        <property name="taskCount" type="integer">
+            <column name="TASK_COUNT"/>
+        </property>
+        <property name="lastAssignDate" type="java.sql.Timestamp">
+            <column name="LAST_ASSIGN_DATE" length="26" />
+        </property>
+        <set name="caseFields" inverse="true">
+            <key>
+                <column name="CASE_ID" length="20" />
+            </key>
+            <one-to-many class="workbench.entities.generated.CaseField" />
+        </set>
+    </class>
+</hibernate-mapping>

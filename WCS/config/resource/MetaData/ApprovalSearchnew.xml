@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.generated.ChannelApprovalInfo" readOnly="true">
+  <fields>
+   <field name="applyId" showName="applyId" showNameKey="applyId">
+      <listable>false</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="contractNo" showName="contractNo" showNameKey="contractNo">
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="businessPartnerName" showName="businessPartnerName" showNameKey="Contract.borrowerName">
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="custNbr" showName="custNbr" showNameKey="custNbr">
+      <listable>false</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="channelType" showName="Type" showNameKey="Type">
+      <type>string</type>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field> 
+
+    <field name="applyUser" showName="applyUser" showNameKey="applyUser">
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="applyDate" showName="applyDate" showNameKey="applyDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    
+    
+
+    <field name="applyContent" showName="applyContent" showNameKey="applyContent">
+      <type>string</type>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+        <field name="approvalState" showName="approvalState" showNameKey="approvalState">
+      <type>string</type>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>   
+    <field name="approvalUser" showName="approvalUser" showNameKey="approvalUser">
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>
+    <field name="approvalDate" showName="approvalDate" showNameKey="approvalDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>   
+    <field name="approvalContent" showName="approvalContent" showNameKey="approvalContent">
+      <type>string</type>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    </field>  
+  </fields>
+  
+  <entityClass>workbench.app.cc.entities.generated.ChannelApprovalInfo</entityClass>
+</meta>

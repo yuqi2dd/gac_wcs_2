@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ActionStatus" showName="行动状态" showNameKey="ActionStatus">
+  <pkField>actionStatusCode</pkField>
+  <fields>
+    <field name="actionStatusCode" showName="行动状态代码" showNameKey="actionStatusCode">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>4</maxLength>
+      <minLength>4</minLength>
+      <dataType>CompStrMaxMin</dataType>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>  
+    <field name="actionStatusComment" showName="描述" showNameKey="actionStatusComment">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <!--<field name="actionStatusCommentEn" showName="actionStatusCommentEn" showNameKey="actionStatusCommentEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    --><field name="actionStatusCommentI18N" showName="actionStatusComment" showNameKey="actionStatusCommentI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    <field name="priority" showName="优先级" showNameKey="priority">
+      <type>number</type>
+      <dataType>Number</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>ture</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>3</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="modifyUser" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <enum></enum>
+      <nullable>false</nullable>
+    </field>
+    <field name="modifyDatetime" showName="最后更新时间" showNameKey="updateDt">
+ 
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    	 
+  </fields>
+  
+  
+  
+  
+  <entityClass>workbench.apps.css.entities.generated.ActionStatus</entityClass>
+  
+</meta>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CCFlag" showName="特殊催收标志" showNameKey="CCFlag" addButton="true" deleteButton="true">
+  <pkField>blockCode</pkField>
+  <fields>
+    <field name="blockCode" showName="特殊标志ID" showNameKey="CCFlagId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>2</maxLength>
+	  <minLength>2</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="desc" showName="特殊标志描述" showNameKey="CCFlagDesc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength><queriable>true</queriable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength><queriable>true</queriable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.CCFlag</entityClass>
+</meta>

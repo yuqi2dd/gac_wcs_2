@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    Mapping file for COLLECTION_FOLLOWUP_DETAIL
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.cmsDataMigra.CollectionFollowupDetail" table="COLLECTION_FOLLOWUP_DETAIL">
+        <id name="id" type="java.lang.String">
+            <column name="SEQ_ID" precision="10" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="contractId" type="java.lang.Long">
+            <column name="CONTRACT_ID" precision="10" scale="0" />
+        </property>
+        <property name="activityCde" type="java.lang.String">
+            <column name="ACTIVITY_CDE" length="5" />
+        </property>
+        <property name="contactCde" type="java.lang.String">
+            <column name="CONTACT_CDE" length="5" />
+        </property>
+        <property name="contactBpCde" type="java.lang.String">
+            <column name="CONTACT_BP_CDE" length="5" />
+        </property>
+        <property name="resultCde" type="java.lang.String">
+            <column name="RESULT_CDE" length="5" />
+        </property>
+        <property name="promiseDte" type="java.util.Date">
+            <column name="PROMISE_DTE" length="7" />
+        </property>
+        <property name="reviewDte" type="java.util.Date">
+            <column name="REVIEW_DTE" length="7" />
+        </property>
+        <property name="promiseAmt" type="java.math.BigDecimal">
+            <column name="PROMISE_AMT" precision="18" scale="5" />
+        </property>
+        <property name="creationDte" type="java.util.Date">
+            <column name="CREATION_DTE" length="7" />
+        </property>
+        <property name="feildVisitInd" type="java.lang.String">
+            <column name="FEILD_VISIT_IND" length="1" />
+        </property>
+        <property name="feildVisitDte" type="java.util.Date">
+            <column name="FEILD_VISIT_DTE" length="7" />
+        </property>
+        <property name="specialCaseInd" type="java.lang.String">
+            <column name="SPECIAL_CASE_IND" length="1" />
+        </property>
+        <property name="strawBuyerInd" type="java.lang.String">
+            <column name="STRAW_BUYER_IND" length="1" />
+        </property>
+        <property name="strawBuyerNme" type="java.lang.String">
+            <column name="STRAW_BUYER_NME" length="20" />
+        </property>
+        <property name="strawBuyerNbr" type="java.lang.String">
+            <column name="STRAW_BUYER_NBR" length="20" />
+        </property>
+        <property name="collectorCommentTxt" type="java.lang.String">
+            <column name="COLLECTOR_COMMENT_TXT" length="255" />
+        </property>
+        <property name="specialNoteTxt" type="java.lang.String">
+            <column name="SPECIAL_NOTE_TXT" length="255" />
+        </property>
+        <property name="executionDte" type="java.util.Date">
+            <column name="EXECUTION_DTE" length="7" />
+        </property>
+        <property name="insertedBy" type="java.lang.String">
+            <column name="INSERTED_BY" length="20" />
+        </property>
+        <property name="sourceCode" type="java.lang.String">
+            <column name="SOURCE_CODE" length="20" />
+        </property>
+        <property name="etlDate" type="java.util.Date">
+            <column name="ETL_DATE" length="7" />
+        </property>
+    </class>
+</hibernate-mapping>
+

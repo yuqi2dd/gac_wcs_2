@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ReportProcDef" showName="帐户标志" showNameKey="ReportProcDef">
+  <pkField>reportProcName</pkField>
+  <fields>
+    <field name="reportProcName" showName="reportProcName" showNameKey="reportProcName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>40</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="desc" showName="desc" showNameKey="description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>60</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="errorHandleType" showName="errorHandleType" showNameKey="errorHandleType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.ReportProcDef</entityClass>
+</meta>

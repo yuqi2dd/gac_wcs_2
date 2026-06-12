@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<!-- Scheduler Definitions -->
+
+	<bean id="jobDefinitions"
+		class="workbench.functions.quartznew.JobDefinitions"
+		singleton="false">
+		<property name="jobs">
+			<list>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="schedulerFactory"
+		class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+	</bean>
+
+
+	<!-- Jobs & Triggers -->
+
+
+</beans>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="UserAgent" showName="UserAgent" showNameKey="UserAgent">
+  <pkField>seq</pkField>
+  	<fields>
+  	<field name="seq" showName="序列号" showNameKey="seq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+  	</field>
+    <field name="userId" showName="催收员ID" showNameKey="UserID">
+      <type>string</type>
+      <addable>ture</addable>
+      <updatable>false</updatable>
+      <listable>ture</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>userIdList</enum><queriable>true</queriable>
+    </field>
+    <field name="agentId" showName="坐席工号" showNameKey="userAgentId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>35</maxLength>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+      <field name="phoneNum" showName="话机号码" showNameKey="userPhoneNum">
+        <type>string</type>
+        <visible>true</visible>
+        <addable>true</addable>
+        <updatable>true</updatable>
+        <listable>true</listable>
+        <viewable>true</viewable>
+        <maxLength>20</maxLength>
+        <nullable>false</nullable><queriable>true</queriable>
+      </field>
+    <field name="modifyUser" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <enum></enum>
+      <nullable>false</nullable>
+    </field>
+    <field name="modifyDatetime" showName="最后更新时间" showNameKey="updateDt">
+ 
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <!-- End  -->  
+    
+  </fields>
+ 
+  <entityClass>workbench.apps.css.entities.generated.UserAgent</entityClass>
+</meta>

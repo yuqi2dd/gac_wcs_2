@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.entities.generated.CaseFieldItem" showName="CaseFieldItem" showNameKey="CaseFieldItem">
+  <pkField>fieldItemId</pkField>
+  <fields>
+  <field name="fieldItemId" showName="fieldItemId" showNameKey="fieldItemId">
+      <type>string</type>
+      <addable>true</addable>
+      <maxLength>10</maxLength>
+      <dataType>AN</dataType>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable> <queriable>true</queriable>
+    </field>
+    <field name="fieldName" showName="fieldName" showNameKey="fieldName">
+      <type>string</type>
+      <maxLength>20</maxLength>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable> <queriable>true</queriable>
+      
+    </field>
+    <field name="fieldDesc" showName="fieldDesc" showNameKey="fieldDesc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <maxLength>30</maxLength>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable> <queriable>true</queriable>
+      
+    </field>
+    <field name="fieldType" showName="fieldType" showNameKey="fieldType">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+      <enum>fieldItemType</enum>
+       <queriable>true</queriable>
+    </field>
+    
+    <field name="agentField" showName="agentField" showNameKey="agentField">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum> <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.CaseFieldItem</entityClass>
+</meta>

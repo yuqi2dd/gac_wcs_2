@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Org" table="SM_ORG" >
+        <id name="orgId" type="string">
+            <column name="ORG_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <property name="orgName" type="string">
+            <column name="ORG_NAME" length="60" not-null="true" />
+        </property>
+        <property name="orgNameEn" type="string">
+            <column name="ORG_NAME_EN" length="60" />
+        </property>
+        <property name="orgDesc" type="string">
+            <column name="ORG_DESC" length="90" />
+        </property>
+        <property name="orgDescEn" type="string">
+            <column name="ORG_DESC_EN" length="90" />
+        </property>
+        <property name="parentOrgId" type="string">
+            <column name="PARENT_ORG_ID" length="10" not-null="true" />
+        </property>
+        <set name="schemas" inverse="true">
+            <key>
+                <column name="ORG_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.Schema" />
+        </set>
+        <set name="positions" inverse="true">
+            <key>
+                <column name="ORG_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.Position" />
+        </set>
+        <set name="users" inverse="true">
+            <key>
+                <column name="ORG_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.User" />
+        </set>
+    </class>
+</hibernate-mapping>

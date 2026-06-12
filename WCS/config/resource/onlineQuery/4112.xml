@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4112" name="CorpCardHolderSearch" showNameKey="CorpCardHolderSearch" showName="法人持卡人模糊查询" totalLength="160" resultSetType="2">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"      iotype="io"              length="4"         type="n" ></Field>
+    <Field name="BankNo"              showName="银行代号"     showNameKey="BankNo"  iotype="io"  length="4"       type="n" ></Field>
+    <Field name="CardNo"              showName="卡号"        showNameKey="CardNo"   iotype="io" length="19"       type="an" ></Field>
+    <Field name="RegisterNo"              showName="注册号码"     showNameKey="RegisterNo" iotype="io"   length="16"       type="a" ></Field>
+    <Field name="CompanyName"              showName="公司名称"       showNameKey="CompanyName" iotype="io"   length="30"       type="ans" ></Field>
+    <Field name="DetailNum"             showName="明细笔数"   showNameKey="DetailNum"    length="2"  iotype="io"     type="n" ></Field>
+  
+    <Field name="BankNo1"              showName="银行代号"     showNameKey="BankNo"    length="4"       type="n" isDetail="true"  ></Field>
+    <Field name="CustomerNo"              showName="持卡人代号"     showNameKey="CustomerNo"    length="16"       type="an" isDetail="true" ></Field>
+    <Field name="CompanyName1"              showName="公司名称"       showNameKey="CompanyName"    length="30"       type="ans" isDetail="true" ></Field>
+    <Field name="RegisterNo1"              showName="公司注册号码"     showNameKey="RegisterNo"    length="16"       type="a" isDetail="true" ></Field>
+    <Field name="CompanyPhone"              showName="公司电话"      showNameKey="CompanyPhone"    length="15"       type="an" isDetail="true" ></Field>
+      <input>
+	       <part id="1" name="" showName="Search:BankNo+CardNo"    showNameKey="Search:BankNo+CardNo" >
+	            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$acctbank"></item>  
+	            <item dataType="AN" inputLength="19" length="19" name="CardNo" showName="卡号"  showNameKey="CardNo" value="_$crdnbr"></item>
+	       </part>
+	       <part id="2" name="" showName="Search:BankNo+RegisterNo"    showNameKey="Search:BankNo+RegisterNo" >
+	            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>            
+	            <item dataType="AN"   inputLength="16" length="16"   name="RegisterNo"  showName="RegisterNo"  showNameKey="RegisterNo" nullable="false"></item>
+	       </part>
+	       <part id="3" name="" showName="Search:BankNo+CorpName"    showNameKey="Search:BankNo+CorpName" >
+	            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>  
+	            <item dataType="string" inputLength="30" length="30" name="CompanyName" showName="公司名称" showNameKey="CompanyName" nullable="false"></item>  
+	       
+	       
+	        </part>
+	    </input>
+    <output>
+          <nonDetail>
+            BankNo CardNo RegisterNo CompanyName
+          </nonDetail>
+		   <Detail>
+             BankNo1 CustomerNo CompanyName1 RegisterNo1 CompanyPhone
+		   </Detail>
+	  </output>
+    
+</OLQuery>

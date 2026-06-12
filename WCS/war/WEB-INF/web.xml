@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE web-app PUBLIC
+	"-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+	"http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<!--
+	- Web app deployment descriptor that just loads an "example" DispatcherServlet
+	- with a specific context.
+	-
+	- Depends on the following libraries in WEB-INF/lib:
+	- * spring.jar
+	- * commons-logging.jar
+-->
+<web-app id="WebApp_1432624743202">
+	<display-name>Workbench</display-name>
+	<description>Knowledge Workbench</description>
+	<Context distributable="true"/>
+	<!-- =========================================================== -->
+	<!-- Context parameters.                                         -->
+	<!-- =========================================================== -->
+
+	<!--
+		Set the path of the controller servlet for the Web components
+		used in this Web App. 
+		The controller servlet, whose class must be a subclass of
+		ilog.webui.dhtml.IlxWController, manages communication between the
+		client-side and server-side of the Web Components.
+		This context parameter must be provided in each Web App using the
+		Web components.
+	-->
+	<!--
+	<context-param>
+		<param-name>ilog.webui.dhtml.controller_path</param-name>
+		<param-value>/servlet/ilog.rules.webui.Controller</param-value>
+	</context-param>
+	
+-->
+	<context-param>
+		<param-name>javax.servlet.jsp.jstl.fmt.localizationContext</param-name>
+		<param-value>workbench_strings</param-value>
+	</context-param>
+
+
+	<!--
+		Sets the path of the resource manager servlet.
+		This way, every generated URL designating a resource will be 
+		prefixed by "/_res". Eg: The 'ilog.webui.foo.gif' java resource
+		will be represented by "http://<webapp>/_res/image/gif/ilog.webui.foo.gif".
+		The Web application must also define a resource manager servlet
+		and map URLs starting with "_res/" to this servlet. See below.
+	--><!--
+	<context-param>
+		<param-name>ilog.webui.dhtml.resource_manager_path</param-name>
+		<param-value>/_res</param-value>
+	</context-param>
+
+	--><!--
+		- Key of the system property that should specify the root directory of this
+		- web app. Applied by WebAppRootListener or Log4jConfigListener.
+	-->
+	<context-param>
+		<param-name>webAppRootKey</param-name>
+		<param-value>workbench.root</param-value>
+	</context-param>
+
+	<!--
+		- Location of the Log4J config file, for initialization and refresh checks.
+		- Applied by Log4jConfigListener.
+	-->
+	<context-param>
+		<param-name>log4jConfigLocation</param-name>
+		<param-value>/base/std/property/log4j.properties</param-value>
+	</context-param>
+
+	<!--
+		- Location of the XML file that defines the root application context.
+		- Applied by ContextLoaderServlet.
+	-->
+
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>
+			classpath:applicationContext.xml
+		</param-value>
+	</context-param>
+
+
+	<!-- 
+		<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/workbenchContext.xml</param-value>
+		</context-param>-->
+	<!--
+		- Loads the root application context of this web app at startup,
+		- by default from "/WEB-INF/applicationContext.xml".
+		- Note that you need to fall back to Spring's ContextLoaderServlet for
+		- J2EE servers that do not follow the Servlet 2.4 initialization order.
+		-
+		- Use WebApplicationContextUtils.getWebApplicationContext(servletContext)
+		- to access it anywhere in the web application, outside of the framework.
+		-
+		- The root context is the parent of all servlet-specific contexts.
+		- This means that its beans are automatically available in these child contexts,
+		- both for getBean(name) calls and (external) bean references.
+	-->
+	<!--  
+	<filter>
+		<filter-name>SSOFilter</filter-name>
+		<display-name>SSOFilter</display-name>
+		<filter-class>com.citiccard.sso.filter.SSOFilter</filter-class>
+		<init-param>
+			<param-name>SSO_URL</param-name>
+			<param-value>http://21.104.138.66:9091</param-value>
+		</init-param>
+		<init-param>
+			<param-name>SYSTEM_DEFAULT_URL</param-name>
+			<param-value>http://21.104.138.66:9087/CollectionMgrWeb/index.html</param-value>
+		</init-param>
+         <init-param>
+			<param-name>SYSTEM_ID</param-name>
+			<param-value>9155</param-value>
+		</init-param>
+		<init-param>
+			<param-name>SYSTEM_KEY</param-name>
+			<param-value>ip6z1hmD6ljpofiYs1vHW3D0Yv3s++NF</param-value>
+		</init-param>
+		<init-param>
+			<param-name>SESSION_TIMEOUT</param-name>
+			<param-value>1500000</param-value>
+		</init-param>
+		<init-param>
+			<param-name>SYSTEM_NAME</param-name>
+			<param-value>WCS</param-value>
+		</init-param>
+	</filter>
+	-->
+	<filter>
+		<filter-name>hibernateFilter</filter-name>
+		<filter-class>workbench.functions.common.web.servlet.FlushingSpringSessionInViewFilter</filter-class>
+		<!-- 
+			<filter-class>
+			org.springframework.orm.hibernate3.support.OpenSessionInViewFilter
+			</filter-class>
+			
+			set the singleSession to false, otherwise, 
+			the flush_mode will be set to NEVER(read-only), 
+			then we can not save or update or delete the entity
+		-->
+		<init-param>
+			<param-name>singleSession</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+
+	<!-- 
+	<filter>
+		<filter-name>Set Character Encoding</filter-name>
+		<filter-class>workbench.core.runtime.util.SetCharacterEncodingFilter</filter-class>
+		<init-param>
+		    <param-name>encoding</param-name>
+		    <param-value>GBK</param-value>
+		</init-param>
+	</filter>
+	 -->
+
+	<filter>
+		<filter-name>Set Character Encoding</filter-name>
+		<filter-class>workbench.functions.common.web.servlet.SetCharacterEncodingFilter</filter-class>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>GBK</param-value>
+		</init-param>
+		<init-param>
+			<param-name>ignore</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>Set Character Encoding</filter-name>
+		<servlet-name>action</servlet-name>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>Set Character Encoding</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>Set Character Encoding</filter-name>
+		<url-pattern>*.jsp</url-pattern>
+	</filter-mapping>
+
+
+	<filter>
+		<filter-name>AuthorityFilter</filter-name>
+		<filter-class>workbench.core.web.struts.AuthorityFilter</filter-class>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>AuthorityFilter</filter-name>
+		<url-pattern>*.jsp</url-pattern>
+	</filter-mapping>
+
+
+	<filter-mapping>
+		<filter-name>hibernateFilter</filter-name>
+		<url-pattern>*.do</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>hibernateFilter</filter-name>
+		<url-pattern>*.jsp</url-pattern>
+	</filter-mapping>
+	<filter>
+		<filter-name>strutsXSSFilter</filter-name>
+		<filter-class>workbench.core.web.struts.XssAndSqlFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>strutsXSSFilter</filter-name>
+		<url-pattern>*.jsp</url-pattern>
+	</filter-mapping>
+
+	<servlet>
+		<servlet-name>workbench</servlet-name>
+		<servlet-class>workbench.functions.common.web.servlet.WorkbenchContextLoaderServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet>
+		<servlet-name>template</servlet-name>
+		<servlet-class>workbench.core.web.util.TemplateViewServlet</servlet-class>
+		<load-on-startup>2</load-on-startup>
+	</servlet>
+
+	<!--
+		- Maps the example dispatcher to /example/*. All handler mappings in
+		- example-servlet.xml will by default be applied to this subpath.
+		- If a mapping isn't a /* subpath, the handler mappings are considered
+		- relative to the web app root.
+		-
+		- A single dispatcher could get mapped to multiple paths, like any servlet.
+		<servlet-mapping>
+		<servlet-name>workbench</servlet-name>
+		<url-pattern>/workbench/*</url-pattern>
+		</servlet-mapping>
+	-->
+	<servlet-mapping>
+		<servlet-name>template</servlet-name>
+		<url-pattern>*.ftl</url-pattern>
+	</servlet-mapping>
+
+	<session-config>
+		<session-timeout>10</session-timeout>
+	</session-config>
+
+	<welcome-file-list>
+		<welcome-file>/trans.jsp</welcome-file>
+	</welcome-file-list>
+
+	<!-- 	<error-page>
+		<error-code>500</error-code>
+		<location>/base/my_error.jsp</location>
+	</error-page>-->
+
+	<error-page>
+		<error-code>400</error-code>
+		<location>/base/errorPage/error_400.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>401</error-code>
+		<location>/base/errorPage/error_401.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>403</error-code>
+		<location>/base/errorPage/error_403.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>404</error-code>
+		<location>/base/errorPage/error_404.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>405</error-code>
+		<location>/base/errorPage/error_405.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>500</error-code>
+		<location>/base/errorPage/error_500.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>503</error-code>
+		<location>/base/errorPage/error_503.jsp</location>
+	</error-page>
+
+
+	<!-- ADD FOR WEBSERVICE -->
+	<!--<servlet>
+		<servlet-name>AxisServlet</servlet-name>
+		<display-name>Apache-Axis Servlet</display-name>
+		<servlet-class>org.apache.axis.transport.http.AxisServlet</servlet-class>
+		<load-on-startup>3</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AxisServlet</servlet-name>
+		<url-pattern>/services/*</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>AxisServlet</servlet-name>
+		<url-pattern>/services/soap/*</url-pattern>
+	</servlet-mapping> 
+	
+	<security-constraint>
+    <web-resource-collection>
+      <web-resource-name>SOAP Service Resources</web-resource-name>
+      <url-pattern>/services/soap/*</url-pattern>
+    </web-resource-collection>
+    <auth-constraint>
+      <role-name>4AServices</role-name>
+    </auth-constraint>
+  </security-constraint>
+  -->
+
+	<!--  Define the Login Configuration for this Application  -->
+	<login-config>
+		<auth-method>BASIC</auth-method>
+		<realm-name>CSL 4A Service Realm</realm-name>
+	</login-config>
+
+	<!-- Security roles referenced by this web application -->
+	<security-role>
+		<description>
+			The role that is required to log in to the Manager Application
+		</description>
+		<role-name>4AServices</role-name>
+	</security-role>
+
+	<servlet>
+		<servlet-name>MyServlet</servlet-name>
+		<servlet-class>net.atos.wcs.batch.sms.MyServlet</servlet-class>
+		<load-on-startup>9</load-on-startup>
+	</servlet>
+
+
+	<servlet>
+		<servlet-name>MyServlet1</servlet-name>
+		<servlet-class>net.atos.wcs.cache.MyServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<!-- 
+	<servlet-mapping>
+		<servlet-name>MyServlet</servlet-name>
+		<url-pattern>/test</url-pattern>
+	</servlet-mapping>  -->
+
+	<!-- <security-constraint>
+    <web-resource-collection>
+    <web-resource-name>Protected Context</web-resource-name>
+    <url-pattern>/*</url-pattern>
+    </web-resource-collection>
+    <user-data-constraint>
+    <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+    </user-data-constraint>
+    </security-constraint> -->
+</web-app>

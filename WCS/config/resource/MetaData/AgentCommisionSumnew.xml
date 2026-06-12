@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Org" showName="委外机构月佣金汇总" showNameKey="AgentCommisionSumMonthly">
+<pkField>commisionSumId</pkField>
+<nameField>commisionSumId</nameField>
+<orderField>commisionDate</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="commisionSumId" showName="佣金汇总代码" showNameKey="CommisionSumID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+ </field>
+ 
+<field name="agentName" showName="委外机构" showNameKey="Agent">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>50</maxLength>
+	<nullable>false</nullable>
+	<showForEdit>true</showForEdit>
+</field>
+
+<field name="commisionDate" showName="佣金计算日" showNameKey="CommisionDate">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>
+	<updatable>false</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+
+<field name="commisionDateStr" showName="佣金计算日" showNameKey="CommisionDateStr">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>20</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="totalPlacementAmountStr" showName="总委外金额" showNameKey="AgentTotalAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="totalCollectedAmountStr" showName="总回款" showNameKey="TotalCollectedAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="totalCommisionAmountStr" showName="总佣金" showNameKey="TotalCommisionAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="placementAmountStr" showName="委外费用" showNameKey="PlacementAmount">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="status" showName="状态" showNameKey="Status">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+</fields>
+
+<relations>
+</relations>
+</Meta>

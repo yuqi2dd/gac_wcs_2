@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="PositionTaskType"  showName="组分配模式" showNameKey="PositionTaskType">
+  <pkField>id</pkField>
+  <!-- <nameField>positionName</nameField>-->
+  <fields>
+  	<field name="id" >
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	<field name="id.positionId" showName="岗位id" showNameKey="PositionID1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+    </field>  
+    <field name="id.taskTypeId" showName="任务队列id" showNameKey="TaskTypeID1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+	  <visible>true</visible>
+    </field> 
+    <field name="position" showName="岗位id" showNameKey="positionId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+
+      <enum>positionType</enum>
+      <idField>positionId</idField>
+    </field>  
+    <field name="position.positionName" showName="岗位名称" showNameKey="positionName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="taskType" showName="任务类型" showNameKey="taskTypeId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>taskType</enum>
+      <idField>taskTypeId</idField>
+    </field>
+    <field name="taskType.taskTypeName" showName="任务类型" showNameKey="taskTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="power" showName="分配权重" showNameKey="power">
+      <type>number</type>
+      <dataType min="0"  max="100">Range</dataType>  
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+        
+    <!-- <field name="lmCommissionRate" showName="佣金比例" showNameKey="lmCommissionRate">
+      <type>java.math.BigDecimal</type>
+      <dataType>Decimal</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     -->
+    <field name="taskTypeName" showName="taskTypeName" showNameKey="taskTypeName">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+      <field name="taskTypeId" showName="taskTypeId" showNameKey="taskTypeId">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="taskTypeName" showName="taskTypeName" showNameKey="taskTypeName">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+   <field name="positionId" showName="positionId" showNameKey="positionId">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="positionName" showName="positionName" showNameKey="positionName">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+  </fields>
+  <layouts>
+  <layout name="pList">
+  id.positionId position.positionName id.taskTypeId taskType.taskTypeName power
+  </layout>
+  <layout name="tList">
+   id.taskTypeId  taskType.taskTypeName id.positionId position.positionName power
+  </layout>
+  <layout name="NoPositionWithTaskType">
+  taskTypeId taskTypeName
+  </layout>
+    <layout name="PositionNoPowerWithTaskType">
+   taskTypeId taskTypeName positionId positionName
+  </layout>
+    <layout name="PositionNoUserWithTaskType">
+   positionId positionName taskTypeId taskTypeName power 
+  </layout>
+    <layout name="PositionNoUserPowerWithTaskType">
+   positionId positionName taskTypeId taskTypeName power
+  </layout>
+ </layouts>
+  <entityClass>workbench.entities.generated.PositionTaskType</entityClass>
+</meta>

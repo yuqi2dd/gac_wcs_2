@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- -->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.appinfo.AppRoute" table="APP_Route" >
+            <id name="id" type="java.lang.String">
+                <column name="id" length="64" />
+                <generator class="uuid.hex" />
+            </id>
+            <property name="type" type="java.lang.String">
+                <column name="type"  />
+            </property>
+            <property name="currState" type="java.lang.String">
+                <column name="curr_State"  />
+            </property>
+            <property name="taskLineId" type="java.lang.String">
+                <column name="TASK_LINE_ID"  />
+            </property>
+             <property name="startSignId" type="java.lang.String">
+                <column name="START_SIGN_ID"  />
+            </property>
+            <property name="endSignId" type="java.lang.String">
+                <column name="END_SIGN_ID"  />
+            </property>
+             <property name="distance" type="double">
+                <column name="DISTANCE"  />
+            </property>
+            <property name="createDate" type="java.util.Date">
+                <column name="CREATE_DATE" length="26" />
+            </property>
+            <property name="updateDate" type="java.util.Date">
+                <column name="UPDATE_DATE" length="26" />
+            </property>
+           
+             <property name="userId" type="java.lang.String">
+                <column name="user_Id"  />
+            </property>
+            
+            <property name="flag" type="java.lang.String">
+                <column name="FLAG"  />
+            </property>
+    </class>
+</hibernate-mapping>

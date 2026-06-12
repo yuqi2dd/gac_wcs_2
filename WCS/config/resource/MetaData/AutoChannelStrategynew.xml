@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="AutoChannelStrategy" showName="自动催收策略" showNameKey="AutoChannelStrategy">
+  <pkField>seq</pkField>
+  <fields>
+    <field name="seq" showName="seq" showNameKey="seq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>  
+    <field name="taskTypeId" showName="taskTypeId" showNameKey="taskTypeId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>ruleTaskType</enum>
+    </field>
+     <field name="channelType" showName="channelType" showNameKey="channelType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <enum>channelType4TMF</enum>
+    </field>
+    <field name="contentTemplateId" showName="contentTemplateId" showNameKey="contentTemplateId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>channelCTList4TMF</enum>
+    </field>
+
+    <field name="frequency" showName="frequence" showNameKey="frequence">
+      <type>int</type>
+      <dataType>Number</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>2</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="daysArray" showName="daysArray" showNameKey="daysArray">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    <field name="status" showName="channelstatus" showNameKey="channelstatus">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+    </field>
+
+    <field name="isvalid" showName="有效标志" showNameKey="isvalid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+     </field>
+    <field name="isNeedFilter" showName="isNeedFilter" showNameKey="isNeedFilter">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.AutoChannelStrategy</entityClass>
+</meta>

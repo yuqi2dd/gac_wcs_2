@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="net.atos.wcs.entity.archive">
+    <class name="SmArchiveCaseTemp" table="SM_ARCHIVE_CASE_TEMP">
+        
+        <id name="caseId" column="CASE_ID" type="string" length="20">
+            <generator class="assigned"/>
+        </id>
+        
+        <property name="contractNo" column="CONTRACT_NO" type="string" length="50"/>
+        <property name="contractId" column="CONTRACT_ID" type="string" length="20"/>
+        <property name="createTime" column="CREATE_TIME" type="timestamp"/>
+        
+    </class>
+</hibernate-mapping>

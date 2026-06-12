@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:35 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.SchemaType" table="CT_SCHEMA_TYPE" >
+        <id name="schemaTypeId" type="string">
+            <column name="SCHEMA_TYPE_ID" length="3" />
+            <generator class="assigned" />
+        </id>
+        <property name="schemaTypeDesc" type="string">
+            <column name="SCHEMA_TYPE_DESC" length="90" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="gbk"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    敏感信息查看审批映射文件
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.desensitization.DesensitizationApproval" table="SM_DESENSITIZATION_APPROVAL">
+        <id name="id" type="string">
+            <column name="ID" length="32"/>
+            <generator class="sequence">
+                <param name="sequence">seq_desensitization_approval</param>
+            </generator>
+        </id>
+        <property name="userId" type="string">
+            <column name="USER_ID" length="255" not-null="true"/>
+        </property>
+        <property name="userName" type="string">
+            <column name="USER_NAME" length="255"/>
+        </property>
+        <property name="contractNo" type="string">
+            <column name="CONTRACT_NO" length="50" not-null="true"/>
+        </property>
+        <property name="customerName" type="string">
+            <column name="CUSTOMER_NAME" length="255"/>
+        </property>
+        <property name="approvalStatus" type="string">
+            <column name="APPROVAL_STATUS" length="20" not-null="true"/>
+        </property>
+        <property name="approverId" type="string">
+            <column name="APPROVER_ID" length="255"/>
+        </property>
+        <property name="approverName" type="string">
+            <column name="APPROVER_NAME" length="255"/>
+        </property>
+        <property name="applyTime" type="timestamp">
+            <column name="APPLY_TIME" not-null="true"/>
+        </property>
+        <property name="approvalTime" type="timestamp">
+            <column name="APPROVAL_TIME"/>
+        </property>
+        <property name="approvalReason" type="string">
+            <column name="APPROVAL_REASON" length="500"/>
+        </property>
+        <property name="validStartTime" type="timestamp">
+            <column name="VALID_START_TIME"/>
+        </property>
+        <property name="validEndTime" type="timestamp">
+            <column name="VALID_END_TIME"/>
+        </property>
+        <property name="createTime" type="timestamp">
+            <column name="CREATE_TIME" not-null="true"/>
+        </property>
+        <property name="updateTime" type="timestamp">
+            <column name="UPDATE_TIME" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>

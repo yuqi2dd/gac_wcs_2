@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCCT0012>
+	<base>CCCT0012</base>
+	<node>
+		<name>returncode</name>
+		<size>7</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>returnremark</name>
+		<size>120</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>Opr_time</name>
+		<size>14</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+</MTCCCT0012>

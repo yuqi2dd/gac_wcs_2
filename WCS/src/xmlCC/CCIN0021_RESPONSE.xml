@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0021>
+	<base>CCIN0021</base>
+	<node>
+		<name>returncode</name>
+		<size>7</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>returnremark</name>
+		<size>120</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>Opr_time</name>
+		<size>14</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+    <name>C0021O2-VALID-DATE</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CARD-NBR</name>
+    <size>19</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-BANK-NBR</name>
+    <size>4</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CACC-NBR</name>
+    <size>19</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PROD-NBR</name>
+    <size>3</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CACC-STU</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-STATUS-DESC</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-OPEN-DATE</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CUST-ENG-NAME</name>
+    <size>30</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-ID-NBR</name>
+    <size>18</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-PGM</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-PGM-DATE</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-NEXT-PGM</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-NEXT-PGM-DATE</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-TEMP-PGM</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-TEMP-PGM-D</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-NEXT-TEMP-PGM</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-NEXT-TEMP-PGM-D</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-DATE-ACCR-UNTIL</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-DATE-LST-STMT</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-DATE-LST-PYMT</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-DATE-PYMT-DUE</name>
+    <size>8</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-INT-RATE-RTL</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-INT-RATE-CASH</name>
+    <size>6</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-BAL-CASH-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-BAL-CASH</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-BAL-RTL-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CURR-BAL-RTL</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CASH-STMT-PRIN-BAL-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CASH-STMT-PRIN-BAL</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-RTL-STMT-PRIN-BAL-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-RTL-STMT-PRIN-BAL</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-LST-STMT-AMT-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-LST-STMT-AMT</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-CASH-ACCR-INT</name>
+    <size>15</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-RTL-ACCR-INT</name>
+    <size>15</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PROJ-CHRG-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PROJ-CHRG</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PROJ-CASH-INT</name>
+    <size>15</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PROJ-RTL-INT</name>
+    <size>15</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PAYOFF-AMT-S</name>
+    <size>1</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+<node>
+    <name>C0021O2-PAYOFF-AMT</name>
+    <size>13</size>
+    <loop>NO</loop>
+    <mustreturn>NO</mustreturn>
+</node>
+
+</MTCCIN0021>

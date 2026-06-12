@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="VehicleRepossession" showName="收放车记录" showNameKey="VehicleRepossession">
+<pkField>id</pkField>
+<fields>
+	<field name="id" showName="ID" showNameKey="VehicleRepossession.Id">
+		<type>java.lang.String</type>
+		<visible>false</visible>
+		<listable>false</listable>
+		<viewable>false</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+	<field name="vehicleId" showName="车辆ID" showNameKey="VehicleRepossession.VehicleId">
+      	<type>string</type>
+		<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>true</addable>
+		
+    </field>
+    
+   <field name="type" showName="操作类型" showNameKey="VehicleRepossession.Type">
+      <type>java.lang.String</type>
+      <visible>true</visible>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <editable>true</editable>
+      <updatable>false</updatable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <addable>true</addable>
+      <queriable>true</queriable>
+      <enum>vroptyp</enum>
+    </field>
+    <field name="transferDate" showName="交接日期" showNameKey="VehicleRepossession.TransferDate">
+      <dataType>Date</dataType>
+	  <visible>true</visible>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <editable>true</editable>
+      <updatable>true</updatable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <addable>true</addable>
+      <queriable>true</queriable>
+    </field>
+    <field name="transOp" showName="交接人" showNameKey="VehicleRepossession.TransOp">
+		<type>java.lang.String</type>
+		<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>false</nullable>
+		<maxLength>25</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+	</field>
+    <field name="repoGroup" showName="收车团队" showNameKey="VehicleRepossession.RepoGroup">
+      	<type>java.lang.String</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+		<enum>tfscollectiongroups</enum>
+    </field>
+    <field name="parkingPlace" showName="停放地点" showNameKey="VehicleRepossession.ParkingPlace">
+      	<type>java.lang.String</type>
+      	<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>false</nullable>
+		<maxLength>40</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="approver" showName="批准人" showNameKey="VehicleRepossession.Approver">
+      	<type>java.lang.String</type>
+      	<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>false</nullable>
+		<maxLength>25</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+     </field>
+    <field name="vehicleRegNbr" showName="车牌号" showNameKey="VehicleRepossession.VehicleRegNbr">
+      	<type>java.lang.String</type>
+		<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength>25</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="vehicleKeyQuantity" showName="钥匙数" showNameKey="VehicleRepossession.vehicleKeyQuantity">
+      	<type>java.lang.Integer</type>
+      	<dataType>Number</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength>2</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="vehicleKeyStore" showName="钥匙存放地" showNameKey="VehicleRepossession.VehicleKeyStore">
+      	<type>java.lang.String</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>true</nullable>
+		<maxLength>25</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="vehicleColor" showName="车辆颜色" showNameKey="VehicleRepossession.VehicleColor">
+      	<type>java.lang.String</type>
+      	<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength>5</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="remarks" showName="车辆情况" showNameKey="VehicleRepossession.Remarks">
+      	<dataType>CompStr</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<nullable>true</nullable>
+		<maxLength>240</maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="createdTime" showName="创建时间" showNameKey="VehicleRepossession.CreatedTime">
+      	<type>java.lang.Date</type>
+		<visible>false</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>true</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+    </field>
+    <field name="lastmodifiedTime" showName="最后更新时间" showNameKey="VehicleRepossession.LastmodifiedTime">
+      	<type>java.lang.String</type>
+		<visible>false</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>true</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+    </field>
+ </fields> 
+
+	<entityClass>workbench.apps.css.entities.generated.VehicleRepossession</entityClass>
+</Meta>

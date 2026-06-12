@@ -23,6 +23,23 @@
 ## i18n
 
 - 新增页面文案写入 `src/assets/i18n/messages.json`。
-- key 使用业务域分组，例如 `system.user.table.userId`。
-- 不把可展示文案硬编码在组件逻辑中。
+- `messages.json` 顶层 key 必须使用简体中文展示文案，不再新增 `common.button.confirm`、`system.user.table.userId` 这类英文点号 key。
+- 每个资源项只保留 `zh-CN` 和 `en-US`，不再新增 `zh-TW`。
+- `zh-CN` 的值必须等于中文 key，例如：
+
+```json
+{
+  "确认": {
+    "zh-CN": "确认",
+    "en-US": "Confirm"
+  }
+}
+```
+
+- HTML 中使用中文 key：`{{ '确认' | translate }}`。
+- TypeScript 中使用中文 key：`this.i18nService.translate('确认')`。
+- 带参数文案使用中文 key + `{param}` 占位，例如：`this.i18nService.translate('已切换到岗位：{positionName}', { positionName })`。
+- 相同中文文案使用同一个中文 key；如果英文翻译需要上下文差异，优先评估中文文案是否也应该区分，不要通过英文点号 key 区分。
+- 不把可展示文案硬编码在组件逻辑中，除非该文案本身就是传给 `translate` 的中文 key。
 - 错误提示优先展示后端 `message`，必要时再补前端默认提示。
+- 新增或修改页面后，检查 `messages.json` 不包含 `zh-TW`、新增 key 是中文、`zh-CN === key`，并确认 `| translate` 和 `i18nService.translate(...)` 不使用英文点号 key。

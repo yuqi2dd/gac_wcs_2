@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessageHeader id="_0000_" name="messageHeader" showName="基本格式" totalLength="88">
+	<Field name="TransCode" showName="交易码" length="4" type="n" isNullable="false" />
+	<Field name="ProcessingCode" showName="处理代码" length="6" type="n" isNullable="false"/>
+	<Field name="ResponseCode" showName="回应代码" length="2" type="an" isNullable="false"/>
+	<Field name="LocalTransactionDate" showName="本地(催收系统)交易时间" length="8" 	type="n"  isNullable="false"/>
+	<Field name="LocalTransactionTime" showName="本地(催收系统)交易时间" length="6" type="n" />
+	<Field name="TerminalID" showName="终端ID" length="8" type="an" isNullable="false"/>
+	<Field name="TraceNumber" showName="跟踪号" length="16" type="n" isNullable="false"/>
+	<Field name="OperatorID" showName="操作员工号" length="4" type="n" isNullable="false"/>
+	<Field name="AGTransactionDate" showName="网关交易日期" length="8" type="n" isNullable="false"/>
+	<Field name="AGTransactionTime" showName="网关交易时间" length="6" type="n" isNullable="false"/>
+	<Field name="AGTraceNumber" showName="网关跟踪号" length="16" type="n" isNullable="false"/>
+	<Field name="TotalPackageNbr" showName="报文总数" length="2" type="n" isNullable="true"/>
+	<Field name="CurrentPackageNbr" showName="当前报文序号" length="2" type="n" isNullable="true"/>
+	<!-- <Field name="AdditionalData" showName="附加数据" length="2000" type="ans" isNullable="false"/>-->
+</MessageHeader>

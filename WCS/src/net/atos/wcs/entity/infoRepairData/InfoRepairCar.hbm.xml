@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.infoRepairData.InfoRepairCar" table="ct_info_repair_car">
+        <id name="caseId" type="java.lang.String">
+            <column name="case_Id" length="20" />
+        </id>
+        <property name="contractNo" type="java.lang.String">
+            <column name="contract_No" length="20"   />
+        </property>
+         <property name="remark" type="java.lang.String">
+            <column name="remark" length="1000" />
+        </property>
+          <property name="updateUser" type="java.lang.String">
+            <column name="update_User" length="20" />
+        </property>
+          <property name="updateTime" type="java.sql.Timestamp">
+            <column name="update_Time"  />
+        </property>
+    </class>
+</hibernate-mapping>

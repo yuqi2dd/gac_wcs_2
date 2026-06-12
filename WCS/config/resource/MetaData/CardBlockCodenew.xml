@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CardBlockCode" showName="卡片标志" showNameKey="CardBlockCode">
+  <pkField>blockCode</pkField>
+  <fields>
+      <field name="blockCode" showName="卡片标志ID" showNameKey="BlockCodeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <minLength>4</minLength>
+  	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="desc" showName="卡片标志描述" showNameKey="BlockCodeDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength><queriable>true</queriable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.CardBlockCode</entityClass>
+</meta>

@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.ChannelLog" table="RP_CHANNEL_LOG" lazy="true">
+        <id name="channelLogId" type="java.lang.Long">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">CHANNEL_LOG_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="actionId" type="string">
+            <column name="ACTION_ID" length="20" not-null="true" />
+        </property>
+        <property name="channelType" type="integer">
+            <column name="CHANNEL_TYPE" not-null="true" />
+        </property>
+        <property name="sendTime" type="java.sql.Timestamp">
+            <column name="SEND_TIME" length="26" not-null="true" />
+        </property>
+        <property name="acctnbr" type="string">
+            <column name="ACCTNBR" length="19" not-null="false" />
+        </property>
+        <property name="custName" type="string">
+            <column name="CUST_NAME" length="45" not-null="false" />
+        </property>
+        <property name="idnbr" type="string">
+            <column name="IDNBR" length="18" not-null="false" />
+        </property>
+        <property name="totAmtDue" type="java.math.BigDecimal">
+            <column name="TOT_AMT_DUE" length="15" not-null="false"/>
+        </property>
+        <property name="curency" type="string">
+            <column name="CURENCY" length="3" not-null="false" />
+        </property>
+        <property name="crdBlk" type="string">
+            <column name="CRDBLK" length="2" not-null="false"/>
+        </property>
+        <property name="acctBlk" type="string">
+            <column name="ACCTBLK" length="2" not-null="false" />
+        </property>
+        <property name="pstDue" type="integer">
+            <column name="PSTDUE" not-null="false" />
+        </property>
+        <property name="templateId" type="string">
+            <column name="TEMPLATE_ID" length="8" not-null="false" />
+        </property>
+        <property name="templateName" type="string">
+            <column name="TEMPLATE_NAME" length="60" not-null="false" />
+        </property>
+        <property name="sendFlag" type="string">
+            <column name="SEND_FLAG" length="5" not-null="false" />
+        </property>
+        <property name="letterAddr" type="string">
+            <column name="LETTER_ADDR" length="512" not-null="false" />
+        </property>
+        <property name="emailAddr" type="string">
+            <column name="EMAIL_ADDR" length="60" not-null="false" />
+        </property>
+        <property name="userId" type="string">
+            <column name="USER_ID" not-null="false" />
+        </property>
+        <property name="positionId" type="string">
+            <column name="POSITION_ID" length="10" not-null="false" />
+        </property>
+        <property name="phase" type="string">
+        	<column name="PHASE" length="2" not-null="false"/>
+        </property>
+    </class>
+</hibernate-mapping>

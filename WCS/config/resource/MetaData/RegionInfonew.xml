@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="RegionInfo" showName="RegionInfo" showNameKey="regionInfo">
+  <pkField>code</pkField>
+  <orderField>code</orderField>
+  <fields>
+  	<field name="code" showName="code" showNameKey="regionCode">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="dorm" showName="dorm" showNameKey="regionDorm">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>6</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="province" showName="province" showNameKey="regionProvince">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>50</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="city" showName="city" showNameKey="regionCity">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>50</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="cityAgent" showName="cityAgent" showNameKey="regionCityAgent">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    <field name="cityBranch" showName="cityBranch" showNameKey="regionCityBranch">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>50</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="cityBranchCode" showName="cityBranchCode" showNameKey="regionCityBranchCode">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>5</maxLength>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.RegionInfo</entityClass>
+</meta>

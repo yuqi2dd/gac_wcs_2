@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Settlement" showName="清算单" showNameKey="Settlement">
+  <pkField>referenceNumber</pkField>
+  <fields>
+    <field name="referenceNumber" showName="清算单编号" showNameKey="SettlementID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="invoice" showName="账单" showNameKey="Invoice">
+      <type></type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+      
+    </field>
+    <field name="invoiceNumber" showName="账单号" showNameKey="InvoiceNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>true</nullable>
+      <enum>invoiceNum</enum>
+      <!-- <idField>invoiceNumber</idField>-->
+
+    </field>
+    
+    <field name="invoiceDate" showName="帐单日期" showNameKey="InvoiceDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+     <showForEdit>false</showForEdit>
+
+    </field>
+    <field name="invoiceAmount" showName="帐单金额" showNameKey="InvoiceAmount">
+      <type>number</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="settlementDate" showName="清算日期" showNameKey="SettlementDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="settlementAmount" showName="清算金额" showNameKey="SettlementAmount">
+      <type>number</type>
+      <dataType>number</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.cc.entity.agent.Settlement</entityClass>
+</meta>

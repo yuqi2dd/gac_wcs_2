@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="writeOfTask">
+	<entitys>
+		<entity note="OutsourceCase" cls="workbench.apps.cc.functions.rules.rulebean.OutsourceCaseWrapper" alias="outcase">
+			<attribute attr="outcase.placType" note="placType" description="" unit="null" enumKey="outTypeList"/>
+			<attribute attr="outcase.placDate" note="placDate" description="" unit="null"/>
+			<attribute attr="outcase.dueDate" note="dueDate" description="" unit="null"/>
+			<attribute attr="outcase.overdueDD" note="overdueDD" description="" unit="null"/>
+			<!-- End -->
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="remindType" description="" unit="null" enumKey="remindQueList">
+			<script><![CDATA[outcase.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

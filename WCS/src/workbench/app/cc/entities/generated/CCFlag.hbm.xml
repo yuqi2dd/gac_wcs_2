@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CCFlag" table="CT_CC_FLAG" >
+        <id name="blockCode" type="string">
+            <column name="BLOCK_CODE"/>
+            <generator class="assigned" />
+        </id>
+        <property name="desc" type="string">
+            <column name="DESC_"/>
+        </property>
+        <property name="isValid" type="string">
+             <column name="ISVALID"/>
+        </property>
+    </class>
+</hibernate-mapping>

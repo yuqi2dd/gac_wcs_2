@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="CalcAssignWeight" showName="委外分配比例调整" showNameKey="CalcAssignWeight">
+<pkField>id</pkField>
+<fields>
+ <field name="id" shouName="代码" showNameKey="ID">
+  	<addable>false</addable>
+  	<listable>false</listable>
+  	<updatable>false</updatable>
+  	<visible>false</visible>
+  	<viewable>false</viewable>
+ </field>
+ <field name="branch" showName="分行代码" showNameKey="BranchNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable> <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+</field>
+<field name="hand" showName="手别" showNameKey="Hand">
+	<type>int</type>
+    <dataType max="8" min="-3">Range</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>true</addable>	
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>3</maxLength>
+	<showForEdit>true</showForEdit> 
+	<queriable>true</queriable>
+	<isCompositeId>true</isCompositeId>
+</field>
+<field name="assignHand" showName="派案手别" showNameKey="agent.AssignHand">
+ 	<dataType max="8" min="-3">Range</dataType>
+ 	<type>int</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>true</addable>	
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>3</maxLength>
+	<showForEdit>true</showForEdit> <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+</field>
+ <field name="calcWeight" showName="分配比例" showNameKey="CalcWeight">
+	<type>BigDecimal</type>
+	<listable>true</listable>
+	<visible>true</visible>	
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable> 
+
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.generated.CalcAssignWeight</entityClass>
+</Meta>

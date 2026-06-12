@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.WfDefinition" table="WF_WFDEF" >
+        <id name="wfdefId" type="string">
+            <column name="WFDEF_ID" length="20" />
+            <generator class="assigned" />
+        </id>
+        <property name="wfName" type="string">
+            <column name="WF_NAME" length="30" not-null="true" />
+        </property>
+        <property name="wfDesc" type="string">
+            <column name="WF_DESC" length="300" />
+        </property>
+        <property name="wfdefContent" type="org.springframework.orm.hibernate3.support.ClobStringType">
+            <column name="WFDEF_CONTENT"/>
+        </property>
+        <property name="createDate" type="java.sql.Timestamp">
+            <column name="CREATE_DATE" length="26" />
+        </property>
+        <property name="updateDate" type="java.sql.Timestamp">
+            <column name="UPDATE_DATE" length="26"  />
+        </property>
+        <property name="createUser" type="string">
+            <column name="CREATE_USER" />
+        </property>
+        <property name="updateUser" type="string">
+            <column name="UPDATE_USER"/>
+        </property>
+    </class>
+</hibernate-mapping>

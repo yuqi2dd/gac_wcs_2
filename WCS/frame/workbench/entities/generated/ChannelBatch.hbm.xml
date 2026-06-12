@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ChannelBatch" table="CM_CHANNEL_BATCH" >
+        <id name="batchId" type="string">
+            <column name="BATCH_ID" length="10" />
+            <generator class="sequence" />
+        </id>
+        <many-to-one name="taskType" class="workbench.entities.generated.TaskType" fetch="select">
+            <column name="TASK_TYPE_ID" length="10" not-null="true" />
+        </many-to-one>
+        <property name="contentTemplateId" type="string">
+            <column name="CONTENT_TEMPLATE_ID" length="10" not-null="true" />
+        </property>
+        <property name="createDatetime" type="java.sql.Timestamp">
+            <column name="CREATE_DATETIME" length="26" />
+        </property>
+        <property name="sendDatetime" type="java.sql.Timestamp">
+            <column name="SEND_DATETIME" length="26" not-null="true" />
+        </property>
+        <property name="channelType" type="string">
+            <column name="CHANNEL_TYPE" length="10" />
+        </property>
+        <property name="operator" type="string">
+            <column name="OPERATOR" length="10" />
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="1" />
+        </property>
+    </class>
+</hibernate-mapping>

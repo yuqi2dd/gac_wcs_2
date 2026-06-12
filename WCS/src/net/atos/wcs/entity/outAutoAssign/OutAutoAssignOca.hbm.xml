@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="gbk"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    OCA明细表映射文件
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.outAutoAssign.OutAutoAssignOca" table="PM_OUT_AUTOASSIGN_OCA">
+        <composite-id name="id" class="net.atos.wcs.entity.outAutoAssign.OutAutoAssignOcaId">
+            <key-property name="ruleId" type="string">
+                <column name="RULE_ID" length="10" />
+            </key-property>
+            <key-property name="agentId" type="string">
+                <column name="AGENT_ID" length="20" />
+            </key-property>
+            <key-property name="positionId" type="string">
+                <column name="POSITION_ID" length="20" />
+            </key-property>
+        </composite-id>
+        <property name="weight" type="integer">
+            <column name="WEIGHT" not-null="true" />
+        </property>
+        <property name="createBy" type="string">
+            <column name="CREATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="createTime" type="date">
+            <column name="CREATE_TIME" not-null="true" />
+        </property>
+        <property name="updateBy" type="string">
+            <column name="UPDATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="updateTime" type="date">
+            <column name="UPDATE_TIME" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

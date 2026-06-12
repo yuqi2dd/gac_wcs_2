@@ -1,0 +1,42 @@
+.procdiv{
+	width:100%px;border-bottom:dotted 1px #003366;
+}
+.ulflow{
+	margin-top:5px;
+	height:80px;
+}
+.ulflow .procname{
+	width:140px;text-align:center;
+	padding-top:10px;
+	font-weight:bold;
+	color:#2295C9;
+}
+.ulflow .nodename{
+	width:140px;
+}
+.ulflow .nodename .node-icon{
+	background-image:url(images/node3.jpg);
+	display:inline-block;
+	height:40px;
+	width:40px;
+}
+.ulflow .nodename i{
+	font-family: 'FontAwesome';	
+}
+.ulflow .nodename .node-line{
+	background-image:url(images/nodeline.jpg);
+	display:inline-block;
+	height:40px;
+	width:100px;
+}
+.spankey{
+	color:red;
+	display:inline-block;
+}
+.ulflow .nodename .node-line-end{
+	display:inline-block;
+	height:40px;
+	width:100px;
+}
+
+.ulflow li{list-style: none; float: left;}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AgentPhone" showName="外呼号码配置" showNameKey="AgentPhone">
+  <pkField>sapId</pkField>
+  <fields>
+    <field name="phoneNo" showName="外呼号码" showNameKey="AgentPhone.phoneNo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>8</maxLength>
+      <minLength>8</minLength>
+      <nullable>false</nullable>
+      <enum>taskTypeForParam</enum>
+      <queriable>true</queriable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="updateUserId" showName="更新人" showNameKey="updateUserId">
+  		<type>string</type>
+  		<dataType>string</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>true</viewable>
+  		<maxLength>100</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+    <field name="updateDt" showName="更新日期" showNameKey="updateDate">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>10</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  	
+  </fields>
+  
+  <entityClass>net.atos.wcs.entity.agentphone.AgentPhone</entityClass>
+</meta>

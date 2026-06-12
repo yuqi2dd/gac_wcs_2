@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.etconfig.EtConfig" table="CT_ET_CONFIG" >
+        <id name="id" type="string">
+            <column name="ID" length="32" />
+            <generator class="assigned" />
+        </id>
+        <property name="createTime" type="timestamp">
+            <column name="CREATE_TIME" />
+        </property>
+        <property name="createUser" type="java.lang.String">
+            <column name="CREATE_USER" />
+        </property>
+        <property name="updateTime" type="timestamp">
+            <column name="UPDATE_TIME" />
+        </property>
+        <property name="updateUser" type="java.lang.String">
+            <column name="UPDATE_USER" />
+        </property>
+        <property name="etConfigType" type="java.lang.String">
+            <column name="ET_CONFIG_TYPE"/>
+        </property>
+        <property name="priorityId" type="java.lang.Integer">
+            <column name="PRIORITY_ID"/>
+        </property>
+        <property name="rentalIdStart" type="java.lang.Integer">
+            <column name="RENTAL_ID_START"/>
+        </property>
+        <property name="rentalIdEnd" type="java.lang.Integer">
+            <column name="RENTAL_ID_END"/>
+        </property>
+        <property name="customerRteStart" type="java.math.BigDecimal">
+            <column name="CUSTOMER_RTE_START"/>
+        </property>
+        <property name="customerRteEnd" type="java.math.BigDecimal">
+            <column name="CUSTOMER_RTE_END"/>
+        </property>
+        <property name="overdueDdStart" type="java.lang.Integer">
+            <column name="OVERDUE_DD_START"/>
+        </property>
+        <property name="overdueDdEnd" type="java.lang.Integer">
+            <column name="OVERDUE_DD_END"/>
+        </property>
+        <property name="requestStatusDsc" type="java.lang.String">
+            <column name="REQUEST_STATUS_DSC"/>
+        </property>
+        <property name="financialProductNme" type="java.lang.String">
+            <column name="FINANCIAL_PRODUCT_NME"/>
+        </property>
+        <property name="etChargePercentage" type="java.math.BigDecimal">
+            <column name="ET_CHARGE_PERCENTAGE"/>
+        </property>
+        <property name="remark" type="java.lang.String">
+            <column name="REMARK"/>
+        </property>
+        <property name="isValid" type="java.lang.String">
+            <column name="IS_VALID" />
+        </property>
+    </class>
+</hibernate-mapping>

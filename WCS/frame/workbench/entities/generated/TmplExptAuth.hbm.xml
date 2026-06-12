@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Sun Feb 25 13:32:46 GMT+08:00 2007                         -->
+<hibernate-mapping package="workbench.entities.generated">
+
+    <class name="TmplExptAuth" table="SM_TMPL_EXPT_AUTH">
+        <composite-id name="id" class="TmplExptAuthId">
+            <key-property name="contentTemplateID" column="CONTENT_TEMPLATE_ID" type="string" />
+            <key-property name="roleID" column="ROLE_ID" type="string" />
+        </composite-id>
+ 
+        <property name="export" column="EXPORT" type="string"  not-null="true" />
+        
+        <many-to-one name="contentTemplate"  column="CONTENT_TEMPLATE_ID" not-null="true" insert="false" update="false" ></many-to-one>
+        <many-to-one name="role"  column="ROLE_ID" not-null="true" insert="false" update="false" ></many-to-one>
+    </class>
+    
+</hibernate-mapping>

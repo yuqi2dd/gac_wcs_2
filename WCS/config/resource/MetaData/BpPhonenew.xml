@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="BpPhone" showName="BpPhone" showNameKey="Phone">
+  <fields>
+     <field name="bpMain" showName="businessPartnerNme" showNameKey="fullName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <nameField>businessPartnerNme</nameField>
+      <queriable>false</queriable>
+    </field>
+     <field name="phoneTypeDsc" showName="phoneTypeDsc" showNameKey="phoneType">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="phoneNbr" showName="phoneNbr" showNameKey="phoneNbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="extensionNbr" showName="extensionNbr" showNameKey="extensionNbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.BpPhone</entityClass>
+</meta>

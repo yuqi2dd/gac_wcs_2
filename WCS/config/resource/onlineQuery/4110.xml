@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4110" name="unmatchedAuthSearch" showNameKey ="unmatchedAuthSearch" showName="未被对消授权查询" totalLength="160" resultSetType="2">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"      iotype="io"              length="4"         type="n" ></Field>
+    <Field name="CardNo"         showNameKey="CardNo"    length="19"       type="an"      showName="卡号" iotype="io"></Field>
+    <Field name="Currency"         showNameKey="Currency"    length="3"       type="n"    showName="货币"   iotype="io"></Field>
+    <Field name="BankNo"         showNameKey="BankNo"    length="4"       type="n"      showName="银行代号"   iotype="io"></Field>
+    <Field name="Account"        showNameKey="Account"    length="19"       type="an"    showName="户口号"  iotype="io"></Field>
+    <Field name="CashPayAmt"         showNameKey="CashPayAmt"    length="11.2"       type="n"  showName="今日现金缴款"   ></Field>
+    <Field name="CashAuthAmt"         showNameKey="CashAuthAmt"    length="11.2"       type="n" showName="今日提款授权"   ></Field>
+    <Field name="TotalAuthAmt"         showNameKey="TotalAuthAmt"    length="11.2"       type="n" showName="今日授权总额"   ></Field>
+    <Field name="DetailNum"         showNameKey="DetailNum"    length="2"       type="n"   showName="明细笔数"   ></Field>                                                                                                            
+    <Field name="CardNo1"         showNameKey="CardNo"    length="19"       type="an"      showName="卡号"  isDetail="true" ></Field>
+    <Field name="AuthDate"        showNameKey="AuthDate"    length="8"       type="n"     showName="授权日"  isDetail="true"  ></Field>
+    <Field name="AuthAmt"        showNameKey="AuthAmt"    length="11.2"       type="n"      showName="授权金额"   isDetail="true"  ></Field>
+    <Field name="AuthNo"        showNameKey="AuthNo"     length="6"       type="a"      showName="授权号码"   isDetail="true"  ></Field>
+    <Field name="LeftDays"        showNameKey="LeftDays"    length="3"       type="n"     showName="尚余日数"   isDetail="true"  ></Field>
+    <Field name="Memo"        showNameKey="Memo"    length="41"       type="ans"           showName="注释" isDetail="true"  ></Field>
+
+   <input>
+		<part id="1" name="Search1" showName="Search1:CardNo + Currency" showNameKey="Search1:CardNo + Currency">
+			<item dataType="AN" inputLength="19" length="19" name="CardNo" showName="卡号"  showNameKey="CardNo" value="_$crdnbr"></item>
+			<item dataType="int" inputLength="3" length="3" name="Currency" showName="货币" showNameKey="Currency"  enumName="currencyType" value="_$acctcurr"></item>
+		</part>
+		<part id="2" name="Search2" showName="Search:BankNo+Account" showNameKey="Search:BankNo+Account">
+			<item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$acctbank"></item>
+			<item dataType="AN" inputLength="19" length="19" name="Account" showName="户口号" showNameKey="Account" nullable="false" value="_$acctnbr"></item>
+		</part>
+		
+	</input>
+    <output>
+          <nonDetail>
+              CardNo Currency BankNo Account CashPayAmt CashAuthAmt TotalAuthAmt
+          </nonDetail>
+		   <Detail lenght="94">
+             CardNo1 AuthDate AuthAmt AuthNo LeftDays Memo
+		   </Detail>
+	  </output>
+    
+</OLQuery>

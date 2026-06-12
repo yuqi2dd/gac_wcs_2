@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ActionCode" table="CM_ACTION_CODE" >
+        <id name="actionCodeId" type="string">
+            <column name="ACTION_CODE_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <property name="actionCodeName" type="string">
+            <column name="ACTION_CODE_NAME" length="15" not-null="true" />
+        </property>
+        <property name="actionCodeNameEn" type="string">
+            <column name="ACTION_CODE_NAME_EN" length="15"/>
+        </property>
+        <property name="actionCodeComment" type="string">
+            <column name="ACTION_CODE_COMMENT" length="60" />
+        </property> 
+        <property name="actionCodeCommentEn" type="string">
+            <column name="ACTION_CODE_COMMENT_EN" length="60" />
+        </property>    
+		<property name="score" type="integer">
+            <column name="SCORE" not-null="true" />
+        </property>
+        <property name="isContactable" type="string">
+            <column name="IS_CONTACTABLE" length="1" not-null="true" />
+        </property>
+        <property name="isEffectable" type="string">
+            <column name="IS_EFFECTABLE" length="1" not-null="true" />
+        </property>
+        <property name="isPtpAmount" type="string">
+            <column name="IS_PTP_AMOUNT" length="1" not-null="true" />
+        </property>
+		 <property name="isStatble" type="string">
+            <column name="IS_STATBLE" length="1" not-null="true" />
+        </property>
+        <property name="timeUnit" type="string">
+            <column name="TIME_UNIT" length="1" not-null="true" />
+        </property>
+        <property name="reorgTimeAmount" type="integer">
+            <column name="REORG_TIME_AMOUNT" not-null="true" />
+        </property>
+        <property name="maxReorgAmount" type="integer">
+            <column name="MAX_REORG_AMOUNT" not-null="true" />
+        </property>
+        <property name="performanceId" type="string">
+            <column name="PERFORMANCE_ID" length="8" not-null="true" />
+        </property>
+        <property name="actionCodeType" type="string">
+            <column name="ACTION_CODE_TYPE" length="7" />
+        </property>
+         <property name="appointDays" type="integer">
+            <column name="APPOINT_DAYS"  not-null="true" />
+        </property>
+		 <property name="appointHours" type="integer">
+            <column name="APPOINT_HOURS"  not-null="true" />
+        </property>
+         <property name="appointMinute" type="integer">
+            <column name="appoint_Minute"  not-null="true" />
+        </property>
+		<property name="promiseDays" type="integer">
+            <column name="PROMISE_DAYS"  not-null="true" />
+        </property>
+		<property name="actionToCust" type="string">
+            <column name="ACTION_TO_CUST" length="4" />
+        </property>
+		<property name="actionCodeMode" type="string">
+            <column name="ACTION_CODE_MODE" length="2"  />
+        </property>
+		<property name="defContactPer" type="string">
+            <column name="DEF_CONTACT_PER" length="10"  />
+        </property>
+		<property name="defContactType" type="string">
+            <column name="DEF_CONTACT_TYPE"  length="10" />
+        </property>
+		<property name="modifyUser" type="string">
+            <column name="MODIFY_USER"  />
+        </property>
+		<property name="modifyDatetime" type="java.sql.Timestamp">
+            <column name="MODIFY_DATETIME" length="26"  />
+        </property>		
+         
+        <set name="schemas" inverse="false" table="CM_ACTION_SCHEMA">
+            <key>
+                <column name="ACTION_CODE_ID" length="8" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Schema">
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>

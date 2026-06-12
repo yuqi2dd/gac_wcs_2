@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="workbench.entities.generated">
+
+	<class name="RMConditionDef" table="RM_CONDITION_DEF">
+		<id name="seq" type="string" column="SEQ" unsaved-value="any">
+			<generator class="sequence" />
+		</id>
+		<property name="sortSeq" type="string" column="SORT_SEQ" />
+		<property name="entityKey" type="string" column="ENTITY_KEY" />
+		<property name="attributeKey" type="string" column="ATTRIBUTE_KEY" />
+		<many-to-one name="table" class="workbench.entities.generated.RMTable" column="Table_SEQ"  fetch="select"/>
+		<set name="conditions" inverse="true">
+            <key>
+                <column name="CONDITION_DEF_SEQ" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.RMCondition" />
+        </set>
+	</class>
+
+</hibernate-mapping>

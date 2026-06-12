@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Position" showName="岗位" showNameKey="Position">
+<pkField>positionId</pkField>
+<nameField>positionNameI18N</nameField>
+<fields>
+ <field name="positionId" showName="岗位ID" showNameKey="PositionId">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+    <minLength>10</minLength>
+  	<dataType>CompStrMaxMin</dataType>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+
+<field name="positionName" showName="岗位名称" showNameKey="PositionName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<field name="positionNameEn" showName="岗位名称(英)" showNameKey="PositionNameEn">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>60</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<field name="positionNameI18N" showName="岗位名称" showNameKey="PositionNameI18N">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="positionDesc" showName="岗位描述" showNameKey="PositionDescription">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <addable>true</addable>	
+    <updatable>true</updatable>
+    <maxLength>45</maxLength>
+    <queriable>true</queriable>
+    <enum></enum>
+</field>
+<!--<field name="positionDescEn" showName="岗位描述(英)" showNameKey="PositionDescriptionEn">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <addable>true</addable>	
+    <updatable>true</updatable>
+    <maxLength>45</maxLength>
+    <queriable>true</queriable>
+    <enum></enum>
+</field>
+--><field name="positionDescI18N" showName="岗位描述" showNameKey="PositionDescriptionI18N">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+    <editable>false</editable>
+    <addable>false</addable>	
+    <updatable>false</updatable>
+    <maxLength>45</maxLength>
+    <queriable>false</queriable>
+    <enum></enum>
+</field>
+<field name="org" showName="所属机构" showNameKey="Org2">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<enum>parentOrg</enum>
+	<idField>orgId</idField>
+	<nameField>orgNameI18N</nameField>
+	<nullable>false</nullable>
+</field>
+
+<field name="parentPosition" showName="所属岗位" showNameKey="ParentPosition">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<enum>parentPosition</enum>
+	<idField>positionId</idField>
+	<nameField>positionNameI18N</nameField>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+</field>
+<field name="assignPattern" showName="分案模式" showNameKey="AssignPattern">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<enum>AssignPattern</enum>
+	<nullable>false</nullable>
+</field>
+
+<field name="phase" showName="时段" showNameKey="phase">
+	<type>string</type>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+    <editable>false</editable>
+    <addable>false</addable>	
+    <updatable>false</updatable>
+    <maxLength>2</maxLength>
+    <queriable>false</queriable>
+    <enum>tfscollectiongroups</enum>
+</field>
+<field name="region" showName="区域" showNameKey="CityRegion">
+	<type>string</type>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+    <editable>false</editable>
+    <addable>false</addable>	
+    <updatable>false</updatable>
+    <maxLength>4</maxLength>
+    <queriable>false</queriable>
+    <enum>cityRegionList</enum>
+</field>
+<field name="isOutsource" showName="是否外包公司岗位" showNameKey="isOutsource">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+    <nullable>false</nullable>
+    <enum>isOutsourceList</enum>
+</field>
+</fields>
+
+
+<entityClass>workbench.entities.generated.Position</entityClass>
+</Meta>

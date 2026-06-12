@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<enumlist>
+ <fields>
+   <enum cacheable="true">
+   	  <name>remindChannelList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="0" value="提醒队列" />
+   	  	<item id="1" value="短信" />
+   	  	<!--<item id="2" value="邮件" /> 
+   	  --></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>remindInfoList</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   SELECT QUE_CATEGORY AS id,REMIND_INFO AS value FROM CT_REMIND</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>remindQueList</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   SELECT QUE_CATEGORY AS id,QUE_CATEGORY_NME AS value FROM CT_REMIND</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="true">
+     <name>riskType</name>
+     <type>manual</type>
+     <data>
+         <!-- 增加评分后风险类型改为 1、2、3、4、5等级
+             <item id="H" value="高风险" />
+             <item id="L" value="低风险" />
+              -->
+         <item id="1" value="1级" />
+         <item id="2" value="2级" />
+         <item id="3" value="3级" />
+         <item id="4" value="4级" />
+         <item id="5" value="5级" />
+     </data>
+   </enum>
+   <enum cacheable="true">
+       <name>m2RiskType</name>
+       <type>manual</type>
+       <data>
+           <item id="C" value="C" />
+           <item id="B" value="B" />
+           <item id="A1" value="A1" />
+           <item id="A2" value="A2" />
+           <item id="A3" value="A3" />
+       </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>fieldType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="F" value="实地覆盖" />
+   	  	<item id="C" value="征信员覆盖" />
+   	  	<item id="N" value="无实地无征信员" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>agentType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="ORA" value="ORA" />
+   	  	<item id="OCA" value="OCA" />
+   	  	<item id="OLF" value="OLF" />
+   	  	<item id="OINF" value="OINF" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>partnerShipStatus</name>
+   	  <type>manual</type>
+   	  <data>
+          <item id="合作中正常派案" value="合作中正常派案" />
+          <item id="合作中但暂停派案" value="合作中但暂停派案" />
+          <item id="其它情况暂停派案" value="其它情况暂停派案" />
+          <item id="已终止合作" value="已终止合作" />
+   	  </data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>agentPosition</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   select  sp.position_id as id,sp.position_name as value from SM_POSITION sp where sp.is_outsource='Y'</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>ruleTaskType</name>
+   	  <type>sql</type>
+   	   <sql>
+   	   SELECT TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value, CASE_TYPE_ID as taskCategoryId,  
+   	   ASSIGN_METHOD as taskTypeAssignMethod FROM TH_TASK_CATEGORY where CASE_TYPE_ID != 'ENDC'</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>taskTypeName</name>
+            <type>sql</type>
+            <sql>select TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value from TH_TASK_CATEGORY where CASE_TYPE_ID != 'ENDC'</sql>
+            <data></data>
+   </enum>
+   <!-- 重分配外包/诉讼案件处理的队列 -->
+   <enum cacheable="false">
+            <name>taskTypeName_ReAssignTaskAndLawsuitCase</name>
+            <type>sql</type>
+            <sql>select TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value from TH_TASK_CATEGORY where CASE_TYPE_ID in('OUTSR_COLL','LITIG_COLL')</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+        <name>taskTypeNameP_F</name>
+        <type>sql</type>
+        <sql>select TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value from TH_TASK_CATEGORY where CASE_TYPE_ID in('PHONE_COLL','FIELD_COLL','INF_REPAIR')</sql>
+        <data></data>
+   </enum>
+
+   <!--实地催收阶段的队列-->
+   <enum cacheable="true">
+       <name>taskType_FIELD</name>
+       <type>sql</type>
+       <sql>select TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value from TH_TASK_CATEGORY where CASE_TYPE_ID in('FIELD_COLL')</sql>
+       <data></data>
+   </enum>
+
+   <enum cacheable="true">
+   	  <name>tfscollectiongroups</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="TE" value="tfscollectiongroups.TC" />
+   	  	<item id="FI" value="tfscollectiongroups.FC" />
+   	  	<item id="AG" value="tfscollectiongroups.OC" />
+   	  	<item id="LI" value="tfscollectiongroups.LC" />
+   	  </data>
+   </enum>
+   <enum>
+        <name>role</name>
+        <type>sql</type>
+        <sql>select role_id as id, role_name as value from sm_role</sql>
+        <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>YesOrNo</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="Y" value="Y" />
+   	  	<item id="N" value="N" />
+   	  </data>
+   </enum>
+     <enum cacheable="true">
+         <name>ManOrSys</name>
+         <type>manual</type>
+         <data>
+             <item id="S" value="S" />
+             <item id="M" value="M" />
+         </data>
+     </enum>
+   
+   <enum cacheable="true">
+   	  <name>YesOrNoOrPending</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="Y" value="Y" />
+   	  	<item id="N" value="N" />
+   	  	<item id="P" value="P" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>RepossStatus</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="Y" value="已收车" />
+   	  	<item id="N" value="未收车" />
+   	  	<item id="P" value="已放车" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>BlankOrYesOrNo</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="" value="" />
+   	  	<item id="Y" value="Y" />
+   	  	<item id="N" value="N" />
+   	  </data>
+   </enum>
+   <enum>
+            <name>getIsLog</name>
+            <type>sql</type>
+            <sql>select distinct tablename as id, discription as value from SM_TABLE_LOG where ISVALID = 'Y' and islog='Y' </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>AllOrgTree</name>
+            <type>sql</type>
+            <sql>select org_id as id,parent_org_id as parentId,org_name as name from sm_org</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>collectionCode</name>
+            <type>sql</type>
+             <sql>SELECT COLLECTION_CODE_ID AS ID,COLLECTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,COLLECTION_CODE_COMMENT AS COLLECTIONCOMMENT,APPOINTMENT_DAY AS APPOINTDAY,
+                 BL_PHONE_COLL,BL_FIELD_COLL,BL_OUTSR_COLL,BL_LITIG_COLL,BL_PRE_WRTOFF,BL_OTHER_BOWL,BL_REPOSS_COL,BL_INF_REPAIR
+                 FROM CT_COLLECTION_CODE ccc WHERE ccc.is_effectable='Y' order by ccc.collection_code_comment asc</sql>
+            <data></data>
+   </enum>
+    <enum cacheable="false">
+            <name>collectionCode_en</name>
+            <type>sql</type>
+        <sql>SELECT COLLECTION_CODE_ID AS ID,COLLECTION_CODE_NAME AS NAME,IS_PTP_AMOUNT AS PTPAMOUNT,TIME_UNIT AS TIMEUNIT,COLLECTION_CODE_COMMENT AS COLLECTIONCOMMENT,APPOINTMENT_DAY AS APPOINTDAY,
+            BL_PHONE_COLL,BL_FIELD_COLL,BL_OUTSR_COLL,BL_LITIG_COLL,BL_PRE_WRTOFF,BL_OTHER_BOWL,BL_REPOSS_COL,BL_INF_REPAIR
+            FROM CT_COLLECTION_CODE ccc WHERE ccc.is_effectable='Y' order by ccc.collection_code_comment asc</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>DefaultContactPerson</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="UN" value="借款人" />
+   	  	<item id="CUST" value="共同借款人" />   	  	
+   	  	<item id="CUSTREF" value="担保人" />
+   	  	<item id="CUSTGLO" value="实际还款人" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>DefaultContactType</name>
+   	  <type>manual</type>
+   	  <data>
+		<item id="00003" value="手机" />
+		<item id="00001" value="单位电话" />
+		<item id="00002" value="家庭电话" />
+		<item id="00005" value="其他联系电话" />
+		<item id="00004" value="传真" />
+   	  </data>
+   </enum>
+   <enum><!-- 模板类型-->
+            <name>ctType</name>
+            <type>sql</type>
+            <sql>select content_type_id as id,content_type_name as value,isxml from TM_CONTENT_TYPE WHERE content_type_id!=1002</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false"><!-- 模板 -->
+            <name>channelTemplateList</name>
+            <type>sql</type>
+            <sql>
+			select a.CONTENT_TEMPLATE_ID as id,a.CONTENT_TEMPLATE_NAME as value,a.content_type_id 
+			from TM_CONTENT_TEMPLATE a,TM_CONTENT_TYPE b 
+			where b.content_type_id in ('1001','1002','1003','1004') and a.content_type_id=b.content_type_id
+			order by a.content_type_id,a.CONTENT_TEMPLATE_ID
+			</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>getIsLog</name>
+            <type>sql</type>
+            <sql>select distinct tablename as id, discription as value from SM_TABLE_LOG where ISVALID = 'Y' and islog='Y' </sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>cityRegionList</name>
+            <type>sql</type>
+            <sql>select  REGION_CODE as id,REGION_NAME as value from CT_REGION</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>modeltypelist</name>
+            <type>sql</type>
+            <sql>select model_type_id as id,MODELTYPE_NAME as value from CT_MODEL_TYPE</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>userIdList</name>
+            <type>sql</type>
+            <sql>select USER_ID as id, user_id as value from SM_USER</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>agentList</name>
+            <type>sql</type>
+            <sql>select AGENT_ID as id, AGENT_NAME as value from BD_AGENT_INFOMATION order by nlssort(AGENT_NAME,'NLS_SORT=SCHINESE_PINYIN_M')</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+      <name>letterTemplateList</name>
+   			<type>sql</type>
+   			<sql>
+   			   select t.template_code as templateCde, t.template_name as templateNme from tm_format_template t where t.template_type='1002'
+   			</sql>
+   			<data></data>
+   </enum>
+	<enum cacheable="false">
+            <name>atmttyplist</name>
+            <type>sql</type>
+            <sql>select typ_id as id, typ_name as value from ct_atmt_type where isvalid='Y'</sql>
+   </enum>
+   <enum cacheable="false">
+            <name>positionType</name>
+            <type>sql</type>
+            <sql>select POSITION_ID as id,POSITION_NAME as value from SM_POSITION</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false">
+            <name>positionNoOutsource</name>
+            <type>sql</type>
+            <sql>select POSITION_ID as id,POSITION_NAME as value from SM_POSITION where IS_OUTSOURCE!='Y'</sql>
+            <data></data>
+   </enum>
+		<enum cacheable="true"><!--欺诈等级-->
+			<name>fraudLevel</name>
+			<type>manual</type>
+			<data>
+				<item id="L" value="低级" />
+				<item id="M" value="中级" />
+				<item id="H" value="高级" />
+				<item id="S" value="紧急" />
+			</data>
+		</enum>
+		   <enum cacheable="flase">
+   	  <name>AssignPattern</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="SYSTEM" value="SYSTEM" />   	  
+   	  	<item id="MANUAL" value="MANUAL" />
+   	  </data>
+   </enum>
+      <enum cacheable="false">
+            <name>parentOrg</name>
+            <type>sql</type>
+            <sql>select org_id as id,org_name as value from sm_org</sql>
+            <data></data>
+   </enum>
+      <enum cacheable="false">
+            <name>parentPosition</name>
+            <type>sql</type>
+            <sql>select position_id as id,position_name as value from sm_position</sql>
+            <data></data>
+   </enum>
+   
+   <enum cacheable="false">
+            <name>cityInfoList</name>
+            <type>sql</type>
+            <sql>select  CITY_CODE as id,CITY_NAME as value from CT_CITY_INFO  order by id asc</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>cityRegionList</name>
+            <type>sql</type>
+            <sql>select  REGION_CODE as id,REGION_NAME as value from CT_REGION</sql>
+            <data></data>
+   </enum>
+   
+<enum cacheable="false"><!-- 欺诈标识 -->
+            <name>fraudCodeList</name>
+            <type>sql</type>
+            <sql>select FRAUD_ID as id, FRAUD_NAME as value from CT_FRAUD where order_id is not null order by order_id asc</sql>
+            <data></data>
+   </enum>
+   		<enum cacheable="false"><!-- 敏感客户群标识 -->
+            <name>clientCodeList</name>
+            <type>sql</type>
+            <sql>select CLIENT_GROUP_ID as id, CLIENT_GROUP_NAME as value from CT_SENSITIVE_CLIENT_GROUP</sql>
+            <data></data>
+   </enum>
+      		<enum cacheable="false"><!-- 地址情况标识 -->
+            <name>addrConCode</name>
+            <type>sql</type>
+            <sql>select FLAG_ID as id, FLAG_DESC as value from CT_COLLECTION_FLAG where FLAG_TYPE='00011' </sql>
+            <data></data>
+            </enum>
+
+         <enum cacheable="false"><!-- 代购人情况标识 -->
+            <name>strawbuyerConCode</name>
+            <type>sql</type>
+            <sql>select FLAG_ID as id, FLAG_DESC as value from CT_COLLECTION_FLAG where FLAG_TYPE='00030' </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false"><!-- 实地催收情况标识 -->
+            <name>fieldConCode</name>
+            <type>sql</type>
+            <sql>select FLAG_ID as id, FLAG_DESC as value from CT_COLLECTION_FLAG where FLAG_TYPE='00040' </sql>
+            <data></data>
+   </enum>
+   <enum cacheable="false"><!-- 车辆情况标识 -->
+            <name>vehicleConCode</name>
+            <type>sql</type>
+            <sql>select FLAG_ID as id, FLAG_DESC as value from CT_COLLECTION_FLAG where FLAG_TYPE='00050' </sql>
+            <data></data>
+   </enum>
+
+   <enum>
+         <name>SysParamList</name>
+   			<type>sql</type>
+   			<sql>select org_id||task_type_id||param_name as id,org_id as orgId, task_type_id as taskTypeId,param_name as paramName,param_value as paramValue  
+   			from sm_system_param where isvalid='Y'
+   			order by param_name,org_id,task_type_id
+   			</sql>
+   			<data></data>
+   </enum>
+       <enum cacheable="false">
+      <name>orgForParam</name>
+			<type>manual</type>
+			<data>
+				<item id="ALL" value="ALL" />
+			</data>
+   </enum>
+       <enum cacheable="false">
+      <name>taskTypeForParam</name>
+			<type>manual</type>
+			<data>
+				<item id="ALL" value="ALL" />
+			</data>
+   </enum>
+   <enum>
+   	  <name>asceDesce</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="A" value="ASC" />   	  
+   	  	<item id="D" value="DESC" />
+   	  </data>
+   </enum> 
+   <enum>
+   	  <name>outTypeList</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="C" value="外包收车" />   	  
+   	  	<item id="O" value="外包收逾期款" />
+   	  	<item id="A" value="外包收全款"/>
+   	  </data>
+   </enum>
+    <enum>
+            <name>stateCodeList</name>
+            <type>sql</type>
+            <sql>select state_cde as id,state_nme	as value from STATE_CODE</sql>
+            <data></data>
+   </enum>
+   <enum>
+            <name>occupationCodeList</name>
+            <type>sql</type>
+            <sql>select OCCUPATION_CDE as id,OCCUPATION_DSC	as value from OCCUPATION_CODE</sql>
+            <data></data>
+   </enum>
+ <enum cacheable="flase">
+   	  <name>isOutsourceList</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="N" value="否" />
+   	  	<item id="Y" value="是" /> 
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>roleList4Query</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="00003" value="借款人" />
+   	  	<item id="00004" value="共同借款人" />   	  	
+   	  	<item id="00005" value="担保人" />
+   	  </data>
+   </enum>
+   <enum>
+            <name>financialCodeList</name>
+            <type>sql</type>
+            <sql>select to_char(financial_Product_Id) as id,financial_Product_Nme as value from FINANCIAL_PRODUCT</sql>
+            <data></data>
+   </enum>
+   <enum>
+   	  <name>lmLitiStage</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="1" value="unfiling" />
+   	  	<item id="2" value="filing" />
+   	  	<item id="3" value="lawsuit" />
+   	  	<item id="4" value="unjudgment" />
+   	  	<item id="5" value="judgment" />
+   	  	<item id="6" value="unexecution" />
+   	  	<item id="7" value="execution" />
+   	  </data>
+   </enum>
+   <enum>
+        <name>reportCateogy</name>
+        <type>sql</type>
+        <sql>select report_category_id as id, report_category_name as value from ct_report_category</sql>        
+   </enum>
+   <enum>
+        <name>reportCateogy_en</name>
+        <type>sql</type>
+        <sql>select report_category_id as id, report_category_name_en as value from ct_report_category</sql>        
+   </enum>
+   <enum cacheable="true">
+   	  <name>NumOfYesOrNo</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="0" value="Y" />   	  
+   	  	<item id="1" value="N" />
+   	  </data>
+   </enum>
+   <enum>
+   			<name>caseTypeId</name>
+   			<type>sql</type>
+   			<sql>select case_type_id as id, case_type_name as value from ct_case_type</sql>
+   			<data></data>
+   </enum>
+   <enum>
+            <name>reportTypeId</name>
+            <type>sql</type>
+            <sql>select report_type_id as id,report_type_name as value from rp_report_type</sql>
+            <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>reportPeriod</name>
+   	  <type>ResourceManual</type>
+   	  <data>
+   	  	<item id="0" value="dailyReport" />   	  
+   	  	<item id="1" value="weeklyReport" />	  
+   	  	<item id="2" value="monthlyReport" />
+   	  	<item id="3" value="durationReport" />
+   	  </data>
+   </enum>
+   <enum>
+   		<name>reportCategory</name>
+   			<type>sql</type>
+   			<sql>select report_category_id as id, report_category_name as value from ct_report_category</sql>
+   			<data></data>
+   </enum>
+   <enum cacheable="false">
+        <name>report</name>
+        <type>sql</type>
+        <sql>select REPORT_NUMBER as id,report_name as value, t2.report_type_id as reportTypeId,t2.report_type_name as reportTypeName,
+t3.report_category_id as reportCategoryId,t3.report_category_name as reportCategoryName
+from rp_report t1,rp_report_type t2,ct_report_category t3 where t1.report_type_id=t2.report_type_id and t2.report_category_id=t3.report_category_id</sql>
+        <data></data>
+   </enum>
+   
+      <enum cacheable="false">
+        <name>report_en</name>
+        <type>sql</type>
+        <sql>select REPORT_NUMBER as id,report_name_en as value, t2.report_type_id as reportTypeId,t2.report_type_name_en as reportTypeName,
+t3.report_category_id as reportCategoryId,t3.report_category_name_en as reportCategoryName
+from rp_report t1,rp_report_type t2,ct_report_category t3 where t1.report_type_id=t2.report_type_id and t2.report_category_id=t3.report_category_id</sql>
+        <data></data>
+   </enum>
+   <enum cacheable="true">
+   <name>agentInfoPosition</name>
+        <type>sql</type>
+        <sql>select position_id as id,agent_name as value,agent_id from bd_agent_infomation where agent_type in( 'OLF','OCA','ORA') order by nlssort(agent_name,'NLS_SORT=SCHINESE_PINYIN_M')</sql>
+        <data></data>
+   </enum>
+   <enum>
+   	  <name>outTypeModifySerch</name>
+   	  <type>ResourceManual</type>
+   	  <data> 	  
+   	  	<item id="O" value="外包收逾期款" />
+   	  	<item id="A" value="外包收全款"/>
+   	  </data>
+   </enum>
+   <enum cacheable="false">
+   <name>requestStatusCde</name>
+        <type>sql</type>
+        <sql>select request_status_cde as id,request_status_dsc as value from REQUEST_STATUS_CODE where request_status_cde between 20 and 40  order by request_status_cde asc</sql>
+        <data></data>
+   </enum>
+   <enum>
+   	  <name>tfStatusList</name>
+   	  <type>ResourceManual</type>
+   	  <data> 	  
+   	  	<item id="T" value="是" />
+   	  	<item id="F" value="否"/>
+   	  </data>
+   </enum>
+    <enum>
+   	  <name>loginControlStatus</name>
+   	  <type>ResourceManual</type>
+   	  <data> 	  
+   	  	<item id="1" value="允许登陆" />
+   	  	<item id="2" value="禁止登陆"/>
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>writeOffFlag</name>
+   	  <type>manual</type>
+   	  <data>
+   	  	<item id="Y" value="已核销" />
+   	  	<item id="W" value="待核销" />
+   	  	<item id="B" value="申请核销" />
+   	  </data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>idTypeCdelist</name>
+   	  <type>sql</type>
+   	  <sql>select distinct ict.id_Card_Dsc as value, ICT.ID_CARD_CDE as id from Id_Card_Type ict,Bp_Individual gbi where gbi.id_Type_Cde=ict.id_Card_Cde</sql>
+   	  <data></data>
+   </enum>
+   <enum cacheable="false">
+   	  <name>propertyTypeCde</name>
+   	  <type>sql</type>
+   	  <sql>select  ict.property_type_dsc as value, ICT.property_type_cde as id from property_type_code ict</sql>
+   	  <data></data>
+   </enum>
+    <enum cacheable="true">
+   	  <name>LitigaStatus</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="A" value="已派出" />
+   	  <item id="Q" value="已关闭" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>taskOperator</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="=" value="=" />
+   	  <item id="like" value="like" />
+   	  <item id="between" value="between" />
+   	  </data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>taskListCondition</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="bp.BUSINESS_PARTNER_NME" value="当事人" />
+   	  <item id="contract.EXTERNAL_CONTRACT_NBR" value="合同号" />
+   	  <item id="cc.OVERDUE_DD" value="逾期天数" />
+   	  <item id="cc.STATE_NME" value="省份" />
+   	  <item id="cc.CITY_NME" value="城市" />
+   	  <item id="cc.TOTAL_OD_AMT" value="逾期金额" />
+   	  <item id="cc.REPOSS_STATUS" value="收车状态" />
+   	  <item id="cc.WRITE_OFF_FLAG" value="核销状态" />
+   	  <item id="to_char(task.create_time,'yyyy-MM-dd')" value="派单时间" />
+   	  <item id="cc.LAST_COLLECTION_CODE" value="最近行动代码" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>feeWaiveUserType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="check" value="复核人" />
+   	  <item id="approve1" value="审批人级别一" />
+   	  <item id="approve2" value="审批人级别二" />
+   	  <item id="approve3" value="审批人级别三" />
+   	  <item id="approve4" value="审批人级别四" />
+      <item id="bankApprove" value="银行审批" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>caseStage</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="PHONE_COLL" value="电催阶段" />
+   	  <item id="FIELD_COLL" value="实地阶段" />
+   	  <item id="OUTSR_COLL" value="外包阶段" />
+   	  <item id="LITIG_COLL" value="诉讼阶段" />
+   	  <item id="CAR_REPOSSESS" value="车辆处置" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>ptpResult</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="S" value="履约" />
+   	  <item id="B" value="违约" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>cityCodeList</name>
+   	  <type>sql</type>
+   	  <sql>select  cc.city_nme as value, cc.city_cde as id from city_code cc</sql>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>mandatoryStage</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="PC" value="电催阶段" />
+   	  <item id="CC" value="实地阶段" />
+   	  <item id="OC" value="外包阶段" />
+   	  <item id="LC" value="诉讼阶段" />
+   	  <item id="WO" value="核销阶段" />
+   	  </data>
+   </enum> 
+   <enum cacheable="true">
+   	  <name>collType</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="00" value="强制入催" />
+   	  <item id="01" value="正常入催" />
+   	  </data>
+   </enum>
+   <!--  -->
+   <enum cacheable="true">
+   <name>infRepairAgentInfoPosition</name>
+        <type>sql</type>
+        <sql>select position_id as id,agent_name as value,agent_id from bd_agent_infomation where agent_type = 'OINF'</sql>
+        <data></data>
+   </enum>
+   <enum cacheable="true">
+   	  <name>repairStatus</name>
+   	  <type>manual</type>
+   	  <data>
+   	  <item id="A" value="一次修复成功" />
+   	  <item id="B" value="一次修复失败" />
+   	  <item id="C" value="二次修复成功" />
+   	  <item id="D" value="二次修复失败" />
+   	  <item id="E" value="外包修复" />
+   	  </data>
+   </enum>
+   <enum cacheable="false">
+   <name>model_id_name</name>
+        <type>sql</type>
+        <sql>select model_id as id,model_name as value from sm_model order by model_name </sql>
+        <data></data>
+   </enum>
+     <enum cacheable="true">
+         <name>loginResult</name>
+         <type>manual</type>
+         <data>
+             <item id="10" value="正常退出" />
+             <item id="20" value="超时退出" />
+             <item id="30" value="被踢退出" />
+             <item id="41" value="用户名或密码为空" />
+             <item id="42" value="输入有误" />
+             <item id="43" value="不存在该用户名" />
+             <item id="44" value="密码被锁定" />
+             <item id="45" value="用户被停用" />
+             <item id="46" value="非工作时间限制登录" />
+             <item id="47" value="密码已过期" />
+             <item id="48" value="密码不正确" />
+             <item id="1001000" value="未知错误，请联系系统管理员查询" />
+             <item id="1001001" value="出错了，请稍候重试，如问题持续，请联系IT服务台" />
+             <item id="1001002" value="您输入的动态令牌有误或已过期" />
+             <item id="1001003" value="您的账号没有绑定动态令牌，请绑定后再重试" />
+             <item id="1001004" value="校验失败，请重新绑定动态令牌" />
+             <item id="1001005" value="OriginKey或者OriginSecret不存在，请联系系统管理员配置" />
+             <item id="1001006" value="OriginKey已被禁用，请联系系统管理员配置" />
+             <item id="1001007" value="动态令牌无须发送令牌" />
+             <item id="1001008" value="没有找到指定的短信供应商或者供应商已被禁用" />
+             <item id="1001009" value="短信发送失败" />
+             <item id="1001010" value="短信验证码错误或已失效" />
+             <item id="1001011" value="供应商短信接口调用出错" />
+             <item id="1001012" value="没有找到指定的短信API接口" />
+             <item id="1001088" value="发送验证码接口异常" />
+             <item id="1001099" value="验证验证码接口异常" />
+         </data>
+     </enum>
+     <enum cacheable="true">
+         <name>idType</name>
+         <type>manual</type>
+         <data>
+             <item id="1" value="户口簿" />
+             <item id="2" value="护照" />
+             <item id="3" value="军官证" />
+             <item id="4" value="士兵证" />
+             <item id="5" value="港澳居民来往内地通行证" />
+             <item id="6" value="台湾同胞来往内地通行证" />
+             <item id="7" value="临时身份证" />
+             <item id="8" value="外国人居留证" />
+             <item id="9" value="警官证" />
+             <item id="10" value="身份证" />
+             <item id="20" value="军人身份证件" />
+             <item id="A" value="香港身份证" />
+             <item id="B" value="澳门身份证" />
+             <item id="C" value="台湾身份证" />
+             <item id="X" value="其它证件" />
+         </data>
+     </enum>
+     <enum cacheable="true">
+         <name>jlAccountEventCode</name>
+         <type>manual</type>
+         <data>
+             <item id="88901_88701_88001" value="88101_null" />
+             <item id="88901_88702_88002" value="88102_null" />
+             <item id="88901_88703_88003" value="88103_null" />
+             <item id="88902_88704_88004" value="88104_88204" />
+             <item id="88902_88705_88016" value="88116_88216" />
+             <item id="88902_88705_88017" value="88117_88217" />
+             <item id="88902_88706_88018" value="88118_88218" />
+             <item id="88902_88706_88019" value="88119_88219" />
+             <item id="88902_88707_88007" value="88107_88207" />
+             <item id="88903_88709_88009" value="88109_88209" />
+             <item id="88903_88709_88010" value="88110_88210" />
+             <item id="88903_88710_88011" value="88111_88211" />
+             <item id="88903_88710_88012" value="88112_88212" />
+             <item id="88903_88711_88013" value="88113_88213" />
+             <item id="88904_88712_88012" value="88112_null" />
+             <item id="88905_88713_88013" value="88113_null" />
+             <item id="88905_88713_88014" value="88114_null" />
+             <item id="88905_88713_88015" value="88115_null" />
+             <item id="88906_88720_88050" value="88150_null" />
+             <item id="88906_88721_88051" value="88151_null" />
+             <item id="88906_88721_88052" value="88152_null" />
+             <item id="88906_88722_88053" value="88153_null" />
+             <item id="88906_88722_88054" value="88154_null" />
+             <item id="88907_88715_88035" value="88135_null" />
+             <item id="88907_88716_88036" value="88136_null" />
+             <item id="88907_88716_88037" value="88137_null" />
+             <item id="88907_88717_88038" value="88138_null" />
+             <item id="88907_88717_88039" value="88139_null" />
+         </data>
+     </enum>
+
+     <!-- 批量入账相关枚举配置 BEGIN -->
+     <!-- 收款人银行详情枚举配置 - Payee Bank Details-Bank Name 对收款银行分支行、收款银行BSB、收款人账号的映射关系 -->
+     <enum cacheable="true">
+         <name>payeeBankDetails</name>
+         <type>manual</type>
+         <data>
+             <item id="中国工商银行" value="工商银行广州市南方支行_001-135_3602041729320248401_ICBC"/>
+             <item id="中国招商银行" value="D招行支行_004-1641212_120906771610401_CMB"/>
+         </data>
+     </enum>
+
+     <!-- 核销状态枚举 -->
+     <enum cacheable="true">
+         <name>writeoffStatus</name>
+         <type>manual</type>
+         <data>
+             <item id="Y" value="已核销"/>
+             <item id="N" value="未核销"/>
+             <item id="E" value="不明确"/>
+         </data>
+     </enum>
+
+     <!-- 提交结果状态枚举 -->
+     <enum cacheable="true">
+         <name>submitResult</name>
+         <type>manual</type>
+         <data>
+             <item id="Y" value="成功"/>
+             <item id="N" value="失败"/>
+         </data>
+     </enum>
+
+     <!-- 入账结果状态枚举 入账结果状态（E:入库 F:接口1失败（（可能没调用到接口，也可能调用到了但因为网络超时之类的原因导致WCS没接收到返回结果）） N:失败 P：待入账 R：入账中 Y 入账成功） -->
+     <enum cacheable="true">
+         <name>entryResult</name>
+         <type>manual</type>
+         <data>
+             <item id="E" value="入库"/>
+             <item id="F" value="接口1失败"/>
+             <item id="N" value="失败"/>
+             <item id="P" value="待入账"/>
+             <item id="Y" value="入账成功"/>
+         </data>
+     </enum>
+     <!-- 批量入账相关枚举配置 END -->
+ </fields>
+</enumlist>
+

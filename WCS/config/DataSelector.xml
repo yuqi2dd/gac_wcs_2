@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<columns>
+	<column name="RISK_LEVEL" column="RISK_LEVEL" des="风险级别" singleLength="10" need="Y" type="String">
+		<operator><![CDATA[=]]></operator>
+	</column>
+	<column name="OVERDUE_DD1" column="OVERDUE_DD1" des="逾期天数" singleLength="4" need="Y" type="Integer">
+		<operator><![CDATA[=]]></operator>
+		<operator><![CDATA[>=]]></operator>
+		<operator><![CDATA[<=]]></operator>
+	</column>
+	<column name="OVERDUE_DD2" column="OVERDUE_DD2" des="逾期天数" singleLength="4" need="Y" type="Integer">
+		<operator><![CDATA[=]]></operator>
+		<operator><![CDATA[>=]]></operator>
+		<operator><![CDATA[<=]]></operator>
+	</column>
+	<column name="LOW_RISK_FLAG" column="LOW_RISK_FLAG" des="免电催标识" singleLength="1" need="N" type="String">
+		<operator><![CDATA[]]></operator>
+		<operator><![CDATA[=]]></operator>
+		<operator><![CDATA[!=]]></operator>
+	</column>
+</columns>

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Message" table="SM_MESSAGE" >
+        <id name="messageId" type="integer">
+            <column name="MESSAGE_ID" />
+            <generator class="sequence"></generator>
+        </id>
+        <property name="messageTitle" type="string">
+            <column name="MESSAGE_TITLE" length="90" />
+        </property>
+        <property name="messageBody" type="string">
+            <column name="MESSAGE_BODY" length="300" />
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_TIME" length="26" />
+        </property>
+        <property name="isPush" type="string">
+            <column name="is_Push" length="1" />
+        </property>
+        <!-- <property name="isDelete" type="string">
+            <column name="IS_DELETE" length="1" />
+        </property> -->
+       <!--  <property name="expired" type="java.util.Date">
+            <column name="EXPIRED" length="26" />
+        </property> -->
+        <set name="receivers" inverse="true" lazy ="true">
+            <key>
+                <column name="MESSAGE_ID" />
+            </key>
+            <one-to-many class="workbench.entities.generated.MessageReceiver" />
+        </set>
+        <set name="replys" inverse="true" lazy ="true">
+            <key>
+                <column name="MESSAGE_ID" />
+            </key>
+            <one-to-many class="workbench.entities.generated.MessageReply" />
+        </set>
+        <many-to-one name="sender" class="workbench.entities.generated.User" >
+            <column name="SENDER_ID" not-null="true" />
+        </many-to-one>
+    </class>
+</hibernate-mapping>

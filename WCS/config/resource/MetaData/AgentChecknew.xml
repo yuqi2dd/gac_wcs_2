@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="AgentCheck" showName="外包公司检查" showNameKey="AgentCheck">
+<pkField>agent</pkField>
+<nameField>userNameCn</nameField>
+<fields>
+ <field name="checkSeq" showName="检查项代码" showNameKey="checkSeq">
+ 	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+	<queriable>true</queriable>
+</field>
+<field name="agentId" showName="外包机构代码" showNameKey="agentId">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>false</addable>
+	<nullable>false</nullable>	
+	<enum></enum>
+	<idField></idField>
+	<maxLength></maxLength>
+</field>
+<field name="checkItem" showName="检查项名称" showNameKey="checkItem">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>	
+	<enum></enum>
+	<nameField></nameField>
+	<maxLength>60</maxLength>
+</field>
+<field name="checkMemo" showName="备忘" showNameKey="checkMemo">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<enum></enum><queriable>true</queriable>
+	<maxLength>1000</maxLength>
+</field>
+<field name="checkDate" showName="检查日期" showNameKey="checkDate">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>false</addable>	
+	<maxLength>30</maxLength>
+	<nullable>true</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+</fields>
+<entityClass>workbench.apps.css.entities.generated.AgentCheck</entityClass>
+</Meta>

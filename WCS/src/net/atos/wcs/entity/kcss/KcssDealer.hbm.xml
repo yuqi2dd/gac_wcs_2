@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssDealer" table="WCS_DEALER_DIM">
+		<id name="dlrId" type="java.lang.Long">
+			<column name="DLR_ID" />
+		</id>
+		<property name="dlrName" type="java.lang.String">
+			<column name="DLR_NAME" length="2000"   />
+		</property>
+		<property name="unifiedSocialCreditCode" type="java.lang.String">
+			<column name="UNIFIED_SOCIAL_CREDIT_CODE" length="200"   />
+		</property>
+		<property name="registeredAddress" type="java.lang.String">
+			<column name="REGISTERED_ADDRESS" length="2000"   />
+		</property>
+		<property name="contactPhone" type="java.lang.String">
+			<column name="CONTACT_PHONE" length="64"   />
+		</property>
+		<property name="corporateRepresentative" type="java.lang.String">
+			<column name="CORPORATE_REPRESENTATIVE" length="500"   />
+		</property>
+		<property name="idNo" type="java.lang.String">
+			<column name="ID_NO" length="200"   />
+		</property>
+		<property name="corContactPhone" type="java.lang.String">
+			<column name="COR_CONTACT_PHONE" length="64"   />
+		</property>
+		<property name="name" type="java.lang.String">
+			<column name="NAME" length="200"   />
+		</property>
+		<property name="groupCode" type="java.lang.String">
+			<column name="GROUP_CODE" length="64"   />
+		</property>
+		<property name="dlrCode" type="java.lang.String">
+			<column name="DLR_CODE" length="64"   />
+		</property>
+		<property name="distName" type="java.lang.String">
+			<column name="DIST_NAME" length="400"   />
+		</property>
+		<property name="suretyBalance" type="java.lang.Double">
+			<column name="SURETY_BALANCE"    />
+		</property>
+	</class>
+</hibernate-mapping>
+

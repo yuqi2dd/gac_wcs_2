@@ -1,0 +1,283 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.hs.AccountHS" table="CM_ACCOUNT_HS" lazy="true">
+       <cache usage="read-only"/>
+        <id name="acctEntityId" type="string">
+            <column name="ACCT_ENTITY_ID" length="20" />
+            <generator class="sequence">
+                <param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="updflag" type="string">
+            <column name="UPDFLAG" length="1" not-null="true" />
+        </property>
+        <property name="updflagDate" type="java.sql.Timestamp">
+            <column name="UPDFLAG_DATE" length="26" not-null="true" />
+        </property>
+        <property name="acctbank" type="string">
+            <column name="ACCTBANK" length="4" not-null="true" />
+        </property>
+        <property name="acctbrch" type="string">
+            <column name="ACCTBRCH" length="5" not-null="true" />
+        </property>
+        <property name="acctnbr" type="string">
+            <column name="ACCTNBR" length="19" not-null="true" />
+        </property>
+        <property name="acctcust" type="string">
+            <column name="ACCTCUST" length="16" not-null="true" />
+        </property>
+        <property name="acctcorcus" type="string">
+            <column name="ACCTCORCUS" length="16" />
+        </property>
+        <property name="acctblk" type="string">
+            <column name="ACCTBLK" length="2" not-null="true" />
+        </property>
+        <property name="acctblkdte" type="date">
+            <column name="ACCTBLKDTE" length="10" />
+        </property>
+        <property name="acctstat" type="string">
+            <column name="ACCTSTAT" length="1" not-null="true" />
+        </property>
+        <property name="acctpdt" type="string">
+            <column name="ACCTPDT" length="3" not-null="true" />
+        </property>
+        <property name="acctdtopen" type="date">
+            <column name="ACCTDTOPEN" length="10"  />
+        </property>
+        <property name="acctdlttyp" type="string">
+            <column name="ACCTDLTTYP" length="2" not-null="true" />
+        </property>
+        <property name="acctcrlmt" type="java.math.BigDecimal">
+            <column name="ACCTCRLMT" precision="15" not-null="true" />
+        </property>
+        <property name="acctoutbal" type="java.math.BigDecimal">
+            <column name="ACCTOUTBAL" precision="15" not-null="true" />
+        </property>
+        <property name="acctamtoau" type="java.math.BigDecimal">
+            <column name="ACCTAMTOAU" precision="15" not-null="true" />
+        </property>
+        <property name="acctavcr" type="java.math.BigDecimal">
+            <column name="ACCTAVCR" precision="15" not-null="true" />
+        </property>
+        <property name="acctchlmt" type="java.math.BigDecimal">
+            <column name="ACCTCHLMT" precision="15" not-null="true" />
+        </property>
+        <property name="acctavcash" type="java.math.BigDecimal">
+            <column name="ACCTAVCASH" precision="15" not-null="true" />
+        </property>
+        <property name="acctcurblc" type="java.math.BigDecimal">
+            <column name="ACCTCURBLC" precision="15" not-null="true" />
+        </property>
+        <property name="acctcurblr" type="java.math.BigDecimal">
+            <column name="ACCTCURBLR" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtcrl" type="date">
+            <column name="ACCTDTCRL" length="10" />
+        </property>
+        <property name="acctdtlcrl" type="date">
+            <column name="ACCTDTLCRL" length="10" />
+        </property>
+        <property name="acctdtlsmt" type="date">
+            <column name="ACCTDTLSMT" length="10" />
+        </property>
+        <property name="acctdtdued" type="date">
+            <column name="ACCTDTDUED" length="10" />
+        </property>
+        <property name="acctsmtblc" type="java.math.BigDecimal">
+            <column name="ACCTSMTBLC" precision="15" not-null="true" />
+        </property>
+        <property name="accttatdue" type="java.math.BigDecimal">
+            <column name="ACCTTATDUE" precision="15" not-null="true" />
+        </property>
+        <property name="acctddpmt" type="string">
+            <column name="ACCTDDPMT" length="1" not-null="true" />
+        </property>
+        <property name="acctddacc" type="string">
+            <column name="ACCTDDACC" length="20" />
+        </property>
+        <property name="acctolaccr" type="java.math.BigDecimal">
+            <column name="ACCTOLACCR" precision="15" scale="6" not-null="true" />
+        </property>
+        <property name="acctolamt" type="java.math.BigDecimal">
+            <column name="ACCTOLAMT" precision="15" not-null="true" />
+        </property>
+        <property name="acctupamt" type="java.math.BigDecimal">
+            <column name="ACCTUPAMT" precision="15" not-null="true" />
+        </property>
+        <property name="acctlpmta" type="java.math.BigDecimal">
+            <column name="ACCTLPMTA" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtlpmt" type="date">
+            <column name="ACCTDTLPMT" length="10" />
+        </property>
+        <property name="acctdtldlq" type="date">
+            <column name="ACCTDTLDLQ" length="10" />
+        </property>
+        <property name="acctamtlad" type="java.math.BigDecimal">
+            <column name="ACCTAMTLAD" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtladv" type="date">
+            <column name="ACCTDTLADV" length="10" />
+        </property>
+        <property name="acctamtlpu" type="java.math.BigDecimal">
+            <column name="ACCTAMTLPU" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtlpur" type="date">
+            <column name="ACCTDTLPUR" length="10" />
+        </property>
+        <property name="acctchgoc" type="java.math.BigDecimal">
+            <column name="ACCTCHGOC" precision="15" not-null="true" />
+        </property>
+        <property name="acctchgor" type="java.math.BigDecimal">
+            <column name="ACCTCHGOR" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtpdlq" type="date">
+            <column name="ACCTDTPDLQ" length="10" />
+        </property>
+        <property name="acctcycdue" type="string">
+            <column name="ACCTCYCDUE" length="1" />
+        </property>
+        <property name="acctpastd" type="java.math.BigDecimal">
+            <column name="ACCTPASTD" precision="15" not-null="true" />
+        </property>
+        <property name="acct30day" type="java.math.BigDecimal">
+            <column name="ACCT30DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct60day" type="java.math.BigDecimal">
+            <column name="ACCT60DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct90day" type="java.math.BigDecimal">
+            <column name="ACCT90DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct120day" type="java.math.BigDecimal">
+            <column name="ACCT120DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct150day" type="java.math.BigDecimal">
+            <column name="ACCT150DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct180day" type="java.math.BigDecimal">
+            <column name="ACCT180DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acct210day" type="java.math.BigDecimal">
+            <column name="ACCT210DAY" precision="15" not-null="true" />
+        </property>
+        <property name="acctpdcnt" type="integer">
+            <column name="ACCTPDCNT" not-null="true" />
+        </property>
+        <property name="acct030cnt" type="integer">
+            <column name="ACCT030CNT" not-null="true" />
+        </property>
+        <property name="acct060cnt" type="integer">
+            <column name="ACCT060CNT" not-null="true" />
+        </property>
+        <property name="acct090cnt" type="integer">
+            <column name="ACCT090CNT" not-null="true" />
+        </property>
+        <property name="acct120cnt" type="integer">
+            <column name="ACCT120CNT" not-null="true" />
+        </property>
+        <property name="acct150cnt" type="integer">
+            <column name="ACCT150CNT" not-null="true" />
+        </property>
+        <property name="acct180cnt" type="integer">
+            <column name="ACCT180CNT" not-null="true" />
+        </property>
+        <property name="acct210cnt" type="integer">
+            <column name="ACCT210CNT" not-null="true" />
+        </property>
+        <property name="acct24sts" type="string">
+            <column name="ACCT24STS" length="24" not-null="true" />
+        </property>
+        <property name="acctdtlage" type="date">
+            <column name="ACCTDTLAGE" length="10" />
+        </property>
+        <property name="acctrsncde" type="string">
+            <column name="ACCTRSNCDE" length="2" not-null="true" />
+        </property>
+        <property name="acctcurr" type="string">
+            <column name="ACCTCURR" length="3" not-null="true" />
+        </property>
+        <property name="acctdspamt" type="java.math.BigDecimal">
+            <column name="ACCTDSPAMT" precision="15" not-null="true" />
+        </property>
+        <property name="acctdtwrto" type="date">
+            <column name="ACCTDTWRTO" length="10" />
+        </property>
+        <property name="acctupamtOri" type="java.math.BigDecimal">
+            <column name="ACCTUPAMT_ORI" precision="15" not-null="true" />
+        </property>
+        <property name="acctupamtLst" type="java.math.BigDecimal">
+            <column name="ACCTUPAMT_LST" precision="15" not-null="true" />
+        </property>
+        <property name="acctDlqDays" type="integer">
+            <column name="ACCT_DLQ_DAYS" />
+        </property>
+        <property name="createDate" type="date">
+            <column name="CREATE_DATE" length="10" not-null="true" />
+        </property>
+        <property name="satisfyDate" type="date">
+            <column name="SATISFY_DATE" length="10" />
+        </property>
+        <property name="lstActionTatdue" type="java.math.BigDecimal">
+            <column name="LST_ACTION_TATDUE" precision="15" />
+        </property>
+        <property name="lstActionCurBal" type="java.math.BigDecimal">
+            <column name="LST_ACTION_CUR_BAL" precision="15" />
+        </property>
+        <property name="crdnbr" type="string">
+            <column name="CRDNBR" length="19" />
+        </property>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" />
+        </property>
+        <property name="ccFlagId" type="string">
+            <column name="CC_FLAG" length="2" />
+        </property> 
+         <property name="ccFlagDate" type="date">
+            <column name="CC_FLAG_DATE" length="10" />
+        </property> 
+        <one-to-one name="cardHS"   class="workbench.app.cc.entities.hs.CardHS"
+         lazy="true"/>
+        <set name="transactionsHS" inverse="true">
+            <key>
+                <column name="ACCT_ENTITY_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.TransactionHS" />
+        </set>
+        <many-to-one name="caseSumHS" column="CASE_ID" update="false" insert="false"  class="workbench.app.cc.entities.hs.CaseSumHS" lazy="true"/>
+        
+        <!-- <property name="accttbal1" type="java.math.BigDecimal"><column name="ACCTTBAL1" precision="15" not-null="true" /></property> -->
+		<!-- <property name="acctann" type="java.math.BigDecimal"><column name="ACCTANN" precision="15" not-null="true" /></property> -->
+		<!-- <property name="acctdeq" type="java.math.BigDecimal"><column name="ACCTDEQ" precision="15" not-null="true" /></property> -->
+		<!-- <property name="acctsvc" type="java.math.BigDecimal"><column name="ACCTSVC" precision="15" not-null="true" /></property> -->
+		<!-- <property name="acctint1" type="java.math.BigDecimal"><column name="ACCTINT1" precision="15" not-null="true" /></property> -->
+		<!-- <property name="acctoth" type="java.math.BigDecimal"><column name="ACCTOTH" precision="15" not-null="true" /></property> -->
+		
+		<property name="acctcsaoau" type="java.math.BigDecimal"><column name="ACCTCSAOAU" precision="15" not-null="true" /></property>
+        <property name="acctsmtbil" type="string"><column name="ACCTSMTBIL" length="1" not-null="true" /></property>
+        <property name="acctddbank" type="string"><column name="ACCTDDBANK" length="7" not-null="true" /></property>
+        <property name="bilrtlamt" type="java.math.BigDecimal"><column name="BILRTLAMT" precision="15" not-null="true" /></property>
+        <property name="bilcshamt" type="java.math.BigDecimal"><column name="BILCSHAMT" precision="15" not-null="true" /></property>
+        <property name="intrtlamt" type="java.math.BigDecimal"><column name="INTRTLAMT" precision="15" not-null="true" /></property>
+        <property name="intcshamt" type="java.math.BigDecimal"><column name="INTCSHAMT" precision="15" not-null="true" /></property>
+        <property name="cardnbr" type="string"><column name="CARDNBR" length="19" not-null="true" /></property>
+        <property name="dlqdate" type="integer"><column name="DLQDATE" not-null="true" /></property>
+        <property name="acctestmti" type="string"><column name="ACCTESTMTI" length="1" not-null="true" /></property>
+        <property name="acctsmsi" type="string"><column name="ACCTSMSI" length="1" not-null="true" /></property>
+        <property name="acctstdaln" type="string"><column name="ACCTSTDALN" length="1" not-null="true" /></property>
+        <property name="acctStmtCyc" type="integer"><column name="ACCTSTMTCYC" not-null="true" /></property>
+        <property name="currDue" type="java.math.BigDecimal"><column name="CURRDUE" not-null="true"/></property>
+        <property name="smallAmtFlag" type="string"><column name="SMALL_AMT_FLAG" length="1" /></property>
+        <property name="productCode" type="string"><column name="PRODUCT_CODE" length="1" /></property>
+        <property name="lastRcDate" type="date"><column name="LAST_RC_DATE" /></property>
+        <property name="lastRcCycDue" type="string"><column name="LAST_RC_CYC_DUE" /></property>
+        <property name="lastRcAmount" type="java.math.BigDecimal"><column name="LAST_RC_AMOUNT" /></property>
+        <property name="tatBilAmt" type="java.math.BigDecimal"><column name="TAT_BIL_AMT" /></property>
+        <property name="recordNumber" type="int"><column name="RECORD_NUMBER" /></property>
+        <property name="acctcracc" type="java.math.BigDecimal"><column name="ACCTCRACC" /></property>
+		
+    </class>
+</hibernate-mapping>

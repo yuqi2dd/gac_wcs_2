@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.generated.BpMain" readOnly="true">
+  <pkField>businessPartnerId</pkField>
+  <fields>
+    <!-- Borrower Info -->
+   <field name="bpIndividual.idTypeDsc" showName="idTypeDsc" showNameKey="idTypeDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.nidNbr" showName="nidNbr" showNameKey="nidNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.genderSts" showName="genderSts" showNameKey="genderSts" >
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.occupationDsc" showName="occupationDsc" showNameKey="occupationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="businessPartnerNme" showName="fullName" showNameKey="fullName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.titleDsc" showName="titleDsc" showNameKey="titleDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.dobDte" showName="dobDte" showNameKey="dobDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="bpIndividual.industryTypeDsc" showName="industryTypeDsc" showNameKey="industryTypeDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.maritalStatusDsc" showName="maritalStatusDsc" showNameKey="maritalStatusDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.educationDsc" showName="educationDsc" showNameKey="educationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpIndividual.creationDte" showName="creationDte" showNameKey="creationDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="employerNme" showName="employerNme" showNameKey="employerNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+ </fields>  
+    <layouts>
+	<layout name="custDetilInfo">
+businessPartnerNme bpIndividual.genderSts bpIndividual.dobDte
+bpIndividual.titleDsc bpIndividual.occupationDsc employerNme  
+bpIndividual.industryTypeDsc bpIndividual.idTypeDsc bpIndividual.nidNbr 
+bpIndividual.maritalStatusDsc bpIndividual.educationDsc bpIndividual.creationDte
+	</layout>
+</layouts>
+  <entityClass>workbench.apps.css.entities.generated.BpMain</entityClass>
+</meta>

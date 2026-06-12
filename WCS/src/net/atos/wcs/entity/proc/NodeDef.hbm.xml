@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="net.atos.wcs.entity.proc.NodeDef" table="WF_NODE_DEF" >
+        <id name="nodeDefKey" type="string">
+            <column name="NODE_DEF_KEY" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="procDef" class="net.atos.wcs.entity.proc.ProcessDef" column="PROC_DEF_KEY" fetch="select" />
+        
+        <property name="nodeDefNameCn" type="string">
+            <column name="NODE_DEF_NAME_CN"/>
+        </property>
+        <property name="nodeDefNameEn" type="string">
+            <column name="NODE_DEF_NAME_EN"/>
+        </property>
+        <property name="nodeSort" type="integer">
+            <column name="NODE_SORT"/>
+        </property>
+        <property name="nodeDefDesc" type="string">
+            <column name="NODE_DEF_DESC"/>
+        </property>
+        <property name="nodePrivilege" type="string">
+            <column name="NODE_PRIVILEGE"/>
+        </property>
+    </class>
+</hibernate-mapping>

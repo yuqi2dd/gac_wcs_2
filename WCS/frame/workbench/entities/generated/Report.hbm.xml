@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Report" table="RP_REPORT" >
+        <id name="reportNumber" type="string">
+            <column name="REPORT_NUMBER" length="8" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="reportType" class="workbench.entities.generated.ReportType" fetch="select" lazy="true">
+            <column name="REPORT_TYPE_ID" length="4" not-null="true" />
+        </many-to-one>
+        <property name="reportName" type="string">
+            <column name="REPORT_NAME" length="60" />
+        </property>
+        <property name="reportNameEn" type="string">
+            <column name="REPORT_NAME_EN" length="60" />
+        </property>
+        <property name="reportPeriod" type="string">
+            <column name="REPORT_PERIOD" length="1" />
+        </property>
+        <property name="rpTemplateName" type="string">
+            <column name="RP_TEMPLATE_NAME" length="30" />
+        </property>
+        <property name="rpTemplateNameEn" type="string">
+            <column name="RP_TEMPLATE_NAME_EN" length="30" />
+        </property>
+        <property name="sqlKey" type="string">
+            <column name="SQL_KEY" length="30" />
+        </property>
+        <property name="isSuccess" type="integer">
+            <column name="ISSUCCESS" />
+        </property>
+    </class>
+</hibernate-mapping>

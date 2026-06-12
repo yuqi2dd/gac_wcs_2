@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="ContentTemplate" showName="模板" showNameKey="ContentTemplate">
+<pkField>contentTemplateId</pkField>
+<nameField>contentTemplateName</nameField>
+<fields>
+<field name="contentTemplateId" showName="模板ID" showNameKey="TemplateID">
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>false</editable>
+    <updatable>false</updatable>
+    <addable>true</addable>
+    <nullable>false</nullable>
+    <maxLength>8</maxLength>
+    <showForEdit>true</showForEdit>
+    <enum></enum>
+</field>
+ <field name="contentType" showName="模板类型" showNameKey="TemplateType">	
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <showForEdit>true</showForEdit>
+    <addable>true</addable>
+    <updatable>false</updatable>
+    <enum>ctType</enum>
+    <showForEdit>false</showForEdit>
+    <nullable>false</nullable>
+</field>
+ <field name="contentTemplateName" showName="模板名称" showNameKey="TemplateName">
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<maxLength>40</maxLength>
+	<showForEdit>true</showForEdit>
+	<enum></enum>
+</field>
+ <!--<field name="contentTemplateNameEn" showName="模板名称(英)" showNameKey="TemplateNameEn">
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>false</addable>
+	<nullable>false</nullable>
+	<maxLength>40</maxLength>
+	<showForEdit>false</showForEdit>
+	<enum></enum>
+</field>
+--><field name="bizType" showName="业务类型" showNameKey="bizType">
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>false</addable>
+	<nullable>false</nullable>
+	<maxLength>5</maxLength>
+	<enum></enum>
+</field>
+ <field name="contentTemplateNameI18N" showName="模板名称" showNameKey="TemplateNameI18N">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>false</addable>
+	<nullable>false</nullable>
+	<maxLength>40</maxLength>
+	<showForEdit>true</showForEdit>
+	<enum></enum>
+</field>
+<field name="contentType.contentTypeName" showName="模板类型名称" showNameKey="TemplateType">
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	 <addable>false</addable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<showForEdit>false</showForEdit>	
+</field>
+<field name="contentTemplateDocument" showName="模板内容" showNameKey="TemplateDocument">
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<showForEdit>true</showForEdit>
+	<maxLength>200</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="disableFlag" showName="disableFlag" showNameKey="disableFlag">
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>false</editable>
+    <updatable>false</updatable>
+    <addable>true</addable>
+    <nullable>false</nullable>
+    <maxLength>8</maxLength>
+    <showForEdit>true</showForEdit>
+    <enum></enum>
+</field>
+<!--<field name="contentTemplateDocumentEn" showName="模板内容(英)" showNameKey="TemplateDocumentEn">
+	<dataType>String</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<showForEdit>false</showForEdit>
+	<maxLength>1000</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+--><field name="contentTemplateDocumentI18N" showName="模板内容" showNameKey="TemplateDocumentI18N">
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<showForEdit>true</showForEdit>
+	<maxLength>1000</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+</fields>
+<entityClass>workbench.entities.generated.ContentTemplate</entityClass>
+</Meta>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="UserInfo" showName="用户" showNameKey="User1">
+<pkField>userID</pkField>
+<nameField>name</nameField>
+<fields>
+ <field name="userID" showName="用户ID" showNameKey="UserID">
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+
+<field name="name" showName="用户名称" showNameKey="UserName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<maxLength>15</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="email" showName="电子邮件地址" showNameKey="EMail">
+	<type>string</type>
+	<dataType>Email</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <maxLength>60</maxLength>
+    <updatable>true</updatable>
+    <addable>true</addable>
+    <nullable>true</nullable>
+</field>
+<field name="phone" showName="联系电话" showNameKey="Phone">
+	<type>string</type>
+	<dataType>Phone</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+    <maxLength>15</maxLength>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+
+</field>
+<field name="managementLevel" showName="行政级别" showNameKey="ManagementLevel">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<enum>mllist</enum>
+</field>
+<field name="qualificationLevel" showName="能力级别" showNameKey="QualificationLevel">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<enum>qllist</enum>
+</field>
+<field name="regionCode" showName="区域代码" showNameKey="RegionCode">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>	
+	<enum>regionCode</enum>
+</field>
+
+<field name="org" showName="机构代码" showNameKey="OrgID">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>	
+	<enum>parentOrg</enum>
+	<idField>orgID</idField>
+</field>
+<field name="password" showName="密码" showNameKey="Password">
+	<type>string</type>
+    <dataType>SafeString</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<enum></enum>
+	
+</field>
+ <field name="org" showName="机构" showNameKey="Org1">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>
+	<updatable>false</updatable>
+	<showForEdit>false</showForEdit>
+	<enum></enum>
+</field>
+</fields>
+<entityClass>workbench.function.user.entities.UserInfo</entityClass>
+</Meta>

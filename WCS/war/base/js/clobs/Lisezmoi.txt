@@ -1,0 +1,36 @@
+-------------------------------
+--  Marqueur cloud observer  --
+-------------------------------
+
+
+VERSION	    DATE	DESCRIPTION	
+10.1.1.17   15/10	Ajout de la gestion de l'OS Bada
+10.2.1.1    02/11	Ajout de la notion de version dans les propriétés des binaires
+10.2.1.2    04/11	Utilisation d'un paramètre d'URL au lieu du chemin du script pour déterminer l'id
+10.2.1.3    19/11	Ajout de la gestion des URLs contenant du Java Script
+10.2.1.4    24/11	Ajout de cibles pour le collecteur
+10.2.1.5    25/11	Correction d'une erreur de récupération de l'id tracker
+10.2.1.6    29/11	Gestion du caractère | (pipe) dans les URL clientes, les données n'étaient pas enregistrées
+10.2.1.7    06/12	Ajout de la cible Chine dans la liste des collecteurs
+11.1.0.0	09/05	Correction de la création de cookies en présence de sous-domaines
+11.1.0.1	19/05	Correctif: ph?nom?ne de timestamp 'clicklink' pris en compte
+11.1.0.2	31/05	Ajout collecteur Cloud
+11.2.0.1	12/07	Ajout dimension custom, du parametre iplparcours
+11.2.1.0	27/10	Ajout de la mesure optionnel du CPU
+11.2.2.0	21/12	Variable iplndomain force l'url du collecteur sur un URL custom
+12.2.1.2	11/12	Detection iPhone 4 / 5
+12.2.1.3	12/12	Ajout Performance Timing
+13.1.0.0   01/13 Tentative correction bug des doublons
+				dot remplacé par dot_S4qoPdm2
+				check sur l'ecriture de l'image
+13.2.0.0   06/13 Metriques Performance Timing v3
+13.2.0.1   06/13 Metriques Performance Timing v4
+13.2.0.3   06/13 Correctif fonction f3, this.parentNode undefined dans certains cas
+13.2.0.4   10/13 Correction packaging source de bug), rajout collecteur AWS
+13.2.0.5   12/13 Ajout ajax timer
+14.0.0.0   01/14 Ajout des customs dim 2-5
+14.1.0.0   02/14 iplcustomer
+14.1.0.1   04/14 Correction escape -> encodeURIComponent
+14.1.0.2   08/14 Correction var c
+14.1.0.3   08/14 Correction bug Sato: attachEvent<->addEventListener
+14.1.0.4   10/11 Correction attachEvent<->addEventListener sur bind, pas de shrink variable pendant le packer

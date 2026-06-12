@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="AgentCommisionRule" showName="委外佣金比例管理" showNameKey="AgentCommisionRule">
+<pkField>commisionRuleId</pkField>
+<nameField>commisionRuleId</nameField>
+<orderField>commisionRuleId</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="commisionRuleId" showName="佣金比例代码" showNameKey="CommisionRuleID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+ </field>
+ <field name="agent" showName="委外机构" showNameKey="Agent">
+	<type>string</type>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum>agentGroup</enum>
+	<idFiled>positionId</idFiled>
+</field>
+<field name="agentName" showName="委外机构名称" showNameKey="AgentName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>50</maxLength>
+	<nullable>false</nullable>
+	<showForEdit>true</showForEdit>
+</field>
+ <field name="taskType" showName="任务队列" showNameKey="TaskType">
+	<type></type>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum>agentTaskType</enum>
+	<idFiled>taskTypeId</idFiled>
+</field>
+<field name="taskTypeName" showName="任务队列名称" showNameKey="TaskTypeName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>50</maxLength>
+	<nullable>false</nullable>
+	<showForEdit>true</showForEdit>
+</field>
+<field name="commisionRuleScale" showName="佣金比例" showNameKey="CommisionRuleScale">
+	<type>number</type>
+    <dataType>Decimal</dataType> 
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>10</maxLength>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+</fields>
+
+<relations>
+	<!--<relation name="taskType" showName="案件类型" type="to-one">
+		<relatedEntity>TaskType</relatedEntity>
+		<localField>taskType</localField>
+		<relatedField>taskTypeID</relatedField>
+		<allowOps>view,update</allowOps>
+	</relation>
+	<relation name="agent" showName="委外机构" type="to-one">
+		<relatedEntity>Agent</relatedEntity>
+		<relatedField>positionID</relatedField>
+		<relatedNameField>agentID</relatedNameField>
+		<allowOps>view,update</allowOps>
+	</relation>	
+--></relations>
+</Meta>

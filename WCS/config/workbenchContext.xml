@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!-- Workbench Core Functions Configurations -->
+
+	<!-- ========================= BUSINESS OBJECT DEFINITIONS ======================== -->
+	<bean id="openSessionInViewInterceptor"
+		class="org.springframework.orm.hibernate3.support.OpenSessionInViewInterceptor">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
+		</property>
+	</bean>
+
+	<!-- serive definition -->
+
+	<bean id="workbenchService"
+		class="workbench.functions.common.services.WorkbenchService">
+		
+		 <!-- <property name="businessModelManager"
+			ref="businessModelManager" />
+			<property name="authenticateInterface"
+			ref="rdbmsAuthenticateService" />-->
+	</bean>
+    <bean id="sqlMapService"
+		class="workbench.core.db.SQLMapService">
+		<property name="filePath"
+		   value="/resource/MetaData/SQLMap.xml"/>
+	<!-- 	<property name="sessionFactory" ref="sessionFactory" />  --> 
+	</bean>
+	<bean id="searchEntityService"
+		class="workbench.core.search.SearchEntityService">
+		<property name="sessionFactory" ref="sessionFactory" />   
+	</bean>
+	
+</beans>

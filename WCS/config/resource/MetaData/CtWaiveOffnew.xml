@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="CtWaiveOff" showName="减免配置" showNameKey="CtWaiveOff">
+  <pkField>seq</pkField>
+  <nameField></nameField>
+   <orderField>caseTypeId</orderField>
+   <defaultOrder>desc</defaultOrder>
+  <fields>
+  <field name="seq" showName="序号" showNameKey="queSeq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="caseTypeId" showName="催收阶段" showNameKey="caseStage">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>caseStage</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="userType" showName="用户类型" showNameKey="userType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>feeWaiveUserType</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="positionId" showName="岗位" showNameKey="Position">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <enum>positionType</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="maxWaiveAmt" showName="减免上限" showNameKey="maxWaiveAmt">
+      <type>java.lang.Double</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+	<field name="isvalid" showName="是否有效" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="createDt" showName="创建日期" showNameKey="createDt">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+   </field>
+   </fields>
+ <!-- <search>
+	<field key="companyId" express="o.companyId in (select agentId from AgentInfomation where agentName like ?)"></field>
+	<field key="settlementMonth" express="o.settlementMonth like ?"></field>
+</search> -->
+  <entityClass>net.atos.wcs.entity.waiveOff.CtWaiveOff</entityClass>
+ 
+</meta>

@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentCase" table="PM_AGENT_CASE" >
+        <id name="agentCaseId" type="java.lang.Integer">
+            <column name="AGENT_CASE_ID" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+<!--         <many-to-one name="agentBatch" class="workbench.app.cc.entities.generated.AgentBatch" fetch="select">
+            <column name="BATCH_ID" length="10" />
+        </many-to-one> -->
+        <property name="agentSeq" type="string">
+            <column name="AGENT_SEQ" length="18"  />
+        </property>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        <property name="taskTypeId" type="string">
+            <column name="TASK_TYPE_ID" length="10"/>
+        </property>
+        <property name="cityCode" type="string">
+            <column name="city_Cde" length="5"/>
+        </property>
+        <property name="hand" type="integer">
+            <column name="HAND" not-null="true" />
+        </property>
+        <property name="hand3" type="integer">
+            <column name="HAND3" not-null="true" />
+        </property>
+        <property name="otherFee" type="java.math.BigDecimal">
+            <column name="OTHER_FEE" precision="15" />
+        </property>
+        <property name="placAmt" type="java.math.BigDecimal">
+            <column name="PLAC_AMT" precision="18" scale="5" />
+        </property>
+        <property name="dueDate" type="date">
+            <column name="DUE_DATE"/>
+        </property>
+        <property name="agentStatus" type="string">
+            <column name="AGENT_STATUS" length="1" />
+        </property>
+        <property name="placDate" type="date">
+            <column name="PLAC_DATE"/>
+        </property>
+        <property name="rebackDate" type="date">
+            <column name="REBACK_DATE"/>
+        </property>
+        <property name="rebackAmt" type="java.math.BigDecimal">
+            <column name="REBACK_AMT" precision="18"  scale="5" />
+        </property>
+        <property name="rebackCode" type="string">
+            <column name="REBACK_CODE" length="4" />
+        </property>
+        <property name="rebackReason" type="string">
+            <column name="REBACK_REASON" length="30" />
+        </property>
+        <property name="rebackComment" type="string">
+            <column name="REBACK_COMMENT" length="1024" />
+        </property>
+        <property name="taskId" type="string">
+            <column name="TASK_ID" length="20" />
+        </property>
+        <property name="agentId" type="string">
+            <column name="AGENT_ID" length="10" />
+        </property>
+        <property name="batchNumber" type="string">
+            <column name="BATCHNUMBER" not-null="false"  length="50"/>
+        </property>
+		<property name="custNbr" type="string">
+            <column name="CUSTNBR" length="16" />
+        </property>
+                
+        <property name="stateCode" type="string">
+            <column name="state_Cde" length="5"/>
+        </property>
+        
+        <property name="odDays" type="integer">
+            <column name="OD_DAYS" not-null="false" />
+        </property>
+        
+         <many-to-one name="agent" class="workbench.app.cc.entities.generated.Agent" update="false" insert="false" fetch="select">
+            <column name="AGENT_ID"  not-null="true" />
+         </many-to-one>
+         
+         <many-to-one name="taskType" class="workbench.entities.generated.TaskType" update="false" insert="false" fetch="select">
+            <column name="TASK_TYPE_ID"  not-null="true" />
+         </many-to-one>
+        
+        <set name="agentProlongs" inverse="true">
+            <key>
+                <column name="AGENT_CASE_ID" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.generated.AgentProlong" />
+        </set>
+    </class>
+</hibernate-mapping>

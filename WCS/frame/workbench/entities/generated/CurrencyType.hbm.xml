@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:35 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CurrencyType" table="CT_CURRENCY_TYPE" >
+        <id name="currencyTypeId" type="string">
+            <column name="CURRENCY_TYPE_ID" length="3" />
+            <generator class="assigned" />
+        </id>
+        <property name="currencyTypeName" type="string">
+            <column name="CURRENCY_TYPE_NAME" length="30" not-null="true" />
+        </property>
+        <property name="currencyTypeNameEn" type="string">
+            <column name="CURRENCY_TYPE_NAME_EN" length="30"  />
+        </property>
+        <property name="currencyTypeSymbol" type="string">
+            <column name="CURRENCY_TYPE_SYMBOL" length="6" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

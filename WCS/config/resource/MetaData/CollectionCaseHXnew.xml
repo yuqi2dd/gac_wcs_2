@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="CollectionCaseHX" showName="核销信息" showNameKey="ChargeOffInformation">
+<fields>
+ <field name="principle" showName="本金" showNameKey="Principle">
+	<viewable>true</viewable>
+</field>
+ <field name="reducePrinciple" showName="本金减免" showNameKey="ReducePrinciple">
+	<viewable>true</viewable>
+</field>
+ <field name="interest" showName="利息" showNameKey="Interest">
+	<viewable>true</viewable>
+</field>
+ <field name="reduceInterest" showName="利息减免" showNameKey="ReduceInterest">
+	<viewable>true</viewable>
+</field>
+ <field name="overdue" showName="延滞金额" showNameKey="Overdue">
+	<viewable>true</viewable>
+</field>
+ <field name="reduceOverdue" showName="延滞金额减免" showNameKey="ReduceOverdue">
+	<viewable>true</viewable>
+</field>
+ <field name="hxInterest" showName="核销利息" showNameKey="ChargeoffInterest">
+	<viewable>true</viewable>
+</field>
+ <field name="reduceHxInterest" showName="核销利息减免" showNameKey="ReduceChargeoffInterest">
+	<viewable>true</viewable>
+</field>
+ <field name="customer.customerName" showName="客户姓名" showNameKey="CCMainCustomerName">
+	<viewable>true</viewable>
+</field>
+ <field name="cardNumber" showName="卡号" showNameKey="CardNumber">
+	<viewable>true</viewable>
+</field>
+ <field name="accountTotalAmountDeal" showName="欠 款 额" showNameKey="HXTotalAmountDeal">
+	<viewable>true</viewable>
+</field>
+ <field name="customer.customerAddress" showName="联系地址" showNameKey="Address">
+	<viewable>true</viewable>
+</field>
+ <field name="hxInterest" showName="核销利息" showNameKey="ChargeOffInterest">
+	<viewable>true</viewable>
+</field>
+ <field name="hxStartDate" showName="开始日期" showNameKey="StartDate">
+	<viewable>true</viewable>
+</field>
+ <field name="lastModifyTime" showName="最后修改日期" showNameKey="LastModifyTime">
+	<viewable>true</viewable>
+</field>
+
+</fields>
+</Meta>

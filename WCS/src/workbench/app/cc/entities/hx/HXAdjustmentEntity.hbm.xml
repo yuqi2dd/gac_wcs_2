@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hx">
+
+    <class name="HXAdjustmentEntity" table="CM_HX_ADJUSTMENT_ENTITY">
+        <id name="adjustId" type="string">
+            <column name="ADJUST_ID" />
+            <generator class="sequence">
+                <param name="sequence">HX_Adjustement_SEQUENCE</param>
+            </generator>
+        </id>		
+		<property name="hxSeq" column="HX_SEQ" type="string" not-null="false"/>
+ 		<property name="accountNumber" column="ACCOUNT_NUMBER" type="string" />
+ 		<property name="lockUser" column="LOCK_USER" type="string" />
+        <property name="caseId" column="CASE_ID" type="string"  not-null="true" />
+        <property name="custNumber" column="CUST_NUMBER" type="string"  not-null="false" />
+        <property name="cardNumber" column="CARD_NUMBER" type="string"  not-null="false" />
+        <property name="hxPrincipal" column="HX_PRINCIPAL" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxBeginInterest" column="HX_BEGIN_INTEREST" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxBeginFee" column="HX_BEGIN_FEE" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxAfterInterest" column="HX_AFTER_INTEREST" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxAfterFee" column="HX_AFTER_FEE" type="java.math.BigDecimal"  not-null="false" />
+        <property name="applyer" column="APPLYER" type="string"  not-null="false" />
+        <property name="applyTime" column="APPLY_TIME" type="date"  not-null="false" />
+        <property name="approveId" column="APPROVER_ID" type="string"  not-null="false" />
+        <property name="approveResult" column="APPROVE_RESULT" type="string"  not-null="false" />
+        <property name="approveTime" column="APPROVE_TIME" type="date"  not-null="false" />
+   </class>
+    
+</hibernate-mapping>

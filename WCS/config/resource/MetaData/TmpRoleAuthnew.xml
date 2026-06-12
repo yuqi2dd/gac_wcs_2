@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="tmpRoleAuth" showName="渠道模板权限管理" showNameKey="TmpChannelAuth">
+	<pkField>id</pkField>
+	<nameField>roleName</nameField>
+	<orderField>role.roleName</orderField>
+    <defaultOrder>desc</defaultOrder>
+	<fields>
+		<field name="id">
+			<addable>false</addable>
+			<listable>false</listable>
+			<updatable>false</updatable>
+			<visible>false</visible>
+			<viewable>false</viewable>
+		</field>
+		<field name="roleId" showName="角色名称" showNameKey="RoleName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>true</addable>
+			<updatable>false</updatable>
+			<listable>false</listable>
+			<viewable>false</viewable>
+			<nullable>false</nullable>
+			<enum>role</enum>
+		</field>
+		<field name="role.roleName" showName="角色名称" showNameKey="RoleName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>false</addable>
+			<updatable>false</updatable>
+			<showForEdit>true</showForEdit>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<nullable>false</nullable>
+			<queriable>true</queriable>
+		</field>
+		<field name="contentTemplateId" showName="模板名称" showNameKey="TemplateName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>true</addable>
+			<updatable>true</updatable>
+			<listable>false</listable>
+			<viewable>false</viewable>
+			<nullable>false</nullable>
+			<enum>channelTemplateList</enum>
+		</field>
+		<field name="contentTemplateName" showName="模板名称" showNameKey="TemplateName">
+			<type>string</type>
+			<dataType>string</dataType>
+			<addable>false</addable>
+			<updatable>false</updatable>
+			<showForEdit>false</showForEdit>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<nullable>false</nullable>
+		</field>
+	</fields>
+	<entityClass>
+		workbench.app.cc.entities.generated.TmpRoleAuth
+	</entityClass>
+</meta>
