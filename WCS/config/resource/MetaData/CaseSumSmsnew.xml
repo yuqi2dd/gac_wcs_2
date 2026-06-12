@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.sms.CaseSumSms" readOnly="true">
+  <pkField>caseId</pkField>
+  <fields>
+   <!--case basic info -->
+   <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="businessPartnerNme" showName="borrowerName" showNameKey="CaseSum.bpMain.businessPartnerNme">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="genderSts" showName="genderSts" showNameKey="callName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="totalOdAmt" showName="totalOdAmt" showNameKey="TotalODAmt">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractNo" showName="contractNo" showNameKey="CaseSum.contractNo">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="paymentDd" showName="paymentDD" showNameKey="Contract.paymentDd">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="accountNbr" showName="accountNbr" showNameKey="accountNo">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+ </fields>
+  <entityClass>net.atos.wcs.entity.sms.CaseSumSms</entityClass>
+</meta>

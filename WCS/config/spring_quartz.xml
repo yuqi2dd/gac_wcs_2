@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="defaultJobScheduler"
+		class="workbench.functions.quartz.util.JobSchedulerFactoryBean"
+		init-method="registerJobs">
+		<property name="scheduler" ref="persistJobScheduler" />
+		<property name="ignoreExisting" value="false" />
+		<property name="jobs">
+			<list>
+			<!-- 	<ref local="baseTaskStatRefreshJob"/> -->
+        	</list>
+        </property>
+    </bean>
+
+   
+    
+    <!-- 
+    <bean id="importImageJob" class="workbench.core.services.job.JobDescriptor" >
+    	<property name="jobGroup" value="sysbatch" />
+        <property name="jobName" value="importImageJob" />
+        <property name="jobClass" value="app.workbench.function.job.ImageImportJob" />
+        <property name="periodicConfig">
+        	<bean class="com.atosorigin.service.job.util.PeriodicConfig" >
+        		<property name="cronExpression" value="0 0/1 1-23 * * ?" />
+        		<property name="mode" value="cron"/>
+        	</bean>
+        </property>
+        <property name="args">
+        	<map>
+        	<entry key="transactional" value="true"/>
+        	<entry key="jobCategory" value="sysbatch.importImageJob" />
+        	</map>
+        </property>
+    </bean>
+    
+
+	-->
+	<bean id="ramJobScheduler" class="workbench.functions.quartz.QuartzJobScheduler">
+		<property name="quartzScheduler" ref="ramQuartzJobScheduler" />
+	</bean>
+
+	<bean id="persistJobScheduler"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target">
+			<bean
+				class="workbench.functions.quartz.QuartzJobScheduler">
+				<property name="quartzScheduler"
+					ref="persistQuartzJobScheduler" />
+			</bean>
+		</property>
+		<property name="transactionAttributes">
+			<props>
+				<prop key="getJobDescriptor*">
+					PROPAGATION_REQUIRED,readOnly
+				</prop>
+				<prop key="getPeriodicConfig*">
+					PROPAGATION_REQUIRED,readOnly
+				</prop>
+				<prop key="schedule*">PROPAGATION_REQUIRED</prop>
+				<prop key="exists*">PROPAGATION_REQUIRED,readOnly</prop>
+				<prop key="is*">PROPAGATION_REQUIRED,readOnly</prop>
+				<prop key="clear*">PROPAGATION_REQUIRED</prop>
+				<prop key="remove*">PROPAGATION_REQUIRED</prop>
+				<prop key="suspend*">PROPAGATION_REQUIRED</prop>
+				<prop key="start*">PROPAGATION_REQUIRED</prop>
+				<prop key="resume*">PROPAGATION_REQUIRED</prop>
+				<prop key="shutdown*">PROPAGATION_REQUIRED</prop>
+				<prop key="store*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+
+	<bean id="persistQuartzJobScheduler"
+		class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="dataSource">
+			<ref bean="dataSource" />
+		</property>
+		<property name="schedulerFactoryClass"
+			value="workbench.functions.quartz.QuartzSchedulerFactory" />
+		<property name="quartzProperties">
+			<props>
+				<!--  spring will override jobStore.class property 
+					<prop key="org.quartz.jobStore.class">org.quartz.impl.jdbcjobstore.JobStoreTX</prop>
+				-->
+				<prop key="org.quartz.jobStore.driverDelegateClass">
+					<!-- com.atosorigin.service.job.quartz.WebLogicOracleDelegate-->
+				    org.quartz.impl.jdbcjobstore.DB2v8Delegate	
+				</prop>
+				<prop key="org.quartz.jobStore.selectWithLockSQL">
+				SELECT * FROM QRTZ_LOCKS WHERE LOCK_NAME = ? FOR UPDATE with rr
+				</prop>
+				<prop key="org.quartz.jobStore.useDBLocksEx">true</prop>
+			</props>
+		</property>
+		<property name="autoStartup" value="false" />
+	</bean>
+
+	<!-- Quartz Scheduler, with pre-registered triggers -->
+	<!-- Will automatically start scheduling on context startup -->
+	<bean id="ramQuartzJobScheduler"
+		class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="triggers">
+			<list>
+				<!-- 
+					<ref local="calcInterestTrigger"/>
+					<ref local="calcCommissionTrigger"/>
+					<ref local="calcPlacementCLTDAmountTrigger"/>
+					<ref local="reportTrigger"/>
+					<ref local="checkTaskDueTimeTrigger"/>
+					<ref local="countKPITrigger"/>
+					<ref local="closecaseTrigger"/>-->
+			</list>
+		</property>
+		<property name="autoStartup" value="false" />
+	</bean>
+
+	<!-- Trigger for the job defined above -->
+	<!-- Registered by the 'defaultJobScheduler' bean -->
+	<bean id="simpleTrigger"
+		class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+		<!--  one second -->
+		<property name="startDelay" value="10000000" />
+		<property name="repeatCount" value="2" />
+		<!--  repeat every one second -->
+		<property name="repeatInterval" value="2" />
+	</bean>
+
+	<!-- Trigger for the job defined above -->
+	<!-- Registered by the 'defaultScheduler' bean -->
+	<bean id="cronTrigger"
+		class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression" value="0 * 12 * * ?" />
+	</bean>
+		
+	<!--<bean id="baseTaskStatRefreshJob"
+		class="workbench.functions.quartz.job.JobDescriptor">
+		<property name="jobGroup" value="sysbatch" />
+		<property name="jobName" value="baseTaskStatRefreshJob" />
+		<property name="jobClass"
+			value="workbench.functions.quartz.sysbatch.BaseTaskStatRefreshJob" />
+		<property name="periodicConfig">
+			<bean
+				class="workbench.functions.quartz.util.PeriodicConfig">
+				<property name="cronExpression" value="0 01 00 * * ?" />
+				<property name="mode" value="cron" />
+			</bean>
+		</property>
+		<property name="args">
+			<map>
+				<entry key="retryNum" value="2" />
+				<entry key="jobCategory" value="sysbatch.baseTaskStatRefreshJob" />
+			</map>
+		</property>
+	</bean>
+	--><!-- *********added by wangtao end ********* -->
+
+	<bean id="monitorManager"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="proxyTargetClass" value="true" />
+		<property name="target" ref="monitorManagerTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+
+	<bean id="monitorManagerTarget"
+		class="workbench.functions.quartz.monitor.MonitorManager" />
+</beans>

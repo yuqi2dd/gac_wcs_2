@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CustomizedFilter" table="TM_CUSTOMIZED_FILTER" >
+        <id name="blklistId" type="string">
+            <column name="BLKLISTID" length="10" />
+            <generator class="sequence">
+                <param name="sequence">CHANNEL_FILETER_BLKLIST</param>
+            </generator>
+        </id>
+        <property name="custbank" type="string">
+            <column name="CUSTBANK" length="4" />
+        </property>
+        <property name="custnbr" type="string">
+            <column name="CUSTNBR" length="16" />
+        </property>
+        <property name="custlname" type="string">
+            <column name="CUSTLNAME" length="45" not-null="true" />
+        </property>
+        <property name="custename" type="string">
+            <column name="CUSTENAME" length="30" />
+        </property>
+        <property name="custidnbr" type="string">
+            <column name="CUSTIDNBR" length="18" not-null="true" />
+        </property>
+        <property name="custmphone" type="string">
+            <column name="CUSTMPHONE" length="15" />
+        </property>
+        <property name="filterType" type="string">
+            <column name="FILTER_TYPE" length="1" />
+        </property>
+        <property name="memo" type="string">
+            <column name="MEMO" length="60" />
+        </property>
+    </class>
+</hibernate-mapping>

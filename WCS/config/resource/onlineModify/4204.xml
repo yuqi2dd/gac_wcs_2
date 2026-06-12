@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4204" name="CardBlockCodeModify" showName="CardBlockCodeModify" desc="卡片标志修改" totalLength="21" resultSetType="4">
+	<Field name="_$FLGH"  desc="域长度" type="n" length="4" iotype="io" />
+	<Field name="CardNo" showName="CardNo" desc="卡号" length="19" type="an" iotype="io" />
+	<Field name="CardBlockCode" showName="CardBlockCode" desc="卡片标志"  length="2" type="a" iotype="io" />
+	<input>
+		<part id="1">
+			<item dataType="String" inputlength="19" name="CardNo"></item>
+			<item dataType="String" inputlength="2" name="CardBlockCode" enumName="cardBlockCode"></item>
+		</part>
+	</input>
+	<output>
+		<Detail>
+			CardNo CardBlockCode
+		</Detail>
+	</output>
+</OLQuery>

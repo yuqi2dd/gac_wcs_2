@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.remind.PositionChannel" table="CT_POSITION_CHANNEL">
+        <id name="queSeq" type="java.lang.String">
+            <column name="QUE_SEQ" length="20" />
+            <generator class="assigned" />
+        </id>
+        <property name="taskTypeName" type="java.lang.String">
+            <column name="TASK_TYPE_ID" length="20" />
+        </property>
+        <property name="positionId" type="java.lang.String">
+            <column name="POSITION_ID" length="20" />
+        </property>
+        <property name="channel" type="java.lang.String">
+            <column name="CHANNEL" length="2" />
+        </property>
+        <property name="remindType" type="java.lang.String">
+            <column name="REMIND_TYPE" length="2" />
+        </property>
+        <property name="isvalid" type="java.lang.String">
+            <column name="ISVALID" length="2" />
+        </property>
+    </class>
+</hibernate-mapping>

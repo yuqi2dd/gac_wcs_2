@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="HXAdjustment" showName="核销调账" showNameKey="HXAdjustment" addButton="true" deleteButton="false">
+  <pkField>adjustId</pkField>
+   <fields>
+    <field name="adjustId" showName="核销调账单号" showNameKey="adjustId">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="accountNumber" showName="账户号" showNameKey="accountNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="hxSeq" showName="索引号">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="caseId" showName="催收索引号" showNameKey="caseId">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="custNumber" showName="客户号" showNameKey="custNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="cardNumber" showName="卡号" showNameKey="cardNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="hxPrincipal" showName="核销本金" showNameKey="hxPrincipal">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+    <field name="hxBeginInterest" showName="核销时利息" showNameKey="hxBeginInterest">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+     <field name="hxBeginFee" showName="核销时其它费用" showNameKey="hxBeginFee">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+     <field name="hxAfterInterest" showName="核销后利息" showNameKey="hxAfterInterest">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+    <field name="hxAfterFee" showName="核销后其它费用" showNameKey="hxAfterFee">
+      <type>double</type>
+      <dataType>double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+     <field name="applyer" showName="申请人" showNameKey="applyer">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+     <field name="applyTime" showName="申请时间" showNameKey="applyTime">
+      <type>date</type>
+      <dataType>date</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <enum></enum>
+    </field>
+     <field name="approveResult" showName="审批结果" showNameKey="adjust.approveResult">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+	<nullable>true</nullable>
+	<enum>hxAdjustApproveResult</enum>
+ </field>
+    </fields>
+    <entityClass>workbench.app.cc.entities.hx.HXAdjustmentEntity</entityClass>
+  </meta>

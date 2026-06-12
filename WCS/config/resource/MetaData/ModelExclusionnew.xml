@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ModelExclusion" showName="互斥模块" showNameKey="ModelExclusion">
+  <pkField>id</pkField>
+  <nameField>modelId</nameField>
+  <fields>
+  <field name="id">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+    <field name="modelId" showName="模块ID" showNameKey="ModelID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>modelId</enum>
+      <queriable>true</queriable> <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="excludeModelId" showName="互斥模块id" showNameKey="excludeModelId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>modelId</enum>
+      <queriable>true</queriable> <isCompositeId>true</isCompositeId>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.ModelExclusion</entityClass>
+</meta>

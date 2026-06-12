@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.ContentType" showNameKey="contentType">
+  <pkField>contentTypeId</pkField>
+  <nameField>contentTypeName</nameField>
+  <fields>
+  <field name="contentTypeId" showName="ContentTypeID" showNameKey="ContentTypeID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+	  <minLength>4</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="contentTypeName" showName="contentTypeName" showNameKey="ContentTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <!--<field name="contentTypeNameEn" showName="contentTypeName" showNameKey="ContentTypeNameEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="contentTypeNameI18N" showName="contentTypeName" showNameKey="ContentTypeNameI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>40</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="contentTypeDescription" showName="contentTypeDescription" showNameKey="ContentTypeDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+    <!--<field name="contentTypeDescriptionEn" showName="contentTypeDescription" showNameKey="ContentTypeDescriptionEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+    --><field name="contentTypeDescriptionI18N" showName="contentTypeDescription" showNameKey="ContentTypeDescriptionI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+    <field name="isxml" showName="isxml" showNameKey="isXML">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>contentTypeCategory</enum>
+    </field>
+    
+  </fields>
+  <!--  
+  <relations>
+    <relation name="contents" type="to-many">
+      <relatedEntity>Content</relatedEntity>
+      <relatedField>contentType</relatedField>
+    </relation>
+    <relation name="contentTemplates" type="to-many">
+      <relatedEntity>ContentTemplate</relatedEntity>
+      <relatedField>contentType</relatedField>
+    </relation>
+  </relations>
+  -->
+  <entityClass>workbench.entities.generated.ContentType</entityClass>
+</meta>

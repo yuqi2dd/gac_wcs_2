@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:58:59 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ActionType" table="CT_ACTION_TYPE" >
+        <id name="actionTypeId" type="string">
+            <column name="ACTION_TYPE_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <property name="actionTypeName" type="string">
+            <column name="ACTION_TYPE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="actionTypeNameEn" type="string">
+            <column name="ACTION_TYPE_NAME_EN" length="60" />
+        </property>
+        <property name="actionTypeDesc" type="string">
+            <column name="ACTION_TYPE_DESC" length="90" />
+        </property>
+        <property name="actionTypeDescEn" type="string">
+            <column name="ACTION_TYPE_DESC_EN" length="90" />
+        </property>
+        <property name="actionScreen" type="string">
+            <column name="ACTION_SCREEN" length="50" />
+        </property>
+        <property name="performanceId" type="string">
+            <column name="PERFORMANCE_ID" length="8" not-null="true" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+        <property name="mlId" type="string">
+            <column name="ML_ID" length="3" />
+        </property>
+    </class>
+</hibernate-mapping>

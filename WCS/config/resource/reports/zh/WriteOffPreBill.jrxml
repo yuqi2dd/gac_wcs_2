@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="WriteOffPreBill" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="NoPages" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="caseId" class="java.lang.String" isForPrompting="false">
+		<parameterDescription><![CDATA[]]></parameterDescription>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT 
+			contract_no,
+			business_partner_nme,
+			ROUND(CASE WHEN JL_FLAG='Y' THEN (residuePrincipalAmt*(100-NVL(JNT_FINC_SHRG_PCNT,0)) *0.01) ELSE residuePrincipalAmt END, 2) residuePrincipalAmt,
+			ROUND(CASE WHEN JL_FLAG='Y' THEN (residueInterestAmt*(100-NVL(JNT_FINC_SHRG_PCNT,0)) *0.01) ELSE residueInterestAmt END, 2) residueInterestAmt,
+			ROUND(CASE WHEN JL_FLAG='Y' THEN (odPenaltyAmt*(100-NVL(JNT_FINC_SHRG_PCNT,0)) *0.01) ELSE odPenaltyAmt END, 2) odPenaltyAmt,
+			ROUND(CASE WHEN JL_FLAG='Y' THEN (ChargeAmt*(100-NVL(JNT_FINC_SHRG_PCNT,0)) *0.01) ELSE ChargeAmt END, 2) ChargeAmt,
+			loanClassification,
+			CASE WHEN JL_FLAG='Y' THEN '联合贷款（' || bank_name || '）' ELSE '自营合同' END AS contract_type
+			FROM 
+			(
+			SELECT
+				c.contract_no,
+				c.business_partner_nme,
+				nvl(c.reside_due_principal_amt, 0) residuePrincipalAmt ,
+				nvl(c.residue_interest_amt, 0) residueInterestAmt,
+				nvl(c.od_penalty_amt, 0) odPenaltyAmt,
+				nvl(c.od_charge_amt, 0) + nvl(bre.PARKING_FEE, 0) + nvl((SELECT sum(plf.fee_amount) AS fee_amount FROM PM_LITIGA_FEE plf WHERE plf.fee_type IN ('F1', 'F2', 'F10', 'F13') AND plf.case_id = c.case_id ), 0) + nvl(( SELECT ROUND(CASE WHEN cc.FINANCIAL_PRODUCT_NME LIKE '%360%' THEN 0.07 WHEN cd.customer_rte = 0 OR (cc.FINANCIAL_PRODUCT_NME LIKE '%随心贷%' AND cc.curr_rental_id > 12) THEN 0 ELSE 0.05 END * CASE WHEN cc.curr_rental_id = cc.RENTAL_TERMS THEN T.PRINCIPAL_AMT ELSE T.PRINCIPAL_OUTSTANDING_AMT END, 2) ET_CHG_AMT FROM rental_amortization_schedule T, cm_case_sum cc, contract P, financial_agreement cd WHERE T.CONTRACT_ID = P.CONTRACT_ID AND cc.contract_id = t.contract_id AND t.rental_id = cc.curr_rental_id AND cd.contract_id = p.contract_id AND cc.case_id = c.case_id ), 0) ChargeAmt,
+				nvl(lc.loan_Classification_Dsc , '') loanClassification,
+				c.JL_FLAG,
+				bm.BUSINESS_PARTNER_NME AS bank_name,
+				ca.JNT_FINC_SHRG_PCNT
+			FROM
+				cm_case_sum c
+			LEFT JOIN BD_REPOSS_ENTRY bre ON
+				c.case_id = bre.case_id
+			LEFT JOIN contract ct ON
+				ct.contract_id = c.contract_id
+			LEFT JOIN LOAN_CLASSIFICATION_CODE lc ON
+				ct.LOAN_CLASSIFICATION_CDE = LC.LOAN_CLASSIFICATION_CDE
+			LEFT JOIN BP_MAIN bm ON
+				ct.JNT_FNCR_BP_ID = bm.BUSINESS_PARTNER_ID 
+			LEFT JOIN CONTRACT_ASSET ca ON
+				ct.CONTRACT_ID = ca.CONTRACT_ID 
+			WHERE
+				c.case_id = '$P!{caseId}' )]]>
+	</queryString>
+	<field name="CONTRACT_NO" class="java.lang.String"/>
+	<field name="BUSINESS_PARTNER_NME" class="java.lang.String"/>
+	<field name="RESIDUEPRINCIPALAMT" class="java.lang.String"/>
+	<field name="RESIDUEINTERESTAMT" class="java.lang.String"/>
+	<field name="ODPENALTYAMT" class="java.lang.String"/>
+	<field name="CHARGEAMT" class="java.lang.String"/>
+	<field name="LOANCLASSIFICATION" class="java.lang.String"/>
+	<field name="CONTRACT_TYPE" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="37">
+			<staticText>
+				<reportElement x="129" y="16" width="266" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="宋体" size="14" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[合同核销账单信息]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="178" splitType="Stretch">
+			<staticText>
+				<reportElement x="63" y="14" width="100" height="20"/>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[合同号：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="163" y="14" width="128" height="20"/>
+				<textFieldExpression><![CDATA[$F{CONTRACT_NO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="291" y="14" width="56" height="20"/>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[借款人：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="347" y="14" width="153" height="20"/>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BUSINESS_PARTNER_NME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="43" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[本  金 ：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="43" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RESIDUEPRINCIPALAMT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="63" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[利  息 ：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="63" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RESIDUEINTERESTAMT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="83" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[罚  息 ：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="83" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ODPENALTYAMT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="103" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[费  用 ：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="103" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CHARGEAMT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="123" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[五级分类：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="123" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="Helvetica" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LOANCLASSIFICATION}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="31" y="143" width="170" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[合同类型：]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="201" y="143" width="331" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="宋体" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CONTRACT_TYPE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

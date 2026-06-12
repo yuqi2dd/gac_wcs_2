@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="LmDelegRec" showName="法催台账" showNameKey="LmDelegRec">
+<pkField>id</pkField>
+<fields>
+	<field name="id" showName="记录Id" showNameKey="LmDelegRecId">
+		<type>java.lang.Long</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>true</addable>
+		<queriable>true</queriable>
+	</field>
+   <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="acctStat" showName="主账户状态" showNameKey="acctStat">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+	<field name="delegCod" showName="委托代理号" showNameKey="delegCod">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+	<field name="region" showName="调整后地区" showNameKey="region">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="delegDte" showName="委托日期" showNameKey="delegDte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="delegAmt" showName="委托金额" showNameKey="delegAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="regAmt" showName="立案金额" showNameKey="regAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custLname" showName="持卡人姓名" showNameKey="custLname">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="acctNbr" showName="主帐户号" showNameKey="acctnbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdNbr" showName="卡号" showNameKey="crdnbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="litiStage" showName="诉讼阶段" showNameKey="litiStage">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>lmLitiStage</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="status" showName="台账状态" showNameKey="LmDelegRecStatus">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+       <enum>lmDelegRecStatus</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="winJudgFlag" showName="是否有胜诉判决" showNameKey="winJudgFlag">
+  	  <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="added" showName="补入" showNameKey="added">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="regFee" showName="立案费" showNameKey="regFee">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="costs" showName="垫付诉讼费" showNameKey="costs">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="noticeFee" showName="公告费" showNameKey="noticeFee">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="mailFee" showName="邮寄费" showNameKey="mailFee">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="otherFee" showName="其他费用" showNameKey="lmOtherFee">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="judgAmt" showName="判决金额" showNameKey="judgAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="paymentTyp" showName="扣划类型" showNameKey="paymentTyp">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="paymentAmt" showName="扣划金额" showNameKey="paymentAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="regDte" showName="立案日期" showNameKey="regDte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="judgReceDte" showName="收到判决日期" showNameKey="judgReceDte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="instrumentCod1" showName="文书编号1" showNameKey="instrumentCod1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="instrumentTyp1" showName="文书类型1" showNameKey="instrumentTyp1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    <field name="judDte1" showName="判决日期1" showNameKey="judDte1">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="remarks1" showName="备注1" showNameKey="remarks1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>200</maxLength>
+    </field>
+    <field name="instrumentCod2" showName="文书编号2" showNameKey="instrumentCod2">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="instrumentTyp2" showName="文书类型2" showNameKey="instrumentTyp2">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    <field name="judDte2" showName="判决日期2" showNameKey="judDte2">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+    </field>
+    <field name="remarks2" showName="备注2" showNameKey="remarks2">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>200</maxLength>
+    </field>
+    <field name="createddte" showName="创建时间" showNameKey="createddte">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+    <field name="lastmodifieddte" showName="最后修改时间" showNameKey="lastmodifieddte">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+ </fields> 
+ <layouts>
+<layout name="dtDelegRec">
+status acctStat delegCod region
+custLname acctNbr crdNbr
+delegDte delegAmt regDte regAmt
+added regFee costs noticeFee
+mailFee otherFee winJudgFlag litiStage
+judgAmt judgReceDte paymentTyp paymentAmt
+instrumentCod1 instrumentTyp1 judDte1 remarks1
+instrumentCod2 instrumentTyp2 judDte2 remarks2
+createddte lastmodifieddte id caseId
+</layout>
+</layouts>
+<entityClass>workbench.app.cc.entities.generated.LmDelegRec</entityClass>
+</Meta>

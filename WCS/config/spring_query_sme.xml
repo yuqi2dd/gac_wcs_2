@@ -1,0 +1,1738 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!-- Task Query BEGIN -->
+	<!-- 任务重分配 -->
+	<bean name="SMEReassignTaskQuery" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMEReassignTaskQuery"></property>
+		<property name="queryFields">
+			<list>
+				<!-- 电话号码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpPhone.phoneNbr"></property>
+					<property name="labelName" value="BP_PHONE.PHONE_NBR"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join CONTRACT_BP objcontract_bp on objcm_case_sum.CONTRACT_ID = objcontract_bp.CONTRACT_ID left join BP_PHONE objbp_phone on objcontract_bp.BUSINESS_PARTNER_ID = objbp_phone.BUSINESS_PARTNER_ID ]]></value>
+					</property>
+				</bean>				
+				<!-- 当事人姓名 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="CM_CASE_SUM.BUSINESS_PARTNER_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 国税号/组织机构代码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacCom.nationalTaxId"></property>
+					<property name="labelName" value="GacCom.national_Tax_Id"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join gac_contract_compay objGacCom on objGacCom.contract_id = objcm_case_sum.contract_id]]></value>
+					</property>
+				</bean>		
+				<!-- 经销商 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.dealer_nme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 合同号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="ContractSum.contract_No"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join CM_CONTRACT_SUM objContractSum on objContractSum.case_Id = objcasesumnew.case_Id ]]></value>
+					</property>
+				</bean>
+				<!-- 当前催收员 -->
+					<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.userId"></property>
+					<property name="labelName" value="TH_RU_TASK.USER_ID"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 队列名称 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.taskCategoryId"></property>
+					<property name="labelName" value="TH_RU_TASK.TASK_CATEGORY_ID"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<!--  <property name="enumNullValue" value="false" ></property> -->
+					<property name="enumName" value="taskTypeNameP_F"></property>
+				</bean>
+				<!-- 合同状态 -->			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusCde"></property>
+					<property name="labelName" value="CM_CASE_SUM.REQUEST_STATUS_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="requestStatusCde"></property>
+				</bean>
+				<!-- 承诺兑现标识-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="CM_CASE_SUM.PTP_RESULT"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="labelName" value="CM_CASE_SUM.REGION_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.STATE_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 城市-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.CITY_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!--是否收到客户签署的变更管辖权协议-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="labelName" value="CM_CASE_SUM.sign_jurisdiction_flag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+			</list>
+		</property> 
+		<property name="orderByFields">
+			<list>
+				<value>cm_case_sum.STATE_NME</value>
+				<value>cm_case_sum.CITY_NME</value>
+				<value>cm_case_sum.OVERDUE_DD</value>
+				<value>cm_case_sum.BUSINESS_PARTNER_NME</value>
+				<value>th_ru_task.TASK_CATEGORY_NAME</value>
+				<value>cm_case_sum.dealer_nme</value>
+				<value>cm_case_sum.OD_PRICIPAL_AMT</value>
+				<value>cm_case_sum.residual_total_amt</value>
+			</list>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+					objth_ru_task.task_Id,
+					objcm_case_sum.BUSINESS_PARTNER_NME,
+					objcm_case_sum.OVERDUE_DD,
+					objcm_case_sum.TOTAL_OD_AMT,
+					objcm_case_sum.contract_No,
+					objth_ru_task.APPOINT_DATE,
+					objcm_case_sum.STATE_NME,
+					objcm_case_sum.CITY_NME,
+					objth_ru_task.POSITION_ID,
+					objth_ru_task.USER_ID,
+					objcm_case_sum.LAST_COLLECTION_CODE
+		]]></value>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>RuTask.taskId</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>RuTask.appointDate</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>RuTask.positionId</value>
+				<value>RuTask.userId</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+			</list>
+		</property>
+		<property name="fromSQL">
+			<value><![CDATA[
+					CM_CASE_SUM objcm_case_sum left join TH_RU_TASK objth_ru_task on objcm_case_sum.CASE_ID = objth_ru_task.CASE_ID
+		]]></value>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					objth_ru_task.CLOSED_TIME is null and objth_ru_task.TASK_ID not in (select TASK_ID
+ 					from PM_OUTSOURCE_CASE OutsourceCase
+ 					where OutsourceCase.STATUS = 'A')
+ 					AND objcm_case_sum.sme_flag = 'Y'
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	<!-- Task Query BEGIN -->
+	<bean name="batchReAssignTaskQuery" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="batchReAssignTaskQuery"></property>
+		<property name="queryFields">
+			<list>
+			<!-- 电话号码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpPhone.phoneNbr"></property>
+					<property name="labelName" value="BP_PHONE.PHONE_NBR"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join CONTRACT_BP objcontract_bp on objcm_case_sum.CONTRACT_ID = objcontract_bp.CONTRACT_ID left join BP_PHONE objbp_phone on objcontract_bp.BUSINESS_PARTNER_ID = objbp_phone.BUSINESS_PARTNER_ID ]]></value>
+					</property>
+				</bean>				
+				<!-- 车牌号 -->				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.vehicleRegNbr"></property>
+					<property name="labelName" value="CM_CASE_SUM.vehicle_reg_nbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 当事人姓名 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="CM_CASE_SUM.BUSINESS_PARTNER_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 客户身份证 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpMain.businessPartnerNbr"></property>
+					<property name="labelName" value="BP_MAIN.BUSINESS_PARTNER_NBR"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join BP_MAIN objbp_main on objcm_case_sum.BUSINESS_PARTNER_ID = objbp_main.BUSINESS_PARTNER_ID]]></value>
+					</property>
+				</bean>		
+				<!-- 职业类型 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.occupationDsc"></property>
+					<property name="labelName" value="CM_CASE_SUM.occupation_dsc"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 经销商 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.dealer_nme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 合同号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="CM_CASE_SUM.CONTRACT_NO"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<!-- 当前催收员 -->
+					<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.userId"></property>
+					<property name="labelName" value="TH_RU_TASK.USER_ID"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 合同状态 -->			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusCde"></property>
+					<property name="labelName" value="CM_CASE_SUM.REQUEST_STATUS_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="requestStatusCde"></property>
+				</bean>
+				<!-- ET状态 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.etStatus"></property>
+					<property name="labelName" value="CM_CASE_SUM.ET_STATUS"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="tfStatusList"></property>
+				</bean>
+				<!-- 展期状态 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.restructureStatus"></property>
+					<property name="labelName" value="CM_CASE_SUM.restructure_status"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="tfStatusList"></property>
+				</bean>
+				<!-- 承诺兑现标识-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="CM_CASE_SUM.PTP_RESULT"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>
+				<!-- 贷款期数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.rentalTerms"></property>
+					<property name="labelName" value="CM_CASE_SUM.RENTAL_TERMS"></property>
+					<property name="dataType" value="Integer"></property>
+				    <property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 贷款金额-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.financedAmt"></property>
+					<property name="labelName" value="CM_CASE_SUM.financed_amt"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<!-- 未偿还期数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.unPaidRentals"></property>
+					<property name="labelName" value="CM_CASE_SUM.RENTAL_UN_PAID"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 合同还款日-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.paymentDD"></property>
+					<property name="labelName" value="CM_CASE_SUM.payment_DD"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="labelName" value="CM_CASE_SUM.REGION_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.STATE_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 城市-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.CITY_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!--是否收到客户签署的变更管辖权协议-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="labelName" value="CM_CASE_SUM.sign_jurisdiction_flag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				<!--核销后不再追偿标识-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ncaWriteoffFlag"></property>
+					<property name="labelName" value="CM_CASE_SUM.NCA_WRITEOFF_FLAG"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+			</list>
+		</property> 
+		<property name="orderByFields">
+			<list>
+				<value>cm_case_sum.STATE_NME</value>
+				<value>cm_case_sum.CITY_NME</value>
+				<value>cm_case_sum.OVERDUE_DD</value>
+				<value>cm_case_sum.BUSINESS_PARTNER_NME</value>
+				<value>th_ru_task.TASK_CATEGORY_NAME</value>
+				<value>cm_case_sum.dealer_nme</value>
+				<value>cm_case_sum.OD_PRICIPAL_AMT</value>
+				<value>cm_case_sum.residual_total_amt</value>
+			</list>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+					objth_ru_task.task_Id,
+					objcm_case_sum.BUSINESS_PARTNER_NME,
+					objcm_case_sum.OVERDUE_DD,
+					objcm_case_sum.TOTAL_OD_AMT,
+					objcm_case_sum.contract_No,
+					objth_ru_task.APPOINT_DATE,
+					objcm_case_sum.CITY_NME,
+					objcm_case_sum.STATE_NME,
+					objth_ru_task.POSITION_ID,
+					objth_ru_task.USER_ID,
+					objcm_case_sum.LAST_COLLECTION_CODE,
+					objcm_case_sum.NCA_WRITEOFF_FLAG
+		]]></value>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>RuTask.taskId</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>RuTask.appointDate</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>RuTask.positionId</value>
+				<value>RuTask.userId</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+				<value>CaseSumNew.ncaWriteoffFlag</value>
+			</list>
+		</property>
+		<property name="fromSQL">
+			<value><![CDATA[
+					CM_CASE_SUM objcm_case_sum left join TH_RU_TASK objth_ru_task on objcm_case_sum.CASE_ID = objth_ru_task.CASE_ID
+		]]></value>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					objth_ru_task.CLOSED_TIME is null and objth_ru_task.TASK_ID not in (select TASK_ID
+ 					from PM_OUTSOURCE_CASE
+ 					where STATUS = 'A')
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	
+	<!-- 任务查询-->
+	<bean name="SMETask" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMETask"></property>
+		
+		<property name="queryFields">
+			<list>
+				
+				<!-- 当事人姓名 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="CaseSumNew.business_Partner_Nme"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 国税号/组织机构代码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacCom.nationalTaxId"></property>
+					<property name="labelName" value="GacCom.National_Tax_Id"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					
+					<property name="extraFrom">
+						<value><![CDATA[ join gac_contract_compay objGacCom on objGacCom.contract_id = objCaseSumNew.contract_id ]]></value>
+					</property>
+				</bean>
+				<!-- 经销商 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="CaseSumNew.dealer_Nme"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 合同号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="ContractSum.contract_No"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join CM_CONTRACT_SUM objContractSum on objContractSum.case_Id = objRuTask.case_Id ]]></value>
+					</property>
+				</bean>
+				
+				<!-- 当前催收员 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.userId"></property>
+					<property name="labelName" value="trt.user_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join TH_RU_TASK objtrt on objtrt.case_id = objcasesumnew.case_id and objtrt.closed_Time is null ]]></value>
+					</property>
+				</bean>
+				<!-- 队列名称 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.taskCategoryId"></property>
+					<property name="labelName" value="RuTask.task_Category_Id"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="true" ></property>
+					<property name="enumName" value="taskTypeName"></property>
+				</bean>	
+				<!-- 合同状态 -->			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusCde"></property>
+					<property name="labelName" value="CaseSumNew.request_Status_Cde"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="requestStatusCde"></property>
+				</bean>
+				<!-- 承诺兑现标识-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="CaseSumNew.ptp_Result"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="CaseSumNew.overdue_DD"></property>
+				
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="CaseSumNew.overdue_DD"></property>
+				
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="labelName" value="CaseSumNew.region_Cde"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="CaseSumNew.state_Nme"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 城市-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="labelName" value="CaseSumNew.city_Nme"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!--是否已签署变更管辖权协议 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="labelName" value="CaseSumNew.sign_Jurisdiction_Flag"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSumNew.state_Nme</value>
+				<value>CaseSumNew.city_Nme</value>
+				<value>CaseSumNew.overdue_DD</value>
+				<value>casesumnew.business_partner_nme</value>
+				<value>RuTask.task_Category_Name</value>
+				<value>CaseSumNew.dealer_Nme</value>
+				<value>CaseSumNew.od_Pricipal_Amt</value>
+				<value>CaseSumNew.residual_total_amt</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>RuTask.taskId</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.financedAmt</value>
+				<value>CaseSumNew.odPricipalAmt</value>
+				<value>CaseSumNew.residueTotalAmt</value>
+				<!-- <value>CaseSumNew.assetModelDsc</value>
+				<value>CaseSumNew.cashDepositPct</value>
+				<value>CaseSumNew.occupationDsc</value> -->
+				<value>CaseSumNew.dealerNme</value>
+				<!-- <value>CaseSumNew.financialProductNme</value> -->
+				<value>RuTask.appointDate</value>
+				<value>CaseSumNew.ptpResult</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+				<value>CaseSumNew.lastCollectionTime</value>
+				<value>RuTask.taskCategoryName</value>
+				<value>RuTask.status</value>
+				<value>CaseSumNew.repossStatus</value>
+				
+				<value>OutsourceCase.outSourceFlag</value><!--外包标识  addByChailinglu20150420 -->
+
+				<value>CaseSumNew.absFlag</value><!--ABS标识  addByChailinglu20150401 -->
+				<value>CaseSumNew.writeOffFlag</value>
+			</list>
+		</property>
+<!-- 		<property name="conditionExpression"><value><![CDATA[ -->
+<!-- 					 CaseSumNew.caseId = RuTask.caseId  -->
+<!-- 					  and RuTask.closedTime is null -->
+<!-- 		]]></value></property> -->
+<!-- 		<property name="fromEntities"> -->
+<!-- 			<list> -->
+<!-- 			    <value>CaseSumNew</value> -->
+<!-- 			    <value>RuTask</value> -->
+<!-- 			</list> -->
+<!-- 		</property> -->
+		
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 objRuTask.Closed_Time is null
+					 AND objCaseSumNew.sme_flag='Y'
+			]]></value>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+					objRuTask.task_Id,
+					   objRuTask.case_Id,
+				       objCaseSumNew.BUSINESS_PARTNER_NME,
+				       objCaseSumNew.contract_No,
+				       objCaseSumNew.state_Nme,
+				       objCaseSumNew.city_Nme,
+				       objCaseSumNew.overdue_DD,
+				       objCaseSumNew.financed_Amt,
+				       objCaseSumNew.od_Pricipal_Amt,
+				       objCaseSumNew.residual_total_amt,
+				       objCaseSumNew.dealer_Nme,
+				       objRuTask.appoint_Date,
+				       objCaseSumNew.ptp_Result,
+				       objCaseSumNew.last_Collection_Code,
+				       objCaseSumNew.last_Collection_Time,
+				       objRuTask.task_Category_Name,
+				       objRuTask.status,
+				       objCaseSumNew.reposs_Status,
+				        (case
+				         when objcasesumnew.last_hand is not null and
+				              objOutsourceCase.status = 'A' then
+				          'Y'
+				         else
+				          'N'
+				       end) outSourceFlag,
+				       (case
+				         when exists(select case_id,count(case_id) from TH_RU_task  where case_id = objRuTask.case_Id
+    							group by case_id having count(case_id) >1) then
+				          'Y'
+				         else
+				          'N'
+				       end) parallelFlag,
+				       objcasesumnew.write_off_flag
+				      
+			]]></value>
+		</property>
+		
+		<property name="fromSQL">
+			<value><![CDATA[
+				CM_CASE_SUM objCaseSumNew
+				  join TH_RU_TASK objRuTask
+				    on objCaseSumNew.Case_Id = objRuTask.Case_Id
+				
+				  left join pm_outsource_case objOutsourceCase
+				    on objcasesumnew.case_id = objOutsourceCase.case_id and objOutsourceCase.Task_Id = objRuTask.Task_Id
+		]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 案件查询 -->
+	<bean name="SMECase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMECase"></property>
+		
+		<property name="queryFields">
+			<list>
+				<!-- 合同号-->		
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="contractSum.contract_No"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join CM_CONTRACT_SUM objContractSum on objContractSum.case_Id = objcasesumnew.case_Id ]]></value>
+					</property>
+				</bean>
+				<!-- 借款人-->	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="casesumnew.business_partner_nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 电话号码-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpPhone.phoneNbr"></property>
+					<property name="labelName" value="bphone.phone_Nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join BP_PHONE objbphone on objbphone.business_partner_id = objcasesumnew.business_partner_id ]]></value>
+					</property>
+				</bean>				
+				<!-- 车牌号-->	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.vehicleRegNbr"></property>
+					<property name="labelName" value="casesumnew.vehicle_Reg_Nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<!-- 国税号/组织机构代码 -->	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacCom.nationalTaxId"></property>
+					<property name="labelName" value="GacCom.National_Tax_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join gac_contract_compay objGacCom on objGacCom.contract_id = objcasesumnew.contract_id ]]></value>
+					</property>
+				</bean>
+				<!-- 经销商   addByChailinglu20150401 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="casesumnew.dealer_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 剩余本金总计-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.residuePrincipalAmt"></property>
+					<property name="labelName" value="casesumnew.reside_due_principal_amt"></property>
+					
+					<property name="dataType" value="BigDecimal"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- ABS标识   addByChailinglu20150401 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.absFlag"></property>
+					<property name="labelName" value="casesumnew.abs_Flag"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>	
+				
+				<!-- 承诺兑现标识 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="casesumnew.PTP_RESULT"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>
+				
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="casesumnew.OVERDUE_DD"></property>
+					
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="casesumnew.OVERDUE_DD"></property>
+					
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="labelName" value="casesumnew.region_Cde"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="casesumnew.state_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!--是否收到客户签署的变更管辖权协议 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="labelName" value="casesumnew.sign_Jurisdiction_Flag"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				
+				<!-- 地址-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpAddress.buildingNme"></property>
+					<property name="labelName" value="addr.building_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[like,=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join BP_ADDRESS objaddr on objaddr.address_type_cde = '00001' and objaddr.business_partner_id = objcasesumnew.business_partner_id ]]></value>
+					</property>
+				</bean>
+				<!-- 当前催收员 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.userId"></property>
+					<property name="labelName" value="trt.user_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join TH_RU_TASK objtrt on objtrt.case_id = objcasesumnew.case_id and objtrt.closed_Time is null ]]></value>
+					</property>
+				</bean>
+				<!-- 是否强制入催   addByLiukang20150421 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.reasonCode"></property>
+					<property name="labelName" value="CaseSumNew.reason_Code"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="collType"></property>
+				</bean>
+			</list>
+		</property>
+		
+		<property name="orderByFields">
+			<list>
+				<value>casesumnew.contract_no</value>
+				<value>casesumnew.business_partner_nme</value>
+				<value>casesumnew.overdue_dd</value>
+				<value>casesumnew.total_od_amt</value>
+				<value>casesumnew.city_nme</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSumNew.caseId</value>
+				<value>CaseSumNew.caseId</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+				<value>CaseSumNew.ptpResult</value>				
+				<value>CaseSumNew.absFlag</value><!--ABS标识  addByChailinglu20150401 -->
+				<value>CaseSumNew.writeOffFlag</value><!--核销标识  addByChailinglu20150401 -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 1=1
+					 AND objcasesumnew.sme_flag='Y'
+		]]></value>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+					objcasesumnew.case_id,
+					objcasesumnew.business_partner_nme,
+					objcasesumnew.contract_no,
+					objcasesumnew.overdue_dd,
+					objcasesumnew.total_od_amt,
+					objcasesumnew.city_nme,
+					objcasesumnew.last_collection_code,
+					objcasesumnew.ptp_result,
+					objcasesumnew.abs_flag,
+					objcasesumnew.write_off_flag
+					
+			]]></value>
+		</property>
+		
+		<property name="fromSQL">
+			<value><![CDATA[
+					cm_case_sum objcasesumnew 
+		]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 合同查询 -->
+	<bean name="SMEContract" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMEContract"></property>
+		<property name="queryFields">
+			<list>
+				<!-- 合同号 -->
+			   	<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContract.externalContractNbr"></property>
+					<property name="labelName" value="GacContract.External_Contract_Nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+			   	</bean>
+			   	<!-- 当事人 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="GacBpMain.Business_Partner_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 电话号码(CMS) -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpPhone.phoneNbr"></property>
+					<property name="labelName" value="GacBpPhone.phone_nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join BP_PHONE objGacBpPhone on objGacBpPhone.business_partner_id = objGacBpMain.business_partner_id ]]></value>
+					</property>
+				</bean>
+				<!-- 车牌号 -->		
+			    <bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="VehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="labelName" value="VehicleInformation.vehicle_registration_nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					
+					<property name="extraFrom">
+						<value><![CDATA[ join CONTRACT_ASSET objCONTRACT_ASSET on objGacContract.CONTRACT_ID = objCONTRACT_ASSET.CONTRACT_ID 
+										 join VEHICLE_INFORMATION objVehicleInformation on objVehicleInformation.ASSET_ID = objCONTRACT_ASSET.ASSET_ID 
+						]]></value>
+					</property>
+			   </bean>
+			   <!-- 国税号/组织机构代码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacCom.nationalTaxId"></property>
+					<property name="labelName" value="GacCom.National_Tax_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join gac_contract_compay objGacCom on objGacCom.contract_id = objGacContract.contract_id ]]></value>
+					</property>
+				</bean>
+				<!-- 经销商   addByChailinglu20150401 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="cm_case_sum.dealer_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+					
+					<property name="extraFrom">
+						<value><![CDATA[ join cm_case_sum objcm_case_sum on objcm_case_sum.contract_id = objGacContract.contract_id ]]></value>
+					</property>
+				</bean>
+				<!-- ABS标识   addByChailinglu20150401 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.absFlag"></property>
+					<property name="labelName" value="GacContract.abs_project"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				<!-- 城市 -->
+			   <bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContract.cityCde"></property>
+					<property name="labelName" value="GacContract.City_Cde"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="enumName" value="cityCodeList"></property>
+			   </bean>
+			   <!-- 申请件编号 -->
+			   <bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContract.proposalNbr"></property>
+					<property name="labelName" value="GacContract.Proposal_Nbr"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+			   </bean>
+			   <!-- 证件类型 -->
+				<!-- <bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="IdCardType.idCardCde"></property>
+					<property name="labelName" value="IdCardType.ID_CARD_CDE"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="enumName" value="idTypeCdelist"></property>
+					
+					<property name="extraFrom">
+						<value><![CDATA[ join BP_INDIVIDUAL objGacBpIndividual2 on objGacBpIndividual2.BUSINESS_PARTNER_ID = objGacBpMain.business_partner_id
+										 join ID_CARD_TYPE objIdCardType on objIdCardType.ID_CARD_CDE = objGacBpIndividual2.Id_Type_Cde
+						 ]]></value>
+					</property>
+				</bean> -->
+			   	
+			   <!-- <bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpRoleCode.roleCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="roleList4Query"></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>BpRoleCode</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ BpRoleCode.roleCde=GacBpRole.id.roleCde ]]></value>
+					</property>
+				</bean> -->
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>GacContract.contract_Id</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>GacContract.contractId</value>
+				<value>GacContract.externalContractNbr</value>
+				<value>GacBpMain.businessPartnerNme</value>
+				<value>RequestStatusCode.requestStatusDsc</value>
+				<value>FinancialProduct.financialProductNme</value>
+				
+				<!--<value>CaseSumNew.dealerNme</value>经销商  addByChailinglu20150401 -->
+				<value>OutsourceCase.outSourceFlag</value><!--外包标识  addByChailinglu20150420 -->
+				
+				<value>CaseSumNew.absFlag</value><!--ABS标识  addByChailinglu20150401 -->
+				<value>CaseSumNew.writeOffFlag</value><!--核销标识  addByChailinglu20150401 -->
+			</list>
+		</property>
+		
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 objcbp.role_cde  =  '00003'
+					 AND EXISTS (SELECT 1 FROM APPLICATION application WHERE application.application_number  =  objGacContract.proposal_nbr and application_type_code='00002' AND application.is_sme_proposal = 'T') 
+		
+			]]></value>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+				   distinct ObjGacContract.contract_id contractId,
+			       objcsum.contract_no externalContractNbr,
+			       objGacBpMain.business_partner_nme businessPartnerNme,
+			       objRequestStatusCode.request_status_dsc requestStatusDsc,
+			       objFinancialProduct.financial_product_nme financialProductNme,
+			        (case
+			         when 
+			              exists(select 1 from pm_outsource_case pmOut where pmOut.case_id=objcsum.case_id and pmOut.Status='A') then
+			          'Y'
+			         else
+			          'N'
+			       end) outSourceFlag,
+              (case
+			         when upper(objGacContract.abs_project) = 'ABS' then
+			          'Y'
+			         else
+			          'N'
+			       end) absFlag,
+             objGacContract.abs_write_off writeOffFlag
+			]]></value>
+		</property>
+		
+		<property name="fromSQL">
+			<value><![CDATA[
+				  CONTRACT objGacContract 
+            join CONTRACT_BP objcbp
+				    on objGacContract.contract_id = objcbp.contract_id 
+            join CM_CONTRACT_SUM objcsum
+				    on objGacContract.contract_id = objcsum.contract_id
+            join BP_MAIN objGacBpMain
+				    on objGacBpMain.business_partner_id = objcbp.business_partner_id
+           	join FINANCIAL_PRODUCT objFinancialProduct
+				    on objFinancialProduct.FINANCIAL_PRODUCT_ID =
+				       objGacContract.financial_product_id
+            join REQUEST_STATUS_CODE objRequestStatusCode
+				    on objRequestStatusCode.request_status_cde =
+				       objGacContract.request_status_cde
+			]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 案件信息导出的任务查询-->
+	<bean name="SMEExportQuery" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMEExportQuery"></property>
+		
+		<property name="queryFields">
+			<list>
+				<!-- 当事人姓名 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="labelName" value="casesumnew.business_partner_nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 国税号/组织机构代码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacCom.nationalTaxId"></property>
+					<property name="labelName" value="GacCom.National_Tax_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[   ]]></value>
+					</property>
+				</bean>
+				<!-- 经销商   addByChailinglu20150401 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="labelName" value="casesumnew.dealer_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 合同号-->		
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="ContractSum.contract_No"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ ，CM_CONTRACT_SUM objContractSum  ]]></value>
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ objContractSum.case_Id = objcasesumnew.case_Id ]]></value>
+					</property>
+				</bean>
+				<!-- 用户ID -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.userId"></property>
+					<property name="labelName" value="RuTask.user_Id"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.taskCategoryId"></property>
+					<property name="labelName" value="RuTask.TASK_CATEGORY_ID"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<!--  <property name="enumNullValue" value="false" ></property> -->
+					<property name="enumName" value="taskTypeNameP_F"></property>
+				</bean>
+				<!-- 合同状态 -->			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusCde"></property>
+					<property name="labelName" value="CaseSumNew.REQUEST_STATUS_CDE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="requestStatusCde"></property>
+				</bean>
+				<!-- 承诺兑现标识 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="casesumnew.PTP_RESULT"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="casesumnew.OVERDUE_DD"></property>
+					
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="casesumnew.OVERDUE_DD"></property>
+					
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="labelName" value="casesumnew.region_Cde"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="casesumnew.state_Nme"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 城市-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="labelName" value="CaseSumNew.city_Nme"></property>
+				
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!--是否收到客户签署的变更管辖权协议 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="labelName" value="casesumnew.sign_Jurisdiction_Flag"></property>
+					
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				
+				
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSumNew.state_Nme</value>
+				<value>CaseSumNew.city_Nme</value>
+				<value>CaseSumNew.overdue_DD</value>
+				<value>casesumnew.business_partner_nme</value>
+				<value>RuTask.task_Category_Name</value>
+				<value>CaseSumNew.dealer_Nme</value>
+				<value>CaseSumNew.od_Pricipal_Amt</value>
+				<value>CaseSumNew.residual_total_amt</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSumNew.caseId</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+				<value>CaseSumNew.ptpResult</value>
+				<value>CaseSumNew.stateNme</value>
+			</list>
+		</property>
+		
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 objruTask.case_id = objCaseSumNew.case_id  
+				     AND  objGacCom.contract_id = objCaseSumNew.contract_id  
+					 AND objCaseSumNew.sme_flag='Y'  
+					 and objruTask.closed_Time is null  
+		]]></value>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+				   objCaseSumNew.case_id,
+				   objCaseSumNew.business_partner_nme,
+				   objCaseSumNew.contract_no,
+				   objCaseSumNew.overdue_dd,
+				   objCaseSumNew.total_od_amt,
+				   objCaseSumNew.city_nme,
+				   objCaseSumNew.last_collection_code,
+				   objCaseSumNew.ptp_result,
+				   objCaseSumNew.STATE_NME
+			]]></value>
+		</property>
+		<property name="fromSQL">
+			<value><![CDATA[
+            	CM_CASE_SUM objCaseSumNew,
+             	th_ru_task objruTask,
+            	gac_contract_compay objGacCom  
+			]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- 外包查询-->
+	<bean name="SMEAgentCase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMEAgentCase"></property>
+		
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpPhone.phoneNbr"></property>
+					<property name="labelName" value="BP_PHONE.PHONE_NBR"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join contract_bp objcontract_bp  on objcontract_bp.contract_id = objcontract.contract_id  left join bp_phone objbp_phone on objbp_phone.business_partner_id = objcontract_bp.business_partner_id and objcontract_bp.role_cde in ('00003','00004','00005')]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BdWcsCustomerPhoneInfo.phoneNbr"></property>
+					<property name="labelName" value="BD_WCS_CUSTOMER_PHONE_INFO.PHONE_NBR"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join contract_bp objcontract_bp on objcontract_bp.contract_id = objcontract.contract_id  left join bd_wcs_customer_phone_info objbd_wcs_customer_phone_info on objbd_wcs_customer_phone_info.contract_id = objcontract_bp.contract_id and objcontract_bp.role_cde in ('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.vehicleRegNbr"></property>
+					<property name="labelName" value="CM_CASE_SUM.vehicle_reg_nbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContractBp.bpMain.businessPartnerNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.BUSINESS_PARTNER_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="labelName" value="ContractSum.CONTRACT_NO"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ join CM_CONTRACT_SUM objContractSum on objContractSum.case_Id = objpm_outsource_case.case_Id ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentInfomation.agentName"></property>
+					<property name="labelName" value="BD_AGENT_INFOMATION.AGENT_NAME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=,like]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="OutsourceCase.dueDate"></property>
+					<property name="labelName" value="PM_OUTSOURCE_CASE.DUE_DATE"></property>
+					<property name="realFieldName" value="PM_OUTSOURCE_CASE.DUE_DATE"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="TaskCategory.categoryName"></property>
+					<property name="labelName" value="TH_TASK_CATEGORY.TASK_CATEGORY_NAME_CN"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusDsc"></property>
+					<property name="labelName" value="CM_CASE_SUM.request_status_cde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="requestStatusCde"></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.etStatus"></property>
+					<property name="labelName" value="CM_CASE_SUM.ET_STATUS"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="tfStatusList"></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.balloonRestructureStatus"></property>
+					<property name="labelName" value="CM_CASE_SUM.balloon_restructure_status"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="tfStatusList"></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="labelName" value="CM_CASE_SUM.PTP_RESULT"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="ptpResult"></property>
+				</bean>		
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.rentalTerms"></property>
+					<property name="labelName" value="CM_CASE_SUM.RENTAL_TERMS"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.unPaidRentals"></property>
+					<property name="labelName" value="CM_CASE_SUM.RENTAL_UN_PAID"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityRegion.regionCode"></property>
+					<property name="labelName" value="CT_REGION.REGION_CODE"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContract.paymentDd"></property>
+					<property name="labelName" value="CONTRACT.PAYMENT_DD"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,>=]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="labelName" value="CM_CASE_SUM.OVERDUE_DD1"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=]]></value></property>
+				</bean>	
+			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="labelName" value="CM_CASE_SUM.STATE_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.totalPaidAmt"></property>
+					<property name="labelName" value="CM_CASE_SUM.TOTAL_PAID_AMT"></property>
+					<property name="dataType" value="BigDecimal"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpAddress.buildingNme"></property>
+					<property name="labelName" value="BP_ADDRESS.BUILDING_NME"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join contract_bp objcontract_bp  on objcontract_bp.contract_id = objcontract.contract_id LEFT JOIN BP_ADDRESS objbp_address ON objcontract_bp.BUSINESS_PARTNER_ID = objbp_address.BUSINESS_PARTNER_ID ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BdWcsCustomerAddressInfo.addressDetail"></property>
+					<property name="labelName" value="bd_bwcai.ADDRESS_DETAIL"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFrom">
+						<value><![CDATA[ left join contract_bp objcontract_bp  on objcontract_bp.contract_id = objcontract.contract_id LEFT JOIN BD_WCS_CUSTOMER_ADDRESS_INFO objbd_bwcai ON objcontract_bp.CONTRACT_ID= objbd_bwcai.CONTRACT_ID and objbd_bwcai.ADDRESS_TYPE_CDE='00002' ]]></value>
+					</property>
+				</bean>				
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>objcm_case_sum.contract_id</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>OutsourceCase.taskId</value>
+				<value>CaseSumNew.caseId</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CityRegion.regionName</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>AgentInfomation.agentName</value>
+				<value>OutsourceCase.hand</value>
+				<!-- <value>OutsourceCase.placDate</value>
+				<value>OutsourceCase.dueDate</value>
+				<value>OutsourceCase.placAmount</value> -->
+				<value>CaseSumNew.litigaFlag</value>
+				<value>CaseSumNew.writeOffFlag</value>
+				<value>StrawBuyer.strawbuyerName</value>
+				<value>TaskCategory.taskCategoryNameCn</value>
+				<value>CaseSumNew.riskLevel</value>
+				<value>CaseSumNew.fraudCode</value>
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 EXISTS (SELECT * FROM PM_OUTSOURCE_CASE po WHERE po.STATUS ='A' and po.task_id=objpm_outsource_case.task_id)
+					 AND EXISTS (SELECT * FROM CM_CASE_SUM objcm_case_sum WHERE objcm_case_sum.case_id  =  objpm_outsource_case.case_id AND objcm_case_sum.sme_flag = 'Y')
+		]]></value>
+		</property>
+		<property name="resultSQL">
+			<value><![CDATA[
+					distinct objpm_outsource_case.task_Id,
+					objcm_case_sum.case_Id,
+					objcm_case_sum.contract_No,
+					objct_region.REGION_NAME,
+					objcm_case_sum.CITY_NME,
+					objcm_case_sum.state_Nme,
+					objcm_case_sum.BUSINESS_PARTNER_NME,
+					objcm_case_sum.OVERDUE_DD,
+					objcm_case_sum.TOTAL_OD_AMT,
+					objbd_agent_infomation.AGENT_NAME,
+					objth_task_category.HAND,
+					
+					objcm_case_sum.LITIGA_FLAG,
+					objcm_case_sum.WRITE_OFF_FLAG,
+					objbd_straw_buyer.STRAWBUYER_NAME,
+					objth_task_category.TASK_CATEGORY_NAME_CN,
+					objcm_case_sum.RISK_LEVEL,
+					objcm_case_sum.FRAUD_CODE
+		]]></value>
+		</property>
+		
+		<property name="fromSQL">
+			<value><![CDATA[
+					cm_case_sum objcm_case_sum
+					left join th_ru_task objpm_outsource_case on objcm_case_sum.case_id = objpm_outsource_case.case_id
+					left join TH_TASK_CATEGORY objth_task_category on objth_task_category.task_category_id  =  objpm_outsource_case.task_category_id
+					left join BD_AGENT_INFOMATION objbd_agent_infomation on objbd_agent_infomation.position_id =  objpm_outsource_case.position_id
+					left join Contract objcontract on objcontract.contract_id  =  objcm_case_sum.contract_Id
+					left join CT_REGION objct_region on objct_region.region_code =  objcm_case_sum.region_cde
+					left join BD_STRAW_BUYER objbd_straw_buyer on objbd_straw_buyer.case_id = objcm_case_sum.case_id
+		]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			    <value></value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- SME诉讼案件查询 -->
+	<bean name="SMELitigationCase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="SMELitigationCase"></property>
+		
+		<property name="queryFields">
+			<list>
+				<!-- 受理法院-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaCourt.courtName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<!-- <property name="extraCondition">
+						<value><![CDATA[ LitigaCourt.caseSumNew.caseId=LitigaDetail.caseId]]></value>
+					</property> -->
+				</bean>				
+				<!-- 案件受理时间-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaDetail.caseAcceptedTime"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+					
+				<!-- 开庭时间-->	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaDetail.courtOpentimeFst"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 借款人-->	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.businessPartnerName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 合同号-->		
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 城市 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 诉讼编号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaDetail.lawsuitSn"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 一审案号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaDetail.caseNbrFst"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 申请件编号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacContract.proposalNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 客户身份证号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="GacBpMain.businessPartnerNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 律师事务所名称-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentInfomation.agentName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 经办律师名称 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaDetail.operatorLawyerName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 客户房产类型 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="PropertyTypeCode.propertyTypeCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="true" ></property>
+					<property name="enumName" value="propertyTypeCde"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ PropertyTypeCode.propertyTypeCde=AddressProperty.propertyTypeCde and AddressProperty.bussinessPartnerId=CaseSumNew.bussinessPartnerId ]]></value>
+					</property>
+				</bean>
+				<!--是否收到客户签署的变更管辖权协议 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.signJurisdictionFlag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				<!-- 剩余金额 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.residueTotalAmt"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 诉讼案件是否已关闭 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="LitigaCase.status"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="true" ></property>
+					<property name="enumName" value="LitigaStatus"></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.cityNme</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSumNew.businessPartnerName</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CityRegion.regionName</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CaseSumNew.writeOffFlag</value>
+				<value>CaseSumNew.repossStatus</value>
+				<value>LitigaCourt.courtType</value>
+				<value>LitigaCourt.courtName</value>
+				<value>LitigaDetail.lawStep</value>
+				<!--  
+				<value>LitigaDetail.arbitrationMoney</value>
+				<value>LitigaDetail.propertyProtectStartTime</value>
+				<value>LitigaDetail.courtOpentimeFst</value>
+				<value>LitigaDetail.operatorLawyerName</value>
+				<value>LitigaDetail.fileEffectTime</value>
+				<value>LitigaDetail.executeJudgementTime</value>
+				-->
+				
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSumNew.caseId=LitigaDetail.caseId
+					 and CityRegion.regionCode= CaseSumNew.regionCde
+					 AND CaseSumNew.sme_flag = 'Y'
+		]]></value>
+		</property>
+		<property name="fromEntities">
+			<list>
+			   <value>LitigaDetail</value>
+			   <value>CaseSumNew</value>
+			   <value>CityRegion</value>
+			   <value>LitigaCourt</value>
+			</list>
+		</property>
+	</bean>
+</beans>

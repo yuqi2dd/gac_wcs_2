@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="WorkAssignment" showName="工作日调整" showNameKey="WorkAssignment">
+  <pkField>workAssignmentID</pkField>
+  <group>
+  	<groupField>userOrg</groupField>
+  	<groupEnum>parentOrg</groupEnum>
+  </group>
+  <fields>
+    <field name="userInfo" showName="员工姓名" showNameKey="User2">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+      <enum>userName</enum>
+      <idField>userID</idField>
+    </field>
+    <field name="userInfoName" showName="员工姓名" showNameKey="UserName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <!--  <field name="pendingCaseNumber" showName="待处理案件数量" showNameKey="PendingTaskNumber">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>-->
+    <!-- <field name="strpendingAmount" showName="待处理案件金额" showNameKey="PendingCaseAmount">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>-->
+    <field name="caseNumber" showName="案件总数量" showNameKey="CaseNumber">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <!--  <field name="stramount" showName="案件总金额" showNameKey="CaseAmount">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>-->
+    <field name="startTime" showName="假期起" showNameKey="VacationStartDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="endTime" showName="假期止" showNameKey="VacationEndDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="userOrg" baseName="userInfo.org" showNameKey="Org1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field> 
+  </fields>
+  <entityClass>workbench.entities.workingday.WorkAssignment</entityClass>
+</meta>

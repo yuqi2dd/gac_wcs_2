@@ -2,36 +2,82 @@
 
 ## 目标
 
-每次迁移只围绕一个明确菜单或一个紧密相关的菜单组，保证前端页面、后端接口、菜单路由、权限和验证步骤闭环。
+每次迁移只围绕一个明确菜单或一个紧密相关的菜单组，从旧 WCS 菜单完整复刻到新 `wcs_frontend` 和 `wcs_backend`。迁移必须覆盖旧 JSP 中用户可见和可触发的功能，并保证前端页面、后端接口、菜单路由、权限、国际化字段和验证步骤闭环。
+
+## 必读顺序
+
+1. `docs_for_ai/README.md`
+2. `docs_for_ai/skills/wcs-menu-migration/SKILL.md`
+3. `WCS/README.md`
+4. `docs_for_ai/standards/api-contract.md`
+5. `docs_for_ai/standards/backend-data-access.md`
+6. `docs_for_ai/standards/menu-routing.md`
+7. `docs_for_ai/standards/commenting.md`
+8. 后端或前端工程内的 `docs_for_ai/README.md`
+9. 目标菜单对应的 `docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
 
 ## 标准流程
 
-1. 确认菜单信息：`MODEL_ID`、菜单名称、旧 URL、新 Angular 路由。
-2. 检查 `db_script/init_sm_model_new_menu.sql` 是否已有新菜单数据。
-3. 检查 `docs_for_ai/menu_migration_logs/` 是否已有菜单日志。
-4. 阅读目标前端页面目录和 service，确认现有交互。
-5. 阅读目标后端 Controller、Service、DTO、Repository，确认接口边界。
-6. 按后端数据访问规范确认 JPA、Repository native query 或 `JdbcTemplate` 方案，并评估列函数、索引和数据量风险。
-7. 实现或调整后端接口，统一返回 `{ code, message, data, traceId }`。
-8. 只做必要前端适配，优先复用现有页面结构和公共组件。
-9. 联调菜单点击、查询、新增、编辑、删除、授权或分配等主流程。
-10. 更新菜单迁移日志，记录接口、表、问题和验证清单。
+1. 确认菜单信息：从 `旧系统菜单l.sql` 读取 `MODEL_ID`、菜单名称、旧 `MODEL_URL`、`objectName`、`objectEvent`，并确定新 Angular 路由。
+2. 检查 `db_script/init_sm_model_new_menu.sql` 是否已有新菜单数据；若新增菜单，`MODEL_ID`、菜单名称、菜单分类从旧菜单继承，`MODEL_URL` 写新路由。
+3. 检查 `docs_for_ai/menu_migration_logs/` 是否已有菜单日志；没有则创建，已有则先读取历史问题和验证清单。
+4. 阅读旧入口 JSP，追踪 include、form action、a href、button onclick、window.open、弹窗、AJAX、导入导出、分页、结果页和详情页。
+5. 用 `objectName` 在 `WCS/config/spring_web*.xml` 中定位 Spring Bean，用 `objectEvent` 追到 `*WebAction.actXxx` 方法。
+6. 阅读旧 WebAction、Handler、Helper、Service、Command、Entity、`*.hbm.xml`、SQL、HQL、`JdbcTemplateEx`、`HibernateTemplateEx`、存储过程和配置文件，确认旧业务边界。
+7. 盘点旧 JSP 全部功能：查询、新增、编辑、删除、详情、返回、重置、保存、批量操作、分配、授权、导入、导出、打印、下载、校验、条件显示和权限控制。
+8. 盘点国际化字段：JSP 中的 `fmt:message key`、`showNameKey`、JS 内嵌国际化和 metadata 显示 key 必须查 `WCS/config/workbench_strings_zh.properties`、`WCS/config/workbench_strings_en.properties`。
+9. 阅读目标前端页面目录、routing、service、config 和公共组件，确认是否已有页面骨架、mock、i18n 和交互模式。
+10. 阅读目标后端 Controller、Service、DTO、Repository、Entity，确认接口边界和可复用能力。
+11. 按后端数据访问规范选择 JPA、Repository native query 或 `JdbcTemplate`，并评估列函数、索引、分页和数据量风险。
+12. 实现或调整后端接口，统一返回 `{ code, message, data, traceId }` 或项目当前 `ApiResponse` 标准结构。
+13. 实现或调整前端页面，优先复用现有页面结构、公共组件、i18n 和 service 模式。
+14. 联调菜单点击、页面初始化、查询、分页、详情、新增、编辑、删除、导入导出、弹窗、AJAX 替代接口和所有旧 JSP 功能。
+15. 更新菜单迁移日志，记录旧系统入口、JSP 功能清单、国际化字段、接口、表、问题和验证清单。
+
+## 旧 JSP 盘点规则
+
+迁移不是只接通查询主流程。入口 JSP 及其直接跳转、弹窗、结果页中的功能都必须登记，并迁移到新系统或在日志中明确说明暂不迁原因。
+
+至少盘点：
+
+- 表单字段、隐藏字段、默认值、必填、校验、排序和分页。
+- 列表列、详情字段、显示格式、枚举值和中英文 label。
+- 按钮、链接、右键菜单、批量选择、全选、返回、刷新、重置。
+- `objectEvent` 对应的 WebAction 方法和请求参数。
+- `$.get`、`$.post`、Ajax、`window.open`、`showModalDialog`、iframe、下载和导出。
+- 通过 session、request、transient var 或 JSP 变量驱动的条件显示和权限控制。
+- 旧页面中的前置检查、重复校验、二次确认和错误提示。
+
+## 国际化要求
+
+旧系统字段 label 可能是国际化 key。迁移时必须保留中英含义，不能只照抄 key 或只写中文。
+
+- 查中文：`WCS/config/workbench_strings_zh.properties`
+- 查英文：`WCS/config/workbench_strings_en.properties`
+- 记录格式：`key -> zh -> en`
+- 新前端已有 i18n 时写入对应 i18n 资源；页面配置内已有中英结构时按现有模式落地。
+- key 缺失、中英文不一致、旧 JSP 写死乱码文本时，记录到菜单迁移日志的问题记录。
 
 ## 范围控制
 
 - 不在一个菜单任务里顺带迁移无关页面。
 - 不把未完成页面伪装成已完成。
+- 不直接修改旧 `WCS/` 目录，旧系统只作为只读参考。
 - 不直接修改初稿目录，初稿只作为参考。
-- 数据库脚本、后端接口、前端路由三者必须保持一致。
+- 数据库脚本、后端接口、前端路由、菜单迁移日志必须保持一致。
+- 旧 JSP 页面功能必须完整盘点；确实不迁移的功能要写明原因和后续处理。
 
 ## 迁移日志要求
 
 每个菜单日志至少包含：
 
-- 菜单信息：`MODEL_ID`、菜单名称、新路由。
-- 前端入口：页面目录、service、关键组件。
-- 后端入口：Controller、Service、接口列表。
-- 数据库依赖：核心表和关键关系。
+- 菜单信息：`MODEL_ID`、菜单名称、旧 URL、新路由。
+- 旧系统入口：入口 JSP、直接关联 JSP、`objectName`、`objectEvent`、WebAction 和 `actXxx` 方法。
+- JSP 功能清单：字段、列表列、按钮、链接、弹窗、AJAX、导入导出、分页、校验、条件显示。
+- 国际化字段：`fmt:message`、`showNameKey` 等 key 的中文和英文取值，缺失项单独记录。
+- 前端入口：页面目录、routing、service、config、关键组件和 i18n 文件。
+- 后端入口：Controller、Service、DTO、Repository、接口列表。
+- 数据库依赖：核心表、字段、关系、Hbm/Entity、存储过程和配置项。
 - 数据访问：JPA、Repository native query 或 `JdbcTemplate`；若使用 native query、`JdbcTemplate`、列侧函数，需记录原因和性能考虑。
-- 问题记录：本菜单迁移中出现过的错误和处理方式。
-- 验证清单：后端 smoke test 和前端联调路径。
+- 问题记录：本菜单迁移中出现过的错误、缺失功能、缺失国际化和处理方式。
+- 验证清单：后端 smoke test、前端联调路径、旧 JSP 功能对照验收项。

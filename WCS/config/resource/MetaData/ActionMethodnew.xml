@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ActionMethod"  showName="催收方法" showNameKey="ActionMethod">
+  <pkField>methodID</pkField>
+  <fields>
+    <field name="methodID" showName="催收方法ID" showNameKey="MethodID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="methodDescription" showName="描述" showNameKey="ActionMethodDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="isValid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.ActionMethod</entityClass>
+</meta>

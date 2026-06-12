@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta>
+<fields>
+ <field name="fieldName" showName="字段名称" showNameKey="FieldName">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<enum></enum>
+</field>
+
+<field name="fieldType" showName="字段类型" showNameKey="FieldType">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<enum></enum>
+</field>
+<field name="filedDescription" showName="字段描述" showNameKey="FieldDescription">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <enum></enum>
+    
+</field>
+</fields>
+</Meta>

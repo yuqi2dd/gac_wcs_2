@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="FieldTemplateItem" showName="字段模板项" showNameKey="FieldTemplateItem">
+<pkField>fieldTemplateItemID</pkField>
+<fields>
+ <field name="fieldTemplateItemID" showName="字段模板项ID" showNameKey="FieldTemplateItemID">
+ 	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+    <addable>true</addable>
+    <updatable>false</updatable>
+    <maxLength>10</maxLength>
+    <nullable>false</nullable>
+	<enum></enum>
+</field>
+
+ <field name="fieldName" showName="字段名称" showNameKey="FieldName">
+ 	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+    <updatable>true</updatable>
+    <maxLength>15</maxLength>
+    <nullable>false</nullable>
+	<enum></enum>
+</field>
+
+<field name="fieldTemplateId" showName="字段模板" showNameKey="FieldTemplateID">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<maxLength>10</maxLength>
+    <nullable>false</nullable>
+	<enum>fieldTemplate</enum>
+</field>
+
+<field name="fieldType" showName="字段类型" showNameKey="FieldType">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<maxLength>10</maxLength>
+    <nullable>true</nullable>
+	<enum>fieldType</enum>
+</field>
+
+<field name="fieldDescription" showName="字段描述" showNameKey="FieldDescription">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<maxLength>25</maxLength>
+    <nullable>true</nullable>
+	<enum></enum>
+</field>
+
+<field name="fieldSeq" showName="字段顺序" showNameKey="FieldSeq">
+	<dataType>number</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <maxLength>25</maxLength>
+    <nullable>true</nullable>
+    <enum></enum>
+    
+</field>
+</fields>
+</Meta>

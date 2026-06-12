@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.CurrencyType" showName="currencytype" showNameKey="CurrencyType">
+  <pkField>currencyTypeId</pkField>
+  <nameField>currencyTypeName</nameField>
+  <fields>
+  <field name="currencyTypeId" showName="currencyTypeId" showNameKey="CurrencyTypeID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>3</maxLength>
+	  <minLength>3</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="currencyTypeName" showName="currencyTypeName" showNameKey="CurrencyTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <!--<field name="currencyTypeNameEn" showName="currencyTypeName" showNameKey="CurrencyTypeNameEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="currencyTypeNameI18N" showName="currencyTypeName" showNameKey="CurrencyTypeNameI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="currencyTypeSymbol" showName="currencyTypeSymbol" showNameKey="CurrencyTypeSymbol">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>6</maxLength>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.CurrencyType</entityClass>
+</meta>

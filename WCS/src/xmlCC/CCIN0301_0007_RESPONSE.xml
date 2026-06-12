@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0301>
+
+	<base>CCIN0301</base>
+	<node>
+		<name>returncode</name>
+		<size>7</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>returnremark</name>
+		<size>120</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>Opr_time</name>
+		<size>14</size>
+		<loop>NO</loop>
+		<mustreturn>YES</mustreturn>
+	</node>
+	<node>
+		<name>C0301O_LOCAL_NAME</name>
+		<size>50</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0301O_START_POS</name>
+		<size>10</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0301O_COUNT</name>
+		<size>10</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+		<name>C0301O_DATA_LEN</name>
+		<size>5</size>
+		<loop>NO</loop>
+		<mustreturn>NO</mustreturn>
+	</node>
+	<node>
+	    <name>C0301O7_BANK</name>
+	    <size>4</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CARD</name>
+	    <size>19</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CARD_PDT</name>
+	    <size>3</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_PDT_DESC</name>
+	    <size>35</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CARD_BLK</name>
+	    <size>2</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CARD_STATUS</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_SUP_REL</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_ACCT_1</name>
+	    <size>19</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CURR_1</name>
+	    <size>3</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_A_BLK_1</name>
+	    <size>2</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_A_STATUS_1</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_ACCT_2</name>
+	    <size>19</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_CURR_2</name>
+	    <size>3</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_A_BLK_2</name>
+	    <size>2</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_A_STATUS_2</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_STANDALONE_IND</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_PIN_BASE</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_SMS_ID</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_VALID_CARD</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_MOB_PHONE</name>
+	    <size>14</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_NA_1</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	
+	<node>
+	    <name>C0301O7_C_NEW_NBR_DATE</name>
+	    <size>8</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	<node>
+	    <name>C0301O7_PAY_DD_FLAG_1</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	<node>
+	    <name>C0301O7_DD_AMT_IND_1</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	<node>
+	    <name>C0301O7_PAY_DD_FLAG_2</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+	<node>
+	    <name>C0301O7_DD_AMT_IND_2</name>
+	    <size>1</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+
+	<node>
+	    <name>C0301O7_BUFF</name>
+	    <size>54</size>
+	    <loop>YES</loop>
+	    <mustreturn>NO</mustreturn>
+	</node>
+</MTCCIN0301>

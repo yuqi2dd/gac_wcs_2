@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="BdLitHis" showName="诉讼历史记录表" showNameKey="BdLitHis">
+    <fields>  
+    <field name="ORDER_SEQ" showName="序号" showNameKey="Seq">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="OUTSOURCING_DATE" showName="外包日期" showNameKey="OutsourceCase.placDate">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+     <field name="CONTRACT_ID" showName="合同编号" showNameKey="CaseSum.contractNo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="APPLICATION_NO" showName="申请合同编号" showNameKey="ApplicationNo.">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="CUSTOMER_NAME" showName="客户姓名" showNameKey="CUSTOMER_NAME">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="COURT_INSTITUTION" showName="法院/仲裁机构名称" showNameKey="lawsuit.courtName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+      <field name="OUTSOURCING_FIRMS" showName="法院/仲裁机构名称" showNameKey="OUTSOURCING_FIRMS">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+      <field name="FIRMS_FOLLOW_STATUS" showName="律所跟催状态" showNameKey="FIRMS_FOLLOW_STATUS">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+      <field name="CASE_STATUS" showName="案件状态" showNameKey="CASE_STATUS">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="TER_DATE" showName="结清日期" showNameKey="TER_DATE">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="ARBITRATION_TIME" showName="诉讼材料送法院/仲裁机构时间" showNameKey="ARBITRATION_TIME">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+   <field name="REGISTRATION_DATE" showName="立案日期" showNameKey="REGISTRATION_DATE">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="ONE_CASE_NO" showName="一审案号" showNameKey="LitigaDetail.caseNbrFst">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="FIRST_TIME_LITFEES_TIME" showName="第一次预交诉讼费时间" showNameKey="FIRST_TIME_LITFEES_TIME">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+      <field name="PRE_LITFEES_AMT" showName="预交诉讼费金额" showNameKey="PRE_LITFEES_AMT">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="PAY_COURT_COSTS_TIME" showName="补交诉讼费时间" showNameKey="PAY_COURT_COSTS_TIME">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="PAY_COURT_COSTS" showName="补交诉讼费金额" showNameKey="PAY_COURT_COSTS">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="ARBITRATION_MEDIATION_DATE" showName="裁决、调解日期" showNameKey="ARBITRATION_MEDIATION_DATE">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="APPLICATION_DATE" showName="申请执行日期" showNameKey="APPLICATION_DATE">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="EXECUTE_CASE_NO" showName="执行案号" showNameKey="EXECUTE_CASE_NO">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="EXECUTE_COURT" showName="执行案号" showNameKey="EXECUTE_COURT">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+      <field name="REMARK" showName="备注" showNameKey="memo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+</meta>

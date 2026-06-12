@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ContentType" table="TM_CONTENT_TYPE" >
+        <id name="contentTypeId" type="string">
+            <column name="CONTENT_TYPE_ID" length="4" />
+            <generator class="assigned" />
+        </id>
+        <property name="contentTypeName" type="string">
+            <column name="CONTENT_TYPE_NAME" length="60" />
+        </property>
+         <property name="contentTypeNameEn" type="string">
+            <column name="CONTENT_TYPE_NAME_EN" length="60" />
+        </property>
+        <property name="contentTypeDescription" type="string">
+            <column name="CONTENT_TYPE_DESCRIPTION" length="150" />
+        </property>
+        <property name="contentTypeDescriptionEn" type="string">
+            <column name="CONTENT_TYPE_DESCRIPTION_EN" length="150" />
+        </property>
+        <property name="isxml" type="string">
+            <column name="ISXML" length="1" not-null="true" />
+        </property>
+        <set name="contents" inverse="true">
+            <key>
+                <column name="CONTENT_TYPE_ID" length="4" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.Content" />
+        </set>
+        <set name="contentTemplates" inverse="true">
+            <key>
+                <column name="CONTENT_TYPE_ID" length="4" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.ContentTemplate" />
+        </set>
+    </class>
+</hibernate-mapping>

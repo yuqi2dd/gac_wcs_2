@@ -1,0 +1,115 @@
+<Channels>
+<channel name="1003" showName="SMS">
+  <subitem>
+     <signle class="workbench.apps.cc.functions.channel.online.OLSMSImpTMF"/>
+     <batch class="workbench.apps.cc.functions.channel.batch.BatchSMSImpCITIC"/>
+     <default class="workbench.functions.channel.services.SMSChannel"/>
+ </subitem>
+  
+  <content>
+  
+     <default class="workbench.functions.channel.services.SMSContent"/>
+     <batch class="workbench.functions.channel.services.SMSContent"/>
+     
+  </content>
+  
+  <template>
+   <signle class="workbench.apps.cc.functions.channel.service.CCSMSTemplate"/>
+   <batch class="workbench.apps.cc.functions.channel.service.CCSMSTemplate"/>
+
+  </template>
+  <filter>
+    <signle class="workbench.apps.cc.functions.channel.batch.GDBSMSFilter"/>
+   <batch class="workbench.apps.cc.functions.channel.batch.GDBSMSFilter"/>
+
+  </filter>
+  
+    <validator>
+    <signle class="workbench.functions.channel.services.SMSValidator"/>
+    <batch class="workbench.functions.channel.services.SMSValidator"/>
+
+  </validator>
+  
+  <action>
+    <signle  action_type_name="ACTION_TYPE_ID_SMS"/>
+    <batch   action_type_name="ACTION_TYPE_ID_AUTO_SMS"/>
+    <default action_type_name="ACTION_TYPE_ID_SMS"/>
+  </action>
+</channel>
+<channel name="1002" showName="Letter">
+  <subitem>
+       <signle class="workbench.apps.cc.functions.channel.online.OLLetterImpGDB"/>
+     <default class="workbench.functions.channel.services.LetterChannel"/>
+     <batch class="workbench.apps.cc.functions.channel.batch.BatchLetterImpGDB"/>
+
+ </subitem>
+  
+  <content>
+     <signle class="workbench.functions.channel.services.LetterContent"/>
+     <batch class="workbench.functions.channel.services.LetterContent"/>
+
+  </content>
+  
+
+  <template>
+   <signle class="workbench.apps.cc.functions.channel.service.CCLetterTemplate"/>
+   <batch class="workbench.apps.cc.functions.channel.service.CCLetterTemplate"/>
+   <default/>
+  </template>
+   <filter>
+    <signle class="workbench.apps.cc.functions.channel.batch.GDBLetterFilter"/>
+   <batch class="workbench.apps.cc.functions.channel.batch.GDBLetterFilter"/>
+
+  </filter>
+  <validator>
+    <signle class="workbench.functions.channel.services.LetterValidator"/>
+    <batch class="workbench.functions.channel.services.LetterValidator"/>
+
+  </validator>
+  
+   <action>
+    <signle  action_type_name="ACTION_TYPE_ID_LETTER"/>
+    <batch   action_type_name="ACTION_TYPE_ID_AUTO_LETTER"/>
+    <default action_type_name="ACTION_TYPE_ID_LETTER"/>
+  </action>
+</channel>
+
+<channel name="1001" showName="Mail">
+  <subitem>
+     <default class="workbench.functions.channel.services.MailChannel"/>
+     <batch class="workbench.apps.cc.functions.channel.batch.BatchMailImpGDB"/>
+         <signle class="workbench.apps.cc.functions.channel.online.OLMailImpGDB"/>
+ </subitem>
+  
+  <content>
+     <signle class="workbench.functions.channel.services.MailContent"/>
+     <batch class="workbench.functions.channel.services.MailContent"/>
+     <default class=""/>
+  </content>
+ 
+
+  <template>
+   <signle class="workbench.apps.cc.functions.channel.service.CCMailTemplate"/>
+   <batch class="workbench.apps.cc.functions.channel.service.CCMailTemplate"/>
+  
+  </template>
+   <filter>
+    <signle class="workbench.apps.cc.functions.channel.batch.GDBMailFilter"/>
+   <batch class="workbench.apps.cc.functions.channel.batch.GDBMailFilter"/>
+  
+  </filter>
+   <validator>
+    <signle class="workbench.functions.channel.services.MailValidator"/>
+    <batch class="workbench.functions.channel.services.MailValidator"/>
+  </validator> 
+   <action>
+    <signle  action_type_name="ACTION_TYPE_ID_MAIL"/>
+    <batch   action_type_name="ACTION_TYPE_ID_AUTO_MAIL"/>
+    <default action_type_name="ACTION_TYPE_ID_MAIL"/>
+  </action>
+   <icontensql>
+    <signle class="workbench.functions.channel.services.MailValidator"/>
+    <batch class="workbench.functions.channel.services.MailValidator"/>
+  </icontensql> 
+</channel>
+</Channels>

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.hs.TransactionHS" table="CM_TRANSACTION_HS" >
+     <cache usage="read-only"/>
+        <id name="transEntitiyId" type="string">
+            <column name="TRANS_ENTITIY_ID" length="20" />
+            <generator class="sequence">
+                <param name="sequence">TRANS_ID_SEQUENCE</param>
+            </generator>
+        </id>
+        <many-to-one name="accountHS" class="workbench.app.cc.entities.hs.AccountHS" fetch="select">
+            <column name="ACCT_ENTITY_ID" length="20" not-null="true" />
+        </many-to-one>
+        <property name="txntbank" type="string">
+            <column name="TXNTBANK" length="4" not-null="true" />
+        </property>
+        <property name="txntacct" type="string">
+            <column name="TXNTACCT" length="19" not-null="true" />
+        </property>
+        <property name="txntcrdnbr" type="string">
+            <column name="TXNTCRDNBR" length="19" not-null="true" />
+        </property>
+        <property name="txnttxndte" type="date">
+            <column name="TXNTTXNDTE" length="10" not-null="true" />
+        </property>
+        <property name="txnttxncde" type="string">
+            <column name="TXNTTXNCDE" length="4" not-null="true" />
+        </property>
+        <property name="txntxnamt" type="java.math.BigDecimal">
+            <column name="TXNTXNAMT" precision="15" not-null="true" />
+        </property>
+        <property name="cdesc" type="string">
+            <column name="CDESC" length="62" not-null="true" />
+        </property>
+        <property name="transCodeId" type="string">
+            <column name="TRANS_CODE_ID" length="4" not-null="true" />
+        </property>
+        <property name="createDate" type="date">
+            <column name="CREATE_DATE" length="10" not-null="true" />
+        </property>
+        
+        <property name="corgcurcde" type="string"><column name="CORGCURCDE" length="3" not-null="true" /></property>
+		<property name="corgcuramt" type="java.math.BigDecimal"><column name="CORGCURAMT" precision="15" not-null="true" /></property>
+		<property name="txntpstdte" type="date"><column name="TXNTPSTDTE" length="10" not-null="true" /></property>
+		<property name="txntxncur" type="string"><column name="TXNTXNCUR" length="3" not-null="true" /></property>
+		
+		<property name="recordNumber" type="int"><column name="RECORD_NUMBER" /></property>
+		
+    </class>
+</hibernate-mapping>

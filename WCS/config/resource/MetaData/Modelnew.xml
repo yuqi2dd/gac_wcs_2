@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Model" showName="模块" showNameKey="Model">
+<pkField>modelId</pkField>
+<fields>
+ <field name="modelId" showName="模块代码" showNameKey="ModelID">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+     <addable>true</addable>
+	 <maxLength>10</maxLength>
+    <minLength>10</minLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>false</nullable>
+	 <queriable>true</queriable>
+	<enum></enum>
+</field>
+
+<field name="modelName" showName="模块名称" showNameKey="ModelName">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+    <addable>true</addable>	
+    <nullable>false</nullable>
+	<maxLength>20</maxLength>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<!-- added by ma for test I18N start -->
+<field name="modelNameEng" showName="模块名称(英)" showNameKey="ModelNameEng">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+    <addable>true</addable>	
+    <nullable>false</nullable>
+	<maxLength>20</maxLength>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<!--<field name="nameI18N" showName="模块名称" showNameKey="NameI18N">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+    <addable>false</addable>	
+    <nullable>false</nullable>
+	<maxLength>20</maxLength>
+	<queriable>false</queriable>
+	<enum></enum>
+</field>
+--><!-- end -->
+<field name="modelTypeId" showName="模块类型" showNameKey="ModelType">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <addable>true</addable>
+    <nullable>false</nullable>
+    <queriable>true</queriable>
+    <enum>modeltypelist</enum>  
+</field>
+<field name="modelUrl" showName="模块URL" showNameKey="ModelUrl">
+   <type>string</type>	
+   <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+   <addable>true</addable>   
+   <editable>true</editable>
+    <nullable>false</nullable>
+    <maxLength>120</maxLength>
+    <queriable>true</queriable>
+    <enum></enum>
+</field>
+<field name="modelKey" showName="模块URL" showNameKey="EntityKey">
+   <type>string</type>	
+   <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+   <addable>true</addable>   
+   <editable>false</editable>
+    <nullable>false</nullable>
+    <maxLength>120</maxLength>
+    <queriable>true</queriable>
+    <enum></enum>
+</field>
+</fields>
+<search>
+	<field key="modelName" express="o.modelName like ?"></field>
+	<field key="modelTypeId" express="o.modelTypeId in (select modelTypeId from ModelType where modeltypeName like ?)"></field>
+</search>
+<entityClass>workbench.entities.generated.Model</entityClass>
+</Meta>

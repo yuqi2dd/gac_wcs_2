@@ -1,0 +1,1370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE workflow PUBLIC "-//OpenSymphony Group//DTD OSWorkflow 2.7//EN" "http://www.opensymphony.com/osworkflow/workflow_2_7.dtd">
+<workflow>
+<meta name="authHandler"><![CDATA[<handler bean="wfAuthHandler" />]]></meta>
+    <meta name="finishStatus"><![CDATA[<status>0900;0500;0600;0420;0280</status>]]></meta>
+	<meta name="taskTypeStateMachine">
+		<![CDATA[ 
+		<state-machine ignoreTargetState="false">
+		 <transitions>
+		   <transition from=".*" to=".*" action=".*"/>
+		  </transitions>
+		 <listeners> 
+		 	<on-transit>
+		 	 <handler class = "workbench.functions.cases.workflow.TaskTypeTransListener"></handler>
+		 	</on-transit>
+		 </listeners>
+		</state-machine>]]>
+	</meta>
+	<meta name="taskStatusStateMachine">
+		<![CDATA[ <state-machine ignoreTargetState="false" switch="false">
+		 <transitions>
+		   
+		   <transition from="0200" to="0210" action=".*"/> <!--TASK_UNASSIGN ==> TASK_ASSIGNED | TASK_UNASSIGN() -->
+		   <transition from="0210" to="0300" action=".*"/> <!--TASK_ASSIGNED =ANY=> TASK_PENDING -->
+		   <transition from="0300" to="0280" action="00000004" />
+		   <transition from="0400" to="0280" action="00000004" />
+		   <transition from="0410" to="0280" action="00000004" />
+		   <transition from="0410" to="0300" action="_SYS_PTP_FINISHED" /> <!-- Add notify Time in Custom Action-->
+		   <transition from="0300" to="0300" action="CASE_EXPORT|00000002|00000018|00000006|00000007|00000008|00000023|00000020|00000017" /> <!--APS_SMS-->
+		   <transition from="0400" to="0410" action=".*_AUTO_.*" />
+		   <transition from="0300" to="0900" action="00000015|00000016"/>
+		   <transition from=".*" to="0900" action="00000015|00000016"/>
+		   <transition from=".*" to="0420" action="_SYS_SATISFIED_CLOSE" />
+		   <transition from=".*" to="0420" action="_SYS_CLOSE_ACTION" />
+		   <transition from="0410" to="0410" action="00000002|00000006|00000007|00000008|ACCOUNTCHANGE|00000020|CASE_EXPORT|ONLINE_QUERY|QUERY_INTEREST|UPDATEFLAG|CONFIRM_AGENT|PROLONG_AGENT|AUTO_COLLECTION"/>
+		   <transition from=".*" to="0410" action="00000001|00000026"/>
+		   <transition from=".*" to="0500" action="00000019|REQUEST_TRANSMIT_TYZH|00000022"/>
+   		   <transition from=".*" to="0600" action="00000005|00000009|WITHDRAW_AGENT|00000011|00000012|00000068|00000069"/>
+		  </transitions>
+		   <listeners>
+		    <on-transit>
+		     <handler class = "workbench.functions.cases.workflow.UpdateTaskStatusHandler"></handler>
+		    </on-transit>
+		   </listeners>
+		 </state-machine>]]>
+	</meta><!-- the case's status is the same with current task category, task category is also partly the same with step -->
+	<meta name="taskCategoryStateMachine">
+		<![CDATA[ 
+		<state-machine ignoreTargetState="false" switch="false">
+		 <listeners>
+		
+		   <on-transit to="ENDC">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0090</status> </handler>
+		   </on-transit>
+		   <on-transit class="workbench.functions.workflow.state.spi.LogTransitionListener" />
+		   </listeners>
+		   </state-machine>]]>
+		   <!--  <on-transit to="SYSC">
+		   <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0060</status>
+		   </handler>
+		  </on-transit>
+		  <on-transit to="GENC">
+		   <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0020</status> </handler>
+		   </on-transit>
+
+		   <on-transit to="AGTC">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0052</status> </handler>
+		   </on-transit>
+		   <on-transit to="APRV">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0072</status> </handler>
+		   </on-transit>
+		   <on-transit to="HANG">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0070</status> </handler>
+		   </on-transit>
+		   <on-transit to="VIPC">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0053</status> </handler>
+		   </on-transit>
+		   <on-transit to="LAWC">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0051</status> </handler>
+		   </on-transit>
+		    <on-transit to="HXCO">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0054</status> </handler>
+		   </on-transit>
+	       <on-transit to="BANK">
+		    <handler class="workbench.functions.cases.workflow.UpdateCaseStatusHandler"> <status>0040</status> </handler>
+		   </on-transit>-->
+	</meta>	
+	<!-- ****************initial actions*********************************-->
+	<initial-actions>
+		<action id="0" name="Start Collection Workflow" auto="true">
+			<meta name="action.type.id">_SYS_CC_AUTO_IMPORT</meta>
+			<meta name="action.hidden">true</meta>
+			<!-- <pre-functions>
+				<function type="class">
+					<arg name="distributionMethod">SYSTEM</arg>
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.StartCCFlowWfFunction
+					</arg>
+				</function>
+			</pre-functions>-->
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="1">
+				</unconditional-result>
+			</results>
+		</action>
+	</initial-actions>
+<!--******************* Global Actions Starts ************************ -->
+	<global-actions>
+		<!-- </global-actions>
+			<common-actions>-->
+		<action id="101" name="Custom Action" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000001</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.CustomWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.CustomTransTaskStatusWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.AddCaseScoreWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+		<!--NOTE-->
+		<action id="102" name="Note Action" auto="false">
+		<!-- <meta name="action.hidden">false</meta>-->
+		<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000002</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.NoteWfFunction
+					</arg>
+				</function>
+				<!-- 	<function type="class">
+					<arg name="class.name">
+					workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+					</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+		<!--_SYS_PTP_FINISHED-->
+		<action id="1027" name="PTP Finished" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">_SYS_PTP_FINISHED</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+
+ <!--REQUEST_BATCH_REASSIGN-->
+		<action id="111" name="REQUEST_BATCH_IN_GROUP_REASSIGN Action"
+			auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000011</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.BatchReassignWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-2" />
+			</results>
+		</action>
+
+
+		<!--REQUEST_BATCH_REASSIGN-->
+		<action id="112"
+			name="REQUEST_BATCH_BETWEEN_GROUP_REASSIGN Action" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000012</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.BatchReassignWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-2" />
+			</results>
+		</action>
+         
+
+
+		<!--TRIGGER_TRANSMIT -->
+		<action id="119" name="Sys_Transmit Action" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000019</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.TransmitWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.SysPTPTransmitWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-3" />
+			</results>
+		</action>
+		<!--OPERATION_APPLY-->
+		<action id="104" name="Apply Action" auto="false">
+			<meta name="action.type.id">00000004</meta>
+			<meta name="action.hidden">true</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.OperationApplyWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="8" />
+			</results>
+		</action>
+		<!--SYS_SATISFIED_CLOSE -->
+		<action id="125" name="Satisfied close" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">_SYS_SATISFIED_CLOSE</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CloseSatisfiedTaskWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<!--REQUEST_REASSIGN-->
+		
+		<action id="105" name="REQUEST_REASSIGN Action" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000005</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ReassignWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-2" />
+			</results>
+		</action>
+
+		<!--REQUEST_TRANSMIT -->
+		<action id="109" name="REQUEST_TRANSMIT Action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000009</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ManualTransmitWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+					workbench.apps.cc.functions.cases.workflow.wf.ManPTPTransmitWfFunction
+					</arg>
+					</function>-->
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-3" />
+			</results>
+		</action>
+		
+<!-- custinfochange-->
+		<action id="118" name="CustomerInfoChange Action"
+			auto="false">
+			<meta name="action.type.id">00000018</meta>
+			<meta name="action.hidden">true</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CustInfoChgeWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+					workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+					</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		
+		<!--CUSTOMIZE_FIELD-->
+		<action id="120" name="CUSTOMIZEFIELD Action" auto="false">
+			<meta name="action.type.id">00000020</meta>
+			<meta name="action.hidden">true</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CustomizeFieldWfFunction
+					</arg>
+				</function>
+			<!-- 	<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+			
+		<!-- Add by Huanghm @2011-12-30 -->
+		<!-- Maintain Contact Info -->
+		<action id="150" name="ContactInfoChange Action"
+			auto="false">
+			<meta name="action.type.id">00000050</meta>
+			<meta name="action.hidden">false</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<!-- Add by Huanghm @2011-12-30 -->
+		<!-- Maintain StrawBuyer Info -->
+		<action id="152" name="StrawBuyerInfoMaintain Action"
+			auto="false">
+			<meta name="action.type.id">00000052</meta>
+			<meta name="action.hidden">false</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		
+    <action id="134" name="Letter Address Change" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000030</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.LetterChangeWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+	</global-actions>
+
+
+	<common-actions>
+		<!-- Agent -->
+		<!-- Copy of REQUEST_TRANSMIT, different mlid. -->
+		<action id="168" name="AGENTING_APPLY Action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000068</meta>
+			<pre-functions>
+				<function type="class">
+					<!--<arg name="exceptJobClassName">workbench.apps.cc.functions.job.CustomActionVerifyJob</arg>-->
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ManualTransmitWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+					workbench.apps.cc.functions.cases.workflow.wf.ManPTPTransmitWfFunction
+					</arg>
+					</function>-->
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-3" />
+			</results>
+		</action>
+		<!-- Copy of withdraw, different mlid -->
+		<action id="169" name="TERMINATE_AGENT_CASE Action" auto="false">
+			<meta name="action.type.id">00000069</meta>
+			<meta name="action.hidden">false</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.WithDrawActionWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-3" />
+			</results>
+		</action>
+		<!-- End of Agent -->
+         <!--Letter-->
+		<action id="106" name="Letter Action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000006</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.LetterWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<!--SMS-->
+		<action id="107" name="SMS action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000007</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.SMSWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<!-- add by wangshuguan for agent suspend -->
+		<action id="201" name="agent suspend" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">10000001</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.SMSWfFunction
+					</arg>
+				</function>
+				<!-- <function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>-->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<!--Mail-->
+		<!--<action id="108" name="Mail action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000008</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.MailWfFunction
+					</arg>
+				</function>
+				 <function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function> 
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		--><!-- WRITE_FLAG-->
+		<!--<action id="117" name="WriteFlagAction" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000017</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.WrtFlgWfFunction
+					</arg>
+				</function>
+				 <function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+
+
+
+		
+
+
+		--><!-- CASE ExPORt-->
+		<!--<action id="110" name="Case Export Action">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000010</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.CaseExportWfFunction
+					</arg>
+				</function>
+				 <function type="class">
+					<arg name="class.name">
+					workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+					</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+
+		--><!--OPERATION_APPROVE-->
+		<action id="115" name="Operation Approve">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000015</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CCApproveWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-3" />
+			</results>
+		</action>
+		<!--OPERATION_REJECT-->
+		<action id="116" name="Operation Reject">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000016</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CCRejectWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-3" />
+			</results>
+		</action>
+
+
+		<!-- force close case-->
+		<!--<action id="121" name="Satisfied close">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000021</meta>
+			<pre-functions>
+			
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CloseSatisfiedTaskWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CloseSatisfiedAccountWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+				
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+
+
+
+		--><!--WITHDRAW_AGENT-->
+		<action id="122" name="WITHDRAW_CASE Action" auto="false">
+			<meta name="action.type.id">00000022</meta>
+			<meta name="action.hidden">false</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.WithDrawActionWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-3" />
+			</results>
+		</action>
+
+		<!-- prolong agent-->
+		<action id="123" name="PROLONG_CASE Action" auto="false">
+			<meta name="action.type.id">00000023</meta>
+			<meta name="action.hidden">false</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.ProlongAgentCaseWfFunction
+					</arg>
+				</function>
+				<!-- function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function -->
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		
+		<!--<action id="128" name="AccountBlockAction" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000025</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.WrtFlgWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+		--><!--<action id="129" name="InstallmentAction" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000026</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.InstallWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.InstallmentCustomWfFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.TransTaskStatusWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+		--><action id="130" name="autoSMS" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000027</meta>
+		  <!-- <pre-functions>
+				<function type="class">
+				<arg name="class.name">workbench.functions.cases.workflow.ChannelAutoWfFunction</arg>
+				</function>
+			</pre-functions>-->
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+		<action id="131" name="autoMail" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000028</meta>
+		<!-- <pre-functions>
+				<function type="class">
+				<arg name="class.name">workbench.functions.cases.workflow.ChannelAutoWfFunction</arg>
+				</function>
+
+			</pre-functions>-->
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+		<action id="132" name="autoLetter" auto="false">
+			<meta name="action.hidden">true</meta>
+			<meta name="action.type.id">00000029</meta>
+			<!-- <pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ChannelAutoWfFunction
+					</arg>
+				</function>
+			</pre-functions>-->
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+
+		<action id="133" name="autoChannelSys" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">_SYS_AUTO_CHANNEL</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ChannelAutoWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Underway" step="-1" />
+			</results>
+		</action>
+		
+		<!-- 20110701 jayce -->
+		<action id="135" name="Legal Delegation Record" auto="false">
+			<meta name="action.type.id">00000097</meta>
+			<meta name="action.hidden">false</meta>
+			<!-- <pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.ChannelAutoWfFunction
+					</arg>
+				</function>
+			</pre-functions> -->
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		
+		<action id="136" name="Legal Case Reback" auto="false">
+			<meta name="action.type.id">00000098</meta>
+			<meta name="action.hidden">false</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		
+		<!--  <action id="137" name="PreChargeOffApply" auto="false">
+			<meta name="action.type.id">00000055</meta>
+			<meta name="action.hidden">false</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>-->
+		
+		 <!--Field Assist Apply-->
+		<action id="151" name="Field Assist Apply Action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000051</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+		<action id="153" name="Field Export Action" auto="false">
+			<meta name="action.hidden">false</meta>
+			<meta name="action.type.id">00000101</meta>
+			<results>
+				<unconditional-result old-status="Finished"
+					status="Queued" step="-1" />
+			</results>
+		</action>
+	</common-actions>
+	<!-- ****************************step definition************************** -->
+	<steps>
+		
+		<!-- <step id="1" name="Pre-Treatment Check">
+			<meta name="task.category.id">_SYS_SPECIAL_PRE_TREAT</meta>
+			<actions>
+				<action id="1" name="Start Pre-Treatment Check" auto="true">
+					<meta name="action.type.id">_SYS_PRETREATMENT_CHECK</meta>
+					<results>
+						<result old-status="Finished" status="Queued" step="2">
+							<conditions>
+								<condition type="class">
+									<arg name="method">SPECIAL</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.DistributionCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+						<unconditional-result old-status="Finished"
+							status="Queued" step="3" />
+					</results>
+				</action>
+			</actions>
+		</step>
+		<step id="2" name="CC Special Pre-Treatment">
+			<meta name="task.category.id">_SYS_SPECIAL_PRE_4</meta>
+			<actions>
+				<action id="2"
+					name="Start Collection Case Special Pre-Treatment" auto="true">
+					<meta name="action.type.id">_SYS_SPECIAL_PRETREATMENT</meta>
+					<results>
+						<unconditional-result old-status="Finished"
+							status="Queued" step="4" />
+					</results>
+				</action>
+			</actions>
+		</step>
+		
+		<step id="3" name="CC System Pre-Treatment">
+			<meta name="task.category.id">_SYS_SYS_PRE_TREAT</meta>
+			<actions>
+				<action id="3"
+					name="Start Collection Case System Pre-Treatment" auto="true">
+					<meta name="action.type.id">_SYS_PRETREATMENT</meta>
+					<pre-functions>
+						<function type="class">
+							<arg name="class.name">
+								workbench.apps.cc.functions.cases.workflow.wf.CasePretreatmentWfFunction
+							</arg>
+						</function>
+					</pre-functions>
+					<results>
+						<unconditional-result old-status="Finished"
+							status="Queued" step="4" />
+					</results>
+				</action>
+			</actions>
+		</step>-->
+		<step id="1" name="CC Distribution">
+			<meta name="task.category.id">_SYS_CC_DISTRIBUTION</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.CasePretreatmentWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<action id="4" name="Start Collection Case Distribution" auto="true">
+					<meta name="action.type.id">_SYS_DISTRIBUTION</meta>
+					<results>
+						<result old-status="Finished" status="Queued"
+							step="5">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">SYSC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result><!-- **************************** General Collection ******************************** -->
+						<result old-status="Finished" status="Queued"
+							step="7">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">GENC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+						<!-- ********** Agent Collection ********** -->
+						<result old-status="Finished" status="Queued"
+							step="6">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">AGTC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+						<!-- ********** Bank Collection ********** -->
+						<result old-status="Finished" status="Queued"
+							step="9">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">FIEC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result><!-- ********** HX Collection ********** -->
+						<result old-status="Finished" status="Queued"
+							step="12">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">HXCO</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+				    <!-- ********** Special Collection ********** -->
+						<result old-status="Finished" status="Queued"
+							step="13">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">VIPC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+					<!-- ********** Special Collection ********** -->
+						<result old-status="Finished" status="Queued"
+							step="11">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">HANG</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+						<!-- ***********End Collection********** -->
+						<result old-status="Finished" status="Queued"
+							step="10">
+							<conditions>
+								<condition type="class">
+									<arg name="taskCategory">ENDC</arg>
+									<arg name="class.name">
+										workbench.apps.cc.functions.cases.workflow.condition.SwitchStepCondition
+									</arg>
+								</condition>
+							</conditions>
+						</result>
+						<!-- ********** Normal Collection (Default) ********** -->
+						<unconditional-result old-status="Finished"
+							status="Queued" step="7" />
+					</results>
+				</action>
+			</actions>
+		</step>
+		
+		
+		<step id="5" name="SYSC">
+			<meta name="case.status.id">0060</meta>
+			<meta name="task.category.id">SYSC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.cases.workflow.StartAutoChannelWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+			     <common-action id="130" /><!--auto LETTER -->
+				<common-action id="131" /><!--auto SMS-->
+				<common-action id="132" /><!-- auto MAIL-->
+				<common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+			  	<!--<common-action id="108" />--><!-- MAIL -->
+			</actions>
+		</step>
+		
+
+		<!-- Agent collection-->
+		 <step id="6" name="AGTC">
+			<meta name="case.status.id">0052</meta>
+			<meta name="task.category.id">AGTC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+		<!-- 		<common-action id="120" />--><!-- CUSTOMIZEFIELD -->
+		<!-- 		<common-action id="118" />--><!-- CUSTINFOCHANGE -->
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+				<!-- common-action id="124" / --><!-- CONFIRM_AGENT -->
+				<common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+				<common-action id="122" /><!-- WITHDRAW_AGENT -->
+				<common-action id="123" /><!-- PROLONG_AGENT -->
+				<common-action id="169" /><!-- TERMINATE_OUTSOURCING -->
+				<common-action id="201" /><!-- agent suspend -->
+		<!-- 		<common-action id="109" />--><!-- REQUEST_TRANSMIT -->
+			</actions>
+		</step>
+		<!-- general collection-->
+		<step id="7" name="GENC">
+			<meta name="case.status.id">0020</meta>
+			<meta name="task.category.id">GENC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+	<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+			     <common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+			  	<!-- Modified by Huanghm @2011-12-30 for TMF />-->
+			  	<!-- <common-action id="108" />--><!-- MAIL -->  
+			  	<common-action id="151" /><!--Field Assist Apply -->
+			  	<common-action id="168"/><!-- 申请外包 -->	
+			  	<common-action id="153"/><!-- 实地导出 -->
+			</actions>
+		</step>
+		
+		<!-- Chief collection -->
+		<step id="23" name="CHEF">
+			<meta name="case.status.id">0120</meta>
+			<meta name="task.category.id">CHEF</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+			     <common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+			  	<!--<common-action id="108" />--><!-- MAIL -->
+			  	<common-action id="168"/><!-- 申请外包 -->	
+			</actions>
+		</step>
+		
+		<!--Control Office Collection  -->
+		<step id="33" name="CTOC">
+			<meta name="case.status.id">0220</meta>
+			<meta name="task.category.id">CTOC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+			     <common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+			  	<!--<common-action id="108" />--><!-- MAIL -->
+			  	<common-action id="168"/><!-- 申请外包 -->	
+			</actions>
+		</step>
+		
+		<!--Control Office Collection  -->
+		<step id="34" name="LEAC">
+			<meta name="case.status.id">0230</meta>
+			<meta name="task.category.id">LEAC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+			     <common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+			  	<!--<common-action id="108" />--><!-- MAIL -->
+			  	<common-action id="135" /><!-- Legal Delegation Record -->
+			  	<common-action id="136" /><!-- Legal Case Reback -->
+			</actions>
+		</step>
+		
+		<step id="8" name="Operation Approval">
+		    
+			<meta name="task.category.id">APRV</meta> 
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">workbench.functions.workflow.util.EnterStepFunction</arg> 
+				</function>
+			</pre-functions>
+				<actions>
+					<common-action id="115" /><!--  Operation approve --> 
+					<common-action id="116" /><!--  Operation reject --> 
+				</actions>
+		</step>
+
+		<!-- bank collection-->
+		<step id="9" name="FIEC">
+			<meta name="case.status.id">0040</meta>
+			<meta name="task.category.id">FIEC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<common-action id="106" /><!-- LETTER -->
+			 	<common-action id="107" /><!-- SMS -->
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+				<common-action id="168"/><!-- 申请外包 -->
+				<common-action id="153"/><!-- 实地导出 -->
+					
+			</actions>
+		</step>
+		
+		
+		<!---end collection-->
+		<step id="10" name="ENDC">
+			<meta name="case.status.id">0090</meta>
+			<meta name="task.category.id">ENDC</meta>
+			<actions>
+				<action id="126" name="CLOSE Action" auto="true"
+					finish="true">
+					<meta name="action.hidden">true</meta>
+					<meta name="task.status.id">0420</meta>
+					<meta name="action.type.id">_SYS_CLOSE_ACTION</meta>
+					<pre-functions>
+						<function type="class">
+							<arg name="class.name">
+								workbench.functions.workflow.util.TransTaskStatusWfFunction
+							</arg>
+						</function>
+						<function type="class">
+							<arg name="toTaskTypeID">ENDC</arg>
+							<arg name="class.name">
+								workbench.functions.workflow.util.TransTaskTypeWfFunction
+							</arg>
+						</function>
+					</pre-functions>
+					<results>
+						<unconditional-result old-status="Finished"
+							status="Finished" step="-1" />
+					</results>
+					<post-functions>
+						<function type="class">
+							<arg name="class.name">
+								workbench.apps.cc.functions.cases.workflow.wf.CloseSatisfiedTaskWfFunction
+							</arg>
+						</function>
+						<function type="class">
+							<arg name="class.name">
+								workbench.functions.workflow.util.CaseStateModifyFunction
+							</arg>
+						</function>
+					</post-functions>
+				</action>
+			</actions>
+		</step>
+		<!-- hang collection-->
+		<step id="11" name="HANG">
+			<meta name="case.status.id">0070</meta>
+			<meta name="task.category.id">HANG</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			   <function type="class">
+					<arg name="class.name">
+						workbench.apps.cc.functions.cases.workflow.wf.InstallWfFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions> 
+				<!--<common-action id="117" />--><!-- UPDATEFLAG -->
+				<!--<common-action id="129"/>--><!--installment action -->
+				
+			    <!--<common-action id="121" />--><!--force case -->
+			    <common-action id="106" /><!--LETTER -->
+			    <common-action id="107" /><!--SMS -->
+			    <!--<common-action id="108" />--><!--MAIL -->
+			   <!-- <common-action id="137" />PreChargeOffApply-->
+			<!--     <common-action id="128" />--><!--ACCOUNT BLOCK -->
+    			<common-action id="168"/><!-- 申请外包 -->	
+			</actions>
+		</step>
+		<!--hx-->
+		<step id="12" name="HXCO">
+			<meta name="case.status.id">0054</meta>
+			<meta name="task.category.id">HXCO</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+				<!--<common-action id="110" />--><!-- CASE_EXPORT -->
+				<!--<common-action id="117" />--><!-- UPDATEFLAG -->
+			</actions>
+		</step>
+		
+		<step id="13" name="VIPC">
+			<meta name="case.status.id">0053</meta>
+			<meta name="task.category.id">VIPC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>
+
+			    <common-action id="106" /><!--LETTER -->
+			    <common-action id="107" /><!--SMS -->
+			    <!--<common-action id="108" />--><!--MAIL -->	    
+			</actions>
+		</step>
+	     <step id="14" name="LAWC">
+			<meta name="case.status.id">0051</meta>
+			<meta name="task.category.id">LAWC</meta>
+			<pre-functions>
+				<function type="class">
+					<arg name="class.name">
+						workbench.functions.workflow.util.EnterStepFunction
+					</arg>
+				</function>
+			</pre-functions>
+			<actions>    
+			</actions>
+		</step>
+</steps>
+</workflow>
+	
+
+
+
+
+	

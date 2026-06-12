@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hx">
+
+
+    <class name="DHxRule" table="SM_DX_RULE">
+        <id name="id"  type="int">
+			<column name="ID"/>
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+		</id>
+ 		<property name="idDx" type="string">
+            <column name="ID_DX" length="4" not-null="false" />
+        </property>
+        <property name="dateDelinqBegin" type="timestamp">
+            <column name="DATE_DELINQ_BEGIN"  not-null="false" />
+        </property>
+        <property name="dateLastPymt" type="timestamp">
+            <column name="DATE_LAST_PYMT"  not-null="false" />
+        </property>
+        <property name="timesAgent" type="int">
+            <column name="TIMES_AGENT" not-null="false" />
+        </property>
+        <property name="isValid" type="string">
+            <column name="ISVALID" length="1" not-null="false" />
+        </property>
+        <!-- 
+        <property name="dateDelinqBegin" column="DATE_DELINQ_BEGIN" type="timestamp"  not-null="true" />
+        <property name="dateLastPymt" column="DATE_LAST_PYMT" type="timestamp"  not-null="true" />
+        <property name="timesAgent" column="TIMES_AGENT" type="int"  not-null="true" />
+        <property name="isValid" column="ISVALID" type="string"  not-null="false" />
+        -->
+    </class>
+    
+</hibernate-mapping>

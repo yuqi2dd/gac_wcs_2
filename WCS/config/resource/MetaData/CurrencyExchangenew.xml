@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.CurrencyExchange" showName="currencyexchange" showNameKey="CurrencyExchange">
+  <pkField>id</pkField>
+  <fields>
+  <!-- 修改人:王鑫 日期:2008-11-24 添加:ID 定义为可添加项-->
+    <field name="id" showName="id" showNameKey="id">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+	  <minLength>10</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+    </field>
+    <field name="fromCurrency" showName="fromCurrency" showNameKey="fromCurrency">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>3</maxLength>
+      <enum>currencyType</enum>
+      <queriable>true</queriable>
+    </field>
+    <field name="toCurrency" showName="toCurrency" showNameKey="toCurrency">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>3</maxLength>
+      <enum>currencyType</enum>
+      <queriable>true</queriable>
+    </field>
+    <field name="exchangeRate" showName="exchangeRate" showNameKey="ExchangeRate">
+      <type>java.math.BigDecimal</type>
+      <dataType>Double</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength>
+      
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.CurrencyExchange</entityClass>
+</meta>

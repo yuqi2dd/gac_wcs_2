@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.hx.HxAccount" readOnly="true">
+  <pkField>acctEntityId</pkField>
+  <fields>
+    <field name="acctEntityId" showName="acctEntityId" showNameKey="acctEntityId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="accountNumber" showName="accountNumber" showNameKey="accountNumber">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="banknbr" showName="banknbr" showNameKey="banknbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength>
+    </field>
+    <field name="chargeOffDte" showName="chargeOffDte" showNameKey="chargeOffDte">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="chargeOffStatus" showName="chargeOffStatus" showNameKey="chargeOffStatus">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>1</maxLength>
+    </field>
+    <field name="chargeOffReason" showName="chargeOffReason" showNameKey="chargeOffReason">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>50</maxLength>
+    </field>
+    
+    <!-- Reviewed by GEORGE -->
+    
+    <field name="hxAmountDue" showName="hxAmountDue" showNameKey="hxAmountDue">
+      <type>double</type>
+      <dataType>Currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxBeginInterest" showName="hxBeginInterest" showNameKey="hxBeginInterest">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <editable>false</editable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxBeginFee" showName="hxBeginFee" showNameKey="hxBeginFee">
+      <type>double</type>
+      <dataType>Currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxBeginBal" showName="hxBeginBal" showNameKey="hxBeginBal">
+      <type>double</type>
+      <dataType>Currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxAfterInterest" showName="hxAfterInterest" showNameKey="hxAfterInterest">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <editable>false</editable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxAfterFee" showName="hxAfterFee" showNameKey="hxAfterFee">
+      <type>double</type>
+      <dataType>Currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hxAfterBal" showName="hxAfterBal" showNameKey="hxAfterBal">
+      <type>double</type>
+      <dataType>Currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <!-- 
+    <field name="chargeOffBal" showName="chargeOffBal" showNameKey="chargeOffBal">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="hxFee" showName="hxFee" showNameKey="hxFee">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="hxInterest" showName="hxInterest" showNameKey="hxInterest">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     -->
+    
+    <!-- Reviewed by GEORGE end -->
+    
+    <field name="hxInterestRate" showName="hxInterestRate" showNameKey="hxInterestRate">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="createTime" showName="createTime" showNameKey="createTime">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <field name="lastUpdateTime" showName="lastUpdateTime" showNameKey="lastUpdateTime">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    
+    <!-- 保留字段 -->
+   
+  </fields>
+  <layouts>
+
+<layout name="dtLy">
+   acctEntityId  hxBeginInterest hxBeginFee
+</layout>
+  </layouts>
+  <entityClass>workbench.app.cc.entities.hx.HxAccount</entityClass>
+  
+</meta>

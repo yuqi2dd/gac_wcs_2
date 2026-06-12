@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:35 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ModelType" table="CT_MODEL_TYPE" >
+        <id name="modelTypeId" type="string">
+            <column name="MODEL_TYPE_ID" length="8" />
+            <generator class="assigned" />
+        </id>
+        <property name="modeltypeName" type="string">
+            <column name="MODELTYPE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="modeltypeNameEn" type="string">
+            <column name="MODELTYPE_NAME_EN" length="60" not-null="false" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+        <property name="icon" type="string">
+            <column name="ICON" not-null="false" />
+        </property>
+        <property name="sort" type="integer">
+            <column name="SORT" not-null="false" />
+        </property>
+    </class>
+</hibernate-mapping>

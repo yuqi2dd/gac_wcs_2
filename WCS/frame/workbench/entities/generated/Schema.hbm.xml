@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Schema" table="CM_SCHEMA" >
+        <id name="schemaId" type="string">
+            <column name="SCHEMA_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="org" class="workbench.entities.generated.Org" fetch="select">
+            <column name="ORG_ID" length="10" not-null="true" />
+        </many-to-one>
+        <property name="schemaDesc" type="string">
+            <column name="SCHEMA_DESC" length="90" />
+        </property>
+        <property name="schemaTypeId" type="string">
+            <column name="SCHEMA_TYPE_ID" length="3" not-null="true" />
+        </property>
+        <property name="caseTypeId" type="string">
+            <column name="CASE_TYPE_ID" length="4" not-null="true" />
+        </property>
+        <set name="taskTypes" inverse="true">
+            <key>
+                <column name="ACTION_CODE_SCHEMA_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.TaskType" />
+        </set>
+        <set name="taskTypes_1" inverse="true" table="CM_TASKTYPE_SCHEMA">
+            <key>
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.TaskType">
+                <column name="TASK_TYPE_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="actionCodes" inverse="true" table="CM_ACTION_SCHEMA">
+            <key>
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.ActionCode">
+                <column name="ACTION_CODE_ID" length="8" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="caesFieldItems" inverse="true" table="CM_CASE_FIELD_SCHEMA">
+            <key>
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.CaseFieldItem">
+                <column name="FIELD_ITEM_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>

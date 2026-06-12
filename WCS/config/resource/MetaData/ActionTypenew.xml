@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ActionType" showName="行动类型" showNameKey="ActionType">
+  <pkField>actionTypeId</pkField>
+  <fields>
+    <field name="actionTypeId" showName="行动类型ID" showNameKey="actionTypeId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>8</maxLength>
+	  <minLength>8</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <nullable>false</nullable> 
+      <queriable>true</queriable>
+    </field>  
+    <field name="actionTypeName" showName="actionTypeName" showNameKey="actionTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable> <queriable>true</queriable>
+    </field><!--
+     <field name="actionTypeNameEn" showName="actionTypeName" showNameKey="actionTypeNameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable> <queriable>true</queriable>
+    </field>
+     --><field name="actionTypeNameI18N" showName="actionTypeName" showNameKey="actionTypeNameI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable> <queriable>true</queriable>
+    </field>
+    <field name="actionTypeDesc" showName="actionTypeDesc" showNameKey="actionTypeDesc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>35</maxLength>
+      <nullable>true</nullable> <queriable>true</queriable>
+    </field>
+    <!--<field name="actionTypeDescEn" showName="actionTypeDesc" showNameKey="actionTypeDescEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>35</maxLength>
+      <nullable>true</nullable> <queriable>true</queriable>
+    </field>
+    --><field name="actionTypeDescI18N" showName="actionTypeDesc" showNameKey="actionTypeDescI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>35</maxLength>
+      <nullable>true</nullable> <queriable>true</queriable>
+    </field>
+    <!--<field name="applyToAllCases" showName="是否应用于多个案件" showNameKey="ApplyToAllCases">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <enum>YesOrNo</enum>
+    </field>-->
+    <field name="actionScreen" showName="actionScreen" showNameKey="actionScreen">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>25</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="performanceId" showName="绩效属性ID" showNameKey="performanceId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>8</maxLength>
+      <enum>performanceType</enum>
+    </field>
+    
+     <field name="mlId" showName="行政级别ID" showNameKey="mlId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>3</maxLength>
+      <nullable>false</nullable>
+      <enum>mllist</enum>
+    </field>
+    <field name="isvalid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum> <queriable>true</queriable>
+     </field>
+    <!--<field name="displayOrder" showName="显示顺序" showNameKey="DisplayOrder">
+      <type>number</type>
+      <dataType>number</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>-->
+  </fields>
+  <entityClass>workbench.entities.generated.ActionType</entityClass>
+</meta>

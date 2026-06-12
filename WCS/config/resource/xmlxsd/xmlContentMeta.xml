@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ContentOption>
+<!-- 查询模板-->
+    <Search>
+        <table name="Task">
+            <type name="String">
+                 <fields>Task_CaseSum.caseId,Task_CaseSum.userRemindCodeId,taskId,Task_CaseSum.customer.custlname,
+                 Task_CaseSum.customer.custmphone,taskType.taskTypeAssignMethod,taskType.taskTypeId,statusId,position.positionId,user.userId,Task_Account.crdnbr</fields>
+            </type>
+            <type name="DateTime">
+                 <fields>taskStartDate,taskDueDate,taskNotifyDate</fields>
+            </type>
+        </table>
+        <table name="Card">
+             <type name="String">
+                 <fields>
+                 account.caseSum.caseId,crdnbr,crdblk,account.caseSum.userRemindCodeId,account.caseSum.customer.custlname,
+                 account.acctnbr,account.acctblk,account.acctbank,account.caseSum.caseCustcrlmtp,
+                 account.caseSum.customer.custidnbr,account.caseSum.customer.custlname,
+                 account.caseSum.currTask.taskId,account.caseSum.currTask.taskType.taskTypeAssignMethod,account.caseSum.currTask.statusId,account.caseSum.currTask.position.positionId,account.caseSum.currTask.user.userId                 
+                 </fields>
+            </type>
+        </table>
+        <table name="Customer">
+            <type name="String">
+                 <fields>custnbr,custlname,rejectFlag,custmphone,custmaddr1,custmaddr2,
+                 Customer_CaseSum.caseId,Customer_CaseSum.currTask.taskId,Customer_CaseSum.currTask.taskType.taskTypeAssignMethod,Customer_CaseSum.currTask.statusId,Customer_CaseSum.currTask.position.positionId,Customer_CaseSum.currTask.user.userId
+                 </fields>
+            </type>
+        </table>
+         <table name="CardHS">
+            <type name="string">
+                <fields>accountHS.caseSumHS.caseId,accountHS.caseSumHS.customerHS.custidnbr,crdnbr,accountHS.caseSumHS.customerHS.custnbr,accountHS.acctnbr,accountHS.acctpdt,crdblk,
+                        accountHS.acctblk,accountHS.caseSumHS.customerHS.custlname
+                </fields>
+            </type>
+        </table>
+        
+        <table name="CaseSumHS">
+            <type name="String">
+                <fields>caseId,CaseSumHS_Account.crdnbr,customerHS.custnbr,customerHS.custbank,customerHS.custEntityId,
+                   CaseSumHS_Account.acctnbr,CaseSumHS_Account.acctbank,caseCustcrlmtp,customerHS.custidnbr,customerHS.custlname
+                </fields>
+            </type>
+             <type name="DateTime">
+                 <fields>myCaseHS.createDate,myCaseHS.closeDate</fields>
+            </type>
+        </table>
+        
+        <!-- Model query template-->
+		<!--
+        <table name="Model">
+            <type name="String">
+                 <fields>modelId,modelTypeId,modelName,modelUrl</fields>
+            </type>
+        </table>
+		-->
+        <!-- SysLog query template-->
+		<!--
+        <table name="SysLog">
+            <type name="String">
+                 <fields>id,loggerName,logLevel,messageCategory,messageId,messageText,logException</fields>
+            </type>
+            <type name="DateTime">
+                 <fields>logTime</fields>
+            </type>
+        </table>
+		-->
+        <table name="Account">
+             <type name="String">
+                 <fields>caseSum.userRemindCodeId,caseId,acctEntityId,acctbank,acctnbr,ccFlagId,ccFlagDate,caseSum.customer.custidnbr,crdnbr,caseSum.customer.custnbr,
+                 acctpdt,acctrsncde,card.crdblk,acctblk,caseSum.customer.custlname,acctbrch,caseSum.customer.rejectType,caseSum.customer.rejectFlag,
+                 caseSum.currTask.taskId,caseSum.currTask.taskType.taskTypeAssignMethod,caseSum.currTask.statusId,caseSum.currTask.position.positionId,caseSum.currTask.user.userId
+                 </fields>
+            </type>
+           <type name="Double">
+                 <fields>caseSum.caseCustcrlmtp,acctoutbal</fields>
+            </type>
+        </table>
+		<!--
+        <table name="DXAccount">
+        	<type name="String">
+        		<fields>dxId,account.acctbank,account.caseId,account.caseSum.customer.custlname,account.crdnbr,account.acctnbr,account.caseSum.customer.custnbr,account.caseSum.customer.custidnbr,account.acctdtlpmt,account.acctdtldlq</fields>
+        	</type>
+        	<type name="Double">
+                 <fields>account.caseSum.caseCustcrlmtp,account.acctcrlmt,account.acctoutbal</fields>
+            </type>
+               <type name="DateTime">
+                 <fields>createTime</fields>
+            </type>
+        </table>
+		-->
+        <!-- 
+        <table name="ModifyHistory">
+        	<type name="String">
+        		<fields>updaterId,id,entityType,entityId,operation,entityKey,fieldName,oldValue,newValue</fields>
+        	</type>
+        	<type name="DateTime">
+        		<fields>updateDate</fields>
+        	</type>
+        </table> 
+		-->
+        <table name="CaseSum">
+        	<type name="String">
+        		<fields>
+        		CaseSum_Account.crdnbr,CaseSum_Account.acctnbr,caseId,CaseSum_Account.acctblk,CaseSum_Account.card.crdblk,caseAcctcycdue,customer.custlname,
+        		customer.custidnbr,customer.custemptel,customer.custphone,customer.custmphone,customer.custemp,customer.custempa1,customer.custaddr1,customer.custmaddr1,
+        		
+        		custnbr,CaseSum_Account.acctpdt,CaseSum_Account.acctcurr,customer.custmcity,CaseSum_Account.acctstat,
+        		customer.custtype,customer.custglnam,customer.custgemp,customer.custgempa1,customer.custgemptl,
+        		customer.custgocc,customer.custgwrkid,customer.custrfname,customer.custrfrln,customer.custrfofpn,customer.custrfphno,customer.custrfmblp,
+        		currUserId,currPositionId,currTaskTypeId,customer.custempctc,
+        		currTask.taskId,currTask.taskType.taskTypeAssignMethod,currTask.statusId,
+        		regWarnFlag,exeWarnFlag,npWarnFlag
+        		</fields>
+        	</type>
+        	<type name="Double">
+                 <fields>                
+                 currBalance,CaseSum_Account.acctamtlpu,CaseSum_Account.acctamtlad,CaseSum_Account.tatBilAmt                 
+                 </fields>
+            </type>
+            <type name="Date">
+        		<fields>
+        		CaseSum_Account.acctdtopen,CaseSum_Account.acctdtlpmt
+        		</fields>
+        	</type>
+            <type name="Int">
+        		<fields>
+        		CaseSum_Account.acctStmtCyc
+        		</fields>
+        	</type>
+        	
+        </table> 
+		<!--
+        <table name="LogonHs">
+          <type name="String">
+           <fields>userId,clientIp,logonEntityId,logoutType,sessionId</fields>
+          </type>
+          <type name="DateTime">
+        		<fields>loginTime,logoutTime</fields>
+          </type>
+        </table> 
+		--> 
+		<!-- 
+        <table name="Action">
+          <type name="String">
+           <fields>actionUser,Action_Account.crdnbr,caseId,actionTypeId,Action_Account.card.crdblk,Action_CaseSum.customer.custlname</fields>
+          </type>
+          <type name="DateTime">
+        		<fields>createDatetime</fields>
+          </type>
+        </table> 
+		 -->
+		<!--
+        <table name="EditEntity">
+        	<type name="String">
+        		<fields>billApply.applier,billApply.customer.custnbr,billApply.approverId,billApply.approveResult,columnName,previousValue,columnValue,finalValue,entityName</fields>
+       		</type>
+      	 	<type name="DateTime">
+        		<fields>billApply.applyTime,billApply.approveTime</fields>
+       		</type>
+       </table> 
+	   -->
+    </Search>
+ <!-- 排序模板-->   
+    <OrderBy>
+	<!--
+       <table name="CM_TASK">
+            <fields>TASK_START_DATE,TASK_TYPE_ID,TASK_NOTIFY_DATE,STATUS_ID</fields>
+       </table>
+       <table name="CM_CASE">
+          <fields>CASE_ID,CREATE_DATE,STATUS_ID,UPDATE_FLAG</fields>
+       </table>
+       
+       <table name="CM_CASE_SUM">
+          <fields>USER_REMIND_CODE,CASE_ACCTDTLSMT,TOTAL_AMOUNT_DUE,CURR_BALANCE,CASE_ACCT24STS,CASE_CRDBLK,CASE_RULE_RISK,CASE_RULE_SCORE,CASE_ACCTSTAT</fields>
+       </table>
+	   -->
+    </OrderBy>
+ <!-- 导出模板-->   
+    <Export>
+       <table name="Account">
+            <fields>acctbank,acctcycdue,acctDlqDays,crdnbr,acctnbr,acctoutbal,accttatdue,acctcurr,acctpdt,acct24sts,acctstat,acctblk,acctpastd,acct30day,acct60day,acct90day,acct120day
+,acct150day,acct180day,acct210day,acctdtlpur,acctdtlpmt,acctdtladv,acctdtldlq,acctlpmta,acctdtdued</fields>
+       </table>
+       <table name="Task">
+            <fields>taskId,taskType.taskTypeId,taskStartDate,taskDueDate,taskFinishedDate</fields>
+       </table>
+       <table name="Customer">
+             <fields>custcrlmtp,custnbr,custtype,custidnbr,custlname,custename,custsex,custphone,custmphone,
+             custmaddrAll,custmcity,custmprov,custmzip,custaddrAll,custcity,custprov,custzip,custgcity,custgprov,custgzip,custemail,custmemo,custcname,custcbusi,custidtype,custemptel</fields>
+       </table>
+       <table name="CaseSum">
+            <fields>
+            caseId,currBalance,totalAmountDue,caseCustcrlmtp,caseAcctcycdue,caseAcctstat,caseAcctnbr
+            </fields>
+       </table>
+	   <!--
+       <table name="DXAccount">
+        		<fields>account.acctnbr,account.caseId,account.crdnbr,account.caseSum.customer.custlname,account.caseSum.customer.custidnbr,account.caseSum.customer.custnbr,account.acctoutbal,account.acctdtlpmt,account.acctdtldlq</fields>
+       </table>
+       -->
+    </Export>
+</ContentOption>

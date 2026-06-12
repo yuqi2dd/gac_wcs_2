@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="net.atos.wcs.entity.task.TaskCategory" showName="taskcategory" showNameKey="TaskCategory">
+  <pkField>taskCategoryId</pkField>
+  <fields>
+  <field name="taskCategoryId" showName="taskCategoryId" showNameKey="taskCategoryId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="taskCategoryNameCn" showName="taskCategoryNameCn" showNameKey="taskCategoryNameCn">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+   <field name="taskCategoryNameEn" showName="taskCategoryNameEn" showNameKey="taskCategoryNameEn">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="hangupFlag" showName="categoryDesc" showNameKey="hangupFlag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="assignMethod" showName="assignMethod" showNameKey="assignMethod">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>5</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="assignStrategy" showName="assignStrategy" showNameKey="assignStrategy">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="hand" showName="hand" showNameKey="hand">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>5</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isSysCategory" showName="isSysCategory" showNameKey="isSysCategory">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>5</maxLength>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>net.atos.wcs.entity.task.TaskCategory</entityClass>
+</meta>

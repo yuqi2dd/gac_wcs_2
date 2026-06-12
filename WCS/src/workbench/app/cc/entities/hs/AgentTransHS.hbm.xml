@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.AgentTransHS" table="PM_AGENT_TRANS_HS" >
+        <cache usage="read-only"/>
+        <id name="agentTransId" type="string">
+            <column name="AGENT_TRANS_ID" length="16" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="agentCaseHS" class="workbench.app.cc.entities.hs.AgentCaseHS" fetch="select">
+            <column name="AGENT_CASE_ID" not-null="true" />
+        </many-to-one>
+        <property name="acctEntityId" type="string">
+            <column name="ACCT_ENTITY_ID" length="20" />
+        </property>
+        <property name="acctCurrency" type="string">
+            <column name="ACCT_CURRENCY" length="3" />
+        </property>
+        <property name="placAmt" type="java.math.BigDecimal">
+            <column name="PLAC_AMT" precision="15" />
+        </property>
+        <property name="placPendingAmt" type="java.math.BigDecimal">
+            <column name="PLAC_PENDING_AMT" precision="15" />
+        </property>
+        <property name="otherFee" type="java.math.BigDecimal">
+            <column name="OTHER_FEE" precision="15" />
+        </property>
+        <set name="agentComTransesHS" inverse="true">
+            <key>
+                <column name="AGENT_TRANS_ID" length="16" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.AgentComTransHS" />
+        </set>
+    </class>
+</hibernate-mapping>

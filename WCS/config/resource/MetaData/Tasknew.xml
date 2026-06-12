@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.entities.generated.Task" readOnly="true">
+  <pkField>taskId</pkField>
+  <fields>
+   <field name="userRemindCode" showName="userRemindCode" showNameKey="userRemindCode">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+     <!--  <enum>userRemindCode</enum>-->
+    </field>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    <field name="accountBankNumber" showName="acctbank" showNameKey="acctbank">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+    <field name="accountNumber" showName="acctnbr" showNameKey="acctnbr">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+    <field name="totalAmountDeal" showName="totalAmountDue" showNameKey="totalAmountDue">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="currBalance" showName="currBalance" showNameKey="currBalance">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="caseAcctStmtCyc" showName="caseAcctStmtCyc" showNameKey="caseAcctStmtCyc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+ <!--    15字段任务列表表头 -->
+      <field name="bpName" showName="bpName" showNameKey="CaseSumNew.bpMain.businessPartnerNme">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    
+    <field name="contractNbr" showName="contractNbr" showNameKey="CaseSumNew.contractNo">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="occupation" showName="occupation" showNameKey="occupation">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+
+      <field name="jlFlag" showName="jlFlag" showNameKey="jlFlag">
+          <type>string</type>
+          <addable>true</addable>
+          <updatable>false</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>true</nullable>
+          <maxLength></maxLength>
+      </field>
+ 
+    <field name="totalODDays" showName="totalODDays" showNameKey="CaseSumNew.overdueDD">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+
+      <field name="riskLevel" showName="riskLevel" showNameKey="m1RiskLevelSimple">
+          <type>string</type>
+          <addable>true</addable>
+          <updatable>false</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>true</nullable>
+          <maxLength></maxLength>
+      </field>
+
+      <field name="scoreCard" showName="scoreCard" showNameKey="m1ScoreCardSimple">
+          <type>string</type>
+          <addable>true</addable>
+          <updatable>false</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>true</nullable>
+          <maxLength></maxLength>
+      </field>
+
+      <field name="m2RiskLevel" showName="m2RiskLevel" showNameKey="m2RiskLevelSimple">
+          <type>string</type>
+          <addable>true</addable>
+          <updatable>false</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>true</nullable>
+          <maxLength></maxLength>
+      </field>
+
+      <field name="m2ScoreCard" showName="m2ScoreCard" showNameKey="m2ScoreCardSimple">
+          <type>string</type>
+          <addable>true</addable>
+          <updatable>false</updatable>
+          <listable>true</listable>
+          <viewable>true</viewable>
+          <nullable>true</nullable>
+          <maxLength></maxLength>
+      </field>
+
+      <field name="totalODAmt" showName="totalODAmt" showNameKey="CaseSumNew.residueTotalAmt">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+   <!--  <field name="dealerName" showName="dealerName"  showNameKey="BusinessParterNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    -->
+    
+    <field name="product" showName="product" showNameKey="financialProductNme" >
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+ 
+     <field name="carStyle" showName="carStyle"  showNameKey="AssetStyle">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>   
+    
+    
+
+     <field name="appointTime" showName="appointTime" showNameKey="CaseSumNew.actAppointTime">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="regionName" showName="regionName" showNameKey="CityRegion">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field> 
+    <field name="provinceNme" showName="provinceNme" showNameKey="CaseSumNew.stateNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="cityNme" showName="cityNme" showNameKey="CaseSumNew.cityNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="userId" showName="userId" showNameKey="CaseSum.currUserId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+     <field name="lstActionName" showName="lastActionName" showNameKey="ActionCode">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+    <field name="lstActionTime" showName="lastActionTime" showNameKey="CaseSumNew.lastCollectionTime">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    
+    <field name="financialAmt" showName="financialAmt" showNameKey="FinancedAmt">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+
+    <field name="NonreceivablePrin" showName="NonreceivablePrin" showNameKey="principalOsAmt">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       
+    <field name="DownpaymentPro" showName="DownpaymentPro" showNameKey="CashDepositPct">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="lawstep" showName="lawstep" showNameKey="lawsuit.lawstep">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="createTime" showName="createTime" showNameKey="Task.createTime">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!--  
+    <field name="QueueNme" showName="QueueNme" showNameKey="Task.taskName">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    -->
+    <field name="KPTPFlag" showName="KPTPFlag" showNameKey="CaseSumNew.ptpResult">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+
+    <!--<field name="ParallelStatus" showName="ParallelStatus" showNameKey="taskStatus">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    
+    --><field name="WriteoffStatus" showName="WriteoffStatus" showNameKey="WriteoffStatus">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="repossStatus" showName="repossStatus"  showNameKey="repossStatus">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>  
+    
+<!--       <field name="OutsideCompanyNam" showName="OutsideCompanyNam" showNameKey="AgentName">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  -->   
+              
+    <field name="taskType" showName="taskType" showNameKey="Task.taskName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field> 
+
+    <field name="restructureFlag" showName="restructureFlag" >
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field> 
+
+ 
+ 
+    <field name="etStatus" showName="etStatus" >
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field> 
+    <field name="lastdayPaidAmt" showName="lastdayPaidAmt" showNameKey="CaseSumNew.lastdayPaidAmt">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field> 
+     
+    <field name="taskStartDate" showName="taskStartDate" showNameKey="taskStartDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="taskNotifyDate" showName="taskNotifyDate" showNameKey="taskNotifyDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="taskDueDate" showName="taskDueDate" showNameKey="taskDueDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="taskFinishedDate" showName="taskFinishedDate" showNameKey="taskFinishedDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>    
+     <field name="taskId" showName="taskId" showNameKey="taskId">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>  
+      <field name="taskType.taskTypeId" showName="taskTypeId" showNameKey="taskTypeId">
+      <type>string</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>        
+  <!--   <field name="custstmtcy" showName="custstmtcy" showNameKey="custstmtcy">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>-->
+
+    <field name="statusId" showName="statusId" showNameKey="statusId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="user.userId" showName="statusId" showNameKey="UserID">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="position.positionId" showName="statusId" showNameKey="PositionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="caseAcctblk" showName="caseAcctblk" showNameKey="caseAcctblk">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+    <field name="custlname" showName="custlname" showNameKey="custlname">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="absFlag" showName="absFlag" showNameKey="absFlag">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+     <field name="outsourceFlag" showName="outsourceFlag" showNameKey="OutsourcingFlag">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+     <field name="repairStatus" showName="repairStatus" showNameKey="repairStatus">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    <field name="ptpTime" showName="ptpTime" showNameKey="ptpTime">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    <field name="rownum" showName="rownum" showNameKey="rownum">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+  </fields>
+  
+  <entityClass>net.atos.wcs.entity.task.RuTask</entityClass>
+</meta>

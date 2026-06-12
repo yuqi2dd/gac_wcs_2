@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-19 21:06:43 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.apps.css.entities.generated.CityInfo" table="CT_CITY_INFO" >
+        <id name="cityCode" type="string">
+            <column name="CITY_CODE" length="5" />
+            <generator class="assigned" />
+        </id>
+      
+        
+        <property name="cityName" type="string">
+            <column name="CITY_NAME" length="50" not-null="true" />
+        </property>
+        <property name="regionCode" type="string">
+            <column name="REGION_CODE" length="4" not-null="true" />
+        </property>
+        <property name="modifyUser" type="string">
+            <column name="UPDATE_USER_ID" length="255" not-null="true" />
+        </property>
+        <property name="modifyDatetime" type="java.sql.Timestamp">
+            <column name="UPDATE_DT"  not-null="true"/>
+        </property>
+        <many-to-one name="cityRegion" class="workbench.apps.css.entities.generated.CityRegion" update="false" column="REGION_CODE" insert="false" fetch="join"></many-to-one>
+        
+    </class>
+</hibernate-mapping>

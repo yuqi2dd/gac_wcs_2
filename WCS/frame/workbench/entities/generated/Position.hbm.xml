@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-19 21:06:43 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.Position" table="SM_POSITION" >
+        <id name="positionId" type="string">
+            <column name="POSITION_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="org" class="workbench.entities.generated.Org" fetch="select">
+            <column name="ORG_ID" length="10" not-null="false" />
+        </many-to-one>
+        <many-to-one name="parentPosition" class="workbench.entities.generated.Position" fetch="select">
+            <column name="PARENT_POSITION_ID" length="10" not-null="true" />
+        </many-to-one>
+        <property name="positionName" type="string">
+            <column name="POSITION_NAME" length="60" not-null="true" />
+        </property>
+        <property name="positionNameEn" type="string">
+            <column name="POSITION_NAME_EN" length="60" />
+        </property>
+        <property name="positionDesc" type="string">
+            <column name="POSITION_DESC" length="90" />
+        </property>
+        <property name="positionDescEn" type="string">
+            <column name="POSITION_DESC_EN" length="90" />
+        </property>
+        <property name="assignPattern" type="string">
+            <column name="ASSIGN_PATTERN" length="10" />
+        </property>
+        <property name="phase" type="string">
+            <column name="PHASE" length="2" />
+        </property>
+		<property name="region" type="string">
+            <column name="REGION" length="4" />
+        </property>
+        
+		<property name="lmDelegOrgName" type="string">
+            <column name="LM_DELEG_ORG_NAME" length="60" />
+        </property>
+        <property name="lmDelegOrgPhone" type="string">
+            <column name="LM_DELEG_ORG_PHONE" length="20" />
+        </property>
+        <property name="lmDelegOrgContact" type="string">
+            <column name="LM_DELEG_ORG_CONTACT" length="40" />
+        </property>
+         <property name="isOutsource" type="string">
+            <column name="IS_OUTSOURCE" length="1" />
+        </property>
+
+        <set name="roles" inverse="false" table="SM_ROLE_POSITION"
+        	lazy="false">
+        	<key>
+        		<column name="POSITION_ID" length="10" not-null="true" />
+        	</key>
+        	<many-to-many
+        		entity-name="workbench.entities.generated.Role">
+        		<column name="ROLE_ID" length="10" not-null="true" />
+        	</many-to-many>
+        </set>
+        <set name="users" inverse="false" table="SM_USER_POSITION"
+        	lazy="false">
+        	<key>
+        		<column name="POSITION_ID" length="10" not-null="true" />
+        	</key>
+        	<many-to-many
+        		entity-name="workbench.entities.generated.User">
+        		<column name="USER_ID" not-null="true" />
+        	</many-to-many>
+        </set>
+        <set name="childrenPositions" inverse="true" lazy="true">
+        	<key>
+        		<column name="PARENT_POSITION_ID" length="10"
+        			not-null="true" />
+        	</key>
+        	<one-to-many class="workbench.entities.generated.Position" />
+        </set>
+       
+    </class>
+</hibernate-mapping>

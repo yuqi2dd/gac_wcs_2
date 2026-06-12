@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CutOver" table="SM_CUTOVER" >
+        <id name="caseTypeId" type="string">
+            <column name="CASE_TYPE_ID" length="4" />
+            <generator class="assigned" />
+        </id>
+        <property name="currDate" type="date">
+            <column name="CURR_DATE" length="26" not-null="true" />
+        </property>
+        <property name="preDate" type="date">
+            <column name="PRE_DATE" length="26" not-null="true" />
+        </property>
+        <property name="nextDate" type="date">
+            <column name="NEXT_DATE" length="26" not-null="false" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+        <property name="holidayFlag" type="string">
+        	<column name="HOLIDAY_FLAG" length="1" not-null="false" />
+        </property>
+         <property name="description" type="string">
+        	<column name="DESCRIPTION" length="100" not-null="false" />
+        </property>
+    </class>
+</hibernate-mapping>

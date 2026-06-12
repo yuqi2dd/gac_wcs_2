@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="User" showName="用户" showNameKey="User1">
+<pkField>userId</pkField>
+<nameField>userNameCn</nameField>
+<fields>
+ <field name="userId" showName="用户ID" showNameKey="UserID">
+ 	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>50</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+	<queriable>true</queriable>
+</field>
+<field name="org" showName="机构代码" showNameKey="OrgID">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>false</addable>
+	<nullable>false</nullable>	
+	<enum>parentOrg</enum>
+	<idField>orgId</idField>
+	<maxLength></maxLength>
+</field>
+<field name="employeeNum" showName="员工编号" showNameKey="employeeNum">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+	<nullable>false</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="org" showName="机构名称" showNameKey="orgName">
+    <type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>	
+	<enum>parentOrg</enum>
+	<nameField>orgNameI18N</nameField>
+</field>
+<field name="userNameCn" showName="中文名称" showNameKey="userNameCn">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>15</maxLength>
+	<nullable>false</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="userNameEn" showName="英文名称" showNameKey="userNameEn">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>30</maxLength>
+	<nullable>true</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="userNameI18N" showName="用户名称" showNameKey="userNameI18N">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<maxLength>30</maxLength>
+	<nullable>true</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="employeeIdNum" showName="身份证号" showNameKey="employeeIdNum">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>18</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="salaryClass" showName="薪资等级" showNameKey="salaryClass">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="phoneNum" showName="电话" showNameKey="phoneNum">
+	<type>string</type>
+	<dataType>Phone</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>20</maxLength>
+	<nullable>true</nullable>
+	<enum></enum><queriable>true</queriable>
+</field>
+<field name="phoneExtNum" showName="分机" showNameKey="phoneExtNum">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>8</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="employeeOutName" showName="外称" showNameKey="employeeOutName">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>15</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="joinDate" showName="入职日期" showNameKey="joinDate">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="dimissionDate" showName="离职日期" showNameKey="dimissionDate">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="nativePlace" showName="籍贯" showNameKey="nativePlace">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>15</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="memo" showName="备注" showNameKey="memo">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>75</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="kpiResult" showName="绩效考核结果" showNameKey="kpiResult">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>6</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="mlId" showName="行政级别代码" showNameKey="mlId">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>3</maxLength>
+	<nullable>false</nullable>
+	<enum>mlid</enum>
+	<queriable>true</queriable>
+</field>
+<field name="loginS" showName="登陆时间起" showNameKey="loginS">
+	<type>int</type>
+	<dataType>int</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<maxLength>2</maxLength>
+	<enum></enum>
+</field>
+<field name="loginE" showName="登陆时间止" showNameKey="loginE">
+	<type>int</type>
+	<dataType>int</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<enum></enum>
+	<maxLength>2</maxLength>
+</field>
+<field name="pwdDteS" showName="密码有效期起" showNameKey="pwdDteS">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="pwdDteE" showName="密码有效期止" showNameKey="pwdDteE">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="haltCode" showName="停用标志" showNameKey="haltCode">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<enum>NoOrYes</enum>
+</field>
+<field name="haltReason" showName="停用原因" showNameKey="haltReason">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>2</maxLength>
+	<nullable>true</nullable>
+	<enum>haltReason</enum>
+</field>
+<field name="haltDate" showName="停用日期" showNameKey="haltDate">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="lstLoginTime" showName="最近登陆时间" showNameKey="lstLoginTime">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="createTime" showName="创建时间" showNameKey="lstLoginTime">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>false</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="updateTime" showName="更新时间" showNameKey="lstLoginTime">
+	<type>date</type>
+    <dataType>Date</dataType>
+	<visible>false</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="callName" showName="称呼" showNameKey="callName">
+	<type>string</type>
+	<dataType>Require</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>20</maxLength>
+	<nullable>true</nullable>
+	<enum></enum>
+</field>
+<field name="password" showName="密码" showNameKey="password">
+	<type>string</type>
+	<dataType>SafeString</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<!-- guiling 11.12.30 -->
+<field name="histryPWD1" showName="历史密码1" showNameKey="histryPWD1">
+	<type>string</type>
+	<dataType>SafeString</dataType>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<maxLength>10</maxLength>
+	<enum></enum>
+</field>
+<field name="histryPWD2" showName="历史密码2" showNameKey="histryPWD2">
+	<type>string</type>
+	<dataType>SafeString</dataType>
+	<visible>false</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<maxLength>10</maxLength>
+	<enum></enum>
+</field>
+<field name="histryPWD3" showName="历史密码3" showNameKey="histryPWD3">
+	<type>string</type>
+	<dataType>SafeString</dataType>
+	<visible>false</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>	
+	<maxLength>10</maxLength>
+	<enum></enum>
+</field>
+</fields>
+<search>
+	<field key="userId" express="o.userId like ?"></field>
+	<field key="userNameCn" express="o.userNameCn like ?"></field>
+	<field key="userNameEn" express="o.userNameEn like ?"></field>
+</search>
+<entityClass>workbench.entities.generated.User</entityClass>
+</Meta>

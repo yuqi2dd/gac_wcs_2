@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="PendingAmtHistory"  showNameKey="PendingAmtHistory">
+  <pkField>id</pkField>
+  <fields>
+   <field name="id" showName="id" showNameKey="id">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="id.acctEntityId" showName="acctEntityId" showNameKey="acctEntityId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="id.recordDate" showName="recordDate" showNameKey="RecordDate">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="plcPendingAmt" showName="plcPendingAmt" showNameKey="placPendingAmt">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="number" showName="number" showNameKey="paymentNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="payment" showName="payment" showNameKey="payment">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="debitNumber" showName="debitNumber" showNameKey="debitNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>
+    <field name="debitAmount" showName="debitAmount" showNameKey="debitAmount">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+    </field>   
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.PendingAmtHistory</entityClass>
+</meta>

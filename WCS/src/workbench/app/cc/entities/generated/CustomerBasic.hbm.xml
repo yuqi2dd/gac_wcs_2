@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true" >
+    <class name="workbench.app.cc.entities.generated.CustomerBasic" table="CM_CUSTOMER" mutable="false">
+        <id name="custEntityId" type="string">
+            <column name="CUST_ENTITY_ID" length="20" />
+            <!-- generator class="sequence">
+                <param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator-->
+            <generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">SEQUENCE_CUSTOMER</param>
+			</generator>
+        </id>
+        <property name="custbank" type="string">
+            <column name="CUSTBANK" length="4" not-null="true" />
+        </property>
+        <property name="custnbr" type="string">
+            <column name="CUSTNBR" length="16" not-null="true" />
+        </property>
+        <property name="custtype" type="string">
+            <column name="CUSTTYPE" length="2" not-null="true" />
+        </property>
+        <property name="custidnbr" type="string">
+            <column name="CUSTIDNBR" length="18" not-null="true" />
+        </property>
+        <property name="custlname" type="string">
+            <column name="CUSTLNAME" length="45" not-null="true" />
+        </property>
+        <property name="custename" type="string">
+            <column name="CUSTENAME" length="30" not-null="true" />
+        </property>
+        <property name="custsex" type="string">
+            <column name="CUSTSEX" length="1" not-null="true" />
+        </property>
+        <property name="custphone" type="string">
+            <column name="CUSTPHONE" length="15" not-null="true" />
+        </property>
+        <property name="custmphone" type="string">
+            <column name="CUSTMPHONE" length="15" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

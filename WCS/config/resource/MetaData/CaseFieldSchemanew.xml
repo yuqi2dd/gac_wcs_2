@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CaseFieldSchema" showName="caseFieldSchema" showNameKey="caseFieldSchema">
+  <pkField>id</pkField>
+  <fields>
+    <field name="caseField" showName="fieldEntityId" showNameKey="fieldEntityId">
+      <type>String</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <idField>fieldItemId</idField>
+      <nameField>fieldName</nameField>
+      <enum>caseFieldItem</enum><queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="schema" showName="schemaId" showNameKey="schemaId">
+      <type>String</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <idField>schemaId</idField>
+      <nameField>schemaDesc</nameField>
+      <enum>CaseFieldSchemaList</enum><queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.CaseFieldSchema</entityClass>
+</meta>

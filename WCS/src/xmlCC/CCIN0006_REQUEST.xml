@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0006>
+
+	<base>CCIN0006</base>
+	<node>
+		<name>C0006I_INQ_TYPE</name>
+		<size>8</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0006I_INQ_BANK_NBR</name>
+		<size>4</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0006I_INQ_NBR</name>
+		<size>19</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0006I_RESERVE</name>
+		<size>3744</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+</MTCCIN0006>

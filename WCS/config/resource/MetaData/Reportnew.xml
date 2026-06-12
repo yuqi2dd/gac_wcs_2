@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Report" showName="用户报表" showNameKey="Report">
+<pkField>reportNumber</pkField>
+<nameField>reportNumber</nameField>
+<orderField>reportNumber</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="reportNumber" showName="报表序号" showNameKey="reportNumber">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>8</maxLength>
+	<minLength>8</minLength>
+	<dataType>CompStrMaxMin</dataType>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+</field>
+ <field name="reportType" showName="报表类别" showNameKey="ReportType">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable>
+	<enum>reportTypeId</enum>
+</field>
+<field name="reportName" showName="报表名称" showNameKey="reportName">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>20</maxLength>
+	<nullable>true</nullable><queriable>true</queriable>
+	<enum></enum>
+</field>
+<!--<field name="reportNameEn" showName="报表名称(英)" showNameKey="reportNameEn">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>20</maxLength>
+	<nullable>true</nullable><queriable>true</queriable>
+	<enum></enum>
+</field>
+--><field name="reportNameI18N" showName="报表名称" showNameKey="reportNameEnI18N">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>20</maxLength>
+	<nullable>true</nullable><queriable>true</queriable>
+	<enum></enum>
+</field>
+<field name="reportPeriod" showName="报表频率" showNameKey="ReportPeriod">
+	<type>string</type>
+	<dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable> 
+	<updatable>true</updatable>
+	<maxLength>1</maxLength>   
+	<nullable>false</nullable>
+    <enum>reportPeriod</enum><queriable>true</queriable>
+</field>
+<field name="rpTemplateName" showName="报表模板名称" showNameKey="TemplateName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>	
+	<nullable>true</nullable>
+</field>
+<!--<field name="rpTemplateNameEn" showName="报表模板名称(英)" showNameKey="TemplateNameEn">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>	
+	<nullable>true</nullable>
+</field>
+--><field name="rpTemplateNameI18N" showName="报表模板名称" showNameKey="TemplateNameI18N">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>
+	<updatable>false</updatable>
+	<maxLength>30</maxLength>	
+	<nullable>true</nullable>
+</field>
+<field name="sqlKey" showName="SQLKey名称" showNameKey="SqlKey">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>	
+	<nullable>true</nullable>
+</field>
+<field name="isSuccess" showName="SQLKey名称" showNameKey="IsSuccess">
+	<type>integer</type>
+    <dataType>integer</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>true</addable>
+	<updatable>false</updatable>
+	<nullable>true</nullable>
+	<enum>NumOfYesOrNo</enum><queriable>true</queriable>
+</field>
+
+</fields>
+
+ <entityClass>workbench.entities.generated.Report</entityClass>
+</Meta>

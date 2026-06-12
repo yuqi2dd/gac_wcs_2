@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.SmArchiveDetailLog" table="SM_ARCHIVE_DETAIL_LOG">
+        <id name="detailId" type="java.lang.String">
+            <column name="DETAIL_ID" length="32" />
+            <generator class="uuid.hex"></generator>
+        </id>
+        
+        <property name="tableName" type="java.lang.String">
+            <column name="TABLE_NAME" length="100" not-null="true" />
+        </property>
+        
+        <property name="caseId" type="java.lang.String">
+            <column name="CASE_ID" length="20" />
+        </property>
+        
+        <property name="contractId" type="java.lang.String">
+            <column name="CONTRACT_ID" length="20" />
+        </property>
+        
+        <property name="contractNo" type="java.lang.String">
+            <column name="CONTRACT_NO" length="50" />
+        </property>
+        
+        <property name="archiveDate" type="java.util.Date">
+            <column name="ARCHIVE_DATE" length="7" not-null="true" />
+        </property>
+        
+        <property name="entryId" type="java.lang.String">
+            <column name="ENTRY_ID" length="32" />
+        </property>
+        
+        <property name="successArchiveLine" type="java.lang.String">
+            <column name="SUCCESS_ARCHIVE_LINE" length="1" />
+        </property>
+        
+        <property name="errorArchiveLine" type="java.lang.String">
+            <column name="ERROR_ARCHIVE_LINE" length="1" />
+        </property>
+        
+        <property name="status" type="java.lang.String">
+            <column name="STATUS" length="20" />
+        </property>
+        
+        <property name="failReason" type="java.lang.String">
+            <column name="FAIL_REASON" length="4000" />
+        </property>
+        
+        <property name="operateTime" type="java.util.Date">
+            <column name="OPERATE_TIME" length="7" />
+        </property>
+        
+        <property name="batchId" type="java.lang.String">
+            <column name="BATCH_ID" length="50" />
+        </property>
+        
+        <property name="archiveTableLogId" type="java.lang.String">
+            <column name="ARCHIVE_TABLE_LOG_ID" length="32" />
+        </property>
+
+        <property name="remark" type="java.lang.String">
+            <column name="REMARK" length="500" />
+        </property>
+    </class>
+</hibernate-mapping>

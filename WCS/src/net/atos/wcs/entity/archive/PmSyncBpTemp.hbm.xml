@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.PmSyncBpTemp" table="PM_SYSNC_BP_TEMP">
+        <composite-id>
+            <key-property name="businessPartnerId" type="java.lang.String">
+                <column name="BUSINESS_PARTNER_ID" length="20" />
+            </key-property>
+        </composite-id>
+        
+        <property name="createTime" type="java.util.Date">
+            <column name="CREATE_TIME" length="7" />
+        </property>
+    </class>
+</hibernate-mapping>

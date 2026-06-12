@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="FieldAssistTask" showName="实地协办任务" showNameKey="FieldAssistTask">
+<pkField>id</pkField>
+<fields>
+	<field name="caseSum.currTaskId" showName="任务ID" showNameKey="taskId">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+	<field name="id" showName="记录Id" showNameKey="FieldAssistTaskId">
+		<type>String</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>
+		<addable>true</addable>
+		<queriable>true</queriable>
+	</field>
+   <field name="caseSum.caseId" showName="案件编号" showNameKey="caseId">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="importance" showName="重要性" showNameKey="FieldAssistTask.Importance">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="expectedDays" showName="期望完成天数" showNameKey="FieldAssistTask.expectedDays">
+      <type>integer</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="expectedDate" showName="期望完成日期" showNameKey="FieldAssistTask.ExpectedDate">
+      <type>date</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="type" showName="协办类型" showNameKey="FieldAssistTask.Type">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="caseSum.currTask.taskName" showName="当前队列" showNameKey="taskName">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="status" showName="状态" showNameKey="FieldAssistTask.Status">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="caseSum.contractNo" showName="合同号" showNameKey="contractNo">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.bpMain.businessPartnerNme" showName="客户姓名" showNameKey="borrowerName">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.contract.vehicleInformation.assetModelDsc" showName="车型" showNameKey="assetModelDsc">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.city.regionCode" showName="区域" showNameKey="regionCode">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.cityNme" showName="城市" showNameKey="city">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.contract.financialAgreement.financedAmt" showName="贷款金额" showNameKey="financedAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.principalOsAmt" showName="剩余本金" showNameKey="principalOsAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.totalOdAmt" showName="逾期金额" showNameKey="totalOdAmt">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.od1DueDate" showName="逾期日期" showNameKey="od1DueDate">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseSum.od1DueDays" showName="逾期天数" showNameKey="od1DueDays">
+      <type>integer</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="assigner.userId" showName="分配人ID" showNameKey="FieldAssistTask.Assigner">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="owner.userId" showName="负责人ID" showNameKey="FieldAssistTask.Owner">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="description" showName="备注" showNameKey="description">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   
+ </fields> 
+ <layouts>
+<layout name="dtFieldAssistTask">
+
+</layout>
+</layouts>
+<entityClass>workbench.apps.css.entities.generated.FieldAssistTask</entityClass>
+</Meta>

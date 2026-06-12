@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="LogMessage" showName="日志消息" showNameKey="LogMessage">
+  <pkField>id</pkField>
+  <orderField>logDate</orderField>
+  <defaultOrder>desc</defaultOrder>
+  <fields>
+    <field name="id" showName="日志ID" showNameKey="LogID">
+      <type>int</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>  
+    <field name="loggerName" showName="日志名称" showNameKey="LogName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="logDate" showName="日志时间" showNameKey="LogDate">
+      <type>Date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="logLevel" showName="日志级别" showNameKey="LogLevel">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="messageId" showName="消息ID" showNameKey="MessageID">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="messageText" showName="消息内容" showNameKey="MessageText">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="logException" showName="日志异常" showNameKey="LogException">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>400</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="messageCategory" showName="Job组名称" showNameKey="MessageCategory">
+      <type>string</type>
+      <dataType>Require</dataType>
+	  <visible>true</visible>
+	  <listable>false</listable>
+	  <viewable>false</viewable>
+	  <editable>false</editable>
+	  <addable>false</addable>
+	  <updatable>false</updatable>
+	  <nullable>false</nullable>
+	  <enum></enum>
+    </field>
+  </fields>
+  <entityClass>workbench.log</entityClass>
+</meta>

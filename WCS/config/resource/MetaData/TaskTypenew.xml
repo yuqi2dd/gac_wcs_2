@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="TaskType" showName="TaskType" showNameKey="TaskType">
+  <pkField>taskTypeId</pkField>
+  <nameField>taskTypeNameI18N</nameField>
+  <orderField>taskTypeId</orderField>
+  <fields>
+  	<field name="taskTypeId" showName="taskTypeId" showNameKey="taskTypeId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="schema" showName="schema" showNameKey="schema">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <nameField>schemaDesc</nameField>
+      <enum>schemaList</enum><queriable>false</queriable>
+    </field>
+    <field name="categoryId" showName="categoryId" showNameKey="taskCategoryId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>taskCategoryList</enum>
+      <queriable>true</queriable>
+    </field>
+    <field name="taskTypeName" showName="taskTypeName" showNameKey="taskTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field><!--
+     <field name="taskTypeNameEn" showName="taskTypeName" showNameKey="taskTypeNameEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field>
+     --><field name="taskTypeNameI18N" showName="taskTypeName" showNameKey="taskTypeNameI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field>
+    <field name="taskTypeDescription" showName="taskTypeDescription" showNameKey="taskTypeDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength><queriable>true</queriable>
+    </field>
+     <!--<field name="taskTypeDescriptionEn" showName="taskTypeDescription" showNameKey="taskTypeDescriptionEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength><queriable>true</queriable>
+    </field>
+     --><field name="taskTypeDescriptionI18N" showName="taskTypeDescription" showNameKey="taskTypeDescriptionI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength><queriable>true</queriable>
+    </field>
+    <field name="taskTypeAssignMethod" showName="taskTypeAssignMethod" showNameKey="TaskTypeAssignMethod">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>assignMethod</enum>
+    </field>
+    <field name="autotransFlag" showName="autotransFlag" showNameKey="autotransFlag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+   <!--   <field name="displayOrder" showName="displayOrder" showNameKey="displayOrder">
+      <type>integer</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>6</maxLength>
+    </field>-->
+    <field name="contentTemplate" showName="sortTemplate" showNameKey="SortTemplate">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>8</maxLength>
+      <idField>contentTemplateId</idField>
+      <nameField>contentTemplateName</nameField>
+      <enum>sortTemplateList</enum>
+    </field>
+     <field name="balanceStrategy" showName="balanceStrategy" showNameKey="balanceStrategy">
+      <type>string</type>
+      <dataType>Require</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <enum>Balance_Strategy</enum>
+    </field>
+    <!-- WangTao Comments on this 20120315-->
+     <!--<field name="isAllowTransInManual" showName="isAllowTransInManual" showNameKey="isAllowTransInManual">
+      <type>string</type>
+      <dataType>Require</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+     <field name="isAllowTransOutManual" showName="isAllowTransOutManual" showNameKey="isAllowTransOutManual">
+      <type>string</type>
+      <dataType>Require</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    --><!--  <field name="taskTypeCode" showName="taskTypeCode" showNameKey="taskTypeCode">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>taskTypeCodeList</enum>
+    </field>
+     -->
+    <!-- 2010-12-21 Liu,Eric  -->
+    <field name="riskLevel" showName="riskLevel" showNameKey="riskLevel">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- End  -->  
+    
+    <field name="hand3" showName="hand3" showNameKey="hand">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+  </fields>
+ <!--  <relations>
+    <relation name="schema" type="to-one">
+      <relatedEntity>workbench.entities.generated.Schema</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+    <relation name="contentTemplate" type="to-one">
+      <relatedEntity>workbench.entities.generated.ContentTemplate</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+    <relation name="tasks" type="to-many">
+      <relatedEntity>workbench.entities.generated.Task</relatedEntity>
+      <relatedField>taskType</relatedField>
+    </relation>
+    <relation name="positions" type="to-mapping">
+      <relatedEntity>workbench.entities.generated.Position</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+    <relation name="users" type="to-mapping">
+      <relatedEntity>workbench.entities.generated.User</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+    <relation name="channelBatchs" type="to-many">
+      <relatedEntity>workbench.entities.generated.ChannelBatch</relatedEntity>
+      <relatedField>taskType</relatedField>
+    </relation>
+    <relation name="schemas" type="to-mapping">
+      <relatedEntity>workbench.entities.generated.Schema</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+  </relations>-->
+  <entityClass>workbench.entities.generated.TaskType</entityClass>
+</meta>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<import resource="applicationContext.xml" />
+	<!-- Override datasource config for web app.
+		for web app may use container JNDI, while stand alone app must use self-managed datasrouce
+	 -->
+	<bean id="defaultDataSource"
+		class="workbench.core.db.jdbc.EncryptionAwareDataSource"
+		destroy-method="close"> 
+		<property name="driverClassName">
+			<value>com.ibm.db2.jcc.DB2Driver</value>
+		</property>
+		<property name="url">
+			<value>jdbc:db2://21.104.138.167:60040/wcs_db</value> 
+		</property>
+
+		<property name="username">
+			<value>wcsadmin</value>
+		</property>
+		<property name="password">
+			<value>/workbench/jdbc.properties</value>
+		</property>
+	</bean>	
+	<bean id="backupDataSource"
+		class="workbench.core.db.jdbc.EncryptionAwareDataSource"
+		destroy-method="close"> 
+		<property name="driverClassName">
+			<value>com.ibm.db2.jcc.DB2Driver</value>
+		</property>
+		<property name="url">
+			<value>jdbc:db2://21.104.138.167:60040/wcs_cpm</value> 
+		</property>
+
+		<property name="username">
+			<value>wcsadmin</value>
+		</property>
+		<property name="password">
+			<value>/workbench/jdbc.properties</value>
+		</property>
+	</bean>
+	<!-- Use this if need deploy with jar file. With running build.xml batchJar and copy jar file  to /lib.
+		 Else, comment this.
+	 -->
+	<bean id="sessionFactory"
+		class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+		<property name="dataSource" ref="dataSource" />
+		<property name="lobHandler">
+			<ref bean="DB2LobHandle" />
+		</property>
+		<property name="mappingJarLocations">
+			<list>
+				<value>/batch/hbm.jar</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.DB2Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+				<!-- 
+				<prop key="hibernate.cache.provider_class">org.hibernate.cache.EhCacheProvider</prop>
+				 -->
+				<!-- <prop key="hibernate.connection.release_mode" >after_transaction</prop>		-->
+				<!--<prop key="hibernate.query.factory_class">org.hibernate.hql.classic.ClassicQueryTranslatorFactory</prop>-->
+			</props>
+		</property>
+	</bean>
+</beans>

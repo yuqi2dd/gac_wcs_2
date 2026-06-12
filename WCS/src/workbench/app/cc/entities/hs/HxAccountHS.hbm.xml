@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hs">
+    <class name="HxAccountHS" table="CM_HX_ACCOUNT_HS">
+     <cache usage="read-only"/>
+		<id name="hxSeq" column="HX_SEQ" type="string">
+		</id>
+		<property name="acctEntityId" column="ACCT_ENTITY_ID" type="string" />
+ 		<property name="custName" column="CUST_NAME" type="string" />
+        <property name="idNumber" column="ID_NUMBER" type="string"  not-null="false" />
+        <property name="cardNumber" column="CARD_NUMBER" type="string"  not-null="false" />
+        <property name="accountNumber" column="ACCOUNT_NUMBER" type="string"  not-null="false" />
+        <property name="branchNumber" column="BRANCH_NUMBER" type="string"  not-null="false" />
+        <property name="cardType" column="CARD_TYPE" type="string"  not-null="false" />
+        <property name="currency" column="CURRENCY" type="string"  not-null="false" />
+        <property name="hxPrincipal" column="HX_PRINCIPAL" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxBeginInterest" column="HX_BEGIN_INTEREST" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxBeginFee" column="HX_BEGIN_FEE" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxAfterInterest" column="HX_AFTER_INTEREST" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxAfterFee" column="HX_AFTER_FEE" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxLayerFee" column="LAYER_FEE" type="java.math.BigDecimal"  not-null="false" />
+        <property name="agentingHxAmount" column="AGENTING_HX_AMOUNT" type="java.math.BigDecimal"  not-null="false" />
+        <property name="hxHangInterest" column="HX_HANG_INTEREST" type="java.math.BigDecimal"  not-null="false" />
+        <property name="createTime" column="CREATE_TIME" type="date" not-null="false"/>
+        <property name="lastUpdateTime" column="LAST_UPDATE_DATE" type="date" not-null="false"/>
+    </class>
+    
+</hibernate-mapping>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.ModifyHistoryHS" table="SM_MODIFY_HISTORY_HS" >
+     <cache usage="read-only"/>
+        <id name="id" type="integer">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="entityType" type="string">
+            <column name="ENTITY_TYPE" length="10" />
+        </property>
+        <property name="entityId" type="string">
+            <column name="ENTITY_ID" length="20" />
+        </property>
+        <property name="operation" type="string">
+            <column name="OPERATION" length="10" />
+        </property>
+        <property name="entityKey" type="string">
+            <column name="ENTITY_KEY" length="20" />
+        </property>
+        <property name="fieldName" type="string">
+            <column name="FIELD_NAME" length="20" />
+        </property>
+        <property name="oldValue" type="string">
+            <column name="OLD_VALUE" length="1000" />
+        </property>
+        <property name="newValue" type="string">
+            <column name="NEW_VALUE" length="1000" />
+        </property>
+        <property name="updaterId" type="string">
+            <column name="UPDATER_ID" length="10" />
+        </property>
+        <property name="updateDate" type="java.sql.Timestamp">
+            <column name="UPDATE_DATE" length="26" />
+        </property>
+    </class>
+</hibernate-mapping>

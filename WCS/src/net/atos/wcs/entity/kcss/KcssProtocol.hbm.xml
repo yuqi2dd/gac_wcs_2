@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.kcss.KcssProtocol" table="WCS_PROTOCOL_DIM">
+
+		<composite-id>
+			<key-property name="dlrId" type="java.lang.Long">
+				<column name="DLR_ID" />
+			</key-property>
+			<key-property name="protocolCode" type="java.lang.String">
+				<column name="PROTOCOL_CODE" length="200" />
+			</key-property>
+		</composite-id>
+
+		<property name="dlrName" type="java.lang.String">
+			<column name="DLR_NAME" length="2000"   />
+		</property>
+		<property name="signCompleteDate" type="java.util.Date">
+			<column name="SIGN_COMPLETE_DATE"    />
+		</property>
+
+	</class>
+</hibernate-mapping>
+

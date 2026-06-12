@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.BranchMonthWeight" table="PM_BRANCH_MONTH" >
+        <id name="branch" type="string">
+            <column name="BRANCH" length="4" />
+            <generator class="assigned" />
+        </id>
+        
+        <property name="month1Weight" type="java.math.BigDecimal">
+            <column name="MONTH1_WEIGHT" precision="8" scale="4" />
+        </property>
+        
+        <property name="month2Weight" type="java.math.BigDecimal">
+            <column name="MONTH2_WEIGHT" precision="8" scale="4" />
+        </property>
+        
+        <property name="month3Weight" type="java.math.BigDecimal">
+            <column name="MONTH3_WEIGHT" precision="8" scale="4" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CaseAccessary" showName="附属卡" showNameKey="CaseAccessary">
+  <pkField>caseSupId</pkField>
+  <fields>
+    <field name="caseSupId" showName="附属卡代码" showNameKey="SupplementaryID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="caNameCh" showName="中文姓名" showNameKey="NameCh">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="caNameEn" showName="英文姓名" showNameKey="NameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caGender" showName="性别" showNameKey="Gender">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caNationality" showName="国籍" showNameKey="Nationality">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caMarriage" showName="婚姻状况" showNameKey="MaritalStatus">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caBirthday" showName="出生日期" showNameKey="Birthday">
+      <type>string</type>
+      <dataType>Date</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caPaperType" showName="证件类型" showNameKey="PaperType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caPaperNumber" showName="证件号码" showNameKey="CustoemrIDNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caStdPaperNumber" showName="社会保险号" showNameKey="StdID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caMobilePhone" showName="移动电话" showNameKey="MobileNumber">
+      <type>string</type>
+      <dataType>Mobile</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caRelation" showName="与主卡人关系" showNameKey="Relation">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caHousePhone" showName="住宅电话" showNameKey="HomePhone">
+      <type>string</type>
+      <dataType>Phone</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caCoPhone" showName="公司电话" showNameKey="WorkPhone">
+      <type>string</type>
+      <dataType>Phone</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caCoName" showName="公司名称" showNameKey="CompanyName">
+      <type>string</type>
+      <dataType>Phone</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLimitPercent" showName="额度百分比" showNameKey="LimitPercent">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caIsAccount" showName="是否独立帐户" showNameKey="IsAccount">
+      <type>string</type>
+      <dataType>Phone</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRecommendRmb" showName="推荐人民币额度" showNameKey="RecommendRmb">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRecommendRmbCash" showName="人民币取现推荐额度" showNameKey="RecommendRMBCash">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRecommendUsd" showName="推荐美元额度" showNameKey="RecommendUSD">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRecommendUsdCash" showName="推荐美元取现额度" showNameKey="RecommendUSDCash">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRmb" showName="人民币额度" showNameKey="RMB">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLRmbCash" showName="人民币取现额度" showNameKey="RMBCash">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLUsd" showName="美元额度" showNameKey="USD">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="caLUsdCash" showName="美元取现额度" showNameKey="USDCash">
+      <type>double</type>
+      <dataType>Double</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="cardNumber" showName="卡号" showNameKey="CardNumber">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="issueCardDate" showName="发卡日期" showNameKey="IssueCardDate">
+      <type>string</type>
+      <dataType>Date</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="expireTime" showName="过期时间" showNameKey="ExpiryTime">
+      <type>string</type>
+      <dataType>Date</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <layouts>
+  	<layout name="supplementary">
+==============附属卡信息================
+caNameCh caGender caNameEn caMarriage
+caPaperType caPaperNumber caBirthday 
+caHousePhone caMobilePhone caCoPhone caCoName
+  	</layout>
+  </layouts>
+  <entityClass>app.workbench.aps.entities.CaseAccessary</entityClass>
+</meta>

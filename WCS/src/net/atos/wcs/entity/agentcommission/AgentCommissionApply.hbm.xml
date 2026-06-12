@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.agentcommission.AgentCommissionApply" table="PM_AGENT_COMMISSION_APPLY" >
+        <id name="id" type="java.lang.String">
+             <column name="ID" length="32" />
+            <generator class="uuid.hex" />
+        </id> 
+        <property name="agentName"   type="java.lang.String">
+            <column name="agent_Name"></column>
+        </property>
+        <property name="agentCode"  type="java.lang.String">
+            <column name="agent_Code"></column>
+        </property>
+         <property name="commission" type="java.math.BigDecimal">
+            <column name="commission" precision="18" scale="2" />
+        </property>
+         
+         <property name="settlementCount" type="java.lang.Integer">
+            <column name="settlement_Count"  />
+        </property>
+        <property name="settlementMonth" type="java.lang.String">
+            <column name="settlement_Month"   />
+        </property>
+        <property name="applyState" type="java.lang.String">
+            <column name="apply_State"   />
+        </property>
+        <property name="applyer" type="java.lang.String">
+            <column name="applyer"   />
+        </property>
+        <property name="approvalMemo" type="java.lang.String">
+            <column name="approval_Memo"   />
+        </property>
+        <property name="applyDate" type="java.util.Date">
+            <column name="apply_Date"   />
+        </property>
+         <property name="approver" type="java.lang.String">
+            <column name="approver"   />
+        </property>
+        <property name="approveDate" type="java.util.Date">
+            <column name="approve_date"   />
+        </property>
+       
+    </class>
+</hibernate-mapping>

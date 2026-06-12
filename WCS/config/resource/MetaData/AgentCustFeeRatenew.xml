@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="AgentCustFeeRate" showName="委外自定义费率管理" showNameKey="AgentCustFeeRate">
+<pkField>id</pkField>
+<fields>
+ <field name="id" showName="代码" showNameKey="ID">
+  	<addable>true</addable>
+  	<listable>true</listable>
+  	<updatable>true</updatable>
+  	<visible>true</visible>
+  	<viewable>true</viewable>
+ </field>
+ <field name="feeName" showName="费用名称" showNameKey="FeeName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<maxLength>60</maxLength>
+	<enum>feeName</enum>
+ </field>
+ <field name="feeType" showName="费用类型" showNameKey="FeeType">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>1</maxLength>
+	<nullable>false</nullable>
+	<enum>YesOrNo</enum>
+</field>
+<field name="feeValue" showName="费率" showNameKey="FeeValue">
+	<type>Double</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<nullable>true</nullable>
+	<showForEdit>true</showForEdit>
+	<queriable>true</queriable>
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.generated.AgentCustFeeRate</entityClass>
+</Meta>

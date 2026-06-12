@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.SystemParam" table="SM_SYSTEM_PARAM" >
+        <composite-id name="id" class="workbench.entities.generated.SystemParamId">
+            <key-property name="orgId" type="string">
+                <column name="ORG_ID" length="10" />
+            </key-property>
+            <key-property name="taskTypeId" type="string">
+                <column name="TASK_TYPE_ID" length="10" />
+            </key-property>
+            <key-property name="paramName" type="string">
+                <column name="PARAM_NAME" length="20" />
+            </key-property>
+        </composite-id>
+        <property name="paramDesc" type="string">
+            <column name="PARAM_DESC" length="300" />
+        </property>
+        <property name="paramDescEn" type="string">
+            <column name="PARAM_DESC_EN" length="300" />
+        </property>
+        <property name="paramValue" type="string">
+            <column name="PARAM_VALUE" length="500" not-null="true" />
+        </property>
+        <property name="isvalid" type="string">
+            <column name="ISVALID" length="1" not-null="true" />
+        </property>
+        <property name="updateDate" type="date">
+            <column name="UPDATE_DATE" length="10" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

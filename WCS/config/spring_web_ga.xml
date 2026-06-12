@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="CollectionCodeWebAction" class="net.atos.wcs.collectioncode.web.CollectionCodeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CollectionCode" />
+		<property name="enumName" value="collectionCode" />
+	</bean>
+	<bean id="CustCollectionWebAction" class="net.atos.wcs.collectioncode.web.CustCollectionWebAction"></bean>
+	<bean id="CaseMemoWebAction" class="net.atos.wcs.memo.web.CaseMemoWebAction"></bean>
+	<bean id="StageTransferWebAction" class="net.atos.wcs.task.web.StageTransferWebAction"></bean>
+	<bean id="SMEParallelCollApproveWebAction" class="net.atos.wcs.task.web.SMEParallelCollApproveWebAction"></bean>
+	<bean id="FlagMaintainWebAction" class="net.atos.wcs.caseflag.web.FlagMaintainWebAction"></bean>
+	
+	<bean id="TaskManagerWebAction" class="net.atos.wcs.task.web.TaskManagerWebAction" parent="DaoWebAction">
+		<property name="metaName" value="Task" />
+	</bean>
+	
+	<bean id="CaseWebAction" class="net.atos.wcs.task.web.CaseWebAction" parent="DaoWebAction">
+		<!-- <property name="metaName" value="CaseSum" /> -->
+	</bean>
+	<bean id="SMECaseWebAction" class="net.atos.wcs.task.web.SMECaseWebAction" parent="DaoWebAction">
+		<!-- <property name="metaName" value="CaseSum" /> -->
+	</bean>
+	<bean id="ProcessWebAction" class="net.atos.wcs.proc.web.ProcessWebAction" parent="DaoWebAction">
+		<property name="metaName" value="Process"></property>
+	</bean>
+	
+	<bean id="ProcessInstWebAction" class="net.atos.wcs.proc.web.ProcessInstWebAction" parent="DaoWebAction">
+		<property name="metaName" value="ProcessInst"></property>
+		<property name="entityName" value="WfProcInst" />
+	</bean>
+
+	<bean id="ProcessInstDeferWebAction" class="net.atos.wcs.proc.web.ProcessInstDeferWebAction" parent="DaoWebAction">
+		<property name="metaName" value="ProcessInst"></property>
+		<property name="entityName" value="WfProcInst" />
+	</bean>
+	<bean id="DataMigrationWebAction" class="net.atos.wcs.dataMigration.web.DataMigrationWebAction" parent="DaoWebAction"></bean>	
+	<bean id="PbocQueryWebAction" class="net.atos.wcs.pboc.web.PbocQueryWebAction" parent="DaoWebAction"></bean>
+	<bean id="PbcQueryWebAction" class="net.atos.wcs.pbc.web.PbcQueryWebAction" parent="DaoWebAction"></bean>
+	<bean id="ETQueryWebAction" class="net.atos.wcs.et.web.ETQueryWebAction" parent="DaoWebAction"></bean>
+	<bean id="DDAccountQueryWebAction" class="net.atos.wcs.ddaccount.web.DDAccountQueryWebAction" parent="DaoWebAction"></bean>
+	<bean id="CustomerInfoWebAction" class="net.atos.wcs.customerInfo.web.CustomerInfoWebAction"></bean>
+	<bean id="SMECustomerInfoWebAction" class="net.atos.wcs.customerInfo.web.SMECustomerInfoWebAction"></bean>
+	<bean id="CMSHisQueryWebAction" class="net.atos.wcs.cmshistory.CMSHisQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="LitHearDetail"></property>
+	</bean>
+	<bean id="TransDetailInfoQueryWebAction" class="net.atos.wcs.cmshistory.TransDetailInfoQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="transDetailInfo"></property>
+	</bean>
+    <bean id="CollectionFollowInfoQueryWebAction" class="net.atos.wcs.cmshistory.CollectionFollowInfoQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="CollectionFollowInfo"></property>
+	</bean>
+    <bean id="RespossInfoQueryWebAction" class="net.atos.wcs.cmshistory.RespossInfoQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="respossInfo"></property>
+	</bean>
+	<bean id="RespossAgentInfoQueryWebAction" class="net.atos.wcs.cmshistory.RespossAgentInfoQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="respossAgentInfo"></property>
+	</bean>
+    <bean id="FeildHisInfoDetailQueryWebAction" class="net.atos.wcs.cmshistory.FeildHisInfoDetailQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="feildHisInfo"></property>
+	</bean>
+	<bean id="CMSLitDetailHisQueryWebAction" class="net.atos.wcs.cmshistory.CMSLitDetailHisQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="LitDetailHis"></property>
+	</bean>
+	<bean id="CMSAgentReceivableQueryWebAction" class="net.atos.wcs.cmshistory.CMSAgentReceivableQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="AgentReceivableHis"></property>
+	</bean>
+	<bean id="CMSAgentRespossessQueryWebAction" class="net.atos.wcs.cmshistory.CMSAgentRespossessQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="AgentRespossHis"></property>
+	</bean>
+	<bean id="DisposalVehicleTypeDataQueryWebAction" class="net.atos.wcs.cmshistory.DisposalVehicleTypeDataQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="BdDisposalAssetType"></property>
+	</bean>
+	<bean id="DisposalVehicleDetailQueryWebAction" class="net.atos.wcs.cmshistory.DisposalVehicleDetailQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="BdDisposalAssetDetail"></property>
+	</bean>
+	<bean id="LitHisRecordDetailQueryWebAction" class="net.atos.wcs.cmshistory.LitHisRecordDetailQueryWebAction" parent="DaoWebAction">
+		<property name="metaName" value="BdLitHis"></property>
+	</bean>
+	<bean id="OutsourceAssignWebAction" class="net.atos.wcs.outsorc.web.OutsourceAssignWebAction" parent="DaoWebAction"></bean>
+	<bean id="OutsourceCityWebAction" class="net.atos.wcs.outsorc.web.OutsourceCityWebAction">
+		<property name="checkEditAuth" value="true"/>
+	</bean>
+	
+	<bean id="ReassignTaskWebAction" class="net.atos.wcs.task.web.ReassignTaskWebAction" parent="QueryWebAction"></bean>
+	
+	<bean id="LitigaCaseAssignWebAction" class="net.atos.wcs.litiga.web.LitigaCaseAssignWebAction" parent="DaoWebAction"></bean>
+	
+	<!-- 诉讼信息导入 -->
+	<bean id="LitigaImportWebAction" class="net.atos.wcs.litiga.web.LitigaImportWebAction" parent="DaoWebAction"></bean>
+	<!-- 车辆信息管理 -->
+	<bean id="CarInfoWebAction" class="net.atos.wcs.carInfo.CarInfoWebAction" parent="DaoWebAction">
+		<property name="queryService" ref="queryService"/>
+	</bean>
+	<bean id="SMECarInfoWebAction" class="net.atos.wcs.carInfo.SMECarInfoWebAction" parent="DaoWebAction">
+		<property name="queryService" ref="queryService"/>
+	</bean>
+	
+	<bean id="RepayEntryWriteOffWebAction"
+		class="net.atos.wcs.writeoff.web.RepayEntryWriteOffWebAction"
+		parent="DaoWebAction">
+		<!-- <property name="metaName" value="RepayEntryWriteOff" /> -->
+		<property name="entityName" value="RepayEntryWriteOff" />
+	</bean>
+	<bean id="SMERepayEntryWriteOffWebAction"
+		class="net.atos.wcs.writeoff.web.SMERepayEntryWriteOffWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="RepayEntryWriteOff" />
+	</bean>
+    <bean id="ApproveInfoWebActionWebAction" class="net.atos.wcs.approve.web.ApproveInfoWebAction" parent="DaoWebAction">
+    		<property name="metaName" value="WfProcInst"></property>
+    </bean>
+	<bean id="BatchTransferWebAction" class="net.atos.wcs.task.web.BatchTransferWebAction" parent="QueryWebAction"></bean>
+	<!-- <bean id="SMEBatchTransferWebAction" class="net.atos.wcs.task.web.SMEBatchTransferWebAction" parent="QueryWebAction"></bean>
+	 -->
+	<bean id="AgentCaseManagerWebAction" class="net.atos.wcs.agent.cs.web.AgentCaseManagerWebAction" parent="DaoWebAction"></bean>
+	<bean id="AgentCaseQueryWebAction" class="net.atos.wcs.agent.cs.web.AgentCaseQueryWebAction" parent="QueryWebAction"></bean>
+	<bean id="TeleCaseQueryWebAction" class="workbench.apps.css.functions.query.web.TeleCaseQueryWebAction" parent="QueryWebAction"></bean>
+	<bean id="SMECaseQueryWebAction" class="workbench.apps.css.functions.SMECaseQuery.web.SMECaseQueryWebAction" parent="QueryWebAction"></bean>
+	
+	<bean id="ContractDetailWebAction" class="net.atos.wcs.contract.web.ContractDetailWebAction" parent="DaoWebAction"></bean>
+	<bean id="OutsourcingInfoWebAction" class="net.atos.wcs.outsorc.web.OutsourcingInfoWebAction" parent="DaoWebAction"></bean>
+	<bean id="SMEOutsourcingInfoWebAction" class="net.atos.wcs.outsorc.web.SMEOutsourcingInfoWebAction" parent="DaoWebAction"></bean>
+	<bean id="CustomerViewWebAction" class="net.atos.wcs.customer.web.CustomerViewWebAction" parent="DaoWebAction"></bean>
+	<bean id="RepaymentPlanWebAction" class="net.atos.wcs.repaymentplan.web.RepaymentPlanWebAction" parent="DaoWebAction"></bean>
+	<bean id="SMERepaymentPlanWebAction" class="net.atos.wcs.repaymentplan.web.SMERepaymentPlanWebAction" parent="DaoWebAction"></bean>
+	<bean id="TaskMonitorWebAction" class="net.atos.wcs.monitor.web.TaskMonitorWebAction" parent="DaoWebAction"></bean>
+	<bean id="AgentCommissionInfoWebAction" 
+		class="net.atos.wcs.agentcommissioninfo.web.AgentCommissionInfoWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="PmAgentCommission" />
+		<property name="metaName" value="PmAgentCommission" />
+	</bean>
+	<bean id="CtWaiveOffWebAction" class="net.atos.wcs.waiveOff.web.CtWaiveOffWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CtWaiveOff" />
+		<property name="metaName" value="CtWaiveOff" />
+	</bean>
+	
+	<bean id="MaintainHistoryWebAction" 
+		class="net.atos.wcs.logger.web.MaintainHistoryWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="MaintainHistory" />
+		<property name="metaName" value="MaintainHistory" />
+	</bean>
+	
+	<bean id="cfvInfoWebAction" class="net.atos.wcs.field.web.CFVInfoWebAction" parent="DaoWebAction">
+		
+	</bean>
+	<bean id="SMEcfvInfoWebAction" class="net.atos.wcs.field.web.SMECFVInfoWebAction" parent="DaoWebAction">
+		
+	</bean>
+	
+	<bean id="portfolioWebAction" class="net.atos.wcs.portfolio.web.PortfolioWebAction" parent="DaoWebAction">
+		
+	</bean>
+	<bean id="portfolioListWebAction" class="net.atos.wcs.portfolio.web.PortfolioWebAction" parent="DaoWebAction">
+		
+	</bean>
+	<bean id="CaseInfoExportWebAction" class="net.atos.wcs.docexport.caseinfo.web.CaseInfoExportWebAction" parent="DaoWebAction">
+		
+	</bean>
+	<bean id="ContractQueryMCWebAction" 
+	class="net.atos.wcs.mandatoryColl.web.ContractQueryMCWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="SMEContractQueryMCWebAction" 
+	class="net.atos.wcs.mandatoryColl.web.SMEContractQueryMCWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="MandatoryCollManaWebAction" 
+	class="net.atos.wcs.mandatoryColl.web.MandatoryCollManaWebAction" parent="DaoWebAction">
+		<property name="mandatoryCollHander" ref="mandatoryCollHander"/>
+	</bean>
+	<bean id="SMEMandatoryCollManaWebAction" 
+	class="net.atos.wcs.mandatoryColl.web.SMEMandatoryCollManaWebAction" parent="DaoWebAction">
+		<property name="mandatoryCollHander" ref="mandatoryCollHander"/>
+	</bean>
+	<bean id="CustInfoExportWebAction" class="net.atos.wcs.docexport.custinfo.web.CustInfoExportWebAction" parent="DaoWebAction">
+		<!-- <property name="metaName" value="CaseSum" /> -->
+	</bean>
+	
+	<!-- 经销商管理WebAction,AddByChailinglu20150504 -->
+	<bean id="DealerWebAction"  class="net.atos.wcs.dealer.web.DealerWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Dealer" />
+		<property name="checkEditAuth" value="false" />
+	</bean>
+	
+	<bean id="InfoRepairWebAction" 
+	class="net.atos.wcs.infoRepair.web.InfoRepairWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="InfoRepairProWebAction" 
+	class="net.atos.wcs.infoRepair.web.InfoRepairProWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="SMEInfoRepairProWebAction" 
+	class="net.atos.wcs.infoRepair.web.SMEInfoRepairProWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="ImportOutRepairWebAction" 
+	class="net.atos.wcs.infoRepair.web.ImportOutRepairWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="BatchWriteoffWebAction" 
+	class="net.atos.wcs.writeoff.web.BatchWriteoffWebAction" parent="DaoWebAction">
+		<property name="writeoffService" ref="writeoffService" />
+	</bean>
+	<bean id="SMEBatchWriteoffWebAction" 
+	class="net.atos.wcs.writeoff.web.SMEBatchWriteoffWebAction" parent="DaoWebAction">
+		<property name="writeoffService" ref="writeoffService" />
+	</bean>
+	<bean id="TerminalUserManagerWebAction" 
+		class="net.atos.wcs.terminalUser.web.TerminalUserManagerWebAction" parent="DaoWebAction">
+	</bean>
+	
+	<bean id="CfvFeeManagerWebAction" 
+		class="net.atos.wcs.cfvFee.web.CfvFeeManagerWebAction" parent="DaoWebAction">
+	</bean>
+
+	<!-- 批量导入入账WebAction配置 -->
+	<bean id="BatchImportEntryWebAction"
+		class="net.atos.wcs.entry.web.BatchImportEntryWebAction" parent="DaoWebAction">
+	</bean>
+	
+</beans>

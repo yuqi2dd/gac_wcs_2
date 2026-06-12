@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    Mapping file for TRANSACTION_DETAIL
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.cmsDataMigra.TransactionDetail" table="TRANSACTION_DETAIL">
+        <id name="id" type="java.lang.String">
+            <column name="TRANSACTION_ID" precision="10" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="transactionTypeCde" type="java.lang.String">
+            <column name="TRANSACTION_TYPE_CDE" length="5" />
+        </property>
+        <property name="debitAmt" type="java.math.BigDecimal">
+            <column name="DEBIT_AMT" precision="18" scale="5" />
+        </property>
+        <property name="creditAmt" type="java.math.BigDecimal">
+            <column name="CREDIT_AMT" precision="18" scale="5" />
+        </property>
+        <property name="contractId" type="java.lang.Long">
+            <column name="CONTRACT_ID" precision="10" scale="0" />
+        </property>
+        <property name="agreementSeq" type="java.lang.Long">
+            <column name="AGREEMENT_SEQ" precision="10" scale="0" />
+        </property>
+        <property name="receiptId" type="java.lang.Long">
+            <column name="RECEIPT_ID" precision="10" scale="0" />
+        </property>
+        <property name="rentalId" type="java.lang.Long">
+            <column name="RENTAL_ID" precision="5" scale="0" />
+        </property>
+        <property name="disbursementId" type="java.lang.Long">
+            <column name="DISBURSEMENT_ID" precision="10" scale="0" />
+        </property>
+        <property name="chargeCde" type="java.lang.String">
+            <column name="CHARGE_CDE" length="5" />
+        </property>
+        <property name="transactionSeq" type="java.lang.Long">
+            <column name="TRANSACTION_SEQ" precision="5" scale="0" />
+        </property>
+        <property name="executionDte" type="java.util.Date">
+            <column name="EXECUTION_DTE" length="7" />
+        </property>
+        <property name="transactionDsc" type="java.lang.String">
+            <column name="TRANSACTION_DSC" length="255" />
+        </property>
+        <property name="displayInd" type="java.lang.String">
+            <column name="DISPLAY_IND" length="1" />
+        </property>
+        <property name="insertedBy" type="java.lang.String">
+            <column name="INSERTED_BY" length="20" />
+        </property>
+        <property name="processedInd" type="java.lang.String">
+            <column name="PROCESSED_IND" length="1" />
+        </property>
+        <property name="transactionDscMlg" type="java.lang.String">
+            <column name="TRANSACTION_DSC_MLG" length="510" />
+        </property>
+        <property name="sourceCode" type="java.lang.String">
+            <column name="SOURCE_CODE" length="20" />
+        </property>
+        <property name="etlDate" type="java.util.Date">
+            <column name="ETL_DATE" length="7" />
+        </property>
+    </class>
+</hibernate-mapping>
+

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="DXSearchBean" showName="待核销账户查询" showNameKey="DXSearchBean" addButton="false" deleteButton="false">
+  <pkField>caseId</pkField>
+   <fields>
+   <field name="caseId" showName="催收索引号" showNameKey="DXSearchBean.caseId">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+   <field name="accountNbr" showName="账户号" showNameKey="DXSearchBean.accountNbr">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="customerName" showName="客户姓名" showNameKey="DXSearchBean.customerName">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="cardNbr" showName="卡片号码" showNameKey="DXSearchBean.cardNbr">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="custIdNbr" showName="证件号" showNameKey="DXSearchBean.custIdNbr">
+      <type>date</type>
+      <dataType>Integer</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="custNbr" showName="客户号" showNameKey="DXSearchBean.custNbr">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    <field name="acctUpAmt" showName="当前户口余额" showNameKey="DXSearchBean.acctUpAmt">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    <field name="acctDtlmt" showName="最后还款日期" showNameKey="DXSearchBean.acctDtlmt">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    <field name="acctDtldlq" showName="最后延滞日期" showNameKey="DXSearchBean.acctDtldlq">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    </fields>
+    <entityClass>workbench.app.cc.entities.hx.search.DXSearchBean</entityClass>
+  </meta>

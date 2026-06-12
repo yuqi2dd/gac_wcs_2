@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ModelType"  showName="模块类别" showNameKey="ModelType">
+  <pkField>modelTypeId</pkField>
+  <fields>
+    <field name="modelTypeId" showName="模块类别ID" showNameKey="ModelTypeID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>8</maxLength>
+	  <minLength>8</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>  
+    <field name="modeltypeName" showName="模块类别名称" showNameKey="ModelTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="modeltypeNameEn" showName="模块类别名称(英)" showNameKey="ModelTypeNameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="modeltypeNameI18N" showName="模块类别名称" showNameKey="ModelTypeNameI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="isvalid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+    <field name="icon" showName="图标" showNameKey="icon">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="sort" showName="显示顺序" showNameKey="tm.sort">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  <search>
+	<field key="modelTypeId" express="o.modelTypeId like ?"></field>
+	<field key="modeltypeName" express="o.modeltypeName like ?"></field>
+</search>
+  <entityClass>workbench.entities.generated.ModelType</entityClass>
+</meta>

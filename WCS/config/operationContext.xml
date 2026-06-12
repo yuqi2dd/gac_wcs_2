@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	
+	<!--<bean id="dataSource"
+		class="org.apache.commons.dbcp.BasicDataSource"
+		destroy-method="close">
+		<property name="driverClassName">
+			 <value>oracle.jdbc.driver.OracleDriver</value> 
+			<value>com.p6spy.engine.spy.P6SpyDriver</value>
+		</property>
+		<property name="url">
+			<value>jdbc:oracle:thin:@172.16.237.123:1521:wb</value>
+		</property>
+
+		<property name="username">
+			<value>wb_deploy</value>
+		</property>
+		<property name="password">
+			<value>oracle</value>
+		</property>
+	</bean>
+
+	-->
+
+	<!-- start for operation definition -->
+	<bean id="HXExternalData"
+		class="workbench.apps.cc.functions.bulk.BulkOperationProcess">
+		<property name="reportMessage" value="Success:%success%, Error:%error%, Total:%total%, Time:%time%s"/>
+		<property name="renameFileName" value="true"></property>
+		<property name="bulkOperationLogger">
+			<bean class="workbench.apps.cc.functions.bulk.BulkOperationFileLogger">
+				<property name="redoFileName" value="/HXEXTERNALDATA.REDO.%date%.txt"/>
+				<property name="exceptionFileName" value="/HXEXTERNALDATA.EXCEPTION.%date%.txt"/>
+				<property name="infoFileName" value="/HXEXTERNALDATA.INFO.%date%.txt"/>
+				<property name="includeErrorMessage" value="false"/>
+				<property name="charset" value="GBK"/>
+			</bean>
+		</property>
+		<property name="source">
+			<bean class="workbench.apps.cc.functions.bulk.CSVBeanSource">
+				<property name="fileName" value="/hxExternalData.csv" /><!-- hx外部金融信息 -->
+				<property name="charset" value="GBK" />
+				<property name="delimiter" value="," />
+				<property name="keyMapping">
+					<map>
+						<entry key="acctEntityId" value="0"/>
+						<entry key="hxSerialNumber" value="1"/>
+						<entry key="name" value="2"/>
+						<entry key="idNumber" value="3"/>
+						<entry key="cardNumber" value="4"/>
+						<entry key="accountNumber" value="5"/>
+						<entry key="branchNumber" value="6"/>
+						
+						<entry key="cardType" value="7"/>
+						<entry key="currency" value="8"/>
+						<entry key="hxPrincipal" value="9"/>
+						<entry key="hxBeginInterest" value="10"/>
+						<entry key="hxBeginFee" value="11"/>
+						<entry key="hxLayerFee" value="12"/>
+						<!-- 
+						<entry key="hxAfterInterest" value="11"/>
+						<entry key="hxAfterFee" value="14"/>
+						-->
+					</map>
+				</property>
+			</bean>
+		</property>
+		<property name="ruleDefinitions">
+			<list>
+				<map>
+					<!-- Condition1 -->
+					<entry key="condition"><value>getValue('cardNumber') != ""</value></entry>
+					<entry key="serialNumber"><value>true</value></entry>
+					<entry key="acctEntityId"><value>true</value></entry>
+					<entry key="actionList">
+						<list>
+							<bean class="workbench.apps.cc.functions.bulk.BulkOperationVariableHandler">
+								<property name="name" value="newHxData"/>
+								<property name="initValue"><value>new java.util.LinkedList()</value></property>
+								<property name="valueExpression"><value>#newHxData.add(getValue('cardNumber'))</value></property>
+							</bean>
+						</list>
+					</entry>
+				</map>
+			</list>
+		</property>
+	</bean>
+	<!-- end for operation definition -->
+</beans>

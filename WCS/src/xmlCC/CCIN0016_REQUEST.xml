@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0016>
+	<base>CCIN0016</base>
+	<node>
+		<name>C0016I_OPR_TYPE</name>
+		<size>8</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0016I_BANK_NBR</name>
+		<size>4</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0016I_APPM_NBR</name>
+		<size>14</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0016I_RESERVE</name>
+		<size>1000</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+</MTCCIN0016>

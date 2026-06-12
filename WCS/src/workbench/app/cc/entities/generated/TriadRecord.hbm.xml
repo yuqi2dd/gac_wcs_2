@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping default-lazy="true">
+
+    <class name="workbench.app.cc.entities.generated.TriadRecord" table="CM_TRIAD_RECORD" lazy="true">
+        
+        <id name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true"/>
+        </id>
+        
+        <property name="custEntityId" type="string">
+            <column name="CUST_ENTITY_ID" length="20" not-null="true"/>
+        </property>
+        
+        <property name="acctEntityId" type="string">
+            <column name="ACCT_ENTITY_ID" length="20" />
+        </property>
+        
+        <property name="banknbr" type="string">
+            <column name="BANKNBR" length="4" />
+        </property>
+        
+        <property name="acctnbr" type="string">
+            <column name="ACCTNBR" length="19" not-null="true" />
+        </property>
+        
+    	<property name="custnbr" type="string">
+            <column name="CUSTNBR" length="16" not-null="true" />
+        </property>
+        
+        <property name="scenarioId" type="integer">
+            <column name="SCENARIO_ID" length="26" not-null="true" />
+        </property>
+        
+        <property name="fixedAction1" type="string">
+            <column name="FIXED_ACTION_1" length="5" />
+        </property>
+        
+        <property name="fixedAction2" type="string">
+            <column name="FIXED_ACTION_2" length="5" />
+        </property>
+        
+        <property name="timedAction1" type="string">
+            <column name="TIMED_ACTION_1" length="6" />
+        </property>
+        
+        <property name="timedAction2" type="string">
+            <column name="TIMED_ACTION_2" length="4" />
+        </property>
+        
+        <property name="timedAction3" type="string">
+            <column name="TIMED_ACTION_3" length="5" />
+        </property>
+        
+        <property name="catchUpControl" type="string">
+            <column name="CATCH_UP_CONTROL" length="1" />
+        </property>
+        
+        <property name="timedAction4" type="string">
+            <column name="TIMED_ACTION_4" length="5"/>
+        </property>
+        
+        <property name="timedAction5" type="string">
+            <column name="TIMED_ACTION_5" length="5" />
+        </property>
+        
+        <property name="reclassReason" type="integer">
+            <column name="RECLASS_REASON" />
+        </property>
+        
+        <property name="reclassIndicator" type="integer">
+            <column name="RECLASS_INDICATOR" />
+        </property>
+        
+        <property name="triadRecordDate" type="date">
+            <column name="TRIAD_RECORD_DATE" not-null="true" />
+        </property>
+        
+        <!-- <one-to-one name="card" class="workbench.app.cc.entities.generated.Card" lazy="true"/> -->
+       
+    </class>
+    
+</hibernate-mapping>

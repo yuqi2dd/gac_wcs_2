@@ -22,6 +22,9 @@ public class TaskCategoryPosition {
     @Column(name = "POSITION_ID")
     private String positionId;
 
+    @Column(name = "POWER")
+    private Integer power;
+
     public String getTaskCategoryId() {
         return taskCategoryId;
     }
@@ -36,5 +39,13 @@ public class TaskCategoryPosition {
 
     public void setPositionId(String positionId) {
         this.positionId = positionId;
+    }
+
+    public Integer getPower() {
+        return power;
+    }
+
+    public void setPower(Integer power) {
+        this.power = power;
     }
 }

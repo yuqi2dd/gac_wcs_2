@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CaseAcct" table="CM_CASE_ACCT" >
+        <id name="acctEntityId" type="string">
+            <column name="ACCT_ENTITY_ID" length="20" />
+        </id>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>     
+    </class>
+</hibernate-mapping>

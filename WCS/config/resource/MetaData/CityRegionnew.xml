@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CityRegion" showName="区域代码" showNameKey="CityRegion">
+  <pkField>regionCode</pkField>
+  <nameField>regionName</nameField>
+  <fields>
+    <field name="regionCode" showName="区域代码" showNameKey="cityRegionCode">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>4</maxLength>
+      <minLength>4</minLength>
+      <dataType>CompStrMaxMin</dataType>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>  
+    <field name="regionName" showName="区域名称" showNameKey="regionName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>25</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field><!--
+    <field name="regionNameEn" showName="区域名称（英）" showNameKey="regionNameEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>25</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    --><field name="regionNameI18N" showName="regionName" showNameKey="regionNameI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>25</maxLength>
+      <nullable>true</nullable><queriable>true</queriable>
+    </field>
+    <field name="regionDesc" showName="区域描述" showNameKey="regionDesc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+    <!--<field name="regionDescEn" showName="区域描述（英）" showNameKey="regionDescEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+   --><field name="regionDescI18N" showName="regionDesc" showNameKey="regionDescI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>100</maxLength><queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="是否有效" showNameKey="regionIsValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    
+	  
+   
+  </fields>
+  
+  
+  <entityClass>workbench.apps.css.entities.generated.CityRegion</entityClass>
+</meta>

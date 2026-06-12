@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CityInfo" showName="TaskType" showNameKey="CityInfo">
+  <pkField>cityCode</pkField>
+
+  <fields>
+  	<field name="cityCode" showName="城市代码" showNameKey="cityCode">
+      <type>string</type>
+      <dataType>CompStrMaxMin</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>5</maxLength>
+      <minLength>5</minLength><queriable>true</queriable>
+    </field>
+    <field name="cityName" showName="城市名称" showNameKey="cityName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>ture</addable>
+      <updatable>true</updatable>
+      <listable>ture</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>15</maxLength><queriable>true</queriable>
+    </field>
+    <field name="regionCode" showName="区域" showNameKey="regionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>cityRegionList</enum><queriable>true</queriable>
+    </field>
+    <field name="modifyUser" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="modifyDatetime" showName="最后更新时间" showNameKey="updateDt">
+ 
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <!-- End  -->  
+    
+  </fields>
+ 
+  <entityClass>workbench.apps.css.entities.generated.CityInfo</entityClass>
+</meta>

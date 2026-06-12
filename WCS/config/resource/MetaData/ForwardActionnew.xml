@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ForwardAction" showName="案件转发动作" showNameKey="ForwardAction">
+  <pkField>actionID</pkField>
+  <fields>
+    <field name="actionID" showName="动作ID号" showNameKey="ActionID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="forwardto" showName="转发目的" showNameKey="ForwardTo">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+     <field name="reasonId" showName="转发原因" showNameKey="ForwardReason">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength></maxLength>
+      <nullable>true</nullable>
+      <enum>reasonType</enum>
+      <idField>reasonId</idField>
+    </field>
+
+    <field name="forwardPriority" showName="优先级" showNameKey="Priority">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.ForwardAction</entityClass>
+</meta>

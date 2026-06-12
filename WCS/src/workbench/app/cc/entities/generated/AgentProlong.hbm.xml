@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentProlong" table="PM_AGENT_PROLONG" >
+        <id name="seq" type="integer">
+            <column name="SEQ" />
+            <generator class="sequence">
+                <param name="sequence">PM_SEQUENCE</param>
+            </generator>
+        </id>
+        <many-to-one name="agentCase" class="workbench.app.cc.entities.generated.AgentCase" fetch="select">
+            <column name="AGENT_CASE_ID" not-null="true" />
+        </many-to-one>
+        <property name="fileId" type="string">
+            <column name="FILE_ID" length="80" />
+        </property>
+        <property name="days" type="integer">
+            <column name="DAYS" />
+        </property>
+        <property name="operator" type="string">
+            <column name="OPERATOR" length="10" />
+        </property>
+        <property name="opType" type="string">
+            <column name="OP_TYPE" length="1" />
+        </property>
+        <property name="opTime" type="date">
+            <column name="OP_TIME" length="26" />
+        </property>
+    </class>
+</hibernate-mapping>

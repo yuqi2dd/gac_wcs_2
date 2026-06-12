@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.CaseField">
+  <pkField>fieldEntityId</pkField>
+  <fields>
+    <field name="fieldName" showName="fieldName" showNameKey="fieldName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="fieldValue" showName="fieldValue" showNameKey="fieldValue">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="fieldEntityId" showName="fieldEntityId" showNameKey="fieldEntityId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase">
+      <type></type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  <relations>
+    <relation name="myCase" type="to-one">
+      <relatedEntity>workbench.entities.generated.MyCase</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+  </relations>
+  <entityClass>workbench.entities.generated.CaseField</entityClass>
+</meta>

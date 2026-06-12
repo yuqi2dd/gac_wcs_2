@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="litTask">
+	<entitys>
+		<entity note="collectionCaseInfo" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="caseinfo.overdueDD" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="caseinfo.firstInputFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.riskLevel" note="riskLevel" description="" unit="null" enumKey="riskType" />
+			
+			<attribute attr="caseSumNew.repossDays" note="repossDays" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.reasonCode" note="CaseSumNew.reasonCode" description="" unit="null" enumKey="collType" />
+			
+			<attribute attr="caseSumNew.specialCode" note="SpecialCode" description="" unit="null" enumKey="mandatoryStage" />
+			<!-- ADD BY 20160505 -->
+			<attribute attr="caseSumNew.overdueInterestInd" note="overdueInterestInd" description="" unit="null" enumKey="tfStatusList" />
+			<!-- ADD BY 20161025 -->
+			<attribute attr="caseSumNew.manWriteoffColl" note="manWriteoffColl" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20161206 -->
+			<attribute attr="caseSumNew.repossStatus" note="repossStatus" description="" unit="null" enumKey="RepossStatus" />
+			<!-- ADD BY 20170524 -->
+			<attribute attr="caseSumNew.smeFlag" note="smeFlag" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20200901 -->
+			<attribute attr="caseSumNew.mortageFlag" note="mortageFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="taskType" description="" unit="null" enumKey="ruleTaskType">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

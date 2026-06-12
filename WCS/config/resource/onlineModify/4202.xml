@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4202" name="Customer Info Change" showName="CustInfoChange" desc="卡片标志修改" totalLength="354" resultSetType="4">
+	<Field name="_$FLGH" showName="_$FLGH" desc="域长度" type="n" length="4" iotype="io"  />
+	<Field name="custbank" showName="custbank" desc="银行代号" length="4" type="n" iotype="io" />
+	<Field name="custnbr" showName="custnbr" desc="持卡人代号"  length="16" type="an" iotype="io" />
+	<Field name="flagTable" showName="FlagTable" desc="修改标志组"  length="50" type="a" iotype="io" />
+	<Field name="custlname" showName="crdblk" desc="持卡人姓名"  length="30" type="ans" iotype="io" />
+	<Field name="custidnbr" showName="crdblk" desc="持卡人证件号码"  length="18" type="an" iotype="io" />
+	<Field name="custsex" showName="crdblk" desc="持卡人性别"  length="1" type="a" iotype="io" />
+	<Field name="custphone" showName="crdblk" desc="持卡人住宅电话"  length="15" type="an" iotype="io" />
+	<Field name="custmphone" showName="crdblk" desc="持卡人手机"  length="15" type="an" iotype="io" />
+	<Field name="custemp" showName="crdblk" desc="持卡人公司名称"  length="30" type="ans" iotype="io" />
+	<Field name="custemptel" showName="crdblk" desc="持卡人公司电话"  length="15" type="an" iotype="io" />
+	<Field name="custmaddr1" showName="crdblk" desc="帐单通讯地址1"  length="30" type="ans" iotype="io" />
+	<Field name="custmaddr2" showName="crdblk" desc="帐单通讯地址2"  length="30" type="ans" iotype="io" />
+	<Field name="custmcity" showName="crdblk" desc="帐单通讯城市"  length="20" type="ans" iotype="io" />
+	<Field name="custmprov" showName="crdblk" desc="帐单通讯省"  length="20" type="ans" iotype="io" />
+	<Field name="custmzip" showName="crdblk" desc="帐单通讯邮政编码"  length="6" type="an" iotype="io" />
+	<Field name="custaddr1" showName="crdblk" desc="持卡人地址1"  length="30" type="ans" iotype="io" />
+	<Field name="custaddr2" showName="crdblk" desc="持卡人地址2"  length="30" type="ans" iotype="io" />
+	<Field name="custcity" showName="crdblk" desc="持卡人城市"  length="20" type="ans" iotype="io" />
+	<Field name="custprov" showName="crdblk" desc="持卡人省"  length="20" type="ans" iotype="io" />
+	<Field name="custzip" showName="crdblk" desc="持卡人邮政编码"  length="6" type="an" iotype="io" />
+	<Field name="custempa1" showName="crdblk" desc="持卡人公司地址1"  length="30" type="ans" iotype="io" />
+	<Field name="custempa2" showName="crdblk" desc="持卡人公司地址2"  length="30" type="ans" iotype="io" />
+	<Field name="custempaz" showName="crdblk" desc="持卡人公司邮政编码"  length="6" type="an" iotype="io" />
+	<Field name="custglnam" showName="crdblk" desc="联系人姓名"  length="30" type="ans" iotype="io" />
+	<Field name="custglrln" showName="crdblk" desc="联系人与持卡人关系"  length="30" type="ans" iotype="io" />
+	<Field name="_custgemptl" showName="crdblk" desc="联系人电话"  length="15" type="an" iotype="io" />
+	<Field name="custgaddr1" showName="crdblk" desc="联系人地址1"  length="30" type="ans" iotype="io" />
+	<Field name="custgaddr2" showName="crdblk" desc="联系人地址2"  length="30" type="ans" iotype="io" />
+	<Field name="custgcity" showName="crdblk" desc="联系人城市"  length="20" type="ans" iotype="io" />
+	<Field name="custgprov" showName="crdblk" desc="联系人省"  length="20" type="ans" iotype="io" />
+	<Field name="custgzip" showName="crdblk" desc="联系人邮政编码"  length="6" type="an" iotype="io" />
+	<Field name="custgocc" showName="crdblk" desc="联系人职务"  length="14" type="ans" iotype="io" />
+	<Field name="custgemp" showName="crdblk" desc="联系人公司名称"  length="30" type="ans" iotype="io" />
+	<Field name="custgemptl" showName="crdblk" desc="联系人公司电话"  length="15" type="an" iotype="io" />
+	<Field name="custgempa1" showName="crdblk" desc="联系人公司地址1"  length="30" type="ans" iotype="io" />
+	<Field name="custgempa2" showName="crdblk" desc="联系人公司地址2"  length="30" type="ans" iotype="io" />
+	<Field name="custgempaz" showName="crdblk" desc="联系人公司邮政编码"  length="6" type="an" iotype="io" />
+	<Field name="custemail" showName="crdblk" desc="持卡人电邮"  length="40" type="an" iotype="io" />
+	<Field name="custmemo" showName="crdblk" desc="CAMM备忘事项"  length="76" type="ans" iotype="io" />
+	<Field name="custcname" showName="crdblk" desc="公司名称"  length="30" type="ans" iotype="io" />
+	<Field name="custcbusi" showName="crdblk" desc="公司企业特性"  length="16" type="a" iotype="io" />
+	<Field name="custcregd" showName="crdblk" desc="公司注册日期"  length="8" type="n" iotype="io" />
+	<Field name="custcregn" showName="crdblk" desc="公司注册号码"  length="16" type="a" iotype="io" />
+	<Field name="custccont" showName="crdblk" desc="公司联络人"  length="22" type="ans" iotype="io" />
+	<Field name="custctel" showName="crdblk" desc="公司电话"  length="15" type="an" iotype="io" />
+	<Field name="custcbank" showName="crdblk" desc="公司基本账户开户银行"  length="20" type="a" iotype="io" />
+	<Field name="custcbkact" showName="crdblk" desc="公司基本账户"  length="25" type="a" iotype="io" />
+	<Field name="custfbank" showName="crdblk" desc="公司外汇账户开户银行"  length="20" type="a" iotype="io" />
+	<Field name="custfbkact" showName="crdblk" desc="公司外汇账户"  length="25" type="a" iotype="io" />
+	<Field name="custcmemo" showName="crdblk" desc="催收备注"  length="40" type="ans" iotype="io" />
+	<input>
+		<part id="1" name="Search1" showName="Search1">
+	<item name="custbank" showName="custbank" desc="银行代号" inputLength="4" dataType="String"  nullable="false"/>
+	<item name="custnbr" showName="custnbr" desc="持卡人代号"  inputLength="16" dataType="String" nullable="false" />
+	<item name="flagTable" showName="FlagTable" desc="修改标志组"  inputLength="50" dataType="String" nullable="false" />
+	<item name="custlname" showName="crdblk" desc="持卡人姓名"  inputLength="30" dataType="String" />
+	<item name="custidnbr" showName="crdblk" desc="持卡人证件号码"  inputLength="18" dataType="String" />
+	<item name="custsex" showName="crdblk" desc="持卡人性别"  inputLength="1" dataType="String" />
+	<item name="custphone" showName="crdblk" desc="持卡人住宅电话"  inputLength="15" dataType="String"  />
+	<item name="custmphone" showName="crdblk" desc="持卡人手机"  inputLength="15" dataType="String"  />
+	<item name="custemp" showName="crdblk" desc="持卡人公司名称"  inputLength="30" dataType="String" />
+	<item name="custemptel" showName="crdblk" desc="持卡人公司电话"  inputLength="15" dataType="String"  />
+	<item name="custmaddr1" showName="crdblk" desc="帐单通讯地址1"  inputLength="30" dataType="String" />
+	<item name="custmaddr2" showName="crdblk" desc="帐单通讯地址2"  inputLength="30" dataType="String" />
+	<item name="custmcity" showName="crdblk" desc="帐单通讯城市"  inputLength="20" dataType="String"  />
+	<item name="custmprov" showName="crdblk" desc="帐单通讯省"  inputLength="20" dataType="String"  />
+	<item name="custmzip" showName="crdblk" desc="帐单通讯邮政编码"  inputLength="6" dataType="String"  />
+	<item name="custaddr1" showName="crdblk" desc="持卡人地址1"  inputLength="30" dataType="String" />
+	<item name="custaddr2" showName="crdblk" desc="持卡人地址2"  inputLength="30" dataType="String"  />
+	<item name="custcity" showName="crdblk" desc="持卡人城市"  inputLength="20" dataType="String"  />
+	<item name="custprov" showName="crdblk" desc="持卡人省"  inputLength="20" dataType="String" />
+	<item name="custzip" showName="crdblk" desc="持卡人邮政编码"  inputLength="6" dataType="String" />
+	<item name="custempa1" showName="crdblk" desc="持卡人公司地址1"  inputLength="30" dataType="String" />
+	<item name="custempa2" showName="crdblk" desc="持卡人公司地址2"  inputLength="30" dataType="String" />
+	<item name="custempaz" showName="crdblk" desc="持卡人公司邮政编码"  inputLength="6" dataType="String" />
+	<item name="custglnam" showName="crdblk" desc="联系人姓名"  inputLength="30" dataType="String"  />
+	<item name="custglrln" showName="crdblk" desc="联系人与持卡人关系"  inputLength="30" dataType="String"  />
+	<item name="_custgemptl" showName="crdblk" desc="联系人电话"  inputLength="15" dataType="String" />
+	<item name="custgaddr1" showName="crdblk" desc="联系人地址1"  inputLength="30" dataType="String" />
+	<item name="custgaddr2" showName="crdblk" desc="联系人地址2"  inputLength="30" dataType="String"  />
+	<item name="custgcity" showName="crdblk" desc="联系人城市"  inputLength="20" dataType="String"  />
+	<item name="custgprov" showName="crdblk" desc="联系人省"  inputLength="20" dataType="String"  />
+	<item name="custgzip" showName="crdblk" desc="联系人邮政编码"  inputLength="6" dataType="String" />
+	<item name="custgocc" showName="crdblk" desc="联系人职务"  inputLength="14" dataType="String" />
+	<item name="custgemp" showName="crdblk" desc="联系人公司名称"  inputLength="30" dataType="String" />
+	<item name="custgemptl" showName="crdblk" desc="联系人公司电话"  inputLength="15" dataType="String" />
+	<item name="custgempa1" showName="crdblk" desc="联系人公司地址1"  inputLength="30" dataType="String" />
+	<item name="custgempa2" showName="crdblk" desc="联系人公司地址2"  inputLength="30" dataType="String"  />
+	<item name="custgempaz" showName="crdblk" desc="联系人公司邮政编码"  inputLength="6" dataType="String"  />
+	<item name="custemail" showName="crdblk" desc="持卡人电邮"  inputLength="40" dataType="String" />
+	<item name="custmemo" showName="crdblk" desc="CAMM备忘事项"  inputLength="76" dataType="String" />
+	<item name="custcname" showName="crdblk" desc="公司名称"  inputLength="30" dataType="String"  />
+	<item name="custcbusi" showName="crdblk" desc="公司企业特性"  inputLength="16" dataType="String"  />
+	<item name="custcregd" showName="crdblk" desc="公司注册日期"  inputLength="8" dataType="String"  />
+	<item name="custcregn" showName="crdblk" desc="公司注册号码"  inputLength="16" dataType="String"  />
+	<item name="custccont" showName="crdblk" desc="公司联络人"  inputLength="22" dataType="String"  />
+	<item name="custctel" showName="crdblk" desc="公司电话"  inputLength="15" dataType="String"  />
+	<item name="custcbank" showName="crdblk" desc="公司基本账户开户银行"  inputLength="20" dataType="String" />
+	<item name="custcbkact" showName="crdblk" desc="公司基本账户"  inputLength="25" dataType="String"  />
+	<item name="custfbank" showName="crdblk" desc="公司外汇账户开户银行"  inputLength="20" dataType="String" />
+	<item name="custfbkact" showName="crdblk" desc="公司外汇账户"  inputLength="25" dataType="String"  />
+	<item name="custcmemo" showName="crdblk" desc="催收备注"  inputLength="40" dataType="String" />
+		</part>
+	</input>
+	<output>
+		<Detail>
+			CardNo CardBlockCode
+		</Detail>
+	</output>
+</OLQuery>

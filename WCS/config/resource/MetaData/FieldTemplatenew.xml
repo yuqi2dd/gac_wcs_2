@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="FieldTemplate" showName="字段模板" showNameKey="FieldTemplate">
+<pkField>fieldTemplateID</pkField>
+<fields>
+ <field name="fieldTemplateID" showName="字段模板代码" showNameKey="FieldTemplateID">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<enum></enum>
+</field>
+
+<field name="fieldName" showName="字段模板名称" showNameKey="TemplateName">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<enum></enum>
+</field>
+<field name="fieldDescription" showName="字段模板描述" showNameKey="TemplateDescription">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <enum></enum>
+    
+</field>
+</fields>
+</Meta>

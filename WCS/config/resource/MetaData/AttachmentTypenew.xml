@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.apps.css.entities.generated.AttachmentType" showName="AttachmentType" showNameKey="Attachment">
+  <pkField>typId</pkField>
+  <nameField>typName</nameField>
+  <fields>
+  <field name="typId" showName="typId" showNameKey="Attachment.Type.Id">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+	  <minLength>4</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="typName" showName="typName" showNameKey="Attachment.Type.Name">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    
+    <field name="typDesc" showName="typDesc" showNameKey="Attachment.Type.Desc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+      
+    <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.AttachmentType</entityClass>
+</meta>

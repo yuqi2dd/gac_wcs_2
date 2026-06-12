@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-4-3 15:35:41 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.AutoCollection" table="CM_AUTO_COLLECTION">
+        <id name="seq" type="string">
+            <column name="SEQ" length="20"/>
+            <!-- generator class="sequence">
+                <param name="sequence">AUTO_CC_SEQUENCE</param>
+            </generator-->
+            <generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">SEQUENCE_AUTO_CC</param>
+			</generator>
+        </id>
+        <property name="caseId" type="string" update="false">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        <property name="caseTypeId" type="string" update="false">
+            <column name="CASE_TYPE_ID" length="4" not-null="true" />
+        </property>
+        <property name="taskId" type="string" update="false">
+            <column name="TASK_ID" length="20" not-null="true" />
+        </property>
+        <property name="taskTypeId" type="string" update="false">
+            <column name="TASK_TYPE_ID" length="10" not-null="true" />
+        </property>
+        <property name="contentTemplateId" type="string" update="false">
+            <column name="CONTENT_TEMPLATE_ID" length="8" not-null="true" />
+        </property>
+        <property name="contentTypeId" type="string" update="false">
+            <column name="CONTENT_TYPE_ID" length="4" not-null="true" />
+        </property>
+        <property name="previousRuntime" type="java.sql.Timestamp">
+            <column name="PREVIOUS_RUNTIME" length="26" />
+        </property>
+        <property name="nextRuntime" type="java.sql.Timestamp">
+            <column name="NEXT_RUNTIME" length="26" />
+        </property>
+        <property name="frequency" type="integer">
+            <column name="FREQUENCY" />
+        </property>
+        <property name="channelType" type="string" update="false">
+            <column name="CHANNEL_TYPE" length="6" not-null="true" />
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="1" not-null="true" />
+        </property>
+        <property name="isFilter" type="string" update="false">
+            <column name="IS_FILTER" length="1" not-null="true" />
+        </property>
+        <property name="isDeleteAfterFire" type="string" update="false">
+            <column name="IS_DELETE_AFTER_FIRE" length="1" not-null="false" />
+        </property>
+    </class>
+</hibernate-mapping>

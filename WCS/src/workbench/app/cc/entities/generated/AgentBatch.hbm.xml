@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentBatch" table="PM_AGENT_BATCH" >
+        <id name="batchId" type="string">
+            <column name="BATCH_ID" length="10" />
+            <generator class="assigned"/>
+        </id>
+        <many-to-one name="agent" class="workbench.app.cc.entities.generated.Agent" fetch="select">
+            <column name="AGENT_ID" length="10" not-null="true" />
+        </many-to-one>
+        <property name="batchNumber" type="integer">
+            <column name="BATCH_NUMBER" not-null="true" />
+        </property>
+        <property name="exportStatus" type="string">
+            <column name="EXPORT_STATUS" length="10" not-null="true" />
+        </property>
+        <property name="exportTime" type="date">
+            <column name="EXPORT_TIME" length="26" />
+        </property>
+        
+        <property name="fileDelFlag" type="string">
+            <column name="FILEDELFLAG" length="1" />
+        </property>
+        
+        <property name="bank" type="string">
+            <column name="BANK" length="4" />
+        </property>
+        <property name="hand3" type="integer">
+            <column name="HAND3" />
+        </property>
+        <property name="batchCreateId" type="integer">
+            <column name="BATCH_CREATE_ID" />
+        </property>
+        <set name="agentCases" inverse="true">
+            <key>
+                <column name="BATCH_ID" length="10" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.generated.AgentCase" />
+        </set>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="TableLog"  showName="敏感数据表维护" showNameKey="TableLog" addButton="false" deleteButton="false">
+  <pkField>id</pkField>
+  <add>false</add>
+  <delete>false</delete>
+  <fields>
+  <field name="id" showName="序号" showNameKey="ID">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>true</addable>
+	<updatable>false</updatable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable>
+    <enum></enum>
+ </field>
+ 
+  <field name="tablename" showName="表名" showNameKey="tableName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>false</addable>
+	<updatable>false</updatable>
+    <maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+    <enum></enum>
+  </field>
+  
+  <field name="discription" showName="描述" showNameKey="description">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+    <maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+    <enum></enum>
+  </field>
+   <!--<field name="discriptionEn" showName="描述(英)" showNameKey="descriptionEn">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>
+	<updatable>true</updatable>
+    <maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+    <enum></enum>
+  </field>
+  --><field name="discriptionI18N" showName="描述" showNameKey="descriptionI18N">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>
+	<updatable>false</updatable>
+    <maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+    <enum></enum>
+  </field>
+  
+  <field name="islog" showName="是否记录日志" showNameKey="islog">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>false</addable>
+	<updatable>true</updatable>
+    <maxLength>1</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+    <enum>NoOrYes</enum>
+  </field>
+  
+  <field name="isvalid" showName="是否有效��" showNameKey="isValid">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>NoOrYes</enum>
+    </field>
+</fields>
+  <entityClass>workbench.entities.generated.TableLog</entityClass>
+</meta>

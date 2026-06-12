@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!-- for hibernate configuration -->
+	<bean id="dataSource" class="workbench.core.db.jdbc.ConfigDataSource">
+		<property name="isolationLevelName" value="TRANSACTION_READ_COMMITTED"/>
+		<property name="dataSource" ref="defaultDataSource"/>
+	</bean>
+
+	<bean id="secondDataSource" class="workbench.core.db.jdbc.ConfigDataSource">
+		<property name="isolationLevelName" value="TRANSACTION_READ_COMMITTED"></property>
+		<property name="dataSource" ref="backupDataSource"></property>
+	</bean>
+
+	<bean id="mdDataSource" class="workbench.core.db.jdbc.ConfigDataSource">
+		<property name="isolationLevelName" value="TRANSACTION_READ_COMMITTED"/>
+		<property name="dataSource" ref="wcsMdDataSource"/>
+	</bean>
+
+	<bean id="mdBackUpDataSource" class="workbench.core.db.jdbc.ConfigDataSource">
+		<property name="isolationLevelName" value="TRANSACTION_READ_COMMITTED"></property>
+		<property name="dataSource" ref="wcsMdBackUpDataSource"></property>
+	</bean>
+
+	<!-- session factory -->
+	<bean id="nativeJdbcExtractor"
+		  class="org.springframework.jdbc.support.nativejdbc.SimpleNativeJdbcExtractor"/>
+
+	<bean id="oracleLobHandle"
+		  class="org.springframework.jdbc.support.lob.OracleLobHandler"
+		  lazy-init="true">
+		<property name="nativeJdbcExtractor">
+			<ref local="nativeJdbcExtractor"/>
+		</property>
+	</bean>
+	<bean id="DB2LobHandle"
+		  class="org.springframework.jdbc.support.lob.DefaultLobHandler"
+		  lazy-init="true">
+	</bean>
+	<bean id="sessionFactory"
+		  class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+		<property name="dataSource" ref="dataSource"/>
+		<property name="lobHandler">
+			<ref bean="oracleLobHandle"/>
+		</property>
+		<!--<property name="mappingJarLocations">
+            <list>
+                <value>classpath:wcs_batch.jar</value>
+            </list>
+        </property>-->
+		<property name="mappingDirectoryLocations">
+			<list>
+				<value>classpath:workbench/entities/generated/</value>
+				<value>classpath:workbench/app/cc/entities/generated/</value>
+				<value>classpath:net/atos/wcs/entity/</value>
+				<value>classpath:workbench/apps/css/entities/generated/</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.Oracle9Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.connection.isolation">1</prop><!-- 1:read uncommited -->
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+
+				<!--
+                <prop key="hibernate.cache.provider_class">org.hibernate.cache.EhCacheProvider</prop>
+                 -->
+				<!-- <prop key="hibernate.connection.release_mode" >after_transaction</prop>		-->
+				<!--<prop key="hibernate.query.factory_class">org.hibernate.hql.classic.ClassicQueryTranslatorFactory</prop>-->
+			</props>
+		</property>
+	</bean>
+
+	<bean id="backupSessionFactory"
+		  class="org.springframework.orm.hibernate3.LocalSessionFactoryBean"
+		  lazy-init="true">
+		<property name="dataSource" ref="secondDataSource"/>
+		<property name="lobHandler">
+			<ref bean="oracleLobHandle"/>
+		</property>
+		<property name="mappingDirectoryLocations">
+			<list>
+				<value>classpath:workbench/entities/generated/</value>
+				<value>classpath:workbench/app/cc/entities/generated/</value>
+				<value>classpath:net/atos/wcs/entity/</value>
+				<value>classpath:workbench/apps/css/entities/generated/</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.Oracle9Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.connection.isolation">1</prop>
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+			</props>
+		</property>
+	</bean>
+
+
+	<bean id="wcsMdSessionFactory"
+		  class="org.springframework.orm.hibernate3.LocalSessionFactoryBean"
+		  lazy-init="true">
+		<property name="dataSource" ref="mdDataSource"/>
+		<property name="lobHandler">
+			<ref bean="oracleLobHandle"/>
+		</property>
+		<property name="mappingDirectoryLocations">
+			<list>
+				<value>classpath:workbench/entities/generated/</value>
+				<value>classpath:workbench/app/cc/entities/generated/</value>
+				<value>classpath:net/atos/wcs/entity/</value>
+				<value>classpath:workbench/apps/css/entities/generated/</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.Oracle9Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.connection.isolation">1</prop>
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+			</props>
+		</property>
+	</bean>
+
+
+	<bean id="wcsMdBackUpSessionFactory"
+		  class="org.springframework.orm.hibernate3.LocalSessionFactoryBean"
+		  lazy-init="true">
+		<property name="dataSource" ref="mdBackUpDataSource"/>
+		<property name="lobHandler">
+			<ref bean="oracleLobHandle"/>
+		</property>
+		<property name="mappingDirectoryLocations">
+			<list>
+				<value>classpath:workbench/entities/generated/</value>
+				<value>classpath:workbench/app/cc/entities/generated/</value>
+				<value>classpath:net/atos/wcs/entity/</value>
+				<value>classpath:workbench/apps/css/entities/generated/</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.Oracle9Dialect</prop>
+				<prop key="hibernate.jdbc.fetch_size">50</prop>
+				<prop key="hibernate.jdbc.batch_size">50</prop>
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.connection.release_mode">after_transaction</prop>
+				<prop key="hibernate.connection.isolation">1</prop>
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+			</props>
+		</property>
+	</bean>
+
+
+	<!-- transaction manager -->
+	<bean id="transactionManager"
+		  class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+		<property name="sessionFactory">
+			<ref local="sessionFactory"/>
+		</property>
+	</bean>
+
+	<!-- jdbcTemplate -->
+	<bean id="jdbcTemplate"
+		  class="workbench.core.ext.hibernate.JdbcTemplateEx">
+		<property name="dataSource">
+			<ref local="dataSource"/>
+		</property>
+	</bean>
+
+	<!-- secondJdbcTemplate -->
+	<bean id="secondJdbcTemplate"
+		  class="workbench.core.ext.hibernate.JdbcTemplateEx">
+		<property name="dataSource">
+			<ref local="secondDataSource"/>
+		</property>
+	</bean>
+
+	<bean id="wcsMdJdbcTemplate"
+		  class="workbench.core.ext.hibernate.JdbcTemplateEx">
+		<property name="dataSource">
+			<ref local="mdDataSource"/>
+		</property>
+	</bean>
+
+	<bean id="wcsMdBackupJdbcTemplate"
+		  class="workbench.core.ext.hibernate.JdbcTemplateEx">
+		<property name="dataSource">
+			<ref local="mdBackUpDataSource"/>
+		</property>
+	</bean>
+
+	<!--  entityDAO is the baseDAO, it's abstract -->
+
+	<bean id="entityDAO" abstract="true">
+		<property name="sessionFactory" ref="sessionFactory"/>
+		<property name="jdbcTemplate" ref="jdbcTemplate"/>
+	</bean>
+
+	<bean id="entityDAOProxy" abstract="true"
+		  class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager">
+			<ref bean="transactionManager"/>
+		</property>
+		<property name="transactionAttributes">
+			<props>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<!-- <prop key="get*">PROPAGATION_REQUIRED</prop>-->
+				<prop key="set*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+
+	<!-- end for hibernate configuration -->
+</beans>

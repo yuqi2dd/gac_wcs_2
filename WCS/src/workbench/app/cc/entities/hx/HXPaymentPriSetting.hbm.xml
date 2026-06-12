@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hx">
+
+    <class name="HXPaymentPriSetting" table="SM_PAY_PRI_SETTING">
+        <id name="id"  type="int">
+			<column name="ID"/>
+			<generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+		</id>
+ 		
+ 		<property name="hxPrincipal" type="int">
+            <column name="HX_PRINCIPAL"  not-null="true" />
+        </property>
+        <property name="hxBeginInterest" type="int">
+            <column name="HX_BEGIN_INTEREST"  not-null="true" />
+        </property>
+        <property name="hxBeginFee" type="int">
+            <column name="HX_BEGIN_FEE"  not-null="true" />
+        </property>
+        <property name="hxAfterInterest" type="int">
+            <column name="HX_AFTER_INTEREST"  not-null="true" />
+        </property>
+        <property name="hxAfterFee" type="int">
+            <column name="HX_AFTER_FEE"  not-null="true" />
+        </property>
+        <!-- 
+        <property name="hxPrincipal" column="HX_PRINCIPAL" type="integer" />
+        <property name="hxBeginInterest" column="HX_BEGIN_INTEREST" type="integer"/>
+        <property name="hxBeginFee" column="HX_BEGIN_FEE" type="integer"/>
+        <property name="hxAfterInterest" column="HX_AFTER_INTEREST" type="integer"/>
+        <property name="hxAfterFee" column="HX_AFTER_FEE" type="integer"  />
+        -->
+    </class>
+    
+</hibernate-mapping>

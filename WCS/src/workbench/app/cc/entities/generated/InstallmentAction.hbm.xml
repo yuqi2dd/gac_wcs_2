@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-4-1 11:14:22 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.InstallmentAction" table="CM_INSTALLMENT_ACTION">
+        <id name="actionId" type="string">
+            <column name="ACTION_ID" length="20" />
+            <generator class="assigned" />
+        </id>
+       
+        <property name="installmentTimes" type="integer">
+            <column name="INSTALLMENT_TIMES" />
+        </property>
+        <property name="installmentAmount" type="java.math.BigDecimal">
+            <column name="INSTALLMENT_AMOUNT" precision="15" />
+        </property>
+        <property name="installmentCheckDate" type="date">
+            <column name="INSTALLMENT_CHECK_DATE" length="10" />
+        </property>
+        <property name="intervalTime" type="integer">
+            <column name="INTERVAL_TIME" />
+        </property>
+        <property name="lastInstallAmount" type="java.math.BigDecimal">
+            <column name="LAST_INSTALL_AMOUNT" precision="15" />
+        </property>
+         <property name="firstInstallPayment" type="java.math.BigDecimal">
+            <column name="FIRST_INSTALL_PAYMENT" precision="15" />
+        </property>
+         <property name="currentInstallAmt" type="java.math.BigDecimal">
+            <column name="CURRENT_INSTALL_AMT" precision="15" />
+        </property>
+        <property name="currentIndex" type="integer">
+            <column name="CURRENT_INDEX"/>
+        </property>
+         <property name="currentActionId" type="string">
+            <column name="CURRENT_ACTION_ID" length="20"/>
+        </property>
+    </class>
+</hibernate-mapping>

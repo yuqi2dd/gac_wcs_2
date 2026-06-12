@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.JobTaskControl" table="BM_JOB_TASK_CONTROL" >
+      	<id name="jobFullName" type="string">
+            <column name="JOB_FULL_NAME" length="20"/>
+            <generator class="assigned"></generator>
+        </id>
+        <property name="scheduleTime" type="timestamp">
+            <column name="SCHEDULE_TIME"/>
+        </property>
+        <property name="lastScheduleTime" type="timestamp">
+            <column name="LAST_SCH_TIME"/>
+        </property>
+        <property name="nextScheduleTime" type="timestamp">
+            <column name="NEXT_SCH_TIME"/>
+        </property>
+        <property name="statusTime" type="timestamp">
+            <column name="STATUS_TIME"/>
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="10" />
+        </property>
+        <property name="mode" type="string">
+            <column name="MODE_" length="10" />
+        </property>
+
+        <property name="intervalTime" type="java.lang.Integer">
+            <column name="INTERVAL_TIME" />
+        </property>
+        <property name="dayStartTime" type="string">
+            <column name="DAY_START_TIME" />
+        </property>
+        <property name="dayEndTime" type="string">
+            <column name="DAY_END_TIME" />
+        </property>
+        
+        
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.ChannelApplyCard" table="CM_APPLY_CARDNO" lazy="true">
+        <id name="id" type="java.lang.Long">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">APPLY_CARDNO_SEQUENCE</param>
+            </generator>
+        </id>
+<!--           
+        <many-to-one name="channelApply" class="workbench.app.cc.entities.generated.ChannelApplyInfo" update="false" insert="false" fetch="select">
+            <column name="ACTION_APPLY_ID" not-null="true" />
+        </many-to-one>
+-->       
+        <many-to-one name="channelApply" class="workbench.app.cc.entities.generated.ChannelApplyInfo" insert="false" update="false" fetch="select">
+            <column name="ACTION_APPLY_ID"  />
+        </many-to-one>                
+        <property name="applyId" type="java.lang.Long">
+            <column name="ACTION_APPLY_ID" not-null="true" />
+        </property>
+        <property name="cardNbr" type="string">
+            <column name="CARDNBR" length="19" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>

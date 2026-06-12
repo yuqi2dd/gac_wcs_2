@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:40:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.ModifyEntityHS" table="CM_MODIFY_ENTITY_HS" >
+     <cache usage="read-only"/>
+        <id name="modifyNo" type="string">
+            <column name="MODIFY_NO" length="14" />
+             <generator class="sequence">
+                <param name="sequence">BILL_ID_SEQUENCE</param>
+            </generator>
+        </id>
+        <many-to-one name="editEntityHS" class="workbench.app.cc.entities.hs.EditEntityHS" fetch="select">
+            <column name="EDIT_NO" length="14" not-null="true" />
+        </many-to-one>
+        <property name="applySysId" type="string">
+            <column name="APPLY_SYS_ID" length="14" />
+        </property>
+        <property name="entityName" type="string">
+            <column name="ENTITY_NAME" length="20" />
+        </property>
+        <property name="columnName" type="string">
+            <column name="COLUMN_NAME" length="20" />
+        </property>
+        <property name="columnValue" type="string">
+            <column name="COLUMN_VALUE" />
+        </property>
+        <property name="modifierId" type="string">
+            <column name="MODIFIER_ID" />
+        </property>
+        <property name="modifyTime" type="java.sql.Timestamp">
+            <column name="MODIFY_TIME" length="26" />
+        </property>
+        <property name="note" type="string">
+            <column name="NOTE" length="30" />
+        </property>
+    </class>
+</hibernate-mapping>

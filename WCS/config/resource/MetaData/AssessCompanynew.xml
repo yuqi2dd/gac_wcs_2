@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="AssessCompany" showName="评估公司信息" showNameKey="assessCompany">
+<pkField>acaId</pkField>
+<fields>
+<field name="company" showName="评估公司名称" showNameKey="assessCompany">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>30</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>false</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="contact" showName="联系人" showNameKey="contactPerson">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>20</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>false</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="mobile" showName="手机" showNameKey="phoneNo">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>11</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="phone" showName="座机" showNameKey="cacPhone">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>15</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="assessner" showName="评估师" showNameKey="assessner">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>20</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+
+<field name="email" showName="邮箱" showNameKey="EmailAddress">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>30</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="area" showName="区域" showNameKey="CityRegion">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>20</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="address" showName="地址" showNameKey="Address">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>100</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+<field name="acaDesc" showName="备注" showNameKey="memo">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+     <addable>true</addable>
+	 <maxLength>500</maxLength>
+  	<dataType>CompStrMaxMin</dataType>	
+	 <nullable>true</nullable>
+	 <queriable>false</queriable>
+	<enum></enum>
+</field>
+</fields>
+
+<search>
+	
+ 	<field key="company" express="o.company like ?"></field>
+	<field key="contact" express="o.contact like ?"></field>
+</search>
+<entityClass>net.atos.wcs.entity.assesscompany.AssessCompany</entityClass>
+</Meta>

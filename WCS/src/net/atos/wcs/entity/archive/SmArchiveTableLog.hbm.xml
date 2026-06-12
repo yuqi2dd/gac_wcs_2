@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.SmArchiveTableLog" table="SM_ARCHIVE_TABLE_LOG">
+        <id name="id" type="java.lang.String">
+            <column name="ID" length="32" />
+            <generator class="uuid.hex"></generator>
+        </id>
+        
+        <property name="tableName" type="java.lang.String">
+            <column name="TABLE_NAME" length="100" not-null="true" />
+        </property>
+        
+        <property name="archiveRestoreFlag" type="java.lang.String">
+            <column name="ARCHIVE_RESTORE_FLAG" length="10" />
+        </property>
+        
+        <property name="archiveRestoreDate" type="java.util.Date">
+            <column name="ARCHIVE_RESTORE_DATE" length="7" not-null="true" />
+        </property>
+        
+        <property name="status" type="java.lang.String">
+            <column name="STATUS" length="20" />
+        </property>
+        
+        <property name="errorMsg" type="java.lang.String">
+            <column name="ERROR_MSG" length="4000" />
+        </property>
+        
+        <property name="startTime" type="java.util.Date">
+            <column name="START_TIME" length="7" />
+        </property>
+        
+        <property name="endTime" type="java.util.Date">
+            <column name="END_TIME" length="7" />
+        </property>
+        
+        <property name="batchId" type="java.lang.String">
+            <column name="BATCH_ID" length="50" />
+        </property>
+
+        <property name="remark" type="java.lang.String">
+            <column name="REMARK" length="500" />
+        </property>
+    </class>
+</hibernate-mapping>

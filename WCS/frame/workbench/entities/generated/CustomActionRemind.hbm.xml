@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-4-2 18:58:05 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.CustomActionRemind" table="CM_CUSTOM_ACTION_REMIND">
+        <id name="actionId" type="string">
+            <column name="ACTION_ID" length="20" />
+            <generator class="assigned" />
+        </id>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" />
+        </property>
+        <property name="taskId" type="string">
+            <column name="TASK_ID" length="20" />
+        </property>
+         <property name="type" type="string">
+            <column name="TYPE" length="3" />
+        </property>  
+        <property name="acctnbr" type="string">
+            <column name="ACCTNBR" length="19" />
+        </property>  
+         <property name="acctbank" type="string">
+            <column name="ACCTBANK" length="4" />
+        </property> 
+        <property name="commitAmount" type="java.math.BigDecimal">
+            <column name="COMMIT_AMOUNT" precision="18" scale="5" />
+        </property>
+        <property name="paymentAmount" type="java.math.BigDecimal">
+            <column name="PAYMENT_AMOUNT" precision="18" scale="5" />
+        </property>
+         <property name="commitDate" type="date">
+            <column name="COMMIT_DATE" length="10" />
+        </property>
+         <property name="result" type="string">
+            <column name="RESULT" length="3" />
+        </property>
+       <property name="resultDate" type="date">
+            <column name="RESULT_DATE" length="10" />
+        </property>   
+        <property name="resultTime" type="java.sql.Timestamp">
+            <column name="RESULT_TIME" length="26" />
+        </property>  
+        <!-- 
+        <property name="remindTime" type="java.sql.Timestamp">
+            <column name="REMIND_TIME" length="26" />
+        </property>
+        <property name="previousTime" type="java.sql.Timestamp">
+            <column name="PREVIOUS_TIME" length="26" />
+        </property>
+        <property name="remindStatus" type="string">
+            <column name="REMIND_STATUS" length="1" />
+        </property>
+        <property name="ptpStatus" type="string">
+            <column name="PTP_STATUS" length="1" />
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_TIME" length="26" not-null="true" />
+        </property>
+        <property name="rate" type="integer">
+            <column name="RATE" />
+        </property>
+         -->
+    </class>
+</hibernate-mapping>

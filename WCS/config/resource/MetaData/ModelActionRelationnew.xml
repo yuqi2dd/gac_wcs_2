@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ModelActionRelation"  showName="模块url关系" showNameKey="ModelActionRelation">
+  <pkField>modelId</pkField>
+  <fields>
+    <field name="modelId" showName="模块ID" showNameKey="ModelName">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+	  <minLength>1</minLength>
+	  <dataType>string</dataType>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>model_id_name</enum>
+    </field>  
+    <field name="jsp" showName="页面" showNameKey="Jsp">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>300</maxLength>
+      <minLength>1</minLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="action" showName="类" showNameKey="Action">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>300</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="method" showName="模块类别名称" showNameKey="Method">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>300</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="updator" showName="最后更新人" showNameKey="updateUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>300</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+     <field name="updateTime" showName="更新时间" showNameKey="updateDt">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.ModelActionRelation</entityClass>
+</meta>

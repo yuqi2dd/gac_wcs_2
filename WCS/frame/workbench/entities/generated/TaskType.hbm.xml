@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-19 21:06:43 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.TaskType" table="CM_TASK_TYPE" >
+        <id name="taskTypeId" type="string">
+            <column name="TASK_TYPE_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="schema" class="workbench.entities.generated.Schema" fetch="select">
+            <column name="ACTION_CODE_SCHEMA_ID" length="10" not-null="true" />
+        </many-to-one>
+        <many-to-one name="contentTemplate" class="workbench.entities.generated.ContentTemplate" fetch="select">
+            <column name="SORT_TEMPLATE_ID" length="8" />
+        </many-to-one>
+        <property name="categoryId" type="string">
+            <column name="CATEGORY_ID" length="4" not-null="true" />
+        </property>
+        <property name="taskTypeName" type="string">
+            <column name="TASK_TYPE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="taskTypeNameEn" type="string">
+            <column name="TASK_TYPE_NAME_EN" length="60" not-null="false" />
+        </property>
+        <property name="taskTypeDescription" type="string">
+            <column name="TASK_TYPE_DESCRIPTION" length="90" />
+        </property>
+        <property name="taskTypeDescriptionEn" type="string">
+            <column name="TASK_TYPE_DESCRIPTION_EN" length="90" />
+        </property>
+        <property name="taskTypeAssignMethod" type="string">
+            <column name="TASK_TYPE_ASSIGN_METHOD" length="10" />
+        </property>
+        <property name="autotransFlag" type="string">
+            <column name="AUTOTRANS_FLAG" length="1" not-null="true" />
+        </property>
+        <property name="displayOrder" type="integer">
+            <column name="DISPLAY_ORDER" />
+        </property>
+         <property name="balanceStrategy" type="string">
+            <column name="BALANCE_STRATEGY" not-null="true"/>
+        </property>
+        <property name="isAllowTransInManual" type="string">
+            <column name="IS_ALLOW_TRANSIN_MANUAL" />
+        </property>
+        <property name="isAllowTransOutManual" type="string">
+            <column name="IS_ALLOW_TRANSOut_MANUAL" />
+        </property>
+        
+        <property name="taskTypeCode" type="string">
+        	<column name="TASK_TYPE_CODE" length="2" />
+        </property>
+       
+        <property name="riskLevel" type="integer">
+        	<column name="RISK_LEVEL" />
+        </property>
+        
+        <property name="hand3" type="integer">
+        	<column name="HAND3" />
+        </property>
+
+        <set name="positions" inverse="true" table="SM_POSITION_TASK_TYPE">
+            <key>
+                <column name="TASK_TYPE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Position">
+                <column name="POSITION_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="users" inverse="true" table="SM_USER_TASK_TYPE">
+            <key>
+                <column name="TASK_TYPE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.User">
+                <column name="USER_ID" not-null="true" />
+            </many-to-many>
+        </set>
+        <set name="channelBatchs" inverse="true">
+            <key>
+                <column name="TASK_TYPE_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.ChannelBatch" />
+        </set>
+        <set name="schemas" inverse="true" table="CM_TASKTYPE_SCHEMA">
+            <key>
+                <column name="TASK_TYPE_ID" length="10" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Schema">
+                <column name="SCHEMA_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>

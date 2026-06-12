@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Cutover" showName="系统日期" showNameKey="Cutover" addButton="false" deleteButton="false">
+  <pkField>caseTypeId</pkField>
+   <fields>
+   <field name="caseTypeId" showName="代码" showNameKey="ID">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>30</maxLength>
+      <nullable>false</nullable>
+      <enum>CutOver</enum>
+       <queriable>true</queriable>
+    </field>
+   
+   <field name="isvalid" showName="是否有效" showNameKey="isValid">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="preDate" showName="前一天" showNameKey="preDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+     <field name="currDate" showName="系统日期" showNameKey="currDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="nextDate" showName="下一天" showNameKey="nextDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="holidayFlag" showName="HolidayFlag" showNameKey="TfsBatch.HolidayFlag">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    </fields>
+    <entityClass>workbench.entities.system.Cutover</entityClass>
+  </meta>

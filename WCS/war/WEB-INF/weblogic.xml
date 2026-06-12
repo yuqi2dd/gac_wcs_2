@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE weblogic-web-app
+  PUBLIC "-//BEA Systems, Inc.//DTD Web Application 8.1//EN"
+  "http://www.bea.com/servers/wls810/dtd/weblogic810-web-jar.dtd">
+
+<weblogic-web-app>
+ <description>WebLogic Descriptor</description>
+ 
+     <jsp-descriptor>
+    
+     <jsp-param>
+          <param-name>
+             encoding
+          </param-name>
+          <param-value>
+             GB2312
+          </param-value>
+     </jsp-param>
+     </jsp-descriptor>
+
+	<charset-params>
+	<input-charset>
+	    <resource-path>*</resource-path>
+	    <java-charset-name>GB2312</java-charset-name>
+	</input-charset>
+		<input-charset>
+	    <resource-path>/base/JSPWiki</resource-path>
+	    <java-charset-name>UTF-8</java-charset-name>
+	</input-charset>
+	</charset-params><!--
+
+   <resource-description>
+      <res-ref-name>eis/XUConnectionFactory</res-ref-name>
+      <jndi-name>eis/XUConnectionFactory</jndi-name>
+   </resource-description>
+   	<reference-descriptor>
+           <ejb-reference-description>
+          <ejb-ref-name>ejb/IlrStatelessRuleSessionEJB</ejb-ref-name>
+           <jndi-name>ejb/local/IlrStatelessRuleSessionEJB</jndi-name>
+        </ejb-reference-description>
+	</reference-descriptor>
+	
+--></weblogic-web-app>

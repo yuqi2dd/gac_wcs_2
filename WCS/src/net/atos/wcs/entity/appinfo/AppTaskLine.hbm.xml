@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- -->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.appinfo.AppTaskLine" table="APP_Task_line" >
+            <id name="id" type="java.lang.String">
+                <column name="id" length="64" />
+                <generator class="uuid.hex" />
+            </id>
+            <property name="type" type="java.lang.String">
+                <column name="type"  />
+            </property>
+             <property name="planAddress" type="java.lang.String">
+                <column name="plan_Address"  />
+            </property>
+             <property name="memoContent" type="java.lang.String">
+                <column name="memo_Content"  />
+            </property>
+           
+            <property name="currState" type="java.lang.String">
+                <column name="curr_State"   />
+            </property>
+             <property name="planId" type="java.lang.String">
+                <column name="plan_Id" />
+            </property>
+            <property name="contractNo"  type="java.lang.String">
+                <column name="contract_No"   />
+            </property>
+            <property name="taskId" type="java.lang.String">
+                <column name="task_Id"   />
+            </property>
+            <property name="caseId" type="java.lang.String">
+                <column name="case_Id"   />
+            </property>
+            <property name="createDate"  type="java.util.Date">
+                <column name="create_Date"   />
+            </property>
+             <property name="orderNumber"  type="integer">
+                <column name="order_Number"   />
+            </property>
+             <property name="distance"  type="integer">
+                <column name="distance"   />
+            </property>
+             <property name="startTitle" type="java.lang.String">
+                <column name="start_Title"   />
+            </property>
+             <property name="startLongitude" type="double">
+                <column name="start_Longitude" />
+            </property>
+            <property name="startLatitude"  type="double">
+                <column name="start_Latitude"   />
+            </property>
+            <property name="endTitle" type="java.lang.String">
+                <column name="end_Title"   />
+            </property>
+             <property name="endLongitude" type="double">
+                <column name="end_Longitude" />
+            </property>
+            <property name="endLatitude"  type="double">
+                <column name="end_Latitude"   />
+            </property>
+    </class>
+</hibernate-mapping>

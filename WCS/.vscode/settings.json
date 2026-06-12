@@ -1,0 +1,28 @@
+{
+    "files.encoding": "gbk",
+    "files.autoGuessEncoding": true,
+    "[java]": {
+        "files.encoding": "gbk"
+    },
+    "[xml]": {
+        "files.encoding": "gbk"
+    },
+    "[properties]": {
+        "files.encoding": "gbk"
+    },
+    "[sql]": {
+        "files.encoding": "gbk"
+    },
+    "[jsp]": {
+        "files.encoding": "gbk"
+    },
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.detectJdksAtStart": false,
+    "files.associations": {
+        "*.properties": "properties",
+        "*.sql": "sql",
+        "*.java": "java",
+        "*.xml": "xml",
+        "*.jsp": "jsp"
+    }
+}

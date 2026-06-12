@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Role" showName="角色" showNameKey="Role">
+  <pkField>roleId</pkField>
+<fields>
+ <field name="roleId" showName="角色代码" showNameKey="RoleID">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>10</maxLength>
+    <minLength>10</minLength>
+  	<dataType>CompStrMaxMin</dataType>
+	<nullable>false</nullable>
+    <enum></enum>
+    <queriable>true</queriable>
+</field>
+
+<field name="roleName" showName="角色名称" showNameKey="RoleName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+    <updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+     <enum></enum>
+     <queriable>true</queriable>
+</field>
+<!--<field name="roleNameEn" showName="角色名称" showNameKey="RoleNameEn">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+    <updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+     <enum></enum>
+     <queriable>true</queriable>
+</field>
+--><field name="roleNameI18N" showName="角色名称" showNameKey="RoleNameI18N">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+    <updatable>false</updatable>
+	<addable>false</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+     <enum></enum>
+     <queriable>true</queriable>
+</field>
+<field name="roleDesc" showName="角色描述" showNameKey="RoleDescription">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>30</maxLength>
+	<nullable>true</nullable>
+    <enum></enum>
+    <queriable>true</queriable>
+</field>
+<!--<field name="roleDescEn" showName="角色描述(英)" showNameKey="RoleDescriptionEn">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>30</maxLength>
+	<nullable>true</nullable>
+    <enum></enum>
+    <queriable>true</queriable>
+</field>
+--><field name="roleDescI18N" showName="角色描述" showNameKey="RoleDescriptionI18N">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+    <editable>false</editable>
+    <updatable>false</updatable>
+	<addable>false</addable>
+    <maxLength>30</maxLength>
+	<nullable>false</nullable>
+    <enum></enum>
+    <queriable>true</queriable>
+</field>
+</fields>
+<relations>
+	<relation name="models" showName="模块" type="to-mapping" showNameKey="Model">
+		<relatedEntity>Model</relatedEntity>
+		<relatedField>modelId</relatedField>
+		<relatedNameField>nameI18N</relatedNameField>
+		<!--<filter text="where o not in (select modelex.modelByModelId from ModelExclusion modelex where modelex..id.excludeModelId in (?)) ">
+			 <arg>$context.request.getAttribute("record").modelList</arg>
+		</filter>--><!--
+		
+		<filter text=" model_id not in (select exclude_model_id from sm_model_exclusion where model_id in (?)) ">
+			<arg>$context.request.getAttribute("record").models</arg>
+		</filter>
+		
+		--><allowOps>view,update</allowOps>
+	</relation>
+</relations>
+<entityClass>workbench.entities.generated.Role</entityClass>
+</meta>

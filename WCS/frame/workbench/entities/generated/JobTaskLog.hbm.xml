@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-22 13:32:02 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.JobTaskLog" table="BM_JOB_TASK_LOG" >
+        <id name="seq" type="java.lang.Integer">
+            <column name="SEQ" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="jobFullName" type="string">
+            <column name="JOB_FULL_NAME" length="50"/>
+        </property>
+        <property name="taskKey" type="string">
+            <column name="TASK_KEY" length="50"/>
+        </property>
+        <property name="bizDate" type="date">
+            <column name="BIZ_DATE"/>
+        </property>
+        <property name="message" type="string">
+            <column name="MESSAGE" length="500"/>
+        </property>
+        <property name="logTime" type="timestamp">
+            <column name="LOG_TIME"/>
+        </property>
+    </class>
+</hibernate-mapping>

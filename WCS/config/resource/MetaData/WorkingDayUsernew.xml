@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="WorkingDayUser" showName="员工工作日" showNameKey="WorkingDayUser">
+  <pkField>workingDayUserId</pkField>
+  <orderField>startTime</orderField>
+  <defaultOrder>desc</defaultOrder>
+  <group>
+  	<groupField>userOrg</groupField>
+  	<groupEnum>parentOrg</groupEnum>
+  </group>
+  <fields>
+  	<field name="userInfo" showName="员工姓名" showNameKey="UserName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength>
+      <enum>userName</enum>
+      <idField>userID</idField>
+    </field>
+    <field name="userInfoName" showName="员工姓名" showNameKey="UserName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="startTime" showName="开始时间" showNameKey="StartDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="endTimeDate" showName="截止时间" showNameKey="EndDate"> 
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="flag" showName="工作日标识" showNameKey="Flag">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="userOrg" baseName="userInfo.org" showNameKey="Org1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>    
+  </fields>
+  <entityClass>workbench.entities.workingday.WorkingDayUser</entityClass>
+</meta>

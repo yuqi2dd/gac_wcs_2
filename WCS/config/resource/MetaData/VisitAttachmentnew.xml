@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="VisitAttachment" showName="外访记录附件" showNameKey="VisitAttachment">
+<pkField>id</pkField>
+<fields>
+	<field name="id" showName="附件ID" showNameKey="VisitAttachmentId">
+		<type>java.lang.Long</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+   <field name="visitId" showName="外访记录ID" showNameKey="VisitId">
+      <type>java.lang.Long</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="typ" showName="外访附件类型" showNameKey="vatyp">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>vatyp</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="fileName" showName="附件文件名" showNameKey="vafileName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="uploadTime" showName="上传时间" showNameKey="vauploadTime">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+     <field name="url" showName="外访附件URL" showNameKey="vaurl">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+   
+ </fields> 
+
+<entityClass>workbench.app.cc.entities.generated.VisitAttachment</entityClass>
+</Meta>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="LegalCaseView" showName="法催分案案件" showNameKey="LegalCaseView">
+<pkField>recordId</pkField>
+<fields>
+<field name="recordId" showName="记录Id" showNameKey="recordId">
+	<type>string</type>
+	<visible>false</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<nullable>false</nullable>
+	<maxLength>20</maxLength>	
+	<addable>true</addable>
+	<queriable>true</queriable>
+</field>
+<field name="updateDate" showName="记录更新日期" showNameKey="updateDate">
+      <type>Date</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+<field name="batchNo" showName="记录批次号" showNameKey="batchNo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+ <field name="caseId" showName="案件索引号" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+<field name="status" showName="记录状态" showNameKey="Status">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<nullable>false</nullable>
+	<maxLength>10</maxLength>	
+	<enum></enum><queriable>true</queriable>
+</field>
+    <field name="custEntityId" showName="客户索引号" showNameKey="custEntityId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+</field>
+<field name="custnbr" showName="客户号" showNameKey="custnbr">
+      <type>string</type>
+      <visible>true</visible>
+	  <listable>true</listable>
+	  <viewable>true</viewable>
+	  <editable>true</editable>
+	  <updatable>true</updatable>
+	  <nullable>false</nullable>
+      <maxLength>16</maxLength>
+</field>
+	<field name="caseCustidtype" showName="客户证件类型" showNameKey="caseCustidtype">
+      	<type>string</type>
+      	<visible>true</visible>
+      	<addable>true</addable>
+      	<updatable>true</updatable>
+      	<listable>false</listable>
+      	<viewable>true</viewable>
+      	<nullable>true</nullable>
+      	<maxLength>1</maxLength>
+    </field>
+	<field name="caseCustidnbr" showName="客户证件号码" showNameKey="caseCustidnbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>18</maxLength>
+    </field>
+
+   <field name="totalAmountDue" showName="账户最低还款额汇总" showNameKey="totalAmountDue">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>     
+      <maxLength></maxLength>
+    </field>
+    <field name="currBalance" showName="账户余额汇总" showNameKey="currBalance">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> 
+    <field name="taskTypeId" showName="taskTypeId" showNameKey="taskTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>  
+     <field name="taskTypeName" showName="taskTypeName" showNameKey="taskTypeName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field>
+    <field name="positionId" showName="岗位ID" showNameKey="positionId">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<field name="positionName" showName="岗位名称" showNameKey="PositionName">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+	<enum></enum>
+</field>
+<field name="userId" showName="用户ID" showNameKey="UserID">
+ 	<type>string</type>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>50</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+	<queriable>true</queriable>
+	</field>
+	<field name="userName" showName="中文名称" showNameKey="userName">
+		<type>string</type>
+		<visible>true</visible>  
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+		<updatable>true</updatable>
+		<addable>true</addable>	
+		<maxLength>15</maxLength>
+		<nullable>false</nullable>
+		<enum></enum><queriable>true</queriable>
+    </field>
+    <field name="noteMessage" showName="消息" showNameKey="Message">
+		<type>string</type>
+		<visible>true</visible>  
+		<listable>true</listable>
+		<viewable>false</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<addable>true</addable>	
+		<maxLength>200</maxLength>
+		<nullable>false</nullable>
+		<enum></enum><queriable>true</queriable>
+    </field>  
+ </fields> 
+<entityClass>workbench.app.cc.entities.generated.LegalCaseView</entityClass>
+</Meta>

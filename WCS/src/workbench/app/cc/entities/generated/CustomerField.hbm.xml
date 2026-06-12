@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CustomerField" table="CM_CUSTOMER_FIELD" >
+     	<composite-id name="id" class="workbench.app.cc.entities.generated.CustomerFieldId">
+    		<key-property name="custnbr" type="string">
+                <column name="CUSTNBR" length="16" not-null="true" />
+            </key-property>
+  			<key-property name="banknbr" type="string">
+                <column name="BANKNBR" length="4" not-null="true" />
+            </key-property>
+        </composite-id>
+        <property name="actionUser" type="string">
+            <column name="ACTION_USER" not-null="true" />
+        </property>
+        <property name="modifyDatetime" type="java.sql.Timestamp">
+            <column name="MODIFY_DATETIME" length="26" not-null="true"  />
+        </property>
+        <property name="customerComment" type="string">
+            <column name="Customer_COMMENT" length="2000" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

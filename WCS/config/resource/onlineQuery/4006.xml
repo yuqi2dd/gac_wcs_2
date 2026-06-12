@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4006" name="CardSearch" showName="CardSearch" showNameKey="CardSearch" totalLength="160" resultSetType="1">
+    <Field name="TotalLength"      showNameKey="TotalLength"  showName="总长度" length="4"  type="n" iotype="io"></Field>
+    <Field name="CardNo"           showNameKey="CardNo"         length="19"      iotype="io"  type="an" ></Field>
+    <Field name="EmbossName"       showNameKey="EmbossName"         length="26"       type="a"></Field>
+    <Field name="BlockCode"        showNameKey="BlockCode"         length="2"       type="a" ></Field>
+    <Field name="BlockDate"        showNameKey="BlockDate"         length="8"       type="n" ></Field>
+    <Field name="OpenDate"         showNameKey="OpenDate"         length="8"       type="n" ></Field>
+    <Field name="ExpireDate"       showNameKey="ExpireDate"         length="4"       type="n" ></Field>
+    <Field name="FrozenDate"       showNameKey="FrozenDate"         length="8"       type="n" ></Field>
+    <Field name="OldBlock"         showNameKey="OldBlock"         length="2"       type="a" ></Field>
+    <Field name="OldBlkDate"       showNameKey="OldBlkDate"         length="8"       type="n" ></Field>
+    <Field name="OldBlkExpireDate" showNameKey="OldBlkExpireDate"         length="8"       type="n" ></Field>
+    <Field name="RejRenewInd"      showNameKey="RejRenewInd"         length="1"       type="a" ></Field>
+    <Field name="OldCardNo"        showNameKey="OldCardNo"         length="19"       type="an" ></Field>
+    <Field name="NewCardActDate"   showNameKey="NewCardActDate"         length="8"       type="n" ></Field>
+    <Field name="CurrCardActDate"  showNameKey="CurrCardActDate"         length="8"       type="n" ></Field>
+    <Field name="ReceiptNo"        showNameKey="ReceiptNo"         length="8"       type="n" ></Field>
+    <Field name="MemberFeeDate"    showNameKey="MemberFeeDate"         length="8"       type="n" ></Field>
+    <Field name="BlackListDate"    showNameKey="BlackListDate"         length="8"       type="n" ></Field>
+    <Field name="CardStatus"       showNameKey="CardStatus"         length="1"       type="a" ></Field>   
+    
+    <input>
+        <part id="1" name="CardNo" showName="Search:CardNo" showNameKey="Search:CardNo" >
+            <item dataType="AN" inputLength="19" length="19" name="CardNo" showName="卡号" showNameKey="CardNo" value="_$crdnbr" nullable="false"></item>
+        </part>    
+    </input>
+    
+    <output>
+		<Detail>
+		   ============卡片信息=====================
+		   CardNo EmbossName BlockCode BlockDate OpenDate
+		   ExpireDate FrozenDate OldBlock OldBlkDate OldBlkExpireDate
+		   RejRenewInd OldCardNo NewCardActDate CurrCardActDate CardNo
+		   EmbossName BlockCode BlockDate OpenDate ReceiptNo MemberFeeDate
+		   BlackListDate CardStatus
+	
+		</Detail>
+	</output>
+</OLQuery>
+  

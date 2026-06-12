@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="entityManager" class="workbench.core.ext.hibernate.HibernateEntityManager">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	<bean id="hibernateTemplateEx" class="workbench.core.ext.hibernate.HibernateTemplateEx">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+
+	<bean id="hibernateTemplateExBackup" class="workbench.core.ext.hibernate.HibernateTemplateEx"
+		  lazy-init="true">
+		<property name="sessionFactory" ref="backupSessionFactory" />
+	</bean>
+
+	<bean id="hibernateTemplateExWcsMd" class="workbench.core.ext.hibernate.HibernateTemplateEx"
+		  lazy-init="true">
+		<property name="sessionFactory" ref="wcsMdSessionFactory" />
+	</bean>
+	
+	<bean id="hibernateTemplateExWcsMdBackup" class="workbench.core.ext.hibernate.HibernateTemplateEx"
+		  lazy-init="true">
+		<property name="sessionFactory" ref="wcsMdBackUpSessionFactory" />
+	</bean>
+	
+	<bean id="Handler" abstract="true">
+		<property name="sessionFactory" ref="sessionFactory" />
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+	
+	<bean id="userAvailabilityHandler" class="workbench.functions.user.services.UserAvailabilityHandler" parent="Handler">
+	</bean>
+	
+	<!-- bean id="reportEntityHandler" class="workbench.functions.report.services.ReportEntityHandler" parent="Handler" /-->
+	<bean id="reportHandler" class="workbench.functions.report.services.ReportHandler" parent="Handler" />	
+	
+    <!-- <bean id = "DbApsConfigMatcher" class = "app.workbench.aps.config.DbApsConfigMatcher" parent = "Handler"/>-->
+	<bean id = "contentTemplateHandler" class = "workbench.functions.content.services.ContentTemplateHandler" parent = "Handler"/>
+   <!-- message &notice -->
+   <bean id="positionHandler"
+		class="workbench.functions.user.services.PositionHandler" parent="Handler">
+	</bean>
+    <bean id="sysParamHandler"
+		class="workbench.functions.sys.SysParamHandler" parent="Handler">
+	</bean>
+   <bean id="autoChannelHandler"
+		class="workbench.functions.channel.services.AutoChannelHandler" parent="Handler">
+	</bean>
+
+	<bean id="messageHandler" class="workbench.functions.message.MessageHandler" parent="Handler">
+	</bean>
+	<bean id="messageManager" class="workbench.functions.message.MessageManager">
+		<property name="messageHandler" ref="messageHandler"/>
+		<property name="positionHandler" ref="positionHandler"/>
+	</bean>
+	<bean id="userHandler" class="workbench.functions.user.services.UserHandler" parent="Handler"/>
+	
+	<bean id="taskLockRegister"
+		class="workbench.functions.task.cache.TaskLockRegister">
+	</bean>
+	
+	<bean id="smsService"
+		class="workbench.functions.content.services.SMSService">
+		<property name="gatewayIntegrationPath">
+			<value>d:/workbench/SMSGateway</value>
+		</property>
+		<property name="fileNameFormat">
+			<value>%number%.%subject%.sms</value>
+		</property>
+	</bean>
+
+	<bean id="letterService"
+		class="workbench.functions.content.services.LetterService">
+		<property name="printPath">
+			<value>d:/workbench/letter</value>
+		</property>
+		<property name="htmlPrintService" ref="htmlPrintService" />
+		<property name="schedulePrintingHour" value="12" />
+	</bean>
+	<bean id="queryService"
+		class="workbench.functions.query.service.QueryService" parent="Handler">
+	</bean>
+
+	<bean id="htmlPrintService"
+		class="workbench.functions.content.services.HTMLPrintService">
+	</bean>
+
+	<bean id="emailService"
+		class="workbench.functions.content.services.EmailService">
+		<!-- property name="mailSender">
+			<ref bean="mailSender" />
+		</property -->
+		<property name="fromAddress">
+			<value>workbenchmail1</value>
+		</property>
+		<property name="fromPersonal">
+			<value>workbenchmail1</value>
+		</property>
+		<!-- property name="businessModelManager"
+			ref="businessModelManager" /-->
+	</bean>
+	
+</beans
+>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="entityManager" class="workbench.core.ext.hibernate.HibernateEntityManager">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	<bean id="hibernateTemplateEx" class="workbench.core.ext.hibernate.HibernateTemplateEx">
+		<property name="sessionFactory" ref="sessionFactory" />
+    </bean>
+
+	<bean id="hibernateTemplateExBackup" class="workbench.core.ext.hibernate.HibernateTemplateEx">
+		<property name="sessionFactory" ref="backupSessionFactory" />
+	</bean>
+
+	<bean id="hibernateTemplateExWcsMd" class="workbench.core.ext.hibernate.HibernateTemplateEx">
+		<property name="sessionFactory" ref="wcsMdSessionFactory" />
+	</bean>
+	<bean id="hibernateTemplateExWcsMdBackup" class="workbench.core.ext.hibernate.HibernateTemplateEx">
+		<property name="sessionFactory" ref="wcsMdBackUpSessionFactory" />
+	</bean>
+
+	<bean id="jdbcTemplateEx" class="workbench.core.ext.hibernate.JdbcTemplateEx">
+		<property name="dataSource" ref="dataSource" />
+    </bean>
+	<bean id="Handler" abstract="true">
+		<property name="sessionFactory" ref="sessionFactory" />
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+	<bean id="messageHandler" class="workbench.functions.message.MessageHandler" parent="Handler">
+	</bean>
+	<bean id="positionHandler"
+		class="workbench.functions.user.services.PositionHandler" parent="Handler">
+	</bean>
+	<bean id="messageManager" class="workbench.functions.message.MessageManager">
+		<property name="messageHandler" ref="messageHandler"/>
+		<property name="positionHandler" ref="positionHandler"/>
+	</bean>
+
+	<bean id="sysParamHandler"
+		  class="workbench.functions.sys.SysParamHandler" parent="Handler">
+	</bean>
+	
+</beans>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.Reason" showNameKey="Reason">
+  <pkField>reasonId</pkField>
+  <nameField>reasonName</nameField>
+  <fields>
+  <field name="reasonId" showName="ReasonID" showNameKey="ReasonID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength>
+      <minLength>4</minLength>
+      <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="reasonName" showName="reasonName" showNameKey="ReasonName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field><!--
+    <field name="reasonNameEn" showName="reasonName" showNameKey="ReasonNameEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="reasonNameI18N" showName="reasonName" showNameKey="ReasonNameI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="reasonDescription" showName="reasonDescription" showNameKey="ReasonDescription">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <!--<field name="reasonDescriptionEn" showName="reasonDescription" showNameKey="ReasonDescriptionEn">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    --><field name="reasonDescriptionI18N" showName="reasonDescription" showNameKey="ReasonDescriptionI18N">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength>45</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="reasonCategory" showName="reasonCategory" showNameKey="ReasonCategory">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+      <queriable>true</queriable>
+    </field>
+    <field name="isvalid" showName="isvalid" showNameKey="isValid">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <enum>YesOrNo</enum>
+      <queriable>true</queriable>
+    </field>
+    
+  </fields>
+  <entityClass>workbench.entities.generated.Reason</entityClass>
+</meta>

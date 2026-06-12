@@ -1,0 +1,236 @@
+<?xml version="1.0"?>
+
+<!--
+  WCS (Workbench Collection System) 构建文件
+  基于 Rod Johnson 的基础构建文件，用于构建 WCS 项目的各个组件
+  
+  主要任务说明:
+  - wcsjar     : 构建 wcs.jar 和 cc_hbm.jar
+  - hbm_jar    : 仅构建 cc_hbm.jar
+  - warfile    : 构建 workbench.war 文件
+  - wbautotest : 运行项目单元测试
+  - ftpwar     : 将 workbench.war 文件上传到服务器
+  - batchJar   : 构建批处理运行所需的 jar 文件
+  - jar4BatchTasks : 构建批处理任务的 jar 文件
+-->
+<project name="WCS build" basedir="." default="warAndclean">
+
+	<!-- 加载构建属性配置文件 -->
+	<property file="build.properties" />
+
+	<!-- 定义主类路径，包含所有依赖的 jar 文件 -->
+	<path id="master-classpath">
+		<!-- 包含 lib 目录下的所有 jar 文件 -->
+		<fileset dir="${lib.dir}">
+			<include name="**/*.jar" />
+		</fileset>
+		
+		<!-- 包含仅用于构建的 jar 文件 -->
+		<fileset dir="${lib_only_4_build.dir}">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+
+	<!-- 定义测试类路径，包含 JUnit 和主类路径 -->
+	<path id="test.classpath">
+		<pathelement location="${build.dir}" />
+		<pathelement location="${junit.home}/junit.jar" />
+		<fileset dir="${lib.dir}">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+
+	<!-- 清理任务：删除构建和分发目录 -->
+	<target name="clean" description="Clean output dirs (build, dist)">
+		<delete dir="${build.dir}" />
+		<delete dir="${dist.dir}" />
+	</target>
+
+	<!-- 编译任务：将 Java 源文件编译为类文件 -->
+	<target name="build" depends="clean" description="Compile main source tree java files into class files, generate jar files">
+		<mkdir dir="${build.dir}" />
+		<!-- 编译 Java 文件，使用 Java 1.5，最大内存 512MB -->
+		<javac destdir="${build.dir}" source="1.8" target="1.8" fork="true" memorymaximumsize="512m" debug="true" deprecation="false" optimize="false" failonerror="false">
+			<!-- 包含所有源代码目录 -->
+			<src path="${frame.dir}" />
+			<src path="${src.dir}" />
+			<src path="${css_src.dir}"/>
+			<src path="${app_src.dir}"/>
+			
+			<!-- 排除测试文件 -->
+			<exclude name="test/**" />
+			<!--<exclude name="workbench/functions/report/**"/>-->
+			<classpath refid="master-classpath" />
+		</javac>
+	</target>
+
+	<!-- 构建 WCS 主 jar 文件 -->
+	<target name="wcsjar" depends="build" description="jar workbench framework files">
+		<mkdir dir="${dist.dir}" />
+
+		<!-- 创建包含所有编译后类文件和配置文件的 jar -->
+		<jar destfile="${dist.dir}/${name}.jar">
+			<fileset dir="${build.dir}" excludes="test/**" />
+			<fileset dir="${src.dir}" excludes="**/*.java,test/**" />
+			<fileset dir="${frame.dir}" excludes="**/*.java"/>
+			<fileset dir="${config.dir}" excludes="**/*.java" />
+		</jar>
+	</target>
+
+	<!-- 构建批处理运行所需的 jar 文件 -->
+	<target name="batchJar" depends="build" description="jar for batch running">
+		<delete dir="${batch.dir}"></delete>
+		<mkdir dir="${batch.dir}"/>
+		
+		<!-- 创建批处理主 jar 文件 -->
+		<jar destfile="${batch.dir}/batch.jar">
+			<fileset dir="${build.dir}" excludes="test/**" />
+			<fileset dir="${src.dir}" excludes="test/**" />
+			<fileset dir="${frame.dir}"/>
+			<fileset dir="${config.dir}"/>
+		</jar>
+		
+		<!-- 创建 Hibernate 映射文件 jar -->
+		<jar destfile="${batch.dir}/hbm.jar">
+			<fileset dir="${frame.dir}" includes="**/*.hbm.xml"></fileset>
+			<fileset dir="${src.dir}" includes="**/*.hbm.xml"></fileset>
+		</jar>
+		
+		<!-- 清理构建目录 -->
+		<delete dir="${build.dir}" />
+	</target>
+
+	<!-- 复制资源文件到构建目录 -->
+	<target name="copy" description="copy resource files to destination dir">
+		<copy todir="${build.dir}">
+			<fileset dir="${frame.dir}" excludes="**/*.java"></fileset>
+			<fileset dir="${src.dir}" excludes="**/*.java" />
+			<fileset dir="${config.dir}" excludes="**/*.java" />
+		</copy>
+	</target>
+
+	<!-- 构建 Web 应用归档文件 (WAR) -->
+	<target name="warfile" depends="build,copy" description="Build the web application archive">
+		<mkdir dir="${dist.dir}" />
+
+		<!-- 创建 workbench.war 文件 -->
+		<war warfile="${dist.dir}/workbench.war" webxml="${war.dir}/WEB-INF/web.xml">
+			<!-- 包含 JSP 和其他文档文件 -->
+			<fileset dir="${war.dir}" excludes="WEB-INF/**" />
+
+			<!-- 包含 Spring 特定的 XML 配置文件 -->
+			<webinf dir="${war.dir}/WEB-INF">
+				<!-- 排除已包含的文件 -->
+				<exclude name="web.xml" />
+				<exclude name="classes/**" />
+			</webinf>
+			
+			<!-- 包含编译后的类文件 -->
+			<classes dir="${build.dir}" />
+		</war>
+	</target>
+	
+	<!-- 构建 WAR 文件并清理构建目录 -->
+	<target name="warAndclean" depends="warfile" description="Build the web application archive and delete the build floder">
+		<delete dir="${build.dir}" />
+	</target>
+	
+	<!-- 将 WAR 文件上传到服务器 -->
+	<target name="ftpwar" depends="warfile" description="ftp the war file to destination">
+		<ftp server="172.16.237.66" remotedir="/weblogic/install" userid="weblogic" password="******" depends="yes" binary="yes">
+			<fileset dir="${dist.dir}">
+				<include name="workbench.war" />
+			</fileset>
+		</ftp>
+	</target>
+
+	<!-- 编译测试文件 -->
+	<target name="compiletests" depends="build">
+		<javac srcdir="src/test" destdir="${build.dir}">
+			<classpath refid="test.classpath" />
+			<include name="**/*.java" />
+		</javac>
+	</target>
+
+	<!-- 运行 Workbench 自动测试用例 -->
+	<target name="wbautotest" depends="compiletests" description="run workbench auto testcases, please see testreports for the test results detail">
+		<mkdir dir="${build.dir}/testreports" />
+		
+		<!-- 运行 JUnit 测试 -->
+		<junit fork="yes" printsummary="no" haltonfailure="no">
+			<batchtest fork="yes" todir="${build.dir}/testreports">
+				<fileset dir="${build.dir}">
+					<include name="**/Test*.class" />
+				</fileset>
+			</batchtest>
+			<formatter type="xml" />
+			<classpath refid="test.classpath" />
+		</junit>
+
+		<!-- 生成测试报告 -->
+		<junitreport todir="${build.dir}/testreports">
+			<fileset dir="${build.dir}/testreports">
+				<include name="TEST-*.xml" />
+			</fileset>
+			<report todir="${build.dir}/testreports" />
+		</junitreport>
+	</target>
+
+	<!-- 构建 Hibernate 映射文件 jar -->
+	<target name="hbm_jar" description="jar workbench framework hbm.xmls">
+		<!-- 删除旧的 hbm jar 文件 -->
+		<delete file="${lib.dir}/cc_hbm.jar" />
+		<delete file="${lib.dir}/hbm.jar" />
+		<delete file="${lib.dir}/cc_hs_hbm.jar" />
+		
+		<!-- 创建包含 hs 目录下 hbm.xml 文件的 jar -->
+		<jar destfile="${lib.dir}/cc_hs_hbm.jar">
+			<fileset dir="${src.dir}" includes="**/hs/*.hbm.xml" />
+		</jar>
+		
+		<!-- 创建包含除 hs 目录外所有 hbm.xml 文件的 jar -->
+		<jar destfile="${lib.dir}/cc_hbm.jar">
+			<fileset dir="${src.dir}" includes="**/*.hbm.xml" excludes="**/hs/*.hbm.xml" />
+		</jar>
+		
+		<!-- 创建包含框架 hbm.xml 文件的 jar -->
+		<jar destfile="${lib.dir}/hbm.jar">
+			<fileset dir="${frame.dir}" includes="**/*.hbm.xml" />
+		</jar>
+	</target>
+
+	<!-- 构建批处理任务运行所需的 jar 文件 -->
+	<target name="jar4BatchTasks" depends="build" description="jar to run the batch tasks">
+		<mkdir dir="${dist.dir}/lib" />
+
+		<!-- 创建批处理主 jar 文件 -->
+		<jar destfile="${dist.dir}/lib/wcs_batch.jar">
+			<fileset dir="${build.dir}" excludes="test/**" />
+			<!-- 包含批处理配置目录（排除批处理脚本和某些配置文件） -->
+			<fileset dir="${batchRunConfig.dir}" excludes="init.bat,closeBatch.bat,openBatch.bat,startArchive.bat,stopArchive.bat,Interface.properties,spring_customization.xml,log4j.properties"/>
+			
+			<!-- 包含所有 Hibernate 映射文件 -->
+			<fileset dir="${frame.dir}" includes="**/*.hbm.xml"/>
+			<fileset dir="${src.dir}" includes="**/*.hbm.xml"/>
+			<fileset dir="${css_src.dir}" includes="**/*.hbm.xml"/>
+			
+			<!-- 包含特定的配置文件 -->
+			<fileset dir="${config.dir}" includes="workflowConfig.properties, spring_rule_wcs.xml, spring_task_cfg.xml, wcs_gdb_wf.xml, resource/ruleDef/**/*,resource/MetaData/ListEnum.xml"/>
+		</jar>
+		
+		<!-- 复制依赖的 jar 文件和配置文件到 lib 目录 -->
+		<copy todir="${dist.dir}/lib">
+			<fileset dir="${lib.dir}">
+				<include name="**/*.jar" />
+			</fileset>
+			
+			<fileset dir="${batchRunConfig.dir}" includes="Interface.properties,spring_customization.xml,log4j.properties"/>
+		</copy>
+		
+		<!-- 复制批处理脚本到根目录 -->
+		<copy todir="${dist.dir}">
+			<fileset dir="${batchRunConfig.dir}" includes="init.bat,closeBatch.bat,openBatch.bat,startArchive.bat,stopArchive.bat"/>
+		</copy>
+	</target>
+	
+</project>

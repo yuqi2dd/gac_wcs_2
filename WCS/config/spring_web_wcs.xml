@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="VirtualBankWebAction"
+		class="workbench.apps.cc.functions.cases.web.VirtualBankWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="VirtualBank" />
+	</bean>
+	<bean id="SettlementWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="Settlement" />
+		<property name="enumName" value="invoiceNum" />
+	</bean>
+	<bean id="BankCodeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="BankCode" />
+		<property name="enumName" value="BankCode" />
+	</bean>
+	<bean id="ChargeOffReasonWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ChargeOffReason" />
+		<property name="enumName" value="ChargeOffReason" />
+	</bean>
+	<bean id="CardBlockCodeWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="CardBlockCode" />
+		<property name="enumName" value="cardBlockCode" />
+	</bean>
+	<bean id="RemindCodeWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="RemindCode" />
+		<property name="enumName" value="remindCodeList" />
+	</bean>
+	<bean id="CCFlagCTWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CCFlag" />
+		<property name="enumName" value="CCFlag" />
+	</bean>
+	<bean id="ReportIndicationWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="ReportIndication" />
+		<!-- <property name="enumName" value="ReportIndication" />-->
+	</bean>
+	<bean id="CaseCategoryWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="CaseCategory" />
+		<!-- <property name="enumName" value="CaseCategory" />-->
+	</bean>
+	<bean id="ActionSchemeWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="ActionScheme" />
+		<!-- <property name="enumName" value="ActionScheme" />-->
+	</bean>
+	<bean id="ActionSchemeItemWebAction" parent="CodeTableWebAction">
+
+		<property name="entityName" value="ActionSchemeItem" />
+		<!-- <property name="enumName" value="ActionSchemeItem" />-->
+	</bean>
+	<bean id="AgentFeeRateWebAction" parent="DaoWebAction">
+		<property name="entityName" value="AgentFeeRate"></property>
+		<property name="checkAuth" value="true"></property>
+	</bean>
+	<bean id="CustomerWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Customer" />
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	<bean id="CustomerHSWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CustomerHS" />
+		<property name="checkAuth" value="false"></property>
+		<property name="metaName" value="Customer" />
+	</bean>
+
+	<bean id="KPIWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.KPIWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="KPI" />
+	</bean>
+	<bean id="CCMainLTreeWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.CCMainLTreeWebAction"
+		parent="DaoWebAction">
+	</bean>
+	<bean id="CCMainListWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.CCMainListWebAction"
+		parent="DaoWebAction">
+	</bean>
+	
+	<bean id="CalcAssignWeightWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CalcAssignWeight"></property>
+	</bean>
+	<bean id="BranchMonthWeightWebAction" parent="DaoWebAction">
+		<property name="entityName" value="BranchMonthWeight"></property>
+	</bean>
+	<bean id="AgentCustFeeRateWebAction" parent="DaoWebAction">
+		<property name="entityName" value="AgentCustFeeRate"></property>
+		<property name="checkAuth" value="true" />
+	</bean>
+	
+	<bean id="BatchExportKPIWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.BatchExportKPIWebAction"
+		parent="DaoWebAction">
+		<!-- <property name="entityName" value="BatchExport" />-->
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	<bean id="CardProductWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CardProduct" />
+		<property name="metaName" value="CardProduct" />
+		<property name="enumName" value="cardProduct" />
+	</bean>
+	<bean id="CCLetterWebAction"
+		class="net.atos.wcs.letter.web.CCLetterWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="Customer" />
+		<property name="checkAuth" value="false" />
+		<property name="ccLetterService" ref="ccLetterService" />
+	</bean>
+	
+	<bean id="CCSMSWebAction"
+		class="net.atos.wcs.sms.web.CCSMSWebAction"
+		parent="BaseWebAction">
+		<property name="entityName" value="Customer" />
+		<property name="checkAuth" value="false" />
+		<property name="ccSMSService" ref="ccSMSService" />
+	</bean>
+	<!--<bean id="AccountWebAction"
+		class="workbench.apps.cc.functions.cases.web.AccountWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="Account" />
+		<property name="checkAuth" value="false" />
+		</bean>
+	-->
+	<bean id="AccountHSWebAction"
+		class="workbench.apps.cc.functions.cases.web.AccountHSWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="AccountHS" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="AccountHS" />
+	</bean>
+	<bean id="ViewAccountHSWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ViewAccountHS" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="AccountHS" />
+	</bean>
+	<bean id="AccountWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Account" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="Account" />
+	</bean>
+	<!--  guiling add 12.1.13-->
+	<bean id="BpMainWebAction" parent="DaoWebAction">
+		<property name="entityName" value="BpMain" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="BpMain" />
+	</bean>
+	<bean id="PhoneIPWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="PhoneIP" />
+		<property name="enumName" value="phoneIP" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="CPMSatisfyActWebAction" 
+			class="workbench.apps.cc.functions.cases.web.CPMSatisfyActWebAction"
+			parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="CardHSWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CardHS" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="Card" />
+	</bean>
+	<bean id="CardWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Card" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="Card" />
+	</bean>
+	<bean id="TransactionWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Transaction" />
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="TransactionHSWebAction" parent="DaoWebAction">
+		<property name="entityName" value="TransactionHS" />
+		<property name="checkAuth" value="false" />
+		<property name="metaName" value="TransactionHS" />
+	</bean>
+	<bean id="BillApplyWebAction"
+		class="workbench.apps.cc.functions.cases.billapply.BillApplyWebAction"
+		parent="DaoWebAction">
+
+		<property name="entityName" value="BillApply" />
+	</bean>
+	<bean id="OnlineQueryWebAction"
+		class="workbench.apps.cc.functions.search.web.OnlineQueryWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="OnlineModifyWebAction"
+		class="workbench.apps.cc.functions.infmodule.mainframe.OnlineModifyWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="DHxRuleWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="DHxRule" />
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="HXPaymentPriSettingWebAction"
+		parent="CodeTableWebAction">
+		<property name="entityName" value="HXPaymentPriSetting" />
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="ObjAuthWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ObjAuth" />
+		<property name="checkAuth" value="false" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="TaskTypeBranchWebAction" parent="DaoWebAction">
+		<property name="entityName" value="TaskTypeBranch" />
+		<property name="checkAuth" value="false" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+
+	<bean id="HxDataUploadWebAction"
+		class="workbench.apps.cc.functions.hx.web.HxDataUploadWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="TemplateMgmtWebAction"
+		class="workbench.apps.cc.functions.content.web.TemplateMgmtWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="PersonalKPIWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.PersonalKPIWebAction"
+		parent="BaseWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="LogoutWebAction"
+		class="workbench.functions.common.web.LogoutWebAction">
+		<property name="targetPage" value="/collection/login_GDB.jsp" />
+		
+	</bean>
+	<bean id="GetLogWebAction"
+		class="workbench.apps.cc.functions.logs.GetLogWebAction">
+		<property name="dirMap">
+			<map>
+				<entry key="0001_biz" value="LOG/0001/Biz" />
+				<entry key="0001_tk" value="LOG/0001/Tech" />
+			</map>
+		</property>
+		<property name="checkAuth" value="true" />
+	</bean>
+	<!--<bean id="GetDataLoadLogWebAction"
+		class="workbench.apps.cc.functions.logs.GetDataLoadLogWebAction"
+		parent="DaoWebAction">
+		<property name="dirMap">
+			<map>
+				<entry key="0001_dataLoadBiz" value="DataLoadLog/Biz" />
+			</map>
+		</property>
+		<property name="maxLogSize">
+			<value>10485760</value>
+		</property>
+		<property name="checkAuth" value="true" />
+	</bean>-->
+	<bean id="PendingAmtHistoryWebAction"
+		class="workbench.apps.cc.functions.agent.web.PendingAmtHistoryWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="PendingAmtHistory" />
+		<property name="metaName" value="PendingAmtHistory" />
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="ExportOutScoreLogWebAction"
+		class="workbench.apps.cc.functions.outerscore.web.ExportOutScoreLogWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="true" />
+	</bean>
+	
+	 <!-- Jayce 20100608 -->
+	
+	<bean id="CPMCodeCfgWebAction"
+		class="workbench.apps.cc.functions.conversion.one.CPMCodeCfgWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<!-- JayceNi 20110608 --> 
+	
+	<!-- Add by LiuChaoFan 20110321 --> 
+	<bean id="PositionRealEfficiencyWebAction"
+		class="workbench.apps.cc.functions.mainleader.web.PositionRealEfficiencyWebAction"
+		parent="DaoWebAction">
+		<!--  
+		<property name ="realEfficiencyHandler" ref="realEfficiencyHandler"/>	
+		-->	
+	</bean>	
+	<!-- End -->
+	
+	<bean id="AgentWhiteListWebAction"
+		class="workbench.apps.cc.functions.agent.web.AgentWhiteListWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	
+	<bean id="HXAccountWebAction"
+		class="workbench.apps.cc.functions.cases.web.HXAccountWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean> 
+	
+	<bean id="AttachmentWebAction"
+		class="workbench.apps.css.functions.attachment.web.AttachmentWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="Attachment"></property>
+		<property name="metaName" value="Attachment"></property>
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	
+	<bean id="FieldExportWebAction"
+		class="net.atos.wcs.docexport.field.web.FieldExportWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+		<bean id="LawsuitExportWebAction"
+		class="net.atos.wcs.docexport.lawsuit.web.LawsuitExportWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+		<bean id="WriteoffExportWebAction"
+		class="net.atos.wcs.docexport.writeoff.web.WriteoffExportWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="SMEWriteoffExportWebAction"
+		class="net.atos.wcs.docexport.writeoff.web.SMEWriteoffExportWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<!-- End Lu Zhifeng 20121227 for Field Collection -->
+	
+	<bean id="CreditRateWebAction"
+		class="workbench.apps.css.csshx.web.CreditRateWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="TeleQueryWebAction"
+		class="workbench.apps.css.functions.cases.web.TeleQueryWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="true" />
+	</bean>
+	
+	<bean id="TeleCaseQueryWebAction"
+		class="workbench.apps.css.functions.query.web.TeleCaseQueryWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="AgentQueryWebAction"
+		class="workbench.apps.css.functions.query.web.agent.AgentQueryWebaction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="noConditionQueryAllow" value="true"/>
+	</bean>
+	
+	<bean id="StrawBuyerInfoWebAction"
+		class="workbench.apps.css.functions.cases.web.StrawBuyerInfoWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<!--end -->
+	<bean id="ChnlBlacklistWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ChnlBlacklist" />
+		<property name="enumName" value="chnlBlacklist" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	<!-- add by wang shuguan for external score -->
+	
+	<bean id="UserWorkStatusWebAction"
+		class="workbench.apps.css.user.web.UserWorkStatusWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="TaskCaseTypeWebAction"
+		class="net.atos.wcs.task.web.TaskCaseTypeWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="entityName" value="TaskCaseType"></property>
+		<property name="metaName" value="TaskCaseType" />
+	</bean>
+	
+	<bean id="TaskCategoryWebAction"
+		class="net.atos.wcs.task.web.TaskCategoryWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="entityName" value="TaskCategory"></property>
+		<property name="metaName" value="TaskCategory" />
+	</bean>
+	
+	<!-- 来自北京的bean -->
+	<bean id="LitigaDetailWebAction"
+		class="net.atos.wcs.litiga.web.LitigaDetailWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+    </bean>
+	<bean parent="QueryWebAction" 
+		class="net.atos.wcs.assesscompany.web.AssessCompanyWebAction" 
+		id="AssessCompanyWebAction">
+		<property value="false" name="checkAuth"/>
+		<property value="AssessCompany" name="entityName"/>
+		<property value="AssessCompany" name="metaName"/>
+		<property name="queryService" ref="queryService"/>
+	</bean>
+    
+    <bean id="TaskQueryWebAction" 
+    class="net.atos.wcs.taskquery.web.TaskQueryWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="LitigationQueryWebAction" 
+    class="net.atos.wcs.litigationquery.LitigationQueryWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="ContractQueryWebAction" 
+	class="net.atos.wcs.contractquery.web.ContractQueryWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="SMEContractQueryWebAction" 
+	class="net.atos.wcs.contractquery.web.SMEContractQueryWebAction" parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<bean id="TabPageLinkWebAction" 
+	class="net.atos.wcs.operateTab.TabPageLinkWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="OperateLinkWebAction" 
+	class="net.atos.wcs.operateTab.OperateLinkWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="LoginWebAction"
+		  class="workbench.functions.common.web.LoginWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+</beans>
+

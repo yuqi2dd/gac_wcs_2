@@ -1,11 +1,17 @@
 logging:
   level:
-    root: DEBUG
+    root: INFO
     com.worldline.wcs: DEBUG
     WCS_TRANSACTION: DEBUG
+
 
 springdoc:
   api-docs:
     enabled: true
   swagger-ui:
     enabled: true
+
+spring:
+  jpa:
+    show-sql: true
+

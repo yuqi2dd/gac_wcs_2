@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.app.cc.entities.generated.InstallmentAction">
+  <pkField>actionId</pkField>
+  <fields>
+    <field name="installmentTimes" showName="installmentTimes" showNameKey="installmentTimes">
+      <type>int</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="installmentAmount" showName="installmentAmount" showNameKey="installmentAmount">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="installmentCheckDate" showName="installmentCheckDate" showNameKey="installmentCheckDate">
+      <type>Date</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="actionId" showName="actionId" showNameKey="actionId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="actionId" showName="actionId" showNameKey="actionId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="comment" showName="comment" showNameKey="actionComment">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength>
+    </field>    
+    <field name="lastInstallAmount" showName="lastInstallAmount" showNameKey="lastInstallAmount">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="firstInstallPayment" showName="firstInstallPayment" showNameKey="firstInstallPayment">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="intervalTime" showName="intervalTime" showNameKey="intervalTime">
+      <type>int</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.InstallmentAction</entityClass>
+</meta>

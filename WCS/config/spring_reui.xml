@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+    <bean id="RuleEngineWebAction" class="workbench.functions.reui.server.RuleEngineWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="true"/>
+    </bean>
+    
+    <bean id="RuleSetViewWebAction" class="workbench.functions.reui.server.RuleSetViewWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false"/>
+    </bean>
+    
+    <bean id="RuleSetEditWebAction" class="workbench.functions.reui.server.RuleSetEditWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false"/>
+    </bean>
+    
+    <bean id="RuleSetApproveWebAction" class="workbench.functions.reui.server.RuleSetApproveWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="true"/>
+    </bean>
+</beans>

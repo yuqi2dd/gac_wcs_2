@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CallingStatQueryLog" table="RP_CALLING_STAT_QUERY_LOG" >
+        <id name="id" type="integer">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">CALLING_STAT_LOG_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="dbUserId" type="string">
+            <column name="DBUSER_ID" length="255" >
+            	<comment>数据库用户ID</comment>
+            </column>
+        </property>
+        <property name="queryTime" type="java.sql.Timestamp">
+            <column name="QUERY_TIME" >
+            	<comment>查询时间</comment> 
+            </column>
+        </property>
+        <property name="querySQL" type="string">
+            <column name="QUERY_SQL" >
+            	<comment>查询Sql</comment>
+            </column>
+        </property>
+        <property name="queryResult" type="string">
+            <column name="QUERY_RESULT" >
+            	<comment>查询结果</comment> 
+            </column>
+        </property>                             
+    </class>
+</hibernate-mapping>

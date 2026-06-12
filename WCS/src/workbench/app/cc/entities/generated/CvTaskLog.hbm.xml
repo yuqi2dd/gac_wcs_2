@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping default-lazy="true">
+
+	<class name="workbench.app.cc.entities.generated.CvTaskLog" table="CV_TASK_LOG" lazy="true">
+		
+		<id name="taskLogSeq" type="string">
+			<column name="TASK_LOG_SEQ" length="20" />
+			<generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">SEQ_CV_TASK_LOG</param>
+			</generator>
+		</id>
+		
+		<property name="taskCacheKey" type="string">
+			<column name="TASK_CACHE_KEY" length="50" not-null="true" />
+		</property>
+		
+		<property name="taskLogTime" type="java.sql.Timestamp">
+			<column name="TASK_LOG_TIME" not-null="true" />
+		</property>
+		
+		<property name="taskLogLine" type="string">
+			<column name="TASK_LOG_LINE" length="500" not-null="true" />
+		</property>
+		
+	</class>
+	
+</hibernate-mapping>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="FieldTask" readOnly="true">
+  <pkField>taskId</pkField>
+  <fields>
+   <field name="bpMain.businessPartnerNme" showName="borrowerName" showNameKey="borrowerName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="stateNme" showName="stateNme" showNameKey="stateNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cityNme" showName="cityNme" showNameKey="cityNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="dealerName" showName="dealerName" showNameKey="dealerName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="salesPersonName" showName="salesPersonName" showNameKey="salesPersonName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.vehicleInformation.assetModelDsc" showName="assetModelDsc" showNameKey="assetModelDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialAgreement.cashDepositPct" showName="cashDepositPct" showNameKey="cashDepositPct">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractNo" showName="contractNo" showNameKey="contractNo">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractStartDte" showName="contractStartDte" showNameKey="contractStartDte">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractEndDte" showName="contractEndDte" showNameKey="contractEndDte">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialAgreement.financedAmt" showName="financedAmt" showNameKey="financedAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="principalOsAmt" showName="principalOsAmt" showNameKey="principalOsAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rentalTerms" showName="rentalTerms" showNameKey="rentalTerms">
+      <type>long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currMonthlyRentalAmt" showName="currMonthlyRentalAmt" showNameKey="currMonthlyRentalAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="totalOdAmt" showName="totalOdAmt" showNameKey="totalOdAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="od1DueDate" showName="od1DueDate" showNameKey="od1DueDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="od1DueDays" showName="od1DueDays" showNameKey="od1DueDays">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastdayPaidAmt" showName="caseinfo.lastdayPaidAmt" showNameKey="caseinfo.lastdayPaidAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="actAppointTime" showName="actAppointTime" showNameKey="actAppointTime">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="writeoffFlag" showName="writeoffFlag" showNameKey="writeoffFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cssLawflag" showName="cssLawflag" showNameKey="cssLawflag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="wbHoldFlag" showName="wbHoldFlag" showNameKey="wbHoldFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="lstActionTime" showName="lstActionTime" showNameKey="lstActionTime">
+      <type>DateTime</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstFieldVisitTime" showName="lstFieldVisitTime" showNameKey="lstFieldVisitTime">
+      <type>DateTime</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstFieldPhoneTime" showName="lstFieldPhoneTime" showNameKey="lstFieldPhoneTime">
+      <type>DateTime</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>    
+     <field name="fieldVisitTimes" showName="fieldVisitTimes" showNameKey="fieldVisitTimes">
+      <type>java.lang.Integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="fieldPhoneTimes" showName="fieldPhoneTimes" showNameKey="fieldPhoneTimes">
+      <type>java.lang.Integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+  </fields>
+  
+  <entityClass>workbench.entities.generated.CaseSumn</entityClass>
+</meta>

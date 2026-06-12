@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="LitHearDetail" showName="案件诉讼开庭信息" showNameKey="LitHearDetail">
+  <fields>
+     <field name="litigation_id" showName="诉讼ID" showNameKey="litigationId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="hearing_dte" showName="开庭日期" showNameKey="hearDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="next_hearing_dte" showName="下一次开庭日期" showNameKey="nextHearDate">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="hearing_dsc" showName="开庭内容" showNameKey="hearDsc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+  
+  </fields>
+  <entityClass>net.atos.wcs.entity.litHear.LitHearDetail</entityClass>
+</meta>

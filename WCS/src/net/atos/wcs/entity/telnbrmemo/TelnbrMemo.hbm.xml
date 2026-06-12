@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Mapping file for BD_TELNBR_MEMO -->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.telnbrmemo.TelnbrMemo" table="BD_TELNBR_MEMO">
+        <composite-id name="id" class="net.atos.wcs.entity.telnbrmemo.TelnbrMemoId">
+            <key-property name="contractId" type="java.lang.Long">
+                <column name="CONTRACT_ID" precision="10" scale="0" />
+            </key-property>
+            <key-property name="telNbr" type="java.lang.String">
+                <column name="TEL_NBR" length="20" />
+            </key-property>
+        </composite-id>
+        <property name="memo" type="java.lang.String">
+            <column name="MEMO" length="50" />
+        </property>
+        <property name="updateUser" type="java.lang.String">
+            <column name="UPDATE_USER" length="30" />
+        </property>
+        <property name="updateTime" type="java.util.Date">
+            <column name="UPDATE_TIME" />
+        </property>
+    </class>
+</hibernate-mapping>
+

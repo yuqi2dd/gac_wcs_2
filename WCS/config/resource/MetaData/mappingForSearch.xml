@@ -1,0 +1,13 @@
+<mapping>
+ <list name="Task_CaseSum" from="Task" to="CaseSum" op="inner join" on="Task.myCase.caseId=Task_CaseSum.caseId"/>
+ <list name="Task_Account" from="Task" to="Account" op="inner join" on="Task.myCase.caseId=Task_Account.caseId"/>
+ <list name="CaseSum_Task" from="CaseSum" to="Task" op="inner join" on="CaseSum_Task.myCase.caseId=CaseSum.caseId"/>
+ <list name="CaseSum_Account" from="CaseSum" to="Account" op="inner join" on="CaseSum_Account.caseId=CaseSum.caseId"/>
+ <list name="Action_CaseSum" from="Action" to="CaseSum" op="inner join" on="Action_CaseSum.caseId=Action.caseId"/>
+ <list name="Action_Account" from="Action" to="Account" op="inner join" on="Action_Account.caseId=Action.caseId"/>
+ <list name="CaseSumHS_Account" from="CaseSumHS" to="AccountHS" op="inner join" on="CaseSumHS_Account.caseId=CaseSumHS.caseId"/>
+ <list name="Customer_CaseSum" from="Customer" to="CaseSum" op="inner join" on="Customer.custEntityId=Customer_CaseSum.custEntityId"/>
+ <!--  
+ <list name="CaseSum_Card" from="CaseSum" to="Card" op="inner join" on="CaseSum_Account.caseId=CaseSum.caseId and CaseSum_Card.acctEntityId=CaseSum_Account.acctEntityId"/>
+ -->
+</mapping>

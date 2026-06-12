@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ApproveTemplate"  showName="审批模板" showNameKey="ApproveTemplate">
+  <fields>
+    <field name="emailTitle" showName="邮件标题" showNameKey="EmailTemplate">
+      <viewable>true</viewable>
+    </field>  
+    <field name="emailAddress" showName="邮件地址" showNameKey="EmailAddress">
+         <viewable>true</viewable>
+    </field>
+    <field name="mailContshowNameKeyt" showName="邮件内容" showNameKey="EmailContent">
+         <viewable>true</viewable>
+    </field>  
+    <field name="mobileTel" showName="手机号码" showNameKey="MobilePhone">
+         <viewable>true</viewable>
+    </field>   
+    <field name="smscontshowNameKeyt" showName="短信内容" showNameKey="SMSContent">
+         <viewable>true</viewable>
+    </field>  
+    <field name="customerAddress" showName="信函地址" showNameKey="CustomerAddress">
+         <viewable>true</viewable>
+    </field>
+    <field name="customerPostcode" showName="邮政编码" showNameKey="CustomerZip">
+         <viewable>true</viewable>
+    </field>   
+    <field name="lettercontshowNameKeyt" showName="信函内容" showNameKey="LetterContent">
+         <viewable>true</viewable>
+    </field>  
+    <field name="notecontshowNameKeyt" showName="通知内容" showNameKey="NoteContent">
+         <viewable>true</viewable>
+    </field>     
+    <field name="forwardto" showName="目的地" showNameKey="ForwardTo">
+         <viewable>true</viewable>
+    </field>   
+    <field name="reason" showName="原因" showNameKey="Reason">
+         <viewable>true</viewable>
+    </field>     
+    <field name="priority" showName="优先级" showNameKey="Priority">
+         <viewable>true</viewable>
+    </field>
+    <field name="commshowNameKeyt" showName="备注" showNameKey="Comment">
+         <viewable>true</viewable>
+    </field>
+    <field name="updateField" showName="修改字段名称" showNameKey="UpdatedField">
+         <viewable>true</viewable>
+    </field>  
+    <field name="FieldOldValue" showName="修改前的值" showNameKey="OldValue">
+         <viewable>true</viewable>
+    </field>  
+     <field name="FieldNewValue" showName="修改后的值" showNameKey="NewValue">
+         <viewable>true</viewable>
+    </field>  
+    <field name="OldType" showName="修改前的类型" showNameKey="OldType">
+         <viewable>true</viewable>
+    </field>  
+     <field name="NewType" showName="修改后的类型" showNameKey="NewType">
+         <viewable>true</viewable>
+    </field>  
+     <field name="NewFieldName" showName="新加字段名称" showNameKey="NewField">
+         <viewable>true</viewable>
+    </field> 
+     <field name="NewFieldValue" showName="新加字段的值" showNameKey="NewFieldValue">
+         <viewable>true</viewable>
+    </field>
+     <field name="DeleteField" showName="删除字段名称" showNameKey="DeletedField">
+         <viewable>true</viewable>
+    </field>  
+    
+    <field name="accountUpdateFieldProp" showName="账户修改字段属性" showNameKey="AccountField">
+         <viewable>true</viewable>
+    </field>  
+    
+    <field name="accountUpdateFieldOld" showName="账户修改字段旧内容" showNameKey="AccountOldFieldValue">
+         <viewable>true</viewable>
+    </field>
+    
+    <field name="accountUpdateFieldNew" showName="账户修改字段新内容" showNameKey="AccountNewFieldValue">
+         <viewable>true</viewable>
+    </field>
+    
+    <field name="accountUserName" showName="用户名称" showNameKey="CustomerName"> 
+         <viewable>true</viewable>
+    </field>
+    
+    <field name="accountCustomerName" showName="用户字段名称" showNameKey="CustomerFieldName">
+         <viewable>true</viewable>
+    </field>
+    
+    <field name="accountCustomerValue" showName="用户字段值" showNameKey="CustomerFieldValue">
+         <viewable>true</viewable>
+    </field>
+                                                                                                                                                 
+</fields>
+</meta>

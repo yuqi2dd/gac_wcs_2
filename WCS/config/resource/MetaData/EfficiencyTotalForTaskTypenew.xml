@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="workbench.entities.generated.EfficiencyTotal" showName="EfficiencyTotal" showNameKey="EfficiencyTotal" readOnly="true">
+  <pkField>efficiencyId</pkField>
+  <fields>
+    <field name="taskTypeName" showName="taskTypeName" showNameKey="taskTypeName">
+    </field>
+    <field name="caseCount" showName="caseCount" showNameKey="caseCount">
+    </field>
+     <field name="accountCount" showName="accountCount" showNameKey="accountCount">
+    </field>
+    <field name="caseAmount" showName="caseAmount" showNameKey="caseAmount">
+    </field>
+    <field name="dealCount" showName="dealCount" showNameKey="dealCount">
+    </field>
+     <field name="dealAcctCount" showName="dealAcctCount" showNameKey="dealAcctCount">
+    </field>
+    <field name="dealAmount" showName="dealAmount" showNameKey="dealAmount">
+    </field>
+    <field name="dealAcctAmount" showName="dealAcctAmount" showNameKey="dealAcctAmount">
+    </field>
+    
+    
+    
+    <field name="unDealCount" showName="unDealCount" showNameKey="unDealCount">
+    </field>
+    <field name="noDealAcctCount" showName="noDealAcctCount" showNameKey="noDealAcctCount">
+    </field>
+    <field name="unDealAmount" showName="unDealAmount" showNameKey="unDealAmount">
+    </field>
+    <field name="noDealAcctAmount" showName="noDealAcctAmount" showNameKey="noDealAcctAmount">
+    </field>
+    <field name="dealCountOfMonth" showName="dealCountOfMonth" showNameKey="dealCountOfMonth">
+    </field>
+    <field name="dealAcctCountOfMonth" showName="dealAcctCountOfMonth" showNameKey="dealAcctCountOfMonth">
+    </field>
+    <field name="dealAmountOfMonth" showName="dealAmountOfMonth" showNameKey="dealAmountOfMonth">
+    </field>
+    <field name="dealAcctAmountOfMonth" showName="dealAcctAmountOfMonth" showNameKey="dealAcctAmountOfMonth">
+    </field>
+    <field name="effectableCaseCountOfMonth" showName="effectableCaseCountOfMonth" showNameKey="effectableCaseCountOfMonth">
+    </field>
+    <field name="effectableAcctCountOfMonth" showName="effectableAcctCountOfMonth" showNameKey="effectableAcctCountOfMonth">
+    </field>
+   
+    <field name="payCountOfMonth" showName="payCountUserOfMonth" showNameKey="payCountUserOfMonth">
+    </field>
+    <field name="payAcctCountOfMonth" showName="payAcctCountOfMonth" showNameKey="payAcctCountOfMonth">
+    </field>
+     <field name="payAmountOfMonth" showName="payAmountUserOfMonth" showNameKey="payAmountUserOfMonth">
+    </field>
+    <field name="payAcctAmountOfMonth" showName="payAcctAmountOfMonth" showNameKey="payAcctAmountOfMonth">
+    </field>
+     
+  </fields>
+  <entityClass>workbench.entities.generated.EfficiencyTotal</entityClass>
+  
+</meta>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="net.atos.wcs.entity.study.StudyPerson" table="STUDY_STUDY_PERSON">
+		<id name="id" type="java.lang.String">
+			<column name="ID" length="32" />
+		  	 <generator class="uuid.hex" />
+		</id>
+		<property name="siId" type="java.lang.String">
+			<column name="SI_ID" length="32"   />
+		</property>
+		<property name="createTime" type="java.util.Date">
+			<column name="CREATE_TIME"    />
+		</property>
+		<property name="updateTime" type="java.util.Date">
+			<column name="UPDATE_TIME"    />
+		</property>
+		<property name="createPosition" type="java.lang.String">
+			<column name="CREATE_POSITION" length="64"   />
+		</property>
+		<property name="userName" type="java.lang.String">
+			<column name="USER_NAME" length="64"   />
+		</property>
+		<property name="userId" type="java.lang.String">
+			<column name="USER_ID" length="64"   />
+		</property>
+		<property name="openStatus" type="java.lang.Integer">
+			<column name="OPEN_STATUS"    />
+		</property>
+		<property name="isDelete" type="java.lang.String">
+			<column name="IS_DELETE" length="2"   />
+		</property>
+		<property name="deleteTime" type="java.util.Date">
+			<column name="DELETE_TIME"    />
+		</property>
+		<property name="openTime" type="java.util.Date">
+			<column name="OPEN_TIME"    />
+		</property>
+		<property name="userIp" type="java.lang.String">
+			<column name="USER_IP" length="128"   />
+		</property>
+	</class>
+</hibernate-mapping>
+

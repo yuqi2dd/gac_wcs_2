@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="gbk"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- 
+    自动派案规则配置映射文件
+-->
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.outAutoAssign.OutAutoAssignConf" table="PM_OUT_AUTOASSIGN_CONF">
+        <id name="id" type="string">
+            <column name="ID" length="10" />
+            <generator class="sequence">
+                <param name="sequence">seq_auto_assign_rule</param>
+            </generator>
+        </id>
+        <property name="overdueDdStart" type="integer">
+            <column name="OVERDUE_DD_START" not-null="true" />
+        </property>
+        <property name="overdueDdEnd" type="integer">
+            <column name="OVERDUE_DD_END" not-null="true" />
+        </property>
+        <property name="placType" type="string">
+            <column name="PLAC_TYPE" length="20" not-null="true" />
+        </property>
+        <property name="weightCondition" type="string">
+            <column name="WEIGHT_CONDITION" length="20" not-null="true" />
+        </property>
+        <property name="weightScope" type="string">
+            <column name="WEIGHT_SCOPE" length="20" not-null="true" />
+        </property>
+        <property name="returnDate" type="date">
+            <column name="RETURN_DATE" />
+        </property>
+        <property name="assignFrequency" type="integer">
+            <column name="ASSIGN_FREQUENCY" />
+        </property>
+        <property name="createBy" type="string">
+            <column name="CREATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="createTime" type="date">
+            <column name="CREATE_TIME" not-null="true" />
+        </property>
+        <property name="updateBy" type="string">
+            <column name="UPDATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="updateTime" type="date">
+            <column name="UPDATE_TIME" not-null="true" />
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="1" />
+        </property>
+    </class>
+</hibernate-mapping>

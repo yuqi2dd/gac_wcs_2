@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="tmplExptAuth"  showName="查询导出权限设置" showNameKey="TmplExptAuth">
+  <pkField>id</pkField>
+  <nameField>roleName</nameField>
+  <fields>
+  	<field name="id" >
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+    <field name="contentTemplateID" showName="模板名称" showNameKey="TemplateName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+      <enum>searchTemplateList</enum>
+      <idField>contentTemplateID</idField><queriable>true</queriable> <isCompositeId>true</isCompositeId>
+    </field>  
+    <field name="templateName" showName="模板名称" showNameKey="TemplateName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="roleID" showName="角色名称" showNameKey="RoleName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <enum>role</enum>
+      <idField>roleID</idField><queriable>true</queriable> <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="roleName" showName="角色名称" showNameKey="RoleName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="export" showName="导出权限" showNameKey="export">
+      <type>number</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>exportAuth</enum>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.TmplExptAuth </entityClass>
+</meta>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AdditionType" showName="申请件附件类型" showNameKey="AdditionType">
+  <pkField>additionTypeID</pkField>
+  <fields>
+    <field name="additionTypeID" showName="附件类型ID" showNameKey="AdditionTypeID">
+      <type>string</type>
+      <dataType>Required</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="additionTypeName" showName="附件类型" showNameKey="AdditionTypeName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="description" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    
+  </fields>
+  <entityClass>app.workbench.aps.entities.AdditionType</entityClass>
+</meta>

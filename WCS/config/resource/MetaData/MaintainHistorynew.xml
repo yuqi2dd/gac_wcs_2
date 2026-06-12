@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="MaintainHistory" showName="参数维护历史" showNameKey="Operation">
+<pkField>logId</pkField>
+<fields>
+<field name="logId" showName="日志ID" showNameKey="logId">
+ 	<type>string</type>
+	<visible>false</visible>  
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<queriable>false</queriable>
+</field>
+<field name="modleType" showName="模块类型" showNameKey="ModelType">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>true</updatable>
+	<addable>false</addable>
+	<nullable>false</nullable>	
+	<queriable>true</queriable>
+</field>
+<field name="operateType" showName="操作类型" showNameKey="operateType">
+	<type>string</type>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+</field>
+<field name="operator" showName="操作人" showNameKey="operator">
+    <type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>	
+	<queriable>true</queriable>
+</field>
+<field name="operateTime" showName="操作时间" showNameKey="operateTime">
+	<type>java.sql.Timestamp</type>
+	<visible>true</visible>  
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>false</nullable>
+</field>
+<field name="content" showName="操作" showNameKey="Operation">
+	<type>string</type>
+	<visible>true</visible>  
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>	
+	<nullable>true</nullable>
+</field>
+</fields>
+<search>
+	<field key="modleType" express="o.modleType like ?"></field>
+	<field key="operateType" express="o.operateType like ?"></field>
+	<field key="operator" express="o.operator like ?"></field>
+</search>
+<entityClass>net.atos.wcs.entity.log.MaintainHistory</entityClass>
+</Meta>

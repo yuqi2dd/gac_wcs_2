@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="net.atos.wcs.entity.task.TaskCategory" table="TH_TASK_CATEGORY" >
+        <id name="taskCategoryId" type="string">
+            <column name="TASK_CATEGORY_ID"/>
+            <generator class="assigned" />
+        </id>
+        <property name="caseTypeId" type="string">
+            <column name="CASE_TYPE_ID"/>
+        </property>
+        <property name="taskCategoryNameCn" type="string">
+            <column name="TASK_CATEGORY_NAME_CN"/>
+        </property>
+        <property name="taskCategoryNameEn" type="string">
+            <column name="TASK_CATEGORY_NAME_EN"/>
+        </property>
+        <property name="hangupFlag" type="string">
+            <column name="HANGUP_FLAG"/>
+        </property>
+        <property name="assignMethod" type="string">
+            <column name="ASSIGN_METHOD"/>
+        </property>
+        <property name="assignStrategy" type="string">
+            <column name="ASSIGN_STRATEGY"/>
+        </property>
+        <property name="hand" type="string">
+            <column name="HAND"/>
+        </property>
+        <property name="isSysCategory" type="string">
+            <column name="IS_SYS_CATEGORY"/>
+        </property>
+        <set name="contentTemplates" inverse="true">
+            <key>
+                <column name="TASK_CATEGORY_ID" length="10" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.ContentTemplate" />
+        </set>
+    </class>
+</hibernate-mapping>

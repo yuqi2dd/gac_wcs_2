@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CaseOrder" showName="案件排序" showNameKey="caseOrder">
+  <pkField>orderId</pkField>
+  <fields>
+    <field name="orderId" showName="序号" showNameKey="orderId">
+      <type>long</type>
+      <dataType>long</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>  
+    <field name="orderUser" showName="催收员编号" showNameKey="orderUser">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="orderTaskId" showName="任务队列编号" showNameKey="orderTaskId">
+      <type>String</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable><queriable>true</queriable>
+    </field>
+    <field name="orderField" showName="排序字段" showNameKey="orderField">
+      <type>string</type>
+	  <dataType>string</dataType>
+	  <visible>true</visible>  
+	  <listable>true</listable>
+	  <viewable>true</viewable>
+	  <editable>true</editable>
+	  <updatable>true</updatable>
+	  <addable>true</addable>	
+	  <nullable>false</nullable>
+	  <maxLength>20</maxLength>
+    </field>   
+     <field name="asceDesce" showName="升序降序" showNameKey="asceDesce">
+      <type>string</type>
+	  <dataType>string</dataType>
+	  <visible>true</visible>  
+	  <listable>true</listable>
+	  <viewable>true</viewable>
+	  <editable>true</editable>
+	  <updatable>true</updatable>
+	  <addable>true</addable>	
+	  <nullable>false</nullable>
+	  <maxLength>1</maxLength>
+    </field>   
+  </fields>
+    <entityClass>workbench.app.cc.entities.generated.CaseOrder</entityClass>
+</meta>

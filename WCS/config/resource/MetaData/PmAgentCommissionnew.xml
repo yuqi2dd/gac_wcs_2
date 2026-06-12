@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="PmAgentCommission" showName="外包佣金" showNameKey="AgentCommission">
+  <pkField>seq</pkField>
+
+  <fields>
+
+    <field name="agentId" showName="外包公司名称" showNameKey="companyId">
+      <type>string</type>
+       <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>agentList</enum>
+    </field>
+    <field name="commission" showName="结算佣金金额" showNameKey="settlementAmt">
+      <type>java.lang.Double</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="commissionMonth" showName="结算佣金月份" showNameKey="settlementMonth">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+     <field name="collectionAmt" showName="回款金额" showNameKey="AMOUNT_COLLECTED">
+      <type>java.lang.Double</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+ 
+  </fields>
+ <search>
+	<field key="agentId" express="o.agentId in (select agentId from AgentInfomation where agentName like ?)"></field>
+	<field key="commissionMonth" express="o.commissionMonth like ?"></field>
+</search> 
+  <entityClass>net.atos.wcs.entity.agentcommission.PmAgentCommission</entityClass>
+</meta>

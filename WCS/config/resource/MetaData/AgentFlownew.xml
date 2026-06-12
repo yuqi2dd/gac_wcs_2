@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta showName="委外流程管理" readOnly="true">
+<pkField>flowId</pkField>
+<fields>
+ <field name="flowId" showName="流程ID">
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>		
+	<addable>false</addable>
+	<enum></enum>
+</field>
+
+ <field name="flowName" showName="流程名称">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>	
+	<addable>true</addable>
+	<enum></enum>
+	<maxLength>18</maxLength>
+</field>
+ <field name="flowCode" showName="流程代码">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>
+	<enum></enum>
+</field>
+<field name="startNodeId" showName="起始节点ID">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>false</addable>	
+	<enum></enum>
+</field>
+<field name="description" showName="简要描述">
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable>    
+    <enum></enum>
+    <maxLength>60</maxLength>
+</field>
+<field name="createDate" showName="创建时间">
+	<type>DateTime</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>false</editable>
+    <updatable>false</updatable>
+	<addable>false</addable>    
+    <enum></enum>
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.agentflow.AgentFlow</entityClass>
+</Meta>

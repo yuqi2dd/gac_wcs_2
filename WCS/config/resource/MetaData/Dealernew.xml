@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Dealer" showName="经销商" >
+  <pkField>id</pkField>
+  <nameField>dealerName</nameField>
+  <fields>
+  	<field name="id">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  		<nullable>true</nullable>
+  	</field>
+  	
+    <field name="dealerName" showName="经销商名称" >
+      	<type>string</type>
+		<dataType>Require</dataType>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>true</editable>
+	    <addable>true</addable>	
+	    <nullable>false</nullable>
+		<maxLength>100</maxLength>
+		<queriable>true</queriable>
+		<enum></enum>
+    </field>
+    <field name="dealerPhone" showName="经销店电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+ 
+    <field name="dealerAddr" showName="经销店地址" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength>
+      <nullable>false</nullable>
+       <queriable>true</queriable>
+    </field>
+    
+    <field name="dealerContactName" showName="联系人" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>100</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+    
+    <field name="dealerContactPhone" showName="经销店联系人电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+
+	<field name="dealerEmail" showName="经销商联系邮箱" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    
+ 	<field name="dealerFafc" showName="FA/FC" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>8</maxLength>
+      <nullable>true</nullable>
+      <queriable>false</queriable>
+    </field>
+    
+    <field name="dealerFafcPhone" showName="FA/FC联系电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+      <queriable>false</queriable>
+    </field>
+    
+    <field name="dealerFaName" showName="FA姓名" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>60</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="dealerFcName" showName="FC姓名" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>60</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="dealerDmName" showName="DM姓名" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>60</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    
+    <field name="dealerFaPhone" showName="FA联系电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>18</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="dealerFcPhone" showName="FC联系电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>18</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="dealerDmPhone" showName="DM联系电话" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>18</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    
+    <field name="isMaintenance" showName="是否提供逾期客户维修保养情况" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpFind" showName="是否协助查找车辆" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpGps" showName="是否协助贴gps定位工具" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpCollection" showName="是否协助存放回收车辆" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpReturn" showName="是否协助交还客户车辆" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpPhone" showName="是否协助进行电话联系客户" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpFv" showName="是否协助进行实地回访" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    <field name="isHelpFile" showName="是否协助现场签署文件或交收相关文件" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    
+    <field name="isHelpCollectionInfo" showName="是否协助收集客户最新的信息（联系方式，地址，等）" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>BlankOrYesOrNo</enum>
+    </field>
+    
+    <field name="isModify" showName="是否修改" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+      <enum>YesOrNo</enum>
+    </field>
+    
+    <field name="createTime" showName="数据创建时间" >
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+  </fields>
+  
+  
+  <search>
+	<field key="dealerName" express=" o.dealerName like ?"></field>
+  </search>
+
+  <entityClass>net.atos.wcs.entity.Dealer.Dealer</entityClass>
+</meta>

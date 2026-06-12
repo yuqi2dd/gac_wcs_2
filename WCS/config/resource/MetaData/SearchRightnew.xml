@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="SearchRight" showName="查询权限" showNameKey="searchRight">
+<pkField>searchRightPK</pkField>
+<nameField>templateName</nameField>
+<orderField>searchRightPK.roleId</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="roleId" showName="角色" showNameKey="roleId">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum>role</enum>
+</field>
+<field name="templateId" showName="查询模板" showNameKey="templateId">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<addable>true</addable>	
+	<updatable>false</updatable>
+	<maxLength>20</maxLength>
+	<nullable>false</nullable>
+	<enum>searchTemplateList</enum>
+</field>
+<field name="exportRight" showName="导出权限" showNameKey="exportRight">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>1</maxLength>
+	<nullable>false</nullable>
+	<enum>exportRight</enum>
+</field>
+</fields>
+</Meta>

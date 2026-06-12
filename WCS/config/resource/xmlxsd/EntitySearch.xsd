@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="EntitySearch">
+		<xs:annotation>
+			<xs:documentation>Comment describing your root element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="select"/>
+				<xs:element ref="where" minOccurs="0"/>
+				<xs:element ref="orderby" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="EntityClass" type="xs:string" use="required"/>
+			<xs:attribute name="showName" type="xs:string" use="optional"/>
+			<xs:attribute name="package" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="select">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Field" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="isHide" type="xs:boolean" use="optional" default="false"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="where">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="AND" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="OR" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="isHide" type="xs:boolean" use="optional" default="false"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="orderby">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="orderby_field" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="isHide" type="xs:boolean" use="optional" default="false"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Field">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="showName"/>
+				<xs:element ref="isReturn"/>
+				<xs:element ref="isSelect"/>
+				<xs:element ref="type"/>
+				<xs:element ref="validator"/>
+			</xs:sequence>
+			<xs:attribute name="name" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="showName" type="xs:string"/>
+	<xs:element name="isReturn" default="true">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:boolean">
+					<xs:attribute name="ID" type="xs:int" use="required"/>
+					<xs:attribute name="testId" type="xs:date" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="isSelect" type="xs:boolean" default="true"/>
+	<xs:element name="type" type="xs:string" default="String"/>
+	<xs:element name="validator" type="xs:string" default="String"/>
+	<xs:element name="OR">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="left" minOccurs="0"/>
+				<xs:element ref="right" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AND"/>
+	<xs:element name="left">
+		<xs:complexType>
+			<xs:attribute name="FieldName" type="xs:string" use="required"/>
+			<xs:attribute name="operator" type="xs:string"/>
+			<xs:attribute name="value" type="xs:string" use="optional" default=""/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="right"/>
+	<xs:element name="orderby_field">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="seq_id"/>
+				<xs:element ref="orderby_fieldname"/>
+				<xs:element ref="order_type"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="seq_id" type="xs:int"/>
+	<xs:element name="orderby_fieldname" type="xs:string"/>
+	<xs:element name="order_type" type="xs:string" default="asc"/>
+</xs:schema>

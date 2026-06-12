@@ -1,0 +1,1472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="defaultWebflow" class="workbench.core.web.WebflowImpl">
+		<property name="pullRules">
+			<list>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ViewDetail" />
+					<property name="dispatchMethod" value="redirect" />
+					<property name="url"
+						value="${mainURL}&amp;objectEvent=ViewDetail&amp;${thisObj.dsMeta.pkField}=${$context.urlencode(thisObj.record[thisObj.dsMeta.pkField])}" />
+				</bean>
+			</list>
+		</property>
+		<property name="pushRules">
+			<list>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="Query" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageMoveNext" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageMovePrev" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageMoveTo" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageMoveFirst" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageMoveLast" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ItemMoveNext" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ItemMovePrev" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ItemMoveTo" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ItemMoveFirst" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ItemMoveLast" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageFilter" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PageReorder" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ViewDetail" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PreUpdate" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/update.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PreAdd" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/add.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="Add" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/jump_to_view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="Update" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/jump_to_view.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="Remove" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/jump_to_list.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="Reload" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url" value="/base/std/querylist.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="ViewRelation" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/view_relation.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="PreSetMapping" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/update_mapping.jsp" />
+				</bean>
+				<bean class="workbench.core.web.NavRule">
+					<property name="ruleKey" value="SetRelation" />
+					<property name="dispatchMethod" value="forward" />
+					<property name="url"
+						value="/base/std/jump_to_relation.jsp" />
+				</bean>
+
+			</list>
+		</property>
+	</bean>
+
+	<bean id="webTemplateManager"
+		class="workbench.core.ext.freemrker.FreeMarkerManager">
+		<property name="configuration">
+			<bean class="freemarker.template.Configuration">
+				<property name="localizedLookup" value="false" />
+				<!--  seconds that must elapse before checking newer version of ftl file -->
+				<property name="templateUpdateDelay" value="0" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="WebActionTransactionInterceptor"
+		class="org.springframework.transaction.interceptor.TransactionInterceptor"
+		abstract="true">
+		<property name="transactionManager" ref="transactionManager" />
+	</bean>
+
+
+	
+	<!-- gaojing 20090104 -->
+	<bean id="RuleSetViewWebAction" 
+	class="workbench.functions.reui.server.RuleSetViewWebAction" 
+	parent="DaoWebAction">		
+		<property name="checkAuth" value="true" />
+	</bean>
+	<!-- gaojing 20090104 -->
+	<bean id="RuleSetEditWebAction" 
+	class="workbench.functions.reui.server.RuleSetEditWebAction" 
+	parent="DaoWebAction">		
+		<property name="checkAuth" value="true" />
+	</bean>
+	<!-- gaojing 20090104 -->
+	<bean id="RuleSetApproveWebAction" 
+	class="workbench.functions.reui.server.RuleSetApproveWebAction" 
+	parent="DaoWebAction">		
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="BaseWebAction" abstract="true" singleton="false">
+		<property name="webflow" ref="defaultWebflow" />
+		<property name="inited" value="true" />
+		<property name="checkAuth" value="true" />
+	</bean>
+
+	<bean id="DaoWebAction" class="workbench.core.web.DaoWebAction"
+		abstract="true" parent="BaseWebAction">
+		<property name="sessionFactory" ref="sessionFactory" />
+		<property name="flushSession" value="true" />
+	</bean>
+
+	<bean id="HandlerWebAction" class="workbench.core.web.DaoWebAction"
+		abstract="true" parent="BaseWebAction">
+		<property name="flushSession" value="true" />
+	</bean>
+
+	<bean id="CodeTableWebAction"
+		class="workbench.core.web.CodeTableWebAction" abstract="true"
+		parent="DaoWebAction">
+	</bean>
+	
+	<bean id="ResetPwdWebAction"
+		class="workbench.functions.common.web.ResetPwdWebAction" 
+		parent="DaoWebAction">
+	</bean>
+
+	<bean id="OrgWebAction" parent="DaoWebAction" 
+	class="workbench.functions.common.web.OrgWebAction">
+		<property name="entityName" value="Org" />
+		<property name="checkEditAuth" value="true"/>
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Remove" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/general/organization/blank.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewDetail" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/orgView.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreAdd" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/orgAdd.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="AllowDelete" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/checkIdResult.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreUpdate" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/orgUpdate.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_orgrelation.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+	<bean id="ActionTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ActionType" />
+		<property name="enumName" value="actionType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ActionCodeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ActionCode" />
+		<property name="enumName" value="actionCode" />
+		<property name="checkEditAuth" value="true"/>
+	</bean>
+	<!-- guiling 11.12.19 -->
+
+	<bean id="ActionStatusWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ActionStatus" />
+		<property name="enumName" value="actionStatus" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<!-- guiling 11.12.19 -->
+
+	<bean id="UserWebAction" parent="CodeTableWebAction" class="workbench.functions.common.web.UserWebAction">
+		<property name="entityName" value="User" />
+		<property name="checkEditAuth" value="false" />
+		<property name="enumName" value="userListCache" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewDetail" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/userView.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Remove" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/general/organization/blank.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreUpdate" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/userUpdate.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/userPosition_view_relation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreAdd" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/userAdd.jsp" />
+						</bean>
+						
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/userPosition_view_relation.jsp" />
+						</bean>
+						
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ModelRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="RoleRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="TaskTypeRelation" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="userPageMoveTo" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="userPageMoveNext" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="userPageMovePrev" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/view_userrelation.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+	
+	<bean id="TableLogWebAction" parent="DaoWebAction">
+		<property name="entityName" value="TableLog" />
+		<property name="checkEditAuth" value="true" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/tablelogList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewDetail" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/tablelogView.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveTo" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/tablelogList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMovePrev" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/tablelogList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveNext" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/tablelogList.jsp" />
+						</bean>
+						
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="ActionTemplateWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ActionTemplate" />
+		<property name="enumName" value="actionTemplate" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+
+	<bean id="PerformanceWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="Performance" />
+		<property name="enumName" value="performanceType" />
+		<property name="checkEditAuth" value="true" />
+		<!--<property name="transactional" value="true" />-->
+	</bean>
+	<bean id="ActionMethodWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ActionMethod" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ResultCodeWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ResultCode" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ModelExclusionWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ModelExclusion" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="TaskTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="TaskType" />
+		<property name="enumName" value="taskType" />
+		<property name="isNeedRefreshTaskStat" value="true" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<!-- xiangguang 12.01.06-->
+	<bean id="AgentRateWebAction" class="net.atos.wcs.agent.rate.web.AgentRateWebAction" parent="DaoWebAction">
+	</bean>
+	<!-- guiling 11.12.21 -->
+	<bean id="CityInfoWebAction" class="net.atos.wcs.cityinfo.web.CityInfoWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CityInfo" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	<bean id="SystemParamWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="SystemParam" />
+		<property name="enumName" value="SysParamList"/>
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="AgentInfomationWebAction" class="net.atos.wcs.agent.AgentInfomationWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="AgentInfomation" />
+		<property name="enumName" value="AgentInfomationList"/>
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="CutOverWebAction" parent="DaoWebAction">
+		<property name="entityName" value="CutOver" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ManagementLevelWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ManagementLevel" />
+		<property name="enumName" value="mllist" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+<!-- 	<bean id="RegionWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="Region" />
+		<property name="enumName" value="regionCode" />
+		<property name="checkEditAuth" value="true" />
+	</bean>-->
+	<bean id="ActionManagementLevelWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ActionManagementLevel" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="QualificationLevelWebAction"
+		parent="CodeTableWebAction">
+		<property name="entityName" value="QualificationLevel" />
+		<property name="enumName" value="qllist" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="PositionTaskTypeWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="PositionWebAction" class="workbench.functions.common.web.PositionWebAction"
+	parent="CodeTableWebAction">
+		<property name="entityName" value="Position" />
+		<property name="enumName" value="positionType" />
+		<property name="isNeedRefreshTaskStat" value="false" />
+		<property name="checkEditAuth" value="true" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<!-- 2009.1.16 SongChaoqun-->
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="QueryParentPositon" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/parents_Position.jsp" />
+						</bean>
+						
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="ViewDetail" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionView.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Remove" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/general/organization/blank.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreAdd" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionAdd.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreUpdate" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionUpdate.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMovePrev" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveNext" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveTo" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/positionList.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+	<bean id="ProjectWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Project" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ProjectCategoryWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ProjectCategory" />
+		<property name="enumName" value="projectCategory" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="UserPositionWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="UserPosition" />
+		<property name="isNeedRefreshTaskStat" value="true" />
+		<property name="checkEditAuth" value="true" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/PositionTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMovePrev" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/PositionTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveNext" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/PositionTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveTo" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/PositionTaskTypeList.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+	<bean id="UserTaskTypeForTaskWebAction" class="workbench.functions.mainleader.web.UserTaskTypeForTaskWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="UserPosition" />
+		<property name="metaName" value="UserPositionTaskTypePower"/>
+		<property name="isNeedRefreshTaskStat" value="true" />
+		<property name="checkEditAuth" value="true" />
+	<!--	<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/mainLeader/userPositionTaskType/list.jsp" />
+						</bean>
+						
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>-->
+	</bean>
+    <bean id="PositionTaskTypePowerWebAction" class="workbench.functions.mainleader.web.PositionTaskTypePowerWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="PositionTaskType" />
+		<property name="metaName" value="PositionTaskTypePower"/>
+		<property name="isNeedRefreshTaskStat" value="true" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+    <bean id="PowerCheckWebAction" class="workbench.functions.mainleader.web.PowerCheckWebAction" parent="DaoWebAction">
+		<property name="metaName" value="PositionTaskTypePower"/>
+		<property name="checkEditAuth" value="false" />
+		<property name="checkAuth" value="false"/>
+	</bean>
+	<bean id="CaseFieldItemWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CaseFieldItem" />
+		<property name="checkEditAuth" value="true" />
+		<property name="enumName" value="caseFieldItem"/>
+	</bean>
+	<bean id="CaseFieldSchemaWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CaseFieldSchema" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="UserTaskTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="UserTaskType" />
+		<property name="isNeedRefreshTaskStat" value="true" />
+		<property name="checkEditAuth" value="true" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/UserTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMovePrev" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/UserTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveNext" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/UserTaskTypeList.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PageMoveTo" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/std/UserTaskTypeList.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+	</bean>
+	<bean id="WorkFlowWebAction" parent="DaoWebAction">
+		<property name="entityName" value="WorkFlow" />
+	</bean>
+
+	<bean id="WfManagerWebAction" parent="DaoWebAction">
+		<property name="entityName" value="WfManager" />
+	</bean>
+
+	<bean id="StatusWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Status" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ModelTypeWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ModelType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ModelActionRelationWebAction" class="workbench.functions.common.web.ModelActionRelationWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ModelActionRelation" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ModifyHistoryWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ModifyHistory" />
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="LogonHisWebAction" parent="DaoWebAction">
+		<property name="entityName" value="LogonHis" />
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="PriorityWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Priority" />
+	</bean>
+	<bean id="LogMessageWebAction" parent="DaoWebAction">
+		<property name="entityName" value="LogMessage" />
+	</bean>
+	<bean id="TriggersWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Triggers" />
+	</bean>
+
+	<bean id="WorkAssignmentWebAction"
+		class="workbench.functions.common.web.WorkAssignmentWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="WorkAssignment" />
+	</bean>
+
+
+	<bean id="CaseTypeWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="entityName" value="CaseType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+  <bean id="SchemaWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="Schema" />
+		<property name="enumName" value="ActionSchemaList" />
+		<property name="checkAuth" value="false" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ForwardActionWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ForwardAction" />
+	</bean>
+	<bean id="FieldTemplateWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="FieldTemplate" />
+		<property name="enumName" value="fieldTemplate" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+
+	<bean id="FieldTemplateItemWebAction" parent="DaoWebAction">
+		<property name="entityName" value="FieldTemplateItem" />
+	</bean>
+	<bean id="RoleWebAction"  class="workbench.functions.common.web.RoleWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Role" />
+		<property name="metaName" value="Role" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="ModelWebAction" class="workbench.functions.common.web.ModelWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Model" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="SchemaTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="SchemaType" />
+		<property name="enumName" value="schemaType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="CurrencyTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CurrencyType" />
+		<property name="enumName" value="currencyType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="CurrencyExchangeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CurrencyExchange" />
+		<property name="enumName" value="currencyExchange" />
+		<property name="checkEditAuth" value="true" />
+	</bean> 
+	<bean id="ContentTypeWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ContentType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<!-- 
+	<bean id="ContentWebAction" parent="DaoWebAction">
+		<property name="entityName" value="Content" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	<bean id="ContentTemplateWebAction" parent="DaoWebAction">
+		<property name="entityName" value="ContentTemplate" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	-->
+	<bean id="JobManageWebAction"
+		class="workbench.functions.quartznew.JobManageWebAction"
+		parent="DaoWebAction">
+		<property name="schedulerService" ref="schedulerService"/>
+	</bean>
+
+	<bean id="WfDefinitionWebAction" parent="DaoWebAction" class="workbench.functions.common.web.WfDefinitionWebAction">
+		<property name="entityName" value="WfDefinition" />
+		<property name="interceptor">
+			<bean parent="WebActionTransactionInterceptor">
+				<property name="transactionAttributes">
+					<props>
+						<prop key="actUpdate">
+							PROPAGATION_REQUIRED
+						</prop>
+						<prop key="actAdd">PROPAGATION_REQUIRED</prop>
+					</props>
+				</property>
+			</bean>
+		</property>
+	</bean>
+	
+	<bean id="QueryWebAction"
+		class="workbench.functions.query.web.QueryWebAction"
+		parent="BaseWebAction">
+		<property name="sessionFactory" ref="sessionFactory" />
+		<property name="checkAuth" value="false"></property>
+		<property name="queryService" ref="queryService"></property>
+	</bean>
+	<bean id="CardCategoryWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CardCategory" />
+		<property name="enumName" value="cardCategoryList" />
+	</bean>
+	<bean id="TaskCategoryWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="TaskCategory" />
+		<property name="enumName" value="taskCategoryList" />
+	</bean>
+	<!-- guiling 2011.12.20 -->
+	<bean id="CityRegionWebAction" class="workbench.functions.cityRegion.web.CityRegionWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="CityRegion" />
+	    <property name="enumName" value="cityRegionList" />  
+	</bean>
+	
+	<!-- guiling -->
+	
+	<bean id="ReasonWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="Reason" />
+		<property name="enumName" value="reasonType" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+   <bean id="ReportProcDefWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ReportProcDef" />
+		<property name="enumName" value="ReportProcList" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	<bean id="TemplateMGWebAction"
+		class="net.atos.wcs.template.TemplateMGWebAction"
+		parent="BaseWebAction">
+		<property name="sessionFactory" ref="sessionFactory" />
+		<property name="flushSession" value="true" />
+		<property name="entityName" value="ContentTemplate" />
+		<property name="metaName" value="ContentTemplate" />
+		<property name="enumName" value="ctList" />
+		<property name="checkEditAuth" value="true" />
+		<property name="interceptor">
+			<bean parent="WebActionTransactionInterceptor">
+				<property name="transactionAttributes">
+					<props>
+						<prop key="actUpdate">
+							PROPAGATION_REQUIRED
+						</prop>
+						<prop key="actAdd">
+							PROPAGATION_REQUIRED
+						</prop>
+					</props>
+				</property>
+			</bean>
+		</property>
+	</bean>
+	<bean id="CodeTableRealWebAction" parent="CodeTableWebAction">
+	<property name="checkAuth" value="false"></property>
+	</bean>
+	
+	<bean id="LoginWebAction"
+		class="workbench.functions.common.web.LoginWebAction">
+	</bean>
+	<bean id="LogoutWebAction"
+		class="workbench.functions.common.web.LogoutWebAction">
+	</bean>
+	<bean id="NoticeWebAction"
+		class="workbench.functions.message.web.NoticeWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="Notice" />
+		<property name="checkEditAuth" value="true" />
+		<property name="checkAuth" value="false" />
+		<property name="webflow">
+			<bean class="workbench.core.web.WebflowImpl">
+				<property name="pushRules">
+					<list>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="Query" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/general/notice/list.jsp" />
+						</bean>
+						<bean class="workbench.core.web.NavRule">
+							<property name="ruleKey" value="PreUpdate" />
+							<property name="dispatchMethod"
+								value="forward" />
+							<property name="url"
+								value="/base/general/notice/edit.jsp" />
+						</bean>
+					</list>
+				</property>
+				<property name="defaultFlow" ref="defaultWebflow" />
+			</bean>
+		</property>
+		
+	</bean>
+	
+	<bean id="MessageWebAction"
+		class="workbench.functions.message.web.MessageWebAction" parent = "DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="HelpWebAction"
+		class="workbench.functions.message.web.HelpWebAction" parent = "DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="TreeFromListWebAction"
+		class="workbench.functions.user.web.TreeFromListWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="HomeWebAction"
+		class="workbench.functions.common.web.HomeWebAction">
+	</bean>
+	<bean id="ChangePWDWebAction"
+		class="workbench.functions.user.web.PWDWebAction"
+		parent="DaoWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<bean id="PublishMessageWebAction"
+		class="workbench.functions.message.web.PublishMessageWebAction"
+		parent="BaseWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+
+	<bean id="GenerateContentWebAction"
+		class="workbench.functions.content.GenerateContentWebAction"
+		parent="DaoWebAction">
+	</bean>
+	
+	<!--================= Report related ==================-->
+	<bean id="ReportWebAction"
+		class="workbench.functions.report.web.ReportWebAction"
+		parent="CodeTableWebAction" >
+		<property name="entityName" value="Report"></property>
+		<property name="enumName" value="Report" />	
+		<property name="checkAuth" value="true" />
+	</bean>
+	<bean id="ReportCategoryWebAction" 	parent="CodeTableWebAction">
+		<property name="entityName" value="ReportCategory"></property>
+		<property name="enumName" value="ReportCategory" />	
+		<property name="checkAuth" value="true"/>
+	</bean>
+	<bean id="ReportTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="ReportType" />
+		<property name="enumName" value="reportTypeId" />	
+		<property name="checkAuth" value="false"/>
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="RoleReportWebAction" parent="CodeTableWebAction"
+		class="workbench.functions.report.web.RoleReportWebAction">
+		<property name="entityName" value="RoleReport" />
+		<property name="enumName" value="RoleReport" />	
+		<property name="checkAuth" value="true"/>
+	</bean>
+	<bean id="TmplExptAuthWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="TmplExptAuth" />
+		<property name="enumName" value="TmplExptAuth" />	
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="TmpRoleAuthWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="TmpRoleAuth" />
+		<property name="enumName" value="TmpRoleAuth" />	
+		<property name="checkAuth" value="false" />
+	</bean>
+	<!-- 
+	<bean id="TmpTaskTypeAuthWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="TmpTaskTypeAuth" />
+		<property name="enumName" value="TmpTaskTypeAuth" />	
+		<property name="checkAuth" value="true" />
+	</bean>
+	 -->
+	 <bean id="TmpTaskTypeAuthWebAction" class="net.atos.wcs.template.TmpTaskTypeAuthWebAction" parent="CodeTableWebAction">
+	    <property name="entityName" value="TmpTaskTypeAuth" />
+		<property name="enumName" value="TmpTaskTypeAuth" />	
+		<property name="checkAuth" value="true" />
+	</bean>
+	 
+	<bean id="EntityFieldWebAction" class="workbench.functions.content.web.EntityFieldWebAction" parent="DaoWebAction">
+	    <property name="checkAuth" value="false" />
+	</bean>
+	<bean id="ManualChannelBatchWebAction" class="workbench.functions.channel.web.ManualChannelBatchWebAction" parent="DaoWebAction">
+	    <property name="checkAuth" value="true" />
+	    <property name="entityName" value="ChannelBatch" />
+	    <property name="metaName" value="ChannelBatch"/>
+	</bean>
+	<bean id="ChannelFilterWebAction"  parent="CodeTableWebAction">
+	    <property name="entityName" value="ChannelFilter" />
+	    <property  name="enumName" value="ChannelFilter"/>
+	</bean>
+	<bean id="CustomizedFilterWebAction"  parent="CodeTableWebAction">
+	    <property name="entityName" value="CustomizedFilter" />
+	     <property name="enumName" value="CustomizedFilter"/>
+	</bean>
+    <bean id="AutoChannelStrWebAction" class="workbench.functions.channel.web.AutoChannelStrWebAction" parent="DaoWebAction">
+		<property name="entityName" value="AutoChannelStrategy"></property>
+		<property name="metaName" value="AutoChannelStrategy"></property>
+		<property name="enumName" value="AutoChannelStr"></property>
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<!-- guiling 11.12.26 -->
+	<bean id="UserAgentWebAction" class="workbench.functions.uaerAgent.web.UserAgentWebAction" parent="DaoWebAction">
+		<property name="entityName" value="UserAgent"></property>
+		<property name="metaName" value="UserAgent"></property>
+		<property name="enumName" value="UserAgent"></property>
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	
+	<!-- guiling 11.12.26 -->
+	
+    <bean id="IDCheckWebAction" class="workbench.core.web.IDCheckWebAction" parent="BaseWebAction">
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	<bean id="LogonHsWebAction" class="workbench.functions.user.web.LogonHsWebAction" parent="DaoWebAction">
+		<property name="checkAuth" value="false"></property>
+		<property name="metaName" value="LogonHis"></property>
+		<property name="entityName" value="LogonHis"></property>
+	</bean>
+	<bean id="CheckEditWebAction" class="workbench.functions.common.web.CheckEditWebAction">
+		<property name="checkAuth" value="false"></property>
+		<property name="exceptMethodMap">
+		 <map>
+		  <entry key="PageMoveNext.0" value="PageMoveNext"/>
+		  <entry key="Query.0" value="Query"/>
+		  <entry key="PageMoveFirst.0" value="PageMoveFirst"/>
+		  <entry key="PageMoveLast.0" value="PageMoveLast"/>
+		  <entry key="PageMovePrev.0" value="PageMovePrev"/>
+		  <entry key="PageMoveTo.0" value="PageMoveTo"/>
+		  <entry key="ItemMoveTo.0" value="ItemMoveTo"/>
+		  <entry key="ViewDetail.0" value="ViewDetail"/>
+		  <entry key="ViewRelation.0" value="ViewRelation"/>
+		  <entry key="PreSetMapping.0" value="PreSetMapping"/>
+		  <entry key="NoticeScollList.0" value="NoticeScollList"/>
+		 </map>
+		</property>
+	</bean> 
+	<bean id="RoleModelWebAction" parent="DaoWebAction" class="workbench.functions.common.web.RoleModelWebAction">
+		<property name="checkAuth" value="true"></property>
+		<property name="metaName" value="RoleModel"></property>
+		<property name="entityName" value="RoleModel"></property>
+		</bean> 
+	<bean id="LoginControlWebAction" parent="DaoWebAction" class="workbench.functions.quartznew.LoginControlWebAction">
+	</bean>
+
+	<bean id="channelLogService"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean"
+		lazy-init="true">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target" ref="channelLogTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="send*">PROPAGATION_REQUIRED</prop>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<prop key="save*">PROPAGATION_REQUIRED</prop>
+				<prop key="update*">PROPAGATION_REQUIRED</prop>
+				<prop key="apply*">PROPAGATION_REQUIRED</prop>
+				<prop key="approval*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+	
+	<bean id="ccSMSTarget"
+		class="net.atos.wcs.sms.service.CCSMSService"
+		lazy-init="true" >
+	</bean>
+
+	<bean id="ccSMSService"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean"
+		lazy-init="true">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target" ref="ccSMSTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="send*">PROPAGATION_REQUIRED</prop>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<prop key="save*">PROPAGATION_REQUIRED</prop>
+				<prop key="update*">PROPAGATION_REQUIRED</prop>
+				<prop key="apply*">PROPAGATION_REQUIRED</prop>
+				<prop key="approval*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+	
+	<bean id="ccLetterTarget"
+		class="net.atos.wcs.letter.service.CCLetterService"
+		lazy-init="true" >
+	</bean>
+
+	<bean id="ccLetterService"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean"
+		lazy-init="true">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target" ref="ccLetterTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="send*">PROPAGATION_REQUIRED</prop>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<prop key="save*">PROPAGATION_REQUIRED</prop>
+				<prop key="update*">PROPAGATION_REQUIRED</prop>
+				<prop key="apply*">PROPAGATION_REQUIRED</prop>
+				<prop key="approval*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+	
+	<bean id="entrustmentTarget"
+		class="net.atos.wcs.entrustment.service.EntrustmentService"
+		lazy-init="true" >
+	</bean>
+
+	<bean id="entrustmentService"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean"
+		lazy-init="true">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target" ref="entrustmentTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="send*">PROPAGATION_REQUIRED</prop>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<prop key="save*">PROPAGATION_REQUIRED</prop>
+				<prop key="update*">PROPAGATION_REQUIRED</prop>
+				<prop key="apply*">PROPAGATION_REQUIRED</prop>
+				<prop key="approval*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+	
+	<bean id="writeoffTarget"
+		class="net.atos.wcs.writeoff.service.WriteoffService"
+		lazy-init="true" >
+	</bean>
+
+	<bean id="writeoffService"
+		class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean"
+		lazy-init="true">
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="target" ref="writeoffTarget" />
+		<property name="transactionAttributes">
+			<props>
+				<prop key="send*">PROPAGATION_REQUIRED</prop>
+				<prop key="add*">PROPAGATION_REQUIRED</prop>
+				<prop key="save*">PROPAGATION_REQUIRED</prop>
+				<prop key="update*">PROPAGATION_REQUIRED</prop>
+				<prop key="apply*">PROPAGATION_REQUIRED</prop>
+				<prop key="approval*">PROPAGATION_REQUIRED</prop>
+			</props>
+		</property>
+	</bean>
+<!-- END  -->	
+
+	
+	<bean id="AttachmentTypeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="AttachmentType" />
+		<property name="enumName" value="atmttyplist" />
+		<property name="checkEditAuth" value="false" />
+	</bean>
+	<!-- added by jayce 20120426 -->
+	<bean id="FraudCodeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="FraudCode" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	<bean id="RiskCodeWebAction" parent="CodeTableWebAction">
+		<property name="entityName" value="RiskCode" />
+		<property name="checkEditAuth" value="true" />
+	</bean>
+	
+	<bean id="ScriptsWebAction"
+		class="net.atos.wcs.template.ScriptsWebAction"
+		parent="DaoWebAction">
+		 <property name="entityName" value="ContentTemplate" />
+		<property name="metaName" value="ContentTemplate" />
+		<property name="checkEditAuth" value="true" /> 		
+	</bean>
+
+	<bean id="PositionChannelWebAction"
+		class="net.atos.wcs.remind.web.PositionChannelWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="PositionChannel" />
+		<property name="metaName" value="PositionChannel" />
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	<bean id="AgentCommissionWebAction" 
+		class="net.atos.wcs.agentcommission.web.AgentCommissionWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="AgentCommission" />
+		<property name="metaName" value="AgentCommission" />
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	
+	<bean id="DataSelectorWebAction"
+		class="net.atos.wcs.sms.web.DataSelectorWebAction"
+		parent="DaoWebAction">
+	</bean>
+	
+	<bean id="FraudFlagWebAction"
+		class="net.atos.wcs.caseflag.web.FraudFlagWebAction"
+		parent="CodeTableWebAction">
+		<property name="entityName" value="FraudFlag" />
+		<property name="metaName" value="FraudFlag" />
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	<bean id="FeeWaiveoffWebAction" 
+		class="net.atos.wcs.waiveOff.web.FeeWaiveoffWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="FeeWaiveoff" />
+		<property name="metaName" value="FeeWaiveoff" />
+		<property name ="feeWaiveOffHandler" ref="feeWaiveOffHandler"/>
+		<property name="checkAuth" value="false"/>
+	</bean>
+	<bean id="SMEFeeWaiveoffWebAction" 
+		class="net.atos.wcs.waiveOff.web.SMEFeeWaiveoffWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="FeeWaiveoff" />
+		<property name="metaName" value="FeeWaiveoff" />
+		<property name ="SMEfeeWaiveOffHandler" ref="SMEfeeWaiveOffHandler"/>
+		<property name="checkAuth" value="false"/>
+	</bean>
+	<bean id="ClientGroupCodeWebAction"
+		class="net.atos.wcs.caseflag.web.ClientGroupCodeWebAction"
+		parent="CodeTableWebAction">
+		<property name="entityName" value="ClientGroupCode" />
+		<property name="metaName" value="ClientGroupCode" />
+		<property name="checkAuth" value="false"></property>
+	</bean>
+	
+	<bean id="TaskEntrustmentWebAction"
+		class="net.atos.wcs.entrustment.web.TaskEntrustmentWebAction"
+		parent="DaoWebAction">
+		<property name="metaName" value="TaskEntrustment" />
+		<property name="entrustmentService" ref="entrustmentService" />
+	</bean>
+
+	<bean id="CsUserAreaWebAction"
+		class="net.atos.wcs.csuserarea.web.CsUserAreaWebAction"
+		parent="DaoWebAction">
+	</bean>
+
+	<bean id="OutCaseTransmitWebAction"
+		class="net.atos.wcs.outsorc.web.OutCaseTransmitWebAction"
+		parent="QueryWebAction">
+		<property name="outCaseHandler" ref="outCaseHandler"/>
+		<property name="checkAuth" value="false" />
+	</bean>
+	<bean id="OutCaseDeferWebAction"
+		class="net.atos.wcs.outsorc.web.OutCaseDeferWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="outCaseHandler" ref="outCaseHandler"/>
+	</bean>
+
+	<bean id="WriteOffWebAction"
+		class="net.atos.wcs.writeoff.web.WriteOffWebAction"
+		parent="DaoWebAction">
+		<property name="metaName" value="WriteoffPre" />
+		<property name="writeoffService" ref="writeoffService" />
+	</bean>
+	<bean id="SMEWriteOffWebAction"
+		class="net.atos.wcs.writeoff.web.SMEWriteOffWebAction"
+		parent="DaoWebAction">
+		<property name="metaName" value="WriteoffPre" />
+		<property name="writeoffService" ref="writeoffService" />
+	</bean>
+	
+	<bean id="OutImportExportWebAction"
+		class="net.atos.wcs.outsorc.web.OutImportExportWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="outCaseHandler" ref="outCaseHandler"/>
+	</bean>
+	
+	<bean id="FieldCityWebAction"
+		class="net.atos.wcs.field.web.FieldCityWebAction"
+		parent="DaoWebAction">
+	</bean>
+	<bean id="CategoryPositionWebAction"
+		class="net.atos.wcs.categoryposition.web.CategoryPositionWebAction"
+		parent="DaoWebAction">
+	</bean>
+	<bean id="RemindInfoWebAction"
+	    class="net.atos.wcs.remind.web.RemindInfoWebAction"
+	    parent="DaoWebAction">
+	</bean>
+	
+	<bean id="RepossWebAction"
+		class="net.atos.wcs.repossession.web.RepossWebAction"
+		parent="DaoWebAction">
+	</bean>
+	<bean id="SMERepossWebAction"
+		class="net.atos.wcs.repossession.web.SMERepossWebAction"
+		parent="DaoWebAction">
+	</bean>
+	
+	<bean id="FesWebAction"
+		class="net.atos.wcs.fes.web.FesWebAction"
+		parent="DaoWebAction">
+		<property name="metaName" value="FesRtnddjnl" />
+	</bean>
+	
+	<bean id="LitigaCaseQuitWebAction"
+		class="net.atos.wcs.litiga.web.LitigaCaseQuitWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	<bean id="SMSRecordWebAction"
+		class="net.atos.wcs.sms.web.SMSRecordWebAction"
+		parent="DaoWebAction">
+		<property name="entityName" value="DBChannelRecord" />
+		<property name="metaName" value="ChannelRecord" />
+		<property name="ccSMSService" ref="ccSMSService" />
+	</bean>
+	
+	<bean id="CutOverSwitchWebAction" parent="DaoWebAction" class="workbench.functions.quartznew.CutOverSwitchWebAction">
+	</bean>
+	
+	<!-- add by lmt -->
+    <bean id="AgentPhoneWebAction" class="net.atos.wcs.agentphone.AgentPhoneWebAction" parent="DaoWebAction">
+        <property name="entityName" value="AgentPhone" />
+	</bean>
+	
+     <bean id="LitigaCaseDeferWebAction"
+		class="net.atos.wcs.litiga.web.LitigaCaseDeferWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+	</bean>
+	
+	 <bean id="AccountEventCodeWebAction" class="net.atos.wcs.accountEvent.web.AccountEventCodeWebAction" parent="DaoWebAction">
+        <property name="entityName" value="AccountEventCode" />
+	</bean>
+	
+	<bean id="OutInfoRepairWebAction"
+		class="net.atos.wcs.infoRepair.web.OutInfoRepairWebAction"
+		parent="QueryWebAction">
+		<property name="checkAuth" value="false" />
+		<property name="outInfRepairHandler" ref="outInfRepairHandler"/>
+	</bean>
+
+	<bean id="CommissionRateWebAction"
+	    class="net.atos.wcs.agentcommission.web.CommissionRateWebAction"
+	    parent="DaoWebAction">
+	</bean>
+	 
+	<bean id="AgentCommissionFeeWebAction"   class="net.atos.wcs.agentcommission.web.AgentCommissionFeeWebAction"
+	    parent="DaoWebAction">
+	
+	</bean>
+
+	<bean id="EtConfigWebAction"
+		  class="net.atos.wcs.etconfig.EtConfigWebAction"
+		  parent="DaoWebAction">
+	</bean>
+
+    <bean id="OutAutoAssignConfWebAction"
+          class="net.atos.wcs.outAutoAssign.web.OutAutoAssignConfWebAction"
+          parent="DaoWebAction">
+    </bean>
+
+    <bean id="OutAutoAssignLogWebAction"
+          class="net.atos.wcs.outAutoAssign.web.OutAutoAssignLogWebAction"
+          parent="DaoWebAction">
+    </bean>
+
+    <bean id="DesensitizationApprovalWebAction"
+          class="net.atos.wcs.desensitization.DesensitizationApprovalWebAction"
+          parent="DaoWebAction">
+    </bean>
+
+    <bean id="DesensitizationAuthWebAction"
+          class="net.atos.wcs.desensitization.DesensitizationAuthWebAction"
+          parent="DaoWebAction">
+    </bean>
+
+	<bean id="ArchiveLogWebAction"
+		  class="net.atos.wcs.archive.ArchiveLogWebAction"
+		  parent="DaoWebAction">
+	</bean>
+
+	<bean id="ArchiveRestoreWebAction"
+		  class="net.atos.wcs.archive.ArchiveRestoreWebAction"
+		  parent="DaoWebAction">
+	</bean>
+
+    <!--study start-->
+    <bean id="StudyFeedbackWebAction"
+          class="net.atos.wcs.study.StudyFeedbackWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <bean id="StudyPersonWebAction"
+          class="net.atos.wcs.study.StudyPersonWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <bean id="StudyInfoWebAction"
+          class="net.atos.wcs.study.StudyInfoWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <!--study end -->
+
+    <!--kcss start-->
+    <bean id="KcssDealerWebAction"
+          class="net.atos.wcs.kcss.KcssDealerWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <bean id="KcssLitigationWebAction"
+          class="net.atos.wcs.kcss.KcssLitigationWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <bean id="KcssFilesWebAction"
+          class="net.atos.wcs.kcss.KcssFilesWebAction"
+          parent="DaoWebAction">
+    </bean>
+    <!--kcss end-->
+</beans>
+	
+				

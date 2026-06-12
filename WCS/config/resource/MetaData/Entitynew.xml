@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta>
+<pkField>orgID</pkField>
+<fields>
+ <field name="Org" showName="机构" showNameKey="Org1">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="Position" showName="岗位" showNameKey="Position1">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="Role" showName="角色" showNameKey="Role">	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable>    
+    <enum></enum>
+</field>
+<field name="Model" showName="模块" showNameKey="Model">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="User" showName="用户" showNameKey="User1">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum>parentOrg</enum>
+</field>
+<field name="UserInfo" showName="用户" showNameKey="User1">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<enum>regionCode</enum>
+</field>
+<field name="positions" showName="岗位" showNameKey="Position1">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="models" showName="模块" showNameKey="Model">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="userinfos" showName="用户" showNameKey="User1">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="roles" showName="角色" showNameKey="Role">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="taskTypes" showName="任务队列类型" showNameKey="TaskType">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="TaskType" showName="任务队列" showNameKey="TaskTypes">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="FieldTemplate" showName="字段模板" showNameKey="FieldTemplate">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="fieldTemplateItems" showName="自定义字段" showNameKey="FieldTemplateItem">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="FieldTemplateItem" showName="自定义字段" showNameKey="FieldTemplateItem">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="ContentTemplate" showName="内容模板" showNameKey="ContentTemplate">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="CaseType" showName="案件类型" showNameKey="CaseType">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="actionscheme" showName="行动定制" showNameKey="ActionScheme">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="fieldTemplate" showName="字段模板" showNameKey="FieldTemplate">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="workflow" showName="工作流" showNameKey="Workflow">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+<field name="statusscheme" showName="状态定制" showNameKey="StatusScheme">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<addable>true</addable>	
+	<enum></enum>
+</field>
+
+</fields>
+</Meta>

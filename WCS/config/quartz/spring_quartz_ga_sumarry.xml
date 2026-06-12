@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<!-- Scheduler Definitions -->
+	<bean id="jobDefinitions" class="workbench.functions.quartznew.JobDefinitions" singleton="false">
+		<property name="jobs">
+			<list>
+				<ref bean="TfsDayEndBatch" />
+				<ref bean="TfsDayOpenBatch" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="cronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0/10 8-20 * * ?</value></property>
+	</bean>
+
+	<bean id="checkAliTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0/2 * * * ?</value></property>
+	</bean>
+
+	<bean id="dayCronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 5 22 * * ?</value></property>
+	</bean>
+
+	<bean id="nightCronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 0 5 * * ?</value></property>
+	</bean>
+
+	<bean id="runStatsTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="cronExpression"><value>0 30 20 ? * 1</value></property>
+	</bean>
+
+	<bean id="schedulerFactory" class="org.springframework.scheduling.quartz.SchedulerFactoryBean"></bean>
+
+</beans>

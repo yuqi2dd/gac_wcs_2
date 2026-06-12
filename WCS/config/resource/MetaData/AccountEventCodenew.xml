@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AccountEventCode" showName="会计事件配置" showNameKey="AccountEventCode">
+  <pkField>eventKey</pkField>
+  <fields>
+    <field name="mainEventType" showName="主事件编号" showNameKey="mainEventType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="mainEventDec" showName="主事件描述" showNameKey="mainEventDec">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>50</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="subEventType" showName="子事件编号" showNameKey="subEventType">
+  		<type>string</type>
+  		<dataType>string</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>true</viewable>
+  		<maxLength>10</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+    <field name="subEventDec" showName="子事件描述" showNameKey="subEventDec">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>50</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  	<field name="amountCode" showName="Amount编号" showNameKey="amountCode">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>10</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  	<field name="amountDec" showName="Amount编号描述" showNameKey="amountDec">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>50</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  	<field name="updateUserId" showName="更新人" showNameKey="updateUserId">
+  		<type>string</type>
+  		<dataType>string</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>true</viewable>
+  		<maxLength>100</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+    <field name="updateDt" showName="更新日期" showNameKey="updateDate">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>10</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  </fields>
+  
+  <entityClass>net.atos.wcs.entity.accountEventCode.AccountEventCode</entityClass>
+</meta>

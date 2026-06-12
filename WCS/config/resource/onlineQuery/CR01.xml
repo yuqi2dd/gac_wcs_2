@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessageHeader id="_CR01_" name="messageHeader" showName="请求应答" totalLength="4">
+<Field name="RequestStat" length="4" type ="n"/>
+</MessageHeader>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="net.atos.wcs.entity.collectioncode.LoseCollectionRecord" table="bd_lose_collection_record" >
+        <id name="collectionId" type="string">
+            <column name="COLLECTION_ID" length="20" />
+        </id>
+        <property name="caseId" type="string">
+            <column name="case_id" length="20" not-null="true" />
+        </property>
+        <property name="collectionCodeName" type="string">
+            <column name="COLLECTION_CODE_NAME" length="15" not-null="true" />
+        </property>
+        <property name="collectionCodeComment" type="string">
+            <column name="COLLECTION_CODE_COMMENT" length="60" />
+        </property>
+        <property name="collectionUser" type="string">
+            <column name="collection_User"  length="20"/>
+        </property>
+		<property name="createDatetime" type="java.sql.Timestamp">
+            <column name="create_Datetime"   />
+        </property>	
+        <property name="lostContactFlag" type="string">
+            <column name="lost_Contact_Flag" length="1"/>
+        </property>
+        
+    </class>
+</hibernate-mapping>

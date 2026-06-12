@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+    <bean id="AppLoginWebAction" class="net.atos.wcs.app.common.web.LoginWebAction" parent="LoginWebAction">
+	  <property name="encrypt" value="true"></property>
+	</bean>
+    <bean id="AppWebAction" class="net.atos.wcs.app.common.web.AppWebAction" parent="DaoWebAction">
+	</bean>
+	<bean id="AppCaseWebAction" class="net.atos.wcs.app.task.web.CaseWebAction" parent="AppWebAction">
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppTaskManagerWebAction" class="net.atos.wcs.app.task.web.AppTaskManagerWebAction" parent="AppWebAction">
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppCarInfoWebAction"  class="net.atos.wcs.app.carInfo.web.CarInfoWebAction" parent="AppWebAction">
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppCfvFeeManagerWebAction" class="net.atos.wcs.app.cfvFee.web.AppCfvFeeManagerWebAction" parent="AppWebAction">
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppRepossWebAction"  class="net.atos.wcs.app.reposs.web.RepossWebAction" parent="AppWebAction">
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppCaseQueryWebAction" class="net.atos.wcs.app.query.web.CaseQueryWebAction" parent="AppWebAction">
+	    <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppAddressManagerWebAction"  class="net.atos.wcs.app.address.web.AddressManagerWebAction" parent="AppWebAction">
+	    <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppCustCollectionWebAction"  class="net.atos.wcs.app.collectionCode.web.AppCustCollectionWebAction" parent="AppWebAction"> 
+	     <property name="encrypt" value="true"></property>
+	</bean>
+	
+	<bean id="AppApproveInfoWebAction"  class="net.atos.wcs.app.approve.web.ApproveInfoWebAction" parent="AppWebAction" >
+	     <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppStageTransferWebAction"  class="net.atos.wcs.app.task.web.StageTransferWebAction" parent="AppWebAction" >
+	     <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppStrawBuyerInfoWebAction"  class="net.atos.wcs.app.task.web.StrawBuyerInfoWebAction" parent="AppWebAction" >
+	      <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppFlagMaintainWebAction"  class="net.atos.wcs.app.task.web.FlagMaintainWebAction" parent="AppWebAction" >
+	   <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppTaskMonitorWebAction"  class="net.atos.wcs.app.monitor.web.TaskMonitorWebAction" parent="AppWebAction" >
+	   <property name="encrypt" value="true"></property>
+	</bean>
+
+    <bean id="AppCustomerInfoWebAction" class="net.atos.wcs.app.customerInfo.web.CustomerInfoWebAction" parent="AppWebAction">
+	    <property name="encrypt" value="true"></property>
+	</bean>
+	<bean id="AppRoutePlanWebAction" class="net.atos.wcs.app.operation.web.RoutePlanWebAction" parent="AppWebAction">
+        <property name="encrypt" value="true"></property>
+	</bean>
+    <bean id="AppSignInWebAction" class="net.atos.wcs.app.operation.web.SignInWebAction" parent="AppWebAction" >
+        <property name="encrypt" value="true"></property>
+    </bean>
+    
+    <bean id="AppSensitiveHisWebAction" class="net.atos.wcs.app.operation.web.SensitiveHisWebAction" parent="DaoWebAction" >
+    </bean>
+    
+    <bean id="AppSosWebAction" 
+	    class="net.atos.wcs.app.sos.web.AppSosWebAction" parent="AppWebAction" >
+	    <property name="encrypt" value="true"></property>
+    </bean>
+	
+	<bean id="AppTrackWebAction" class="net.atos.wcs.app.operation.web.AppTrackWebAction" parent="AppWebAction" >
+       <property name="encrypt" value="true"></property>
+    </bean>
+    <bean id = "AppContractQueryWebAction" class= "net.atos.wcs.app.query.web.ContractQueryWebAction" parent="AppWebAction" >
+    	<property name="encrypt" value="true"></property>
+    </bean>
+	<bean id="TrackWebAction" class="net.atos.wcs.app.operation.web.TrackWebAction" parent="DaoWebAction" >
+    </bean>
+    <bean id="AppNoticeWebAction" class="net.atos.wcs.app.message.web.NoticeWebAction" parent="AppWebAction" >
+        <property name="encrypt" value="true"></property>
+    </bean>
+    <bean id="AppMessageWebAction" class="net.atos.wcs.app.message.web.MessageWebAction" parent="AppWebAction" >
+	   <property name="encrypt" value="true"></property>
+    </bean>
+    <bean id="AppAttachWebAction" class="net.atos.wcs.app.attachment.web.AttachmentWebAction" parent="AppWebAction" >
+	   <property name="encrypt" value="true"></property>
+    </bean>
+	<bean id="AppFeeWaiveoffWebAction" class="net.atos.wcs.app.waiveOff.web.AppFeeWaiveoffWebAction" parent="AppWebAction">
+		<property name="encrypt" value="true"></property>
+		<property name ="feeWaiveOffHandler" ref="feeWaiveOffHandler"/>
+	</bean>
+</beans>

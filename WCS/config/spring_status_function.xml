@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<bean id="_00000055" class="workbench.apps.css.statusflow.services.ChargeOffFunction">
+	</bean>
+	<bean id="_00000058" class="workbench.apps.css.statusflow.services.LawsuitFunction"></bean>
+	<bean id="_00000060" class="workbench.apps.css.statusflow.services.LawsuitCloseFunction"></bean>
+	
+</beans>

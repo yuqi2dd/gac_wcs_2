@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Fri Jul 13 10:30:59 GMT+08:00 2007                         -->
+<hibernate-mapping package="workbench.app.cc.entities.generated">
+
+    <class name="workbench.app.cc.entities.generated.VirtualBank" table="CT_VIRTUAL_BANK">
+        <composite-id name="id" class="workbench.app.cc.entities.generated.VirtualBankKey">
+            <key-property name="bankNbr" column="BANK_NBR" type="string"/>
+            <key-property name="branchNbr" column="BRANCH_NBR" type="string"/>
+        </composite-id>
+ 
+        <property name="virtualBankNbr" column="VIRTUAL_BANK_NBR" type="string"  not-null="true" />
+    </class>
+    
+</hibernate-mapping>

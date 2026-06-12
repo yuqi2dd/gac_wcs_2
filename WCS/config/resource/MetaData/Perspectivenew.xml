@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta>
+<fields>
+ <field name="OrgPerspective" showName="机构管理" showNameKey="OrgPerspective">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+
+<field name="RolePerspective" showName="角色管理" showNameKey="RolePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<enum></enum>
+</field>
+<field name="ModelPerspective" showName="模块管理" showNameKey="ModelPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+    <enum></enum>
+</field>
+<field name="EntityDefinitionPerspective" showName="实体定义管理" showNameKey="EntityDefinitionPerspective"> 
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<enum></enum>
+</field>
+<field name="ManagementLevelPerspective" showName="行政级别管理" showNameKey="ManagementLevelPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="QualificationLevelPerspective" showName="能力级别管理" showNameKey="QulificationPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="RegionPerspective" showName="区域管理" showNameKey="RegionPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+
+<field name="CCMainLeaderPerspective" showName="催收主管管理" showNameKey="MainLeaderPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="FileEntityPerspective" showName="文件定义管理" showNameKey="FilePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="ProjectCategoryPerspective" showName="项目分类管理" showNameKey="ProjectCategoryPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="TaskPerspective" showName="任务管理" showNameKey="TaskPerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="CaseTypePerspective" showName="c" showNameKey="CaseTypePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="ActionTemplatePerspective" showName="行动模板管理" showNameKey="ActionTemplatePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="ActionTypePerspective" showName="行动类型管理" showNameKey="ActionTypePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="CollectionCasePerspective" showName="催收案件管理" showNameKey="CollectionCasePerspective">
+	
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+<field name="ContentManagementPerspective" showName="内容管理" showNameKey="ContentPerspective">
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>	
+	<enum></enum>
+</field>
+</fields>
+</Meta>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.writeoff.Writeoffs" readOnly="true">
+  <pkField>caseId</pkField>
+  <fields>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractId" showName="contractId" showNameKey="GacContract.contractId">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractNo" showName="contractNo" showNameKey="contractNo">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="writeOffFlag" showName="writeOffFlag" showNameKey="WriteOffFlag">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="ncaWriteoffFlag" showName="ncaWriteoffFlag" showNameKey="ncaWriteoffFlag">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="writeOffReason" showName="writeOffReason" showNameKey="CaseSumNew.writeOffReason">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="collectionStatus" showName="collectionStatus" showNameKey="collectionStatus">
+      <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="customerName" showName="customerName" showNameKey="customerName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="CityRegion" showName="CityRegion" showNameKey="CityRegion">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>  
+    <field name="stateNme" showName="stateNme" showNameKey="CaseSum.stateNme">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cityNme" showName="cityNme" showNameKey="CaseSum.cityNme">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="FinancedAmt" showName="FinancedAmt" showNameKey="FinancedAmt">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="overdueDD" showName="overdueDD" showNameKey="caseinfo.overdueDD">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="status" showName="status" showNameKey="WriteoffStatus">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="residuePrincipalAmt" showName="residuePrincipalAmt" showNameKey="TotalPrincipalOut">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="loanClassificationDsc" showName="loanClassificationDsc" showNameKey="FiveLevel">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="CMSREMARK" showName="CMSREMARK" showNameKey="CMSWriteOffMemo">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="cmsPackagePrincipal" showName="cmsPackagePrincipal" showNameKey="cmsPackagePrincipal">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="cmsPackageInterest" showName="cmsPackageInterest" showNameKey="cmsPackageInterest">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="cmsPackageCharge" showName="cmsPackageCharge" showNameKey="cmsPackageCharge">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="packagePrincipal" showName="packagePrincipal" showNameKey="packagePrincipal">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="packageInterest" showName="packageInterest" showNameKey="packageInterest">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+     <field name="packageCharge" showName="packageCharge" showNameKey="packageCharge">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="wcsInterest" showName="wcsInterest" showNameKey="wcsInterest">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="wcsCharge" showName="wcsCharge" showNameKey="wcsCharge">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rejectReason" showName="rejectReason" showNameKey="rejectReason">
+       <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="absFlag" showName="absFlag" showNameKey="absFlag">
+       <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="lnclsOverdueDd" showName="lnclsOverdueDd" showNameKey="lnclsOverdueDd"><!-- 五级分类逾期天数 -->
+       <type>int</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+  </fields>
+  <entityClass>net.atos.wcs.entity.writeoff.Writeoffs</entityClass>
+</meta>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="GBK"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.outAutoAssign.OutAutoAssignLog" table="PM_OUT_AUTOASSIGN_LOG" lazy="false">
+        <id name="id" type="string">
+            <column name="ID" length="20" />
+            <generator class="sequence">
+                <param name="sequence">seq_auto_assign_log</param>
+            </generator>
+        </id>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        <property name="contractNo" type="string">
+            <column name="CONTRACT_NO" length="20" not-null="true" />
+        </property>
+        <property name="ruleId" type="string">
+            <column name="RULE_ID" length="10" />
+        </property>
+        <property name="taskCategoryId" type="string">
+            <column name="TASK_CATEGORY_ID" length="20" />
+        </property>
+        <property name="placType" type="string">
+            <column name="PLAC_TYPE" length="20" />
+        </property>
+        <property name="placAmount" type="big_decimal">
+            <column name="PLAC_AMOUNT" precision="15" scale="2" />
+        </property>
+        <property name="positionId" type="string">
+            <column name="POSITION_ID" length="20" />
+        </property>
+        <property name="agentId" type="string">
+            <column name="AGENT_ID" length="20" />
+        </property>
+        <property name="agentName" type="string">
+            <column name="AGENT_NAME" length="100" />
+        </property>
+        <property name="hand" type="string">
+            <column name="HAND" length="20" />
+        </property>
+        <property name="isSuccess" type="string">
+            <column name="IS_SUCCESS" length="1" />
+        </property>
+        <property name="failReason" type="string">
+            <column name="FAIL_REASON" length="500" />
+        </property>
+        <property name="dueDate" type="timestamp">
+            <column name="DUE_DATE" length="7" />
+        </property>
+        <property name="assignPerson" type="string">
+            <column name="ASSIGN_PERSON" length="20" />
+        </property>
+        <property name="assignDate" type="timestamp">
+            <column name="ASSIGN_DATE" length="7" />
+        </property>
+        <property name="overdueDD" type="java.lang.Integer">
+            <column name="OVERDUE_DD" precision="5" scale="0" />
+        </property>
+        <property name="proposalNbr" type="string">
+            <column name="PROPOSAL_NBR" length="30" />
+        </property>
+        <property name="stateNme" type="string">
+            <column name="STATE_NME" length="255" />
+        </property>
+        <property name="hitLevel" type="java.lang.Integer">
+            <column name="HIT_LEVEL" precision="2" scale="0" />
+        </property>
+        <property name="remark" type="string">
+            <column name="REMARK" length="500" />
+        </property>
+        <property name="createBy" type="string">
+            <column name="CREATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="createTime" type="timestamp">
+            <column name="CREATE_TIME" length="7" not-null="true" />
+        </property>
+        <property name="updateBy" type="string">
+            <column name="UPDATE_BY" length="20" not-null="true" />
+        </property>
+        <property name="updateTime" type="timestamp">
+            <column name="UPDATE_TIME" length="7" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

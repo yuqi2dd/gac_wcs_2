@@ -1,0 +1,52 @@
+#jsddm {
+	margin-top:0px;
+	list-style-type:none; 
+	margin-right:20px;
+	float:right !important;
+	z-index:999;
+}
+#jsddm li {
+	font: 12px/normal Tahoma, Arial; list-style: none; float: left; font-size-adjust: none; 
+	#width:100px;/*only for IE6*/
+}
+#jsddm li a {
+	padding: 0px 20px 0px 20px; height:30px;line-height:30px; color:#fff; text-decoration: none; display: block; white-space: nowrap;
+}
+#jsddm li a:hover {
+	background: #6D6D6D;
+}
+#jsddm li ul {
+	margin: 0px; padding: 0px; border: solid 1px #6D6D6D; visibility: hidden; position: absolute;z-index:1000;
+}
+#jsddm li ul li {
+	float: none; display: inline;
+}
+#jsddm li ul li a {
+	background: #fff; width: auto; color: #000;
+	height:30px;line-height:30px; 
+}
+#jsddm li ul li a:hover {
+	background:#DEDEDE;
+}
+
+/*dialog start*/
+.dialog_bar{
+	height:27px;
+	line-height:27px;
+	text-align:right;
+	border-top:#ccc 1px solid;
+}
+
+/*dialog end*/
+
+/*home_top_bar start*/
+.home_top_bar{
+	width:auto !important;
+}
+
+.ggBig{height:35px;}
+	
+.ggSmall{height:25px;}
+
+
+/*home_top_bar end*/

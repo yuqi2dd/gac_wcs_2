@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CustomizedFilter" showName="自定义过滤条件" showNameKey="CustomizedFilter">
+  <pkField>blklistId</pkField>
+  
+   <fields>
+    <field name="blklistId" showName="持卡人代码" showNameKey="CustomerID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <visible>false</visible>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="custbank" showName="持卡人分行" showNameKey="custbank">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <visible>true</visible>
+      <nullable>true</nullable>
+      <maxLength>4</maxLength><queriable>true</queriable>
+    </field>
+  
+    <field name="custnbr" showName="持卡人代码" showNameKey="CustomerID">
+      <type>string</type>
+      <dataType>Require</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <visible>true</visible>
+      <nullable>true</nullable>
+      <maxLength>16</maxLength><queriable>true</queriable>
+    </field>
+    <field name="custlname" showName="客户姓名" showNameKey="CustomerName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>15</maxLength> <queriable>true</queriable>    
+    </field>
+    <field name="custename" showName="英文名字" showNameKey="CustomerEName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength><queriable>true</queriable>
+    </field>
+    <field name="custidnbr" showName="客户身份证号" showNameKey="CustomerIdNbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>18</maxLength><queriable>true</queriable>
+    </field>
+    <field name="custmphone" showName="手机号" showNameKey="mobilePhone">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>15</maxLength><queriable>true</queriable>
+    </field>
+    <field name="filterType" showName="过滤类型" showNameKey="FilterType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>filterType</enum><queriable>true</queriable>
+    </field>
+    <field name="memo" showName="备注" showNameKey="memo">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>20</maxLength><queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.entities.generated.CustomizedFilter</entityClass>
+</meta>

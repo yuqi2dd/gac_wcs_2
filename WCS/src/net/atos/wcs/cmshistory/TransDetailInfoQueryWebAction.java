@@ -1,0 +1,59 @@
+package net.atos.wcs.cmshistory;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import net.atos.wcs.entity.task.TaskCategory;
+import workbench.core.db.SQL;
+import workbench.core.ext.hibernate.HibernateTemplateEx;
+import workbench.core.ext.hibernate.JdbcTemplateEx;
+import workbench.core.ext.hibernate.SqlPageViewer;
+import workbench.core.model.ds.EnumLoader;
+import workbench.core.model.view.IPageViewer;
+import workbench.core.model.view.Pager;
+import workbench.core.web.DaoWebAction;
+import workbench.functions.query.QueryDefinition;
+import workbench.functions.query.service.QueryService;
+import workbench.functions.query.web.QueryWebAction;
+import workbench.functions.sys.SysParamHandler;
+import workbench.utils.CSVWriter;
+import workbench.utils.ResourceBundleUtil;
+import workbench.utils.StringUtils;
+
+public class TransDetailInfoQueryWebAction extends DaoWebAction{
+
+	
+	
+	
+
+	public Object actViewTransDetailInfo(){
+		this.pageSize=7;
+		String contractId=request("contractId").stringValue();
+		//根据合同ID查询实罚息减免信息表
+			SQL sql=SQL.begin().sql("select td.credit_amt,td.rental_id,td.execution_dte,td.transaction_dsc from TRANSACTION_DETAIL td where td.transaction_type_cde='00020' and td.contract_id=?",contractId).end();
+			SQL sqlHearLitInfo=SQL.begin().sql(sql).end();
+			this.makePager_SQL(sqlHearLitInfo);
+			this.loadDsMeta();
+		
+		return success();
+	}
+	/**
+	 * 复写翻页获取页数查询，如果在select中的字段中有?,则会截取
+	 */
+	protected void makePager_SQL(SQL cond)
+	{
+		SQL getCountSql = SQL.begin().sql("select count(1) from (").sql(cond)
+				.sql(")").end();
+		IPageViewer viewer = new SqlPageViewer(this.getEntityDao()
+				.getSessionFactory(), getCountSql, cond);
+		Pager pager = new Pager(viewer, getPageSize());
+		pager.setName(PAGER_NAME);
+		thisObj.put(PAGER_NAME, pager);
+	}
+	
+}
+
+

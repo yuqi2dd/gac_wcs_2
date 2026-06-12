@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentData" table="PM_AGENT_DATA" >
+        <id name="seq" type="string">
+            <column name="SEQ" length="16" />
+            <generator class="sequence">
+                <param name="sequence">INT_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="operCode" type="string">
+            <column name="OPER_CODE" length="20" />
+        </property>
+        <property name="operDate" type="date">
+            <column name="OPER_DATE"/>
+        </property>
+        <property name="uniqSeqNum" type="string">
+            <column name="UNIQ_SEQ_NUM" length="20" />
+        </property>
+        <property name="uniqSeqNum2" type="string">
+            <column name="UNIQ_SEQ_NUM2" length="20" />
+        </property>
+        <property name="cardHolderName" type="string">
+            <column name="CARD_HOLDER_NAME" length="20" />
+        </property>
+        <property name="cardNum" type="string">
+            <column name="CARD_NUM" length="20" />
+        </property>
+        <property name="idNum" type="string">
+            <column name="ID_NUM" length="20" />
+        </property>
+        <property name="acctNbr" type="string">
+            <column name="ACCT_NBR" length="20" />
+        </property>
+        <property name="currency" type="string">
+            <column name="CURRENCY" length="3" />
+        </property>
+        <property name="taskAmt1" type="java.math.BigDecimal">
+            <column name="TASK_AMT_1" precision="15" />
+        </property>
+        <property name="taskAmt2" type="java.math.BigDecimal">
+            <column name="TASK_AMT_2" precision="15" />
+        </property>
+        <property name="taskAmt3" type="java.math.BigDecimal">
+            <column name="TASK_AMT_3" precision="15" />
+        </property>
+        <property name="lastDLQDate" type="date">
+            <column name="LAST_DLQ_DATE"/>
+        </property>
+        <property name="agentNo" type="string">
+            <column name="AGENT_NO" length="20" />
+        </property>
+        <property name="bank" type="string">
+            <column name="BANK" length="20" />
+        </property>
+        <property name="memo" type="string">
+            <column name="MEMO" length="20" />
+        </property>
+        <property name="yzqx" type="string">
+            <column name="YZQX" length="20" />
+        </property>
+    </class>
+</hibernate-mapping>

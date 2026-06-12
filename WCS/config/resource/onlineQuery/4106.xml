@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4106" name="StatementDetail"  showName="StatementDetail" showNameKey="StatementDetail"  totalLength="160" resultSetType="2">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"     iotype="io"               length="4"         type="n" ></Field>
+     <Field name="BankNo"           showNameKey="BankNo"                 showName="银行代号"    iotype="io"    length="4"    type="n"/>
+     <Field name="Account"            showNameKey="Account"               showName="户口号"     iotype="io"     length="19"   type="an"/>
+     <Field name="StatementDate"     showNameKey="StatementDate"          showName="帐单日"     iotype="io"     length="8"    type="n"/>
+     <Field name="DetailNum"        showNameKey="DetailNum"             showName="明细笔数"        length="2"    type="n" />                                                       
+     <Field name="TxnDate"           showNameKey="TxnDate"           showName="交易日"          length="8"    type="n" isDetail="true"/>
+     <Field name="TxnCode"           showNameKey="TxnCode"           showName="交易代码"        length="4"    type="n" isDetail="true"/>
+     <Field name="CardNo"            showNameKey="CardNo"           showName="卡号"            length="19"   type="an" isDetail="true"/>
+     <Field name="MCCCode"           showNameKey="MCCCode"           showName="MCC代码"         length="4"    type="n" isDetail="true"/>
+     <Field name="PostingDate"       showNameKey="PostingDate"           showName="入账日期"        length="8"    type="n" isDetail="true"/>
+     <Field name="TxnAmt"            showNameKey="TxnAmt"           showName="交易金额"        length="11.2" type="n" isDetail="true"/>
+     <Field name="TxnCurrency"       showNameKey="TxnCurrency"           showName="交易货币"        length="3"    type="n" isDetail="true"/>
+     <Field name="PostAmt"           showNameKey="PostAmt"           showName="入账金额"        length="11.2" type="n" isDetail="true"/>
+     <Field name="TxnDesc"          showNameKey="TxnDesc"           showName="交易描述"        length="41"   type="ans" isDetail="true"/>
+
+    
+    <input>
+		<part id="1" name="Search1" showName="Search:BanNo+Account+StmtDate" showNameKey="Search:BanNo+Account+StmtDate">
+			<item dataType="AN" inputLength="19" length="19" name="Account" nullable="false" value="_$acctnbr"></item>
+			<item dataType="int" inputLength="4" length="4" name="BankNo"  nullable="false" value="_$acctbank"></item>
+		    <item dataType="mainDate" format="yyyymmdd"  inputLength="8" length="8" name="StatementDate"  nullable="false"></item>		    
+		</part>
+    </input>
+    <output>
+       <nonDetail>
+         BankNo Account StatementDate
+       </nonDetail>
+       <Detail length="94">
+             ====================户口帐单明细===================
+            TxnDate TxnCode CardNo MCCCode PostingDate TxnAmt TxnCurrency PostAmt TxnDesc
+       </Detail>
+    </output>
+</OLQuery>

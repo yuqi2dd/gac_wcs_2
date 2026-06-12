@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessageHeader id="_CR02_" name="messageHeader" showName="客户机接受文件状态" totalLength="4">
+<Field name="ResultStat" length="4" type="n"/>
+</MessageHeader>

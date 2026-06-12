@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<Meta name="CardCategory" showName="卡类" showNameKey="CardCategory">
+     <pkField>cardCategoryId</pkField>
+     <fields>
+           <field name="cardCategoryId" showName="卡类ID" showNameKey="CardCategoryID">
+                  <type>string</type>
+                  <dataType>string</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>false</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>20</maxLength>
+                  
+           </field>
+           <field name="categoryName" showName="卡类名称" showNameKey="CardCategoryName">
+                  <type>string</type>
+                  <dataType>string</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>true</updatable>
+                  <addable>true</addable>
+                  <nullable>true</nullable>
+                  <maxLength>20</maxLength>
+           </field>
+           <field name="description" showName="描述"  showNameKey="Description">
+                    <type>string</type>
+                   <dataType>string</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>100</maxLength>
+           </field>
+     </fields>
+     <entityClass>app.workbench.aps.entities.CardCategory</entityClass>
+</Meta>

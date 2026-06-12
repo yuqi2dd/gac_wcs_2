@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<Meta name="CardType" showName="卡产品" showNameKey="CardType">
+     <pkField>cardTypeID</pkField>
+     <fields>
+           <field name="cardTypeID" showName="产品ID" showNameKey="CardTypeID">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>false</visible>
+                  <listable>false</listable>
+                  <viewable>false</viewable>
+                  <editable>false</editable>
+                  <updatable>false</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+                  
+           </field>
+           <field name="cardTypeName" showName="产品名称" showNameKey="CardTypeName">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>true</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+           </field>
+           <field name="cardCode" showName="卡编号" showNameKey="CardCode">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>true</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+           </field>
+           <field name="cardNumber" showName="卡号码" showNameKey="CardNumber">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+           <field name="cardCategory" showName="卡种类"  showNameKey="CardCategory">
+                   <type>string</type>
+                   <dataType>string</dataType>
+                   <listable>false</listable>
+                   <viewable>false</viewable>
+                   <addable>true</addable>
+                   <updatable>true</updatable>
+                   <nullable>false</nullable>
+                   <maxLength>20</maxLength>
+                   <enum>cardCategoryList</enum>
+                   <idField>cardCategoryId</idField>
+           </field>
+    	   <field name="cardCategoryName" showName="卡种类" showNameKey="CardCategory">
+      			   <type>string</type>
+     			   <dataType>string</dataType>
+     			   <addable>false</addable>
+      			   <updatable>false</updatable>
+   				   <showForEdit>false</showForEdit>
+     			   <listable>true</listable>
+      			   <viewable>true</viewable>
+   			       <nullable>false</nullable>
+    		       <maxLength>20</maxLength>
+   		   </field>
+           <field name="accordCard" showName="对应卡"  showNameKey="AccordCard">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+           <field name="repeatCard" showName="重复卡"  showNameKey="RepeatCard">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+           <field name="currency1" showName="币种1"  showNameKey="CurrencyType">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>5</maxLength>
+           </field>
+           <field name="currency2" showName="币种2"  showNameKey="CurrencyType">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>5</maxLength>
+           </field>
+           <field name="currency3" showName="币种3"  showNameKey="CurrencyType">
+                    <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>5</maxLength>
+           </field>
+           <field name="description" showName="描述"  showNameKey="Description">
+                    <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>50</maxLength>
+           </field>
+            <field name="contentTemplateID" showName="对焦模板ID"  showNameKey="DJTemplateID">
+                    <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>20</maxLength>
+                   <enum>contentTemplate</enum>
+           </field>
+     </fields>
+     <relations>
+          <relation name = "apsConfig" showName = "申请系统配置文件" type = "to-mapping" showNameKey = "ApsConfig">
+                 <relatedEntity>ApsConfig</relatedEntity>
+                 <relatedField>configId</relatedField>
+                 <allowOps></allowOps>
+          </relation>
+     </relations>
+     <entityClass>app.workbench.aps.entities.CardType</entityClass>
+</Meta>

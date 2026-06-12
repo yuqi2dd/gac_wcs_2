@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping default-lazy="true">
+	<class name="workbench.app.cc.entities.generated.TmpTaskTypeAuth" table="TMP_TASK_AUTH">
+		<id name="id" type="string">
+            <column name="ID" length="20" />
+            <generator class="workbench.core.ext.hibernate.id.CommonIDGenerator">
+				<param name="seqName">SEQ_TASKTYPE_AUTH</param>
+			</generator>
+        </id>
+        
+        <property name="taskCategoryId" type="string"><column name="TASK_CATEGORY_ID" not-null="true" /></property>
+        <property name="contentTemplateId" type="string"><column name="TEMPLATE_ID" not-null="true" /></property>
+        <property name="contentTypeId" type="string"><column name="CONTENT_TYPE_ID" /></property>
+        
+        <many-to-one name="taskCategory" class="net.atos.wcs.entity.task.TaskCategory" update="false" insert="false" fetch="select">
+            <column name="TASK_CATEGORY_ID" length="10" not-null="true" />
+        </many-to-one>
+        
+        <many-to-one name="contentTemplate" class="workbench.entities.generated.ContentTemplate" update="false" insert="false" fetch="select">
+            <column name="TEMPLATE_ID" length="10" not-null="true" />
+        </many-to-one>
+        
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Contract" showName="Contract" showNameKey="AccountBlockCode" addButton="true" deleteButton="true">
+  <pkField>contractId</pkField>
+  <fields>
+    <field name="externalContractNbr" showName="contractNbr" showNameKey="contractNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="liveSts" showName="liveSts" showNameKey="liveSts">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="financialProductNme" showName="financialProductNme" showNameKey="financialProductNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractTrm" showName="contractTrm" showNameKey="contractTrm">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractStartDte" showName="contractStartDte" showNameKey="contractStartDte">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractEndDte" showName="contractEndDte" showNameKey="contractEndDte">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="paymentDd" showName="paymentDd" showNameKey="paymentDd">
+      <type>Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="loanClassificationDsc" showName="loanClassificationDsc" showNameKey="loanClassificationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="proposalNbr" showName="proposalNbr" showNameKey="proposalNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+	<field name="financialAgreement.financedAmt" showName="financedAmt" showNameKey="financedAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="financialAgreement.cashDepositAmt" showName="cashDepositAmt" showNameKey="cashDepositAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="financialAgreement.cashDepositPct" showName="cashDepositPct" showNameKey="cashDepositPct">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="cityNme" showName="cityNme" showNameKey="cityNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   
+  </fields>
+  <layouts>
+  <layout name="mainInfo">
+===========================contractInfo===================
+proposalNbr  externalContractNbr  liveSts  financialProductNme 
+financialAgreement.financedAmt financialAgreement.cashDepositAmt  loanClassificationDsc
+financialAgreement.cashDepositPct paymentDd contractTrm  
+cityNme contractStartDte contractEndDte
+  </layout>
+  </layouts>
+  <entityClass>workbench.apps.css.entities.generated.Contract</entityClass>
+</meta>

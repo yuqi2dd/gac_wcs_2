@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<link href="/workbench/base/css/styles/style.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" src="/workbench/base/js/tree.js"></script>
+<script language="JavaScript" src="/workbench/base/js/tree_tpl.js"></script>
+<script language="JavaScript">
+
+	function showLayer(operation){
+		if(operation == 'show'){
+		//setTimeout("static()",2000);
+		  static();
+		}
+	}
+	function static(){
+		parent.test11.cols = "18%,0%,82%";
+	}
+	
+	function close(){
+		parent.test11.cols = "0%,2%,98%";
+	}
+</script>
+<html>
+<head>
+</head>
+
+<body leftmargin="0" topmargin="0">
+<table>
+<tr>
+
+<td height="100%" width="100%">
+<input name="showmenu" type="button" class="menuleft" onclick="showLayer('show')">
+</td>
+</tr>
+</table>
+</body>
+</html>

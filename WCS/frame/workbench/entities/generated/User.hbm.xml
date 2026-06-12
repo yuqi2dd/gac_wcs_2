@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-19 21:06:43 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.User" table="SM_USER" >
+        <id name="userId" type="string">
+            <column name="USER_ID" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="org" class="workbench.entities.generated.Org" fetch="select">
+            <column name="ORG_ID" length="10" not-null="false" />
+        </many-to-one>
+        <property name="employeeNum" type="string">
+            <column name="EMPLOYEE_NUM" length="10" not-null="true" />
+        </property>
+        <property name="userNameCn" type="string">
+            <column name="USER_NAME_CN" not-null="true" />
+        </property>
+        <property name="userNameEn" type="string">
+            <column name="USER_NAME_EN" />
+        </property>
+        <property name="employeeIdNum" type="string">
+            <column name="EMPLOYEE_ID_NUM" length="18" not-null="true" />
+        </property>
+        <property name="salaryClass" type="string">
+            <column name="SALARY_CLASS" length="10" />
+        </property>
+        <property name="employeeOutName" type="string">
+            <column name="EMPLOYEE_OUT_NAME" length="45" />
+        </property>
+        <property name="phoneNum" type="string">
+            <column name="PHONE_NUM" length="20" />
+        </property>
+        <property name="phoneExtNum" type="string">
+            <column name="PHONE_EXT_NUM" length="8" />
+        </property>
+        <property name="joinDate" type="date">
+            <column name="JOIN_DATE" length="10" />
+        </property>
+        <property name="dimissionDate" type="date">
+            <column name="DIMISSION_DATE" length="10" />
+        </property>
+        <property name="nativePlace" type="string">
+            <column name="NATIVE_PLACE" length="30" />
+        </property>
+        <property name="memo" type="string">
+            <column name="MEMO" length="150" />
+        </property>
+        <property name="password" type="string">
+            <column name="PASSWORD" length="50" not-null="true" />
+        </property>
+        <property name="kpiResult" type="string">
+            <column name="KPI_RESULT" length="20" />
+        </property>
+        <property name="mlId" type="string">
+            <column name="ML_ID" length="3" not-null="false" />
+        </property>
+        <property name="position" type="string">
+            <column name="POSITION" length="60" />
+        </property>
+        <property name="loginS" type="integer">
+            <column name="LOGIN_S" not-null="true" />
+        </property>
+        <property name="loginE" type="integer">
+            <column name="LOGIN_E" not-null="true" />
+        </property>
+        <property name="pwdDteS" type="date">
+            <column name="PWD_DTE_S" length="10" not-null="true" />
+        </property>
+        <property name="pwdDteE" type="date">
+            <column name="PWD_DTE_E" length="10" not-null="true" />
+        </property>
+        <property name="haltCode" type="string">
+            <column name="HALT_CODE" length="1" not-null="true" />
+        </property>
+        <property name="haltReason" type="string">
+            <column name="HALT_REASON" length="2" />
+        </property>
+        <property name="haltDate" type="date">
+            <column name="HALT_DATE" length="10" />
+        </property>
+        <property name="lstLoginTime" type="java.sql.Timestamp">
+            <column name="LST_LOGIN_TIME" length="26" />
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_DATETIME" length="26" not-null="true"/>
+        </property>
+        <property name="updateTime" type="java.sql.Timestamp">
+            <column name="UPDATE_DATETIME" length="26" not-null="true"/>
+        </property>
+        <property name="callName" type="string">
+        	<column name="CALL_NAME" length="20" not-null="false"></column>
+        </property>
+        <!-- guiling 11.12.30 -->
+        <property name="histryPWD1" type="string">
+            <column name="HISTRYPWD1" length="50" not-null="false"/>
+        </property>
+        <property name="histryPWD2" type="string">
+            <column name="HISTRYPWD2" length="50" not-null="false"/>
+        </property>
+        <property name="histryPWD3" type="string">
+            <column name="HISTRYPWD3" length="50" not-null="false"/>
+        </property>
+        <property name="workStauts" type="string">
+            <column name="WORK_STATUS" length="3" not-null="false"/>
+        </property>
+        <property name="isentrustment" type="string">
+            <column name="IS_ENTRUSTMENT"/>
+        </property>
+        <property name="userType" type="string">
+            <column name="USER_TYPE"/>
+        </property>
+        
+        <!-- guiling 11.12.30 -->
+        
+        <property name="ssoId" type="string">
+        	<column name="SSO_ID" length="50" not-null="false"></column>
+        </property>
+         
+         
+        <set name="positions" inverse="false" table="SM_USER_POSITION" lazy ="true">
+            <key>
+                <column name="USER_ID" not-null="true" />
+            </key>
+            <many-to-many entity-name="workbench.entities.generated.Position">
+                <column name="POSITION_ID" length="10" not-null="true" />
+            </many-to-many>
+        </set>
+       
+    </class>
+</hibernate-mapping>

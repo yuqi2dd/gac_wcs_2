@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="outType">
+	<entitys>
+		<entity note="collectionCaseInfo" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="caseinfo.overdueDD" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="caseinfo.firstInputFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.riskLevel" note="riskLevel" description="" unit="null" enumKey="riskType" />
+			
+			<attribute attr="caseSumNew.lastHand" note="lastHand" description="" unit="null"/>
+			
+			<attribute attr="caseSumNew.stateCde" note="stateCde" description="" unit="null" enumKey="stateCodeList"/>
+			
+			<attribute attr="caseSumNew.occupationCde" note="occupationCde" description="" unit="null" enumKey="occupationCodeList"/>
+			
+			<attribute attr="caseSumNew.fieldTypeFlag" note="fieldTypeFlag" description="" unit="null" enumKey="fieldType"/>
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="outType" description="" unit="null" enumKey="outTypeList">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

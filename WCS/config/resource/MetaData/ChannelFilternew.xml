@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ChannelFilter" showName="渠道发送过滤条件" showNameKey="ChannelFilter">
+  <pkField>filterId</pkField>
+  <fields>
+    <field name="filterId" showName="过滤序号" showNameKey="FilteId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <visible>true</visible>
+      <nullable>false</nullable>
+      <maxLength>4</maxLength><queriable>true</queriable>
+    </field>
+    <field name="customFilter" showName="白名单" showNameKey="CustomizedFilter">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+    <field name="goldCard" showName="金卡" showNameKey="GoldCard">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+    <field name="platinum" showName="白金卡" showNameKey="Platinum">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+   <field name="vip" showName="vip" showNameKey="vip">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+    <field name="filterType" showName="过滤类型" showNameKey="FilterType">
+      <type>string</type>
+      <dataType>date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <enum>filterType</enum><queriable>true</queriable>
+    </field>
+   
+  </fields>
+  <entityClass>workbench.entities.generated.ChannelFilter</entityClass>
+</meta>

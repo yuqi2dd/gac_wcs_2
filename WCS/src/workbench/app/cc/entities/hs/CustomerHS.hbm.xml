@@ -1,0 +1,243 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:00 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true" >
+    <class name="workbench.app.cc.entities.hs.CustomerHS" table="CM_CUSTOMER_HS" >
+     <cache usage="read-only"/>
+        <id name="custEntityId" type="string">
+            <column name="CUST_ENTITY_ID" length="20" />
+            <generator class="sequence">
+                <param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="custbank" type="string">
+            <column name="CUSTBANK" length="4" not-null="true" />
+        </property>
+        <property name="custnbr" type="string">
+            <column name="CUSTNBR" length="16" not-null="true" />
+        </property>
+        <property name="custtype" type="string">
+            <column name="CUSTTYPE" length="2" not-null="true" />
+        </property>
+        <property name="custidnbr" type="string">
+            <column name="CUSTIDNBR" length="18" not-null="true" />
+        </property>
+        <property name="custlname" type="string">
+            <column name="CUSTLNAME" length="45" not-null="true" />
+        </property>
+        <property name="custename" type="string">
+            <column name="CUSTENAME" length="30" not-null="true" />
+        </property>
+        <property name="custsex" type="string">
+            <column name="CUSTSEX" length="1" not-null="true" />
+        </property>
+        <property name="custphone" type="string">
+            <column name="CUSTPHONE" length="15" not-null="true" />
+        </property>
+        <property name="custmphone" type="string">
+            <column name="CUSTMPHONE" length="15" not-null="true" />
+        </property>
+        <property name="custemp" type="string">
+            <column name="CUSTEMP" length="45" not-null="true" />
+        </property>
+        <property name="custemptel" type="string">
+            <column name="CUSTEMPTEL" length="15" not-null="true" />
+        </property>
+        <property name="custmaddr1" type="string">
+            <column name="CUSTMADDR1" length="45" not-null="true" />
+        </property>
+        <property name="custmaddr2" type="string">
+            <column name="CUSTMADDR2" length="45" not-null="true" />
+        </property>
+        <property name="custmaddr3" type="string">
+            <column name="CUSTMADDR3" length="45" not-null="true" />
+        </property>
+        <property name="custmaddr4" type="string">
+            <column name="CUSTMADDR4" length="45" not-null="true" />
+        </property>
+        <property name="custmcity" type="string">
+            <column name="CUSTMCITY" length="30" not-null="true" />
+        </property>
+        <property name="custmprov" type="string">
+            <column name="CUSTMPROV" length="30" not-null="true" />
+        </property>
+        <property name="custmzip" type="string">
+            <column name="CUSTMZIP" length="6" not-null="true" />
+        </property>
+        <property name="custaddr1" type="string">
+            <column name="CUSTADDR1" length="45" not-null="true" />
+        </property>
+        <property name="custaddr2" type="string">
+            <column name="CUSTADDR2" length="45" not-null="true" />
+        </property>
+        <property name="custaddr3" type="string">
+            <column name="CUSTADDR3" length="45" not-null="true" />
+        </property>
+        <property name="custaddr4" type="string">
+            <column name="CUSTADDR4" length="45" not-null="true" />
+        </property>
+        <property name="custcity" type="string">
+            <column name="CUSTCITY" length="30" not-null="true" />
+        </property>
+        <property name="custprov" type="string">
+            <column name="CUSTPROV" length="30" not-null="true" />
+        </property>
+        <property name="custzip" type="string">
+            <column name="CUSTZIP" length="6" not-null="true" />
+        </property>
+        <property name="custempa1" type="string">
+            <column name="CUSTEMPA1" length="45" not-null="true" />
+        </property>
+        <property name="custempa2" type="string">
+            <column name="CUSTEMPA2" length="45" not-null="true" />
+        </property>
+        <property name="custempaz" type="string">
+            <column name="CUSTEMPAZ" length="6" not-null="true" />
+        </property>
+        <property name="custglnam" type="string">
+            <column name="CUSTGLNAM" length="45" not-null="true" />
+        </property>
+        <property name="custglrln" type="string">
+            <column name="CUSTGLRLN" length="15" not-null="true" />
+        </property>
+        <property name="custgemptl" type="string">
+            <column name="CUSTGEMPTL" length="15" not-null="true" />
+        </property>
+        <property name="custgaddr1" type="string">
+            <column name="CUSTGADDR1" length="45" not-null="true" />
+        </property>
+        <property name="custgaddr2" type="string">
+            <column name="CUSTGADDR2" length="45" not-null="true" />
+        </property>
+        <property name="custgcity" type="string">
+            <column name="CUSTGCITY" length="30" not-null="true" />
+        </property>
+        <property name="custgprov" type="string">
+            <column name="CUSTGPROV" length="30" not-null="true" />
+        </property>
+        <property name="custgzip" type="string">
+            <column name="CUSTGZIP" length="6" not-null="true" />
+        </property>
+        <property name="custgemp" type="string">
+            <column name="CUSTGEMP" length="45" not-null="true" />
+        </property>
+        <property name="custgempa1" type="string">
+            <column name="CUSTGEMPA1" length="45" not-null="true" />
+        </property>
+        <property name="custgempa2" type="string">
+            <column name="CUSTGEMPA2" length="45" not-null="true" />
+        </property>
+        <property name="custgempaz" type="string">
+            <column name="CUSTGEMPAZ" length="6" not-null="true" />
+        </property>
+        <property name="custgocc" type="string">
+            <column name="CUSTGOCC" length="21" />
+        </property>
+        <property name="custemail" type="string">
+            <column name="CUSTEMAIL" length="60" not-null="true" />
+        </property>
+        <property name="custmemo" type="string">
+            <column name="CUSTMEMO" length="114" not-null="true" />
+        </property>
+        <property name="custannsal" type="java.math.BigDecimal">
+            <column name="CUSTANNSAL" precision="15" not-null="true" />
+        </property>
+        <property name="custcrlmtt" type="java.math.BigDecimal">
+            <column name="CUSTCRLMTT" precision="15" not-null="true" />
+        </property>
+        <property name="custcrlmtp" type="java.math.BigDecimal">
+            <column name="CUSTCRLMTP" precision="15" not-null="true" />
+        </property>
+        <property name="custcname" type="string">
+            <column name="CUSTCNAME" length="45" />
+        </property>
+        <property name="custcbusi" type="string">
+            <column name="CUSTCBUSI" length="24" />
+        </property>
+        <property name="custctel" type="string">
+            <column name="CUSTCTEL" length="15" />
+        </property>
+        <property name="custcregd" type="date">
+            <column name="CUSTCREGD" length="10" />
+        </property>
+        <property name="custcregn" type="string">
+            <column name="CUSTCREGN" length="24" />
+        </property>
+        <property name="custccont" type="string">
+            <column name="CUSTCCONT" length="33" />
+        </property>
+        <property name="custcbank" type="string">
+            <column name="CUSTCBANK" length="30" />
+        </property>
+        <property name="custcbkact" type="string">
+            <column name="CUSTCBKACT" length="25" />
+        </property>
+        <property name="defaultAddress" type="string">
+            <column name="DEFAULT_ADDRESS" length="1" not-null="true" />
+        </property>
+        <property name="rejectFlag" type="string">
+            <column name="REJECT_FLAG" length="2" />
+        </property>
+        <property name="rejectType" type="string">
+            <column name="REJECT_TYPE" length="10" />
+        </property>
+      
+        <property name="customizeAddress" type="string">
+            <column name="CUSTOMIZE_ADDRESS" length="45" />
+        </property>
+        <property name="customizePostcode" type="string">
+            <column name="CUSOMIZE_POSTCODE" length="6" />
+        </property>
+        
+        <property name="updateFlag" type="string">
+            <column name="UPDATE_FLAG" length="1" />
+        </property>
+        
+        <property name="createDate" type="date">
+            <column name="CREATE_DATE" length="10" />
+        </property>
+        <property name="updateDate" type="date">
+            <column name="UPDATE_DATE" length="10" />
+        </property>
+        <set name="caseSumsHS" inverse="true">
+            <key>
+                <column name="CUST_ENTITY_ID" length="20" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.CaseSumHS" />
+        </set>
+        
+        <!-- <property name="custcmemo" type="string"><column name="CUSTCMEMO" length="60" not-null="true" /></property> -->
+		<!-- <property name="custvip" type="string"><column name="CUSTVIP" length="4" not-null="true" /></property> -->
+		<!-- <property name="custopscnt" type="string"><column name="CUSTOPSCNT" length="3" not-null="true" /></property> -->
+		<!-- <property name="custfbank" type="string"><column name="CUSTFBANK" length="30" /></property> -->
+		<!-- <property name="custfbkact" type="string"><column name="CUSTFBKACT" length="25" /></property> -->
+		<!-- <property name="custstmtcy" type="java.lang.Integer"><column name="CUSTSTMTCY" not-null="true" /></property> -->
+		
+		<property name="custidtype" type="string"><column name="CUSTIDTYPE" length="1" not-null="true" /></property>
+		<property name="custwrkid" type="string"><column name="CUSTWRKID" length="21" not-null="true" /></property>
+		<property name="custmatst" type="string"><column name="CUSTMATST" length="1" not-null="true" /></property>
+		<property name="custocc" type="string"><column name="CUSTOCC" length="21" not-null="true" /></property>
+		<property name="custempa3" type="string"><column name="CUSTEMPA3" length="45" not-null="true" /></property>
+		<property name="custempa4" type="string"><column name="CUSTEMPA4" length="45" not-null="true" /></property>
+		<property name="custempctc" type="string"><column name="CUSTEMPCTC" length="30" not-null="true" /></property>
+		<property name="custrfname" type="string"><column name="CUSTRFNAME" length="45" not-null="true" /></property>
+		<property name="custrfrln" type="string"><column name="CUSTRFRLN" length="1" not-null="true" /></property>
+		<property name="custrfofpn" type="string"><column name="CUSTRFOFPN" length="15" not-null="true" /></property>
+		<property name="custrfmblp" type="string"><column name="CUSTRFMBLP" length="15" not-null="true" /></property>
+		<property name="custrfphno" type="string"><column name="CUSTRFPHNO" length="15" not-null="true" /></property>
+		<property name="custgenam" type="string"><column name="CUSTGENAM" length="30" not-null="true" /></property>
+		<property name="custgphone" type="string"><column name="CUSTGPHONE" length="15" not-null="true" /></property>
+		<property name="custgwrkid" type="string"><column name="CUSTGWRKID" length="21" not-null="true" /></property>
+		<property name="custcstcls" type="string"><column name="CUSTCSTCLS" length="1" not-null="true" /></property>
+		<property name="cusrtype" type="string"><column name="CUSRTYPE" length="4" not-null="true" /></property>
+		<property name="recordNumber" type="int"><column name="RECORD_NUMBER" /></property>
+		<property name="custdob" type="date"><column name="CUSTDOB" length="8" /></property>
+		<property name="custnatio" type="string"><column name="CUSTNATIO" length="3" /></property>
+		<property name="custcrlmt" type="java.math.BigDecimal"><column name="CUSTCRLMT" length="11" /></property>
+		<property name="custchlmt" type="java.math.BigDecimal"><column name="CUSTCHLMT" length="11" /></property>
+		<property name="custgsex" type="string"><column name="CUSTGSEX" length="1" /></property>
+		<property name="custgmatst" type="string"><column name="CUSTGMATST" length="1" /></property>
+		
+    </class>
+</hibernate-mapping>

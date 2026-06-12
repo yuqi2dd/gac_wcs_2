@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.AgentBatchInfo" table="PM_AGENT_BATCH_INFO" >
+        <id name="batchId" type="string">
+            <column name="BATCH_ID" length="10" />
+            <generator class="assigned"/>
+        </id>
+        <one-to-one name="agentBatch" class="workbench.app.cc.entities.generated.AgentBatch" lazy="true"></one-to-one>
+        <property name="batchCreateMonth" type="string">
+            <column name="BATCH_CREATEMONTH" length="7" not-null="true" />
+        </property>
+        <property name="batchCreateDate" type="date">
+            <column name="BATCH_CREATEDATE" length="26" not-null="true"/>
+        </property>
+        <property name="bank" type="string">
+            <column name="BANK" length="4" not-null="true" />
+        </property>
+        <property name="agentCode" type="string">
+            <column name="AGENT_CODE" length="10" not-null="true" />
+        </property>
+        <property name="batchNumber" type="integer">
+            <column name="BATCH_NUMBER" not-null="true" />
+        </property>
+        <property name="hand" type="integer">
+            <column name="HAND" not-null="true" />
+        </property>
+        <property name="placAmt" type="java.math.BigDecimal">
+            <column name="PLAC_AMT" precision="15" not-null="true"  />
+        </property>
+        <property name="placNum" type="integer">
+            <column name="PLAC_NUM" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

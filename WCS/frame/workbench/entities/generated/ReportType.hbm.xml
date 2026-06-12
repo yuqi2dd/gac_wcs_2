@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.ReportType" table="RP_REPORT_TYPE" >
+        <id name="reportTypeId" type="string">
+            <column name="REPORT_TYPE_ID" length="4" />
+            <generator class="assigned" />
+        </id>
+        <property name="reportTypeName" type="string">
+            <column name="REPORT_TYPE_NAME" length="60" not-null="true" />
+        </property>
+        <property name="reportTypeNameEn" type="string">
+            <column name="REPORT_TYPE_NAME_EN" length="60" />
+        </property>
+        <property name="reportCategoryId" type="string">
+            <column name="REPORT_CATEGORY_ID" length="4" />
+        </property>
+        <property name="rpHtmlpxPath" type="string">
+            <column name="RP_HTMLPX_PATH" length="50" />
+        </property>
+        <property name="rpTemplatePath" type="string">
+            <column name="RP_TEMPLATE_PATH" length="50" />
+        </property>
+        <property name="reportTypeDesc" type="string">
+            <column name="REPORT_TYPE_DESC" length="40" />
+        </property>
+         <property name="reportTypeDescEn" type="string">
+            <column name="REPORT_TYPE_DESC_EN" length="40" />
+        </property>
+        <property name="filterField" type="string">
+            <column name="FILTER_FIELD" length="20" />
+        </property>
+        <property name="isExport" type="integer">
+            <column name="ISEXPORT" />
+        </property>
+        <set name="reports" inverse="true">
+            <key>
+                <column name="REPORT_TYPE_ID" length="4" not-null="true" />
+            </key>
+            <one-to-many class="workbench.entities.generated.Report" />
+        </set>
+    </class>
+</hibernate-mapping>

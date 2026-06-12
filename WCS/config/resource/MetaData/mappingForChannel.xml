@@ -1,0 +1,25 @@
+<mapping>
+ <list name="o3" from="CaseSum" to="Account" op="inner join" on="Account.caseId=CaseSum.caseId"/>
+ <nameMap>
+   <list name="o1" className="CaseSum"/>
+   <list name="o2"  className="AutoCollection"/>
+   <list name="o3" alias="accounts" className="Account"/>
+ </nameMap>
+ <basicSQL>
+     <list name="smsContentSQL">
+     <![CDATA[select o2.caseId,o2.taskId,o1.customer.custmphone 
+           from CaseSum o1,AutoCollection o2
+           where o2.channelType='1003' and Date(o2.nextRuntime)<=? and o1.caseId=o2.caseId and o2.contentTemplateId=:contentTemplateId]]>
+     </list>
+    <list name="letterContentSQL">
+     <![CDATA[select o2.caseId,o2.taskId
+           from CaseSum o1,AutoCollection o2
+           where o2.channelType='1002' and Date(o2.nextRuntime)<=? and o2.caseId=o1.caseId and o1.caseId=o2.caseId and o2.contentTemplateId=:contentTemplateId]]>
+     </list>
+     <list name="mailContentSQL">
+     <![CDATA[select o2.caseId,o2.taskId,o1.customer.custemail 
+           from CaseSum o1,AutoCollection o2
+           where o2.channelType='1001' and Date(o2.nextRuntime)<=? and o1.caseId=o2.caseId and o2.contentTemplateId=:contentTemplateId]]>
+     </list>
+ </basicSQL>
+</mapping>

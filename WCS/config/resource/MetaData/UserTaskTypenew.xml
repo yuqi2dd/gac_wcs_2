@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="UserTaskType"  showName="岗位、任务类别" showNameKey="UserTaskType" addButton="false" deleteButton="false">
+  <pkField>id</pkField>
+  <!-- <nameField>positionName</nameField>-->
+  <fields>
+  	<field name="id" >
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+    <field name="id.userId" showName="用户id" showNameKey="UserID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+	  <visible>false</visible>
+    </field> 
+     <field name="id.taskTypeId" showName="任务队列id" showNameKey="TaskTypeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>15</maxLength>
+      <nullable>false</nullable>
+	  <visible>false</visible>
+    </field> 
+    <!--<field name="positionName" showName="岗位名称" showNameKey="PositionName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>--> 
+    <field name="taskType.taskTypeId" showName="任务队列" showNameKey="TaskType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+      
+      <!--<idField>taskTypeID</idField>
+    --></field>
+    <field name="taskType.taskTypeName" showName="任务队列名称" showNameKey="TaskTypeName1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="taskType.taskTypeAssignMethod" showName="任务分配方式" showNameKey="TaskTypeAssignMethod">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="power" showName="分配权重" showNameKey="Scale">
+      <type>integer</type>
+        
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+   
+  </fields>
+  
+  <entityClass>workbench.entities.generated.UserPosition</entityClass>
+</meta>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="Triggers" showName="触发器" showNameKey="Trigger">
+  <pkField>triggersPK</pkField>
+  <nameField>triggerName</nameField>
+  <fields>
+  	<field name="triggersPK">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+    <field name="triggerName" showName="触发器名称" showNameKey="TriggerName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>80</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="triggerGroup" showName="触发器组" showNameKey="TriggerGroup">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>80</maxLength>
+      <nullable>false</nullable>
+    </field>
+    <field name="jobName" showName="任务名称" showNameKey="JobName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>80</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="jobGroup" showName="任务组" showNameKey="JobGroup">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>80</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="isVolatile" showName="可变标志" showNameKey="isVolatile">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>1</maxLength>
+      <nullable>true</nullable>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="description" showName="描述" showNameKey="TriggerDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>120</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="nextFireTimeValue" showName="下次触发时间" showNameKey="NextFireTime">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="prevFireTimeValue" showName="上次触发时间" showNameKey="PreviousFireTime">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="triggerState" showName="触发器状态" showNameKey="TriggerStatus">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>16</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="triggerType" showName="触发器类型" showNameKey="TriggerType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>8</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="startTimeValue" showName="开始时间" showNameKey="StartDate">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="endTimeValue" showName="结束时间" showNameKey="FinishedDate">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="calendarName" showName="日历名称" showNameKey="CalendarName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>80</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="misfireInstr" showName="未触发时的策略" showNameKey="MisFirePolicy">
+      <type>int</type>
+      <dataType>int</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <relations>
+  	<relation name="manuals" showName="立即执行的job" type="to-many" showNameKey="ManualJob">
+		<relatedEntity>Triggers</relatedEntity>
+		<allowOps>view</allowOps>
+	</relation>	
+	<relation name="logs" showName="执行日志" type="to-many" showNameKey="Log">
+		<relatedEntity>LogMessages</relatedEntity>
+		<allowOps>view</allowOps>
+	</relation>
+  </relations>
+  <entityClass>workbench.entities.quartz.Triggers</entityClass>
+</meta>

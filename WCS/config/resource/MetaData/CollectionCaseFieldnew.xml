@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CollectionCaseField" showName="催收案件-自定义字段" showNameKey="CollectionCaseField">
+  <pkField>ID</pkField>
+  <fields>
+    <field name="ID" showName="自定义字段ID" showNameKey="fieldID">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+	<field name="name" showName="字段名" showNameKey="fieldName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="collectionCase" showName="催收案件" showNameKey="CollectionCase">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+      <enum>caseId</enum>
+      <idField>caseID</idField>
+    </field>
+    <field name="collectionCaseId" showName="案件ID" showNameKey="CaseID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <showForEdit>false</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="caseFieldValue" showName="自定义字段值" showNameKey="fieldValue">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currencyType" showName="币种" showNameKey="CurrencyType">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+  </fields>
+  <relations>
+    <relation name="collectionCase" type="to-one">
+      <relatedEntity>CollectionCase</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+  </relations>
+  <entityClass>workbench.apps.cc.entity.cases.CollectionCaseField</entityClass>
+</meta>

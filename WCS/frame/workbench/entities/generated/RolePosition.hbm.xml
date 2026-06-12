@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:38:42 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.entities.generated.RolePosition" table="SM_ROLE_POSITION" >
+        <composite-id name="id" class="workbench.entities.generated.RolePositionId">
+            <key-property name="positionId" type="string">
+                <column name="POSITION_ID" length="10" />
+            </key-property>
+            <key-property name="roleId" type="string">
+                <column name="ROLE_ID" length="10" />
+            </key-property>
+        </composite-id>
+        <many-to-one name="role" class="workbench.entities.generated.Role" update="false" insert="false" fetch="select">
+            <column name="ROLE_ID" length="10" not-null="true" />
+        </many-to-one>
+        <many-to-one name="position" class="workbench.entities.generated.Position" update="false" insert="false" fetch="select">
+            <column name="POSITION_ID" length="10" not-null="true" />
+        </many-to-one>
+    </class>
+</hibernate-mapping>

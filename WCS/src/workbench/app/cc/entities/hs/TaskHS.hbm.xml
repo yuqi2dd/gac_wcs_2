@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.TaskHS" table="CM_TASK_HS" >
+     <cache usage="read-only"/>
+        <id name="taskId" type="string">
+            <column name="TASK_ID" length="20" />
+            <generator class="sequence">
+            	<param name="sequence">CASE_ID_SEQUENCE</param>
+            </generator>
+        </id>
+        <many-to-one name="taskType" class="workbench.entities.generated.TaskType" fetch="select">
+            <column name="TASK_TYPE_ID" length="10" not-null="true" />
+        </many-to-one>
+        <many-to-one name="user" class="workbench.entities.generated.User" fetch="select">
+            <column name="USER_ID"/>
+        </many-to-one>
+        <many-to-one name="myCaseHS" class="workbench.app.cc.entities.hs.MyCaseHS" fetch="select">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </many-to-one>
+        <many-to-one name="position" class="workbench.entities.generated.Position" fetch="select">
+            <column name="POSITION_ID" length="10" />
+        </many-to-one>
+        <property name="taskLock" type="string">
+            <column name="TASK_LOCK" length="1" />
+        </property>
+        <property name="lockUserId" type="string">
+            <column name="LOCK_USER_ID"/>
+        </property>
+        <property name="taskStartDate" type="java.sql.Timestamp">
+            <column name="TASK_START_DATE" length="26" not-null="true" />
+        </property>
+        <property name="taskDueDate" type="java.sql.Timestamp">
+            <column name="TASK_DUE_DATE" length="26" not-null="true" />
+        </property>
+        <property name="taskFinishedDate" type="java.sql.Timestamp">
+            <column name="TASK_FINISHED_DATE" length="26" />
+        </property>
+        <property name="taskNotifyDate" type="java.sql.Timestamp">
+            <column name="TASK_NOTIFY_DATE" length="26" />
+        </property>
+        <property name="taskName" type="string">
+            <column name="TASK_NAME" length="60" />
+        </property>
+        <property name="wfStepId" type="integer">
+            <column name="WF_STEP_ID" />
+        </property>
+        <property name="statusId" type="string">
+            <column name="STATUS_ID" length="4" not-null="true" />
+        </property>
+          <property name="lastTaskId" type="string">
+            <column name="LAST_TASK_ID" length="20" />
+        </property>
+         <property name="taskCreator" type="string">
+            <column name="TASK_CREATOR"/>
+        </property>
+        <!--  <property name="taskTypeCode" type="string">
+        	<column name="TASK_TYPE_CODE" length="2" />
+        </property>-->
+        <set name="statusTransesHS" inverse="true">
+            <key>
+                <column name="TASK_ID" length="20" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.StatusTransHS" />
+        </set>
+    </class>
+</hibernate-mapping>

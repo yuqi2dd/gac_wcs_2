@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<Meta name="SysLog" showName="卡产品" showNameKey="CardType">
+     <pkField>id</pkField>
+     <fields>
+           <field name="id" showName="产品ID" showNameKey="SysLog">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>false</visible>
+                  <listable>false</listable>
+                  <viewable>false</viewable>
+                  <editable>false</editable>
+                  <updatable>false</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+                  
+           </field>
+           <field name="logTime" showName="产品名称" showNameKey="logTime">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>true</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+           </field>
+           <field name="loggerName" showName="卡编号" showNameKey="loggerName">
+                  <type>string</type>
+                  <dataType>Require</dataType>
+                  <visible>true</visible>
+                  <listable>true</listable>
+                  <viewable>true</viewable>
+                  <editable>true</editable>
+                  <updatable>true</updatable>
+                  <addable>true</addable>
+                  <nullable>false</nullable>
+                  <maxLength>10</maxLength>
+           </field>
+           <field name="logLevel" showName="卡号码" showNameKey="logLevel">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+           <field name="messageCategory" showName="卡种类"  showNameKey="messageCategory">
+                   <type>string</type>
+                   <dataType>string</dataType>
+                   <listable>false</listable>
+                   <viewable>false</viewable>
+                   <addable>true</addable>
+                   <updatable>true</updatable>
+                   <nullable>false</nullable>
+                   <maxLength>20</maxLength>
+                   <enum>cardCategoryList</enum>
+                   <idField>cardCategoryId</idField>
+           </field>
+    	   <field name="messageId" showName="卡种类" showNameKey="messageId">
+      			   <type>string</type>
+     			   <dataType>string</dataType>
+     			   <addable>false</addable>
+      			   <updatable>false</updatable>
+   				   <showForEdit>false</showForEdit>
+     			   <listable>true</listable>
+      			   <viewable>true</viewable>
+   			       <nullable>false</nullable>
+    		       <maxLength>20</maxLength>
+   		   </field>
+           <field name="messageText" showName="对应卡"  showNameKey="messageText">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+           <field name="logException" showName="重复卡"  showNameKey="logException">
+                   <type>string</type>
+                   <dataType>Require</dataType>
+                   <visible>true</visible>
+                   <listable>true</listable>
+                   <viewable>true</viewable>
+                   <addable>true</addable>
+                   <editable>true</editable>
+                   <updatable>true</updatable>
+                   <nullable>true</nullable>
+                   <maxLength>10</maxLength>
+           </field>
+          </fields> 
+      <entityClass>workbench.entities.generated.SysLog</entityClass>
+</Meta>

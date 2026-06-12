@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping>
+    <class name="workbench.app.cc.entities.hs.AgentCaseHS" table="PM_AGENT_CASE_HS" >
+        <cache usage="read-only"/>
+        <id name="agentCaseId" type="integer">
+            <column name="AGENT_CASE_ID" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="agentBatchHS" class="workbench.app.cc.entities.hs.AgentBatchHS" fetch="select">
+            <column name="BATCH_ID" length="10" />
+        </many-to-one>
+        <property name="caseId" type="string">
+            <column name="CASE_ID" length="20" not-null="true" />
+        </property>
+        <property name="branch" type="string">
+            <column name="BRANCH" length="4" not-null="true" />
+        </property>
+        <property name="hand" type="integer">
+            <column name="HAND" not-null="true" />
+        </property>
+        <property name="otherFee" type="java.math.BigDecimal">
+            <column name="OTHER_FEE" precision="15" />
+        </property>
+        <property name="placAmt" type="java.math.BigDecimal">
+            <column name="PLAC_AMT" precision="15" />
+        </property>
+        <property name="dueDate" type="date">
+            <column name="DUE_DATE" length="10" />
+        </property>
+        <property name="agentStatus" type="string">
+            <column name="AGENT_STATUS" length="1" />
+        </property>
+        <property name="placDate" type="timestamp">
+            <column name="PLAC_DATE" length="26" />
+        </property>
+        <property name="rebackDate" type="timestamp">
+            <column name="REBACK_DATE" length="26" />
+        </property>
+        <property name="rebackAmt" type="java.math.BigDecimal">
+            <column name="REBACK_AMT" precision="15" />
+        </property>
+        <property name="rebackCode" type="string">
+            <column name="REBACK_CODE" length="1" />
+        </property>
+        <set name="agentTransesHS" inverse="true">
+            <key>
+                <column name="AGENT_CASE_ID" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.AgentTransHS" />
+        </set>
+        <set name="agentProlongsHS" inverse="true">
+            <key>
+                <column name="AGENT_CASE_ID" not-null="true" />
+            </key>
+            <one-to-many class="workbench.app.cc.entities.hs.AgentProlongHS" />
+        </set>
+    </class>
+</hibernate-mapping>

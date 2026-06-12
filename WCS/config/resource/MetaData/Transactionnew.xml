@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.generated.Transaction" showName="Transaction" showNameKey="Transaction" readOnly="true">
+  <pkField>transEntitiyId</pkField>
+  <fields>
+    <field name="txntbank" showName="txntbank" showNameKey="txntbank">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="txntacct" showName="txntacct" showNameKey="txntacct">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="txntcrdnbr" showName="txntcrdnbr" showNameKey="txntcrdnbr">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="txnttxndte" showName="txnttxndte" showNameKey="txnttxndte">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="txnttxncde" showName="txnttxncde" showNameKey="txnttxncde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!--  
+    <field name="corgcurcde" showName="corgcurcde" showNameKey="corgcurcde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   
+    <field name="corgcuramt" showName="corgcuramt" showNameKey="corgcuramt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field> -->
+    <field name="txntxnamt" showName="txntxnamt" showNameKey="txntxnamt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!--  
+    <field name="txntpstdte" showName="txntpstdte" showNameKey="txntpstdte">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="txntxncur" showName="txntxncur" showNameKey="txntxncur">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>-->
+    <field name="cdesc" showName="cdesc" showNameKey="cdesc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="transCodeId" showName="transCodeId" showNameKey="transCodeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="createDate" showName="createDate" showNameKey="createDate">
+      <type>date</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+ <!--    <field name="account">
+      <type></type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>-->
+  <!--   <field name="transEntitiyId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>-->
+     <field name="account.acctEntityId" showName="acctEntityId" showNameKey="acctEntityId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  <layouts>
+   <layout name="mainTransList">
+<!-- 	txntbank
+	txntacct
+	txntcrdnbr
+	txnttxncde
+	txnttxndte
+	corgcurcde  
+    corgcuramt
+    txntxnamt
+    txntxncur
+    txntpstdte
+    cdesc
+    corgcurcde
+corgcuramt
+txntpstdte
+-->
+ 
+txntbank
+txntacct
+txntcrdnbr
+txnttxndte
+txnttxncde  
+txntxnamt
+cdesc
+   </layout>
+  </layouts>
+  <relations>
+    <relation name="account" type="to-one">
+      <relatedEntity>workbench.app.cc.entities.generated.Account</relatedEntity>
+      <relatedField>id</relatedField>
+    </relation>
+  </relations>
+  <entityClass>workbench.app.cc.entities.generated.Transaction</entityClass>
+</meta>

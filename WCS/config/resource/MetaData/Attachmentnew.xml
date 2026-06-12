@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Attachment" showName="催收附件" showNameKey="Attachment">
+<pkField>atmtId</pkField>
+<fields>
+	<field name="atmtId" showName="附件编号" showNameKey="Attachment.Id">
+		<type>java.lang.String</type>
+		<visible>true</visible>
+		<listable>false</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+   <field name="caseId" showName="案件编号" showNameKey="caseId">
+      <type>java.lang.String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="atmtType" showName="附件类型" showNameKey="Attachment.Type">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>atmttyplist</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="fileName" showName="附件文件名" showNameKey="Attachment.FileName">
+		<type>java.lang.String</type>
+		<visible>true</visible>
+		<listable>false</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+    <field name="uploadUserId" showName="上传用户ID" showNameKey="Attachment.UploadUserId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="uploadPosition" showName="上传组" showNameKey="Attachment.UploadPosition">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="uploadTimeStr" showName="上传时间" showNameKey="Attachment.UploadTime">
+      <type>java.land.String</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      
+     </field>
+     
+     <field name="fileLocation" showName="文件存放位置" showNameKey="Attachment.FileLocation">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="realName" showName="附件文件名" showNameKey="Attachment.FileName">
+		<type>java.lang.String</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+   
+ </fields> 
+
+<entityClass>workbench.apps.css.entities.generated.Attachment</entityClass>
+</Meta>

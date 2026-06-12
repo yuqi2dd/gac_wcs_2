@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping default-lazy="true">
+	<class name="workbench.app.cc.entities.generated.RegionInfo"
+		table="REGION_INFO">
+		<id name="code" type="string">
+        	<column name="CODE" length="6" not-null="true" />
+            <generator class="assigned" />
+        </id>
+		<property name="dorm" type="string">
+			<column name="DORM" length="6" not-null="true" />
+		</property>
+		<property name="province" type="string">
+			<column name="PROVINCE" length="50" not-null="true" />
+		</property>
+		<property name="city" type="string">
+			<column name="CITY" length="50" not-null="true" />
+		</property>
+		<property name="cityAgent" type="string">
+			<column name="CITY_AGENT" length="50" not-null="true" />
+		</property>
+		<property name="cityBranch" type="string">
+			<column name="CITY_BRCH" length="50" not-null="true" />
+		</property>
+		<property name="cityBranchCode" type="string">
+			<column name="CITY_BRCH_CODE" length="5" not-null="true" />
+		</property>
+	</class>
+</hibernate-mapping>

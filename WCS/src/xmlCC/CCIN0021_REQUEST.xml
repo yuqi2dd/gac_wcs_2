@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="GB2312"?>
+<MTCCIN0021>
+	<base>CCIN0021</base>
+	<node>
+		<name>C0021I-VALID-DATE</name>
+		<size>8</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0021I-KEY-IND</name>
+		<size>1</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0021I-CARD-ACCT-NO</name>
+		<size>19</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0021I-BANK-NO</name>
+		<size>4</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+	<node>
+		<name>C0021I-CARD-NO</name>
+		<size>19</size>
+		<isBean>N</isBean>
+		<addFlagLeft>N</addFlagLeft>
+		<flag>null</flag>
+		<addFlagRight>Y</addFlagRight>
+	</node>
+</MTCCIN0021>

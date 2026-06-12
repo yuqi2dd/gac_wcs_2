@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessageHeader id="_0001_" name="messageHeader" showName="CRF基本格式"
+	totalLength="32">
+	<Field name="LengthOfField" length="10" type="n" />
+	<Field name="MessageType" length="2" type="n" />
+	<Field name="TraceCode" length="12" type="n" />
+	<Field name="SendDate" length="8" type="n" />
+</MessageHeader>

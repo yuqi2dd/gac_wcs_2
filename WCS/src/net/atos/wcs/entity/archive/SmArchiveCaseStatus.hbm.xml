@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.SmArchiveCaseStatus" table="SM_ARCHIVE_CASE_STATUS">
+        <id name="caseId" type="java.lang.String">
+            <column name="CASE_ID" length="20" />
+            <generator class="assigned"></generator>
+        </id>
+        
+        <property name="contractId" type="java.lang.String">
+            <column name="CONTRACT_ID" length="20" />
+        </property>
+        
+        <property name="contractNo" type="java.lang.String">
+            <column name="CONTRACT_NO" length="50" />
+        </property>
+        
+        <property name="lastArchiveRestoreFlag" type="java.lang.String">
+            <column name="LAST_ARCHIVE_RESTORE_FLAG" length="10" />
+        </property>
+        
+        <property name="archiveRestoreDate" type="java.util.Date">
+            <column name="ARCHIVE_RESTORE_DATE" length="7" not-null="true" />
+        </property>
+        
+        <property name="archiveStatus" type="java.lang.String">
+            <column name="ARCHIVE_STATUS" length="20" />
+        </property>
+        
+        <property name="lastArchiveTime" type="java.util.Date">
+            <column name="LAST_ARCHIVE_TIME" length="7" />
+        </property>
+        
+        <property name="restoreStatus" type="java.lang.String">
+            <column name="RESTORE_STATUS" length="20" />
+        </property>
+        
+        <property name="lastRestoreTime" type="java.util.Date">
+            <column name="LAST_RESTORE_TIME" length="7" />
+        </property>
+                
+        <property name="restoreType" type="java.lang.String">
+            <column name="RESTORE_TYPE" length="20" />
+        </property>
+
+        <property name="createTime" type="java.util.Date">
+            <column name="CREATE_TIME" length="7" />
+        </property>
+        
+        <property name="updateTime" type="java.util.Date">
+            <column name="UPDATE_TIME" length="7" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="REMARK" length="500" />
+        </property>
+
+    </class>
+</hibernate-mapping>

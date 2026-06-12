@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4208" name="CardBlockCodeModify" showName="CardBlockCodeModify" desc="户口催收特别标志修改" totalLength="21" resultSetType="4">
+	<Field name="_$FLGH" showName="_$FLGH" desc="域长度" type="n" length="4" iotype="io" />
+	<Field name="CardNo" showName="crdnbr" desc="卡号" length="19" type="an" iotype="io" />
+	<Field name="Currency" showName="currency" desc="货币"  length="3" type="n" iotype="io" />
+    <Field name="BankNbr" showName="acctbank" desc="银行代号"  length="4" type="n" iotype="io" />
+	<Field name="AccountNbr" showName="acctnbr" desc="户口号"  length="19" type="an" iotype="io" />
+	
+    <Field name="CCFlag" showName="CCFlag" desc="催收特别标志"  length="2" type="a" iotype="io" />
+	
+	<input>
+		<part id="1">
+			<item dataType="int" inputlength="4" name="BankNbr"></item>
+			<item dataType="String" inputlength="19" name="AccountNbr"></item>
+			<item dataType="String" inputlength="2" enumName="CCFlag" name="CCFlag"></item>
+		</part>
+	</input>
+	<output>
+		<Detail>
+			CardNo CardBlockCode
+		</Detail>
+	</output>
+</OLQuery>

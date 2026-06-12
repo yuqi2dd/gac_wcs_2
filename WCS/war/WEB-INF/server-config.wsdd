@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+ <globalConfiguration>
+  <parameter name="sendMultiRefs" value="true"/>
+  <parameter name="disablePrettyXML" value="true"/>
+  <parameter name="adminPassword" value="admin"/>
+  <parameter name="attachments.Directory" value="D:\programfiles\apache-tomcat-6.0.29\webapps\workbench\WEB-INF\attachments"/>
+  <parameter name="dotNetSoapEncFix" value="true"/>
+  <parameter name="enableNamespacePrefixOptimization" value="false"/>
+  <parameter name="sendXMLDeclaration" value="true"/>
+  <parameter name="sendXsiTypes" value="true"/>
+  <parameter name="attachments.implementation" value="org.apache.axis.attachments.AttachmentsImpl"/>
+  <requestFlow>
+   <handler type="java:org.apache.axis.handlers.JWSHandler">
+    <parameter name="scope" value="session"/>
+   </handler>
+   <handler type="java:org.apache.axis.handlers.JWSHandler">
+    <parameter name="scope" value="request"/>
+    <parameter name="extension" value=".jwr"/>
+   </handler>
+  </requestFlow>
+ </globalConfiguration>
+ <handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper"/>
+ <handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder"/>
+ <handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler"/>
+ <service name="MailRecordService" provider="java:RPC">
+  <parameter name="allowedMethods" value="getResponseXml"/>
+  <parameter name="className" value="workbench.apps.css.functions.ccs.server.MailRecordService"/>
+ </service>
+ <service name="SmsRecordService" provider="java:RPC">
+  <parameter name="allowedMethods" value="getResponseXml"/>
+  <parameter name="className" value="workbench.apps.css.functions.ccs.server.SmsRecordService"/>
+ </service>
+ <service name="ColleRecordService" provider="java:RPC">
+  <parameter name="allowedMethods" value="getResponseXml"/>
+  <parameter name="className" value="workbench.apps.css.functions.ccs.server.ColleRecordService"/>
+ </service>
+ <service name="AccountManagementServiceImplPort" provider="java:RPC" style="wrapped" use="literal">
+      <parameter name="wsdlTargetNamespace" value="http://accountmanagement.service.toyota.finance.com.cn"/>
+      <parameter name="wsdlServiceElement" value="AccountManagementService"/>
+      <parameter name="schemaUnqualified" value="http://accountmanagement.service.toyota.finance.com.cn/"/>
+      <parameter name="wsdlServicePort" value="AccountManagementServiceImplPort"/>
+      <parameter name="className" value="workbench.apps.css.functions.sso.accountmanagement.server.AccountManagementServiceSoapBindingSkeleton"/>
+      <parameter name="wsdlPortType" value="AccountManagementService"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <parameter name="allowedMethods" value="*"/>
+
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:groupsEntity"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.GroupsEntity"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:dictionarysEntity"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.DictionarysEntity"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:searchEntity"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.SearchEntity"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:searchServiceResponse"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.SearchServiceResponse"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:accountEntity"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.AccountEntity"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:commonEntity"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.CommonEntity"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:status"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.Status"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:commonServiceResponse"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.CommonServiceResponse"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:attributeValue"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.AttributeValue"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:attributes"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.Attributes"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://accountmanagement.service.toyota.finance.com.cn/"
+        qname="ns:abstractServiceResponse"
+        type="java:workbench.apps.css.functions.sso.accountmanagement.server.AbstractServiceResponse"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+  </service>
+ <!--
+ <service name="AdminService" provider="java:MSG">
+  <parameter name="allowedMethods" value="AdminService"/>
+  <parameter name="enableRemoteAdmin" value="false"/>
+  <parameter name="className" value="org.apache.axis.utils.Admin"/>
+  <namespace>http://xml.apache.org/axis/wsdd/</namespace>
+ </service>
+
+ <service name="Version" provider="java:RPC">
+  <parameter name="allowedMethods" value="getVersion"/>
+  <parameter name="className" value="org.apache.axis.Version"/>
+ </service>
+  -->
+ <transport name="http">
+  <requestFlow>
+   <handler type="URLMapper"/>
+   <handler type="java:org.apache.axis.handlers.http.HTTPAuthHandler"/>
+  </requestFlow>
+  <parameter name="qs:list" value="org.apache.axis.transport.http.QSListHandler"/>
+  <parameter name="qs:wsdl" value="org.apache.axis.transport.http.QSWSDLHandler"/>
+  <parameter name="qs.list" value="org.apache.axis.transport.http.QSListHandler"/>
+  <parameter name="qs.method" value="org.apache.axis.transport.http.QSMethodHandler"/>
+  <parameter name="qs:method" value="org.apache.axis.transport.http.QSMethodHandler"/>
+  <parameter name="qs.wsdl" value="org.apache.axis.transport.http.QSWSDLHandler"/>
+ </transport>
+ <transport name="local">
+  <responseFlow>
+   <handler type="LocalResponder"/>
+  </responseFlow>
+ </transport>
+</deployment>

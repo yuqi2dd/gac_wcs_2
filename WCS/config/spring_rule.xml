@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!--  drools rule engine-->
+	<bean id="ruleManager"
+		class="workbench.functions.rule.spi.DroolsLocalRuleManager">
+	</bean>
+
+
+	<!--	Ilog Rule Engine 	-->
+	<!--<bean id="ruleManager" class="com.atosorigin.service.rule.spi.ILogLocalRuleManager">
+		<property name="ruleSets">
+		<map>
+		<entry key="/WAS Project/CreditLimit" value="classpath:test_was_credit_limit.irl" />
+		<entry key="/WAS Project/TaskType" value="classpath:test_was_task_type.irl" />
+		<entry key="/WAS Project/RecommendAction" value="classpath:test_was_recommend_action.irl" />
+		</map>
+		</property>
+		</bean>
+		
+	--><!--	QuickRules Rule Engine 	-->
+	<!--<bean id="ruleManager" class="workbench.functions.rule.spi.QuickRulesLocalRuleMananger">
+			 The quickrules project name under src directory 	
+		<property name="projectDir">
+			<value>quickrules</value>
+		</property>
+		<property name="rootDir">
+			<null/>
+		</property>
+		<property name="ruleSets">
+			<map>
+				<entry key="/WAS Project/CreditLimit" value="CreditLimit" />
+				<entry key="/WAS Project/MatchConfig" value="MatchConfig" />
+				<entry key="/WAS Project/RecommendAction" value="RecommendAction" />
+				<entry key="/WAS Project/TaskType" value="TaskType" />
+				<entry key="/WAS Project/TestFlow" value="TestFlow" />
+			</map>
+		</property>
+	</bean>
+	--><!--  System access ruleManager --><!--
+		<bean id="ruleManager" class="com.atosorigin.service.rule.RuleManager">
+		<property name="ruleManagerImpl" ref="quickRulesLocalRuleManager"></property>
+		</bean>
+	-->
+</beans>
+
+

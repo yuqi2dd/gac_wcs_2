@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<!--	  drools rulemanager	-->
+	<bean id="ruleManager"
+		class="workbench.functions.rule.spi.DroolsLocalRuleManager">
+		<property name="readRuleSetLocal" value="false"/>
+		
+		<property name="ruleSets">
+			<map>
+				<!--<entry key="calcTaskTypeFirst"
+					value="classpath:calcTaskTypeFirst.drl" />
+				<entry key="calcTaskTypeSecond"
+					value="classpath:calcTaskType.drl" />
+				<entry key="calcCategory"
+					value="classpath:calcCategory.drl" />
+				<entry key="calcRisk"
+					value="classpath:calcRisk.drl" />
+				<entry key="calcScoreCard"
+					value="classpath:calcRiskRule.drl" />
+				--><entry key="calcScoreCard"
+					value="classpath:calcRiskRule.drl" />
+			</map>
+		</property>
+	</bean>
+
+	
+	<bean id="ruleExecuteHelper"
+		class="net.atos.wcs.rule.help.RuleExecuteHelper">
+		<property name="ruleManager">
+			<ref bean="ruleManager" />
+		</property>
+	</bean>
+
+</beans>

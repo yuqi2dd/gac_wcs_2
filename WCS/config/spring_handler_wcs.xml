@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+  
+
+<bean id="bulkOperationVariableHandler" class="workbench.apps.cc.functions.bulk.BulkOperationVariableHandler"/>
+
+<bean id="cCSearchCaseTaskHandler" class="workbench.apps.cc.functions.search.service.CCSearchCaseTaskHandler" parent="Handler"/>
+
+<bean id="kPIHandler" class="workbench.apps.cc.functions.search.service.KPIHandler" parent="Handler"/>
+
+<bean id="ReportHandler" class="workbench.functions.report.services.ReportHandler" parent="Handler"/>
+
+<bean id="DQHandler" class="workbench.apps.cc.functions.system.CCSysParamHandler" parent="Handler"/>
+
+<bean id="dQHandler" class="workbench.apps.cc.functions.cases.services.DQHandler" parent="Handler"/>
+
+<bean id="taskAssignHandler" class="workbench.apps.cc.functions.cases.services.TaskAssignHandler"/>
+
+<bean id="objAuthHandler" class="workbench.apps.cc.functions.cases.services.ObjAuthHandler" parent="Handler"/>
+
+<bean id="customerHandler" class="workbench.apps.cc.functions.cases.services.CustomerHandler" parent="Handler"/>
+
+
+<bean id="customActionVerifyHandler" class="workbench.apps.cc.functions.cases.services.CustomActionVerifyHandler" parent="Handler"/>
+
+<bean id="collectionCaseHXHandler" class="workbench.apps.cc.functions.cases.services.CollectionCaseHXHandler" parent="Handler"/>
+
+
+<bean id="collectionCaseFieldHandler" class="workbench.apps.cc.functions.cases.services.CollectionCaseFieldHandler" parent="Handler"/>
+
+<bean id="collectionCaseATransHandler" class="workbench.apps.cc.functions.cases.services.CollectionCaseATransHandler" parent="Handler"/>
+
+<!-- Gaojing add usrPerformanceHandler,2008-11-18 -->
+<bean id="backUpCaseHandler" class="workbench.apps.cc.functions.cases.services.BackUpCaseHandler" parent="Handler"/>
+
+<bean id="actionTypeHandler" class="workbench.apps.cc.functions.cases.services.ActionTypeHandler" parent="Handler"/>
+
+<bean id="actionTemplateHandler" class="workbench.apps.cc.functions.cases.services.ActionTemplateHandler" parent="Handler"/>
+
+<bean id="billApplyHandler" class="workbench.apps.cc.functions.cases.billapply.BillApplyHandler" parent="entityDAO"/>
+<bean id="hXPaymentHandler" class="workbench.apps.cc.functions.hx.service.HXPaymentHandler" parent="Handler"/>
+<bean id="reportBatchHandler" class="workbench.apps.cc.functions.data.ReportBatchHandler" parent="Handler"/>
+<bean id="cCSysParamHandler" class="workbench.apps.cc.functions.system.CCSysParamHandler" parent="Handler"/>
+
+<bean id="customerFieldHandler" class="workbench.apps.cc.functions.cases.services.CustomerFieldHandler" parent="Handler"/>
+
+<!-- add by SongChaoqun 20100622 -->
+<bean id="updateAcctInforOfKpiHandler" class="workbench.apps.cc.functions.kpi.UpdateAcctInforOfKpiHandler"/>
+
+<!-- all in one scheduler service -->
+<!-- 
+<bean id="schedulerService" class="workbench.functions.quartznew.SchedulerService" lazy-init="true" init-method="init">
+	<property name="scheduler" ref="schedulerFactory"></property>
+	<property name="jobDefinitions" ref="jobDefinitions"></property>
+</bean>
+ -->
+<!-- standalone scheduler service -->
+<bean id="schedulerService" class="workbench.functions.quartznew.StandAloneSchedulerService" lazy-init="true" init-method="init">
+	<property name="scheduler" ref="schedulerFactory"></property>
+	<property name="jobDefinitions" ref="jobDefinitions"></property>
+</bean>
+<!-- In Case of web container monitor batch: The monitor service and should be init in WorkbenchContextLoaderServlet will loading context
+     In Case of StandAlone monitor batch: init in Batch runner program;	
+ -->
+<!-- 
+ <bean id="schedulerMonitorService" class="workbench.functions.quartznew.SchedulerMonitorService" lazy-init="true" init-method="monitorJobStatus">
+	<property name="schedulerService" ref="schedulerService"></property>
+</bean>
+ -->
+<bean id="schedulerMonitorService" class="workbench.functions.quartznew.SchedulerMonitorService" lazy-init="true" >
+	<property name="schedulerService" ref="schedulerService"></property>
+</bean><!--
+
+	 Web应用清缓存 Added by Kevin
+	<bean id="clearWebCache" class="workbench.functions.task.cache.ClearWebCache"
+		singleton="true" lazy-init="true" init-method="init">
+		<property name="dataCleanJob" ref="DataCleanJob"></property>
+	</bean>
+
+	 法催台账handler Added by Zhifeng
+	<bean id="lmDelegRecHandler" class="workbench.apps.cc.functions.lm.services.LmDelegRecHandler" parent="Handler"/>
+	
+	 法催批量退案handler Jayce Ni 	
+	<bean id="legalRebackHandler" class="workbench.apps.cc.functions.cases.legal.LegalCaseRebackHandler"/>
+	
+	
+	 外访记录handler Lu Zhifeng 	
+	<bean id="visitHandler" class="workbench.apps.cc.functions.visit.services.VisitHandler" parent="Handler"/>
+	
+	 Add by Huanghm @20111231 
+    <bean id="contactInfoHandler" class="workbench.apps.css.functions.cases.services.ContactInfoHandler" parent="Handler"/>
+	
+		
+	 实地协办任务分配handler Lu Zhifeng 
+	<bean id="assistTaskAssignHandler" class="workbench.apps.css.functions.field.service.AssistTaskAssignHandler" parent="Handler"/>
+	
+	 实地协办任务处理handler Lu Zhifeng 
+	<bean id="assistTaskHandleHandler" class="workbench.apps.css.functions.field.service.AssistTaskHandleHandler" parent="Handler"/>
+	
+	 催收附件handler Lu Zhifeng 	
+	<bean id="attachmentHandler" class="workbench.apps.css.functions.attachment.service.AttachmentHandler" parent="Handler"/>
+	
+	 实地催收任务handler Lu Zhifeng 
+	<bean id="fieldTaskHandler" class="workbench.apps.css.functions.field.service.FieldTaskHandler" parent="Handler"/>
+	
+	 实地催收监控handler Lu Zhifeng 
+	<bean id="fieldSupervisorMonitorHandler" class="workbench.apps.cc.functions.mainleader.service.FieldSupervisorMonitorHandler" parent="Handler"/>
+	
+	
+	-->
+	<bean id="feeWaiveOffHandler" class="net.atos.wcs.waiveOff.service.FeeWaiveOffHandler" parent="Handler"/>
+	
+	<bean id="SMEfeeWaiveOffHandler" class="net.atos.wcs.waiveOff.service.SMEFeeWaiveOffHandler" parent="Handler"/>
+	
+	<bean id="outCaseHandler" class="net.atos.wcs.outsorc.helper.OutCaseHandler" parent="Handler"/>
+	
+	<bean id="mandatoryCollHander" class="net.atos.wcs.mandatoryColl.helper.MandatoryCollManaHandler" parent="Handler"/>
+	
+	<bean id="outInfRepairHandler" class="net.atos.wcs.infoRepair.service.OutInfRepairHandler" parent="Handler"/>
+</beans>

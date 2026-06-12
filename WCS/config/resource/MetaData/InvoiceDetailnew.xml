@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="InvoiceDetail" showName="委外账单明细" showNameKey="InvoiceDetail">
+  <pkField>invoiceSeq</pkField>
+  <fields>
+    <field name="invoiceSeq" showName="帐单明细序号" showNameKey="InvoiceSeq">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    
+    <field name="accountNumber" showName="催收帐户号" showNameKey="AccountNumber">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>10</maxLength>
+    </field>
+    <field name="accountName" showName="帐户名称" showNameKey="AccountName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>25</maxLength>
+    </field>
+    <field name="amount" showName="委外金额" showNameKey="AgentAmount">
+      <type>number</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="commision" showName="佣金" showNameKey="Commision">
+      <type>number</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="invoice" showName="委外账单汇总" showNameKey="InvoiceSummary">
+  	  <type></type>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+  
+  <entityClass>workbench.apps.cc.entity.agent.InvoiceDetail</entityClass>
+</meta>

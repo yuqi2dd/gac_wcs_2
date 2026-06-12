@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="workbench.entities.generated">
+
+	<class name="RuleSetInfo" table="RM_RuleSet">
+	
+		<id name="seq" type="string" column="SEQ" unsaved-value="any">
+			<generator class="sequence" />
+		</id>
+		<property name="deployMethod" type="string" column="DEPLOY_METHOD" />
+		<property name="deployTime" type="timestamp" column="DEPLOY_TIME" />
+		<property name="preDeployTime" type="timestamp" column="PRE_DEPLOY_TIME" />
+		<property name="modifyUser" type="string" column="MODIFY_USER" />
+		<property name="modifyTime" type="timestamp" column="MODIFY_TIME" />
+		<property name="approveUser" type="string" column="APPROVE_USER" />
+		<property name="approveTime" type="timestamp" column="APPROVE_TIME" />
+		
+		<many-to-one name="ruleSetType" class="workbench.entities.generated.RuleSetTypeInfo" column="RULESET_TYPE_SEQ"  cascade="all"/>
+
+	</class>
+
+</hibernate-mapping>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="HXPaymentPriSetting" showName="核销冲账优先级设定" showNameKey="HXPaymentPriSetting" addButton="false" deleteButton="false">
+  <pkField>id</pkField>
+   <fields>
+   <field name="id" showName="代码" showNameKey="ID">
+      <type>string</type>
+       <dataType min="1"  max="5">Range</dataType>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+   <field name="hxPrincipal" showName="核销本金" showNameKey="hxPrincipal">
+      <type>String</type>
+     <dataType min="1"  max="5">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    <field name="hxBeginInterest" showName="核销时利息" showNameKey="hxBeginInterest">
+      <type>string</type>
+      <dataType min="1"  max="5">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+     <field name="hxBeginFee" showName="核销时其它费用" showNameKey="hxBeginFee">
+      <type>string</type>
+      <dataType min="1"  max="5">Range</dataType> 
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+     <field name="hxAfterInterest" showName="核销后利息" showNameKey="hxAfterInterest">
+      <type>string</type>
+      <dataType min="1"  max="5">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    <field name="hxAfterFee" showName="核销后其它费用" showNameKey="hxAfterFee">
+      <type>string</type>
+       <dataType min="1"  max="5">Range</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <enum></enum>
+    </field>
+    </fields>
+    <entityClass>workbench.app.cc.entities.hx.HXPaymentPriSetting</entityClass>
+  </meta>

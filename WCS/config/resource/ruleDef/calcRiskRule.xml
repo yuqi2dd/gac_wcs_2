@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="GB2312"?>
+<rule package="riskRule">
+	<entitys>
+		<entity note="collectionCaseInfo" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="caseinfo.overdueDD" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="caseinfo.firstInputFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.r1OdFlag" note="caseinfo.r1OdFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.financialProductId" note="financialProductId" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.financialProductNme" note="caseinfo.financialProductNme" description="" unit="null" enumKey="" />
+			
+			<!-- <attribute attr="caseSumNew.fraudCode" note="fraudCode" description="" unit="null" enumKey="YesOrNo" /> -->
+			
+			<attribute attr="caseSumNew.falseApplicationMaterials" note="falseApplicationMaterials" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.strawBuying" note="strawBuying" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.suspectedOfFraudulentOrganization" note="suspectedOfFraudulentOrganization" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.forgedGreenBooks" note="forgedGreenBooks" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.fakeSignatureOrOneCarTwoLoans" note="fakeSignatureOrOneCarTwoLoans" description="" unit="null" enumKey="YesOrNo" /> 
+			
+			<attribute attr="caseSumNew.occupationCde" note="occupationCde" description="" unit="null" enumKey="occupationCodeList" />
+			
+			<attribute attr="caseSumNew.residueTotalAmt" note="residueTotalAmt" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.manualRiskFlag" note="manualRiskFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.lostContactFlag" note="lostContactFlag" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.strawbuyerFlag" note="StrawBuyerFlag" description="" unit="null" enumKey="tfStatusList" />
+			
+			<attribute attr="caseSumNew.scoreCard" note="ScoreCard" description="" unit="null" enumKey="" />
+			<!-- ADD BY 20200901 -->
+			<attribute attr="caseSumNew.mortageFlag" note="mortageFlag" description="" unit="null" enumKey="YesOrNo" />
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="riskLevel" description="" unit="null" enumKey="riskType">
+			<script><![CDATA[caseSumNew.setRiskLevelCheck("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

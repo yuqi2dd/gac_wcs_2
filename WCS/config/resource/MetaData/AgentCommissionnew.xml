@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="AgentCommission" showName="外包佣金" showNameKey="AgentCommission">
+  <pkField>seq</pkField>
+
+  <fields>
+  	<field name="seq" showName="佣金ID" showNameKey="AgentCommission.seq">
+      <type>int</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>10</maxLength>
+      <minLength>1</minLength>
+    </field>
+    <field name="companyId" showName="外包公司名称" showNameKey="companyId">
+      <type>string</type>
+       <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>agentList</enum>
+    </field>
+    <field name="settlementAmt" showName="结算佣金金额" showNameKey="settlementAmt">
+      <type>java.lang.Double</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    <field name="settlementMonth" showName="结算佣金月份" showNameKey="settlementMonth">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    
+    <field name="createDt" showName="佣金提交日期" showNameKey="createDt">
+      <type>string</type>
+      <dataType>DateTime</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+    </field>
+    
+    <field name="atmtName" showName="佣金发票附件名" showNameKey="atmtName">
+      <type>string</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    
+    <field name="atmtLocation" showName="附件路径" showNameKey="atmtLocation">
+      <type>string</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+    </field>  
+  </fields>
+ <search>
+	<field key="companyId" express="o.companyId in (select agentId from AgentInfomation where agentName like ?)"></field>
+	<field key="settlementMonth" express="o.settlementMonth like ?"></field>
+</search>
+  <entityClass>net.atos.wcs.entity.agentcommission.AgentCommission</entityClass>
+</meta>

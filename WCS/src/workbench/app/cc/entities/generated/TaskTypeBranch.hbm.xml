@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.TaskTypeBranch" table="PM_TASK_TYPE_BRANCH" >
+        <id name="taskTypeId" type="string">
+            <column name="TASK_TYPE_ID" length="10" />
+            <generator class="assigned" />
+        </id>
+        <property name="branch" type="string">
+            <column name="BRANCH" length="4" not-null="true" />
+        </property>
+        <property name="handCount" type="integer">
+            <column name="HAND_COUNT" not-null="true" />
+        </property>
+        <property name="isCZL" type="string">
+            <column name="IS_CZL" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

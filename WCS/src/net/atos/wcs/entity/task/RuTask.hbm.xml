@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="net.atos.wcs.entity.task.RuTask" table="TH_RU_TASK" >
+        <id name="taskId" type="string">
+            <column name="TASK_ID" />
+            <generator class="assigned" />
+        </id>
+        <property name="taskCategoryId" type="string">
+            <column name="TASK_CATEGORY_ID"/>
+        </property>
+        <property name="taskCategoryName" type="string">
+            <column name="TASK_CATEGORY_NAME"/>
+        </property>
+        <property name="caseId" type="string">
+            <column name="CASE_ID"/>
+        </property>
+        <property name="createTime" type="java.sql.Timestamp">
+            <column name="CREATE_TIME"/>
+        </property>
+        <property name="dueTime" type="java.sql.Timestamp">
+            <column name="DUE_TIME"/>
+        </property>
+        <property name="handler" type="string">
+            <column name="HANDLER"/>
+        </property>
+        <property name="lastUpdateTime" type="java.sql.Timestamp">
+            <column name="LAST_UPDATE_TIME"/>
+        </property>
+        <property name="closedTime" type="java.sql.Timestamp">
+            <column name="CLOSED_TIME"/>
+        </property>
+        <property name="taskCategoryIdFrom" type="string">
+            <column name="TASK_CATEGORY_ID_FROM"/>
+        </property>
+        <property name="taskCategoryNameFrom" type="string">
+            <column name="TASK_CATEGORY_NAME_FROM"/>
+        </property>
+        <property name="createType" type="string">
+            <column name="CREATE_TYPE"/>
+        </property>
+        <property name="positionId" type="string">
+            <column name="POSITION_ID"/>
+        </property>
+        <property name="userId" type="string">
+            <column name="USER_ID"/>
+        </property>
+        <property name="isentrustment" type="string">
+            <column name="IS_ENTRUSTMENT"/>
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS"/>
+        </property>
+        <property name="appointDate" type="java.sql.Timestamp">
+            <column name="APPOINT_DATE"/>
+        </property>
+        <property name="followUpPs" type="string">
+            <column name="follow_up_ps"/>
+        </property>
+    <property name="closeBy" type="string">
+            <column name="close_by"/>
+        </property>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Visit" showName="外访记录" showNameKey="Visit">
+<pkField>id</pkField>
+<fields>
+	<field name="id" showName="记录Id" showNameKey="VisitId">
+		<type>java.lang.Long</type>
+		<visible>true</visible>
+		<listable>true</listable>
+		<viewable>true</viewable>
+		<editable>false</editable>
+		<updatable>false</updatable>
+		<nullable>false</nullable>
+		<maxLength></maxLength>	
+		<addable>false</addable>
+		<queriable>true</queriable>
+	</field>
+   <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+    </field>
+    <field name="vpdte" showName="排访日期" showNameKey="vpdte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="stage" showName="外访进度" showNameKey="vstage">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>vstage</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="vdte" showName="外访日期" showNameKey="vdte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="vuserid" showName="外访人员ID" showNameKey="vuserid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="vaddrtyp" showName="外访地址类型" showNameKey="vaddrtyp">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>vaddrtyp</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="vcusttyp" showName="访谈对象类型" showNameKey="vcusttyp">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>vcusttyp</enum>
+      <maxLength></maxLength>
+    </field>
+    <field name="vresult" showName="访谈结果" showNameKey="vresult">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <enum>vresult</enum>
+      <maxLength></maxLength>
+    </field>
+     <field name="photoflag" showName="是否有照片" showNameKey="vphotoflag">
+  	  <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="recordflag" showName="是否有录音" showNameKey="vrecordflag">
+  	  <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="vcontent" showName="访谈内容" showNameKey="vcontent">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>200</maxLength>
+    </field>
+	<field name="description" showName="备注" showNameKey="vdescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+       <nullable>true</nullable>
+      <maxLength>200</maxLength>
+    </field>	
+    <field name="createddte" showName="创建时间" showNameKey="createddte">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+    <field name="lastmodifieddte" showName="最后修改时间" showNameKey="lastmodifieddte">
+      <type>java.sql.Timestamp</type>
+      <dataType>string</dataType>
+	  <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>       
+     </field>
+ </fields> 
+ <layouts>
+<layout name="dtVisit">
+id caseId vpdte stage
+vdte vuserid vaddrtyp vcusttyp
+vresult photoflag recordflag 
+vcontent
+description
+createddte lastmodifieddte  
+</layout>
+
+</layouts>
+<entityClass>workbench.app.cc.entities.generated.Visit</entityClass>
+</Meta>

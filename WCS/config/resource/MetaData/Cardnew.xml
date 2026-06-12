@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="Card" showName="Card" showNameKey="Card" readOnly="true">
+  <pkField>acctEntityId</pkField>
+  <fields>
+      <field name="crdnbr" showName="crdnbr" showNameKey="crdnbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="acctEntityId" showName="acctEntityId" showNameKey="acctEntityId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+ 
+     <field name="crdbank" showName="crdbank" showNameKey="crdbank">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>   
+       <field name="crdacct" showName="crdacct" showNameKey="crdacct">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable> 
+      <nullable>false</nullable>
+    </field> 
+    <field name="crddtopen" showName="crddtopen" showNameKey="crddtopen">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdexpdte" showName="crdexpdte" showNameKey="crdexpdte">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdpinbase" showName="crdpinbase" showNameKey="crdpinbase">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdsts" showName="crdsts" showNameKey="crdsts">
+      <type>string</type>
+      <dataType>String</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+    
+      <nullable>false</nullable>
+    </field>
+    <field name="relationship" showName="relationship" showNameKey="relationship">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdblk" showName="crdblk" showNameKey="crdblk">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="crdembl1" showName="crdembl1" showNameKey="crdembl1">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdblkdte" showName="crdblkdte" showNameKey="crdblkdte">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+
+    <field name="crdrrind" showName="crdrrind" showNameKey="crdrrind">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>    
+      <nullable>false</nullable>
+    </field>
+    <field name="crdprvblk" showName="crdprvblk" showNameKey="crdprvblk">
+      <type>string</type>
+      <dataType>string</dataType>
+       <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>   
+    <field name="crdprvbldt" showName="crdprvbldt" showNameKey="crdprvbldt">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="crdprvbdte" showName="crdprvbdte" showNameKey="crdprvbdte">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="crdnewnbr" showName="crdnewnbr" showNameKey="crdnewnbr">
+      <type>string</type>
+      <dataType>String</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+    
+      <nullable>false</nullable>
+    </field> 
+      <field name="crdncolldt" showName="crdncolldt" showNameKey="crdncolldt">
+      <type>Date</type>
+      <dataType>Date</dataType>
+     <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable> 
+      <nullable>false</nullable>
+    </field> 
+       <field name="crdccolldt" showName="crdccolldt" showNameKey="crdccolldt">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>   
+    <field name="crddtusr1" showName="crddtusr1" showNameKey="crddtusr1">
+      <type>string</type>
+      <dataType>String</dataType>
+     <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>  
+      <nullable>false</nullable>
+    </field> 
+       <field name="crdguar" showName="crdguar" showNameKey="crdguar">
+      <type>string</type>
+      <dataType>String</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable> 
+      <nullable>false</nullable>
+    </field> 
+    <field name="createDate" showName="createDate" showNameKey="createDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="updateDate" showName="updateDate" showNameKey="updateDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field> 
+    <field name="updateFlag" showName="CardUpdateFlag" showNameKey="CardUpdateFlag">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <!-- jayce 20100612 -->
+    <field name="crddtmemb" showName="crddtmemb" showNameKey="crddtmemb">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdpdtnbr" showName="crdpdtnbr" showNameKey="crdpdtnbr">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="crdfmtid" showName="crdfmtid" showNameKey="crdfmtid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="cardcpgcde" showName="cardcpgcde" showNameKey="cardcpgcde">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+     <field name="cardsrccde" showName="cardsrccde" showNameKey="cardsrccde">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="chineseName" showName="chineseName" showNameKey="chineseName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="productCode" showName="productCode" showNameKey="productCode">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+    </field>    
+    <!-- jayce 20100612 -end-->
+    <field name="account.caseId" showName="caseId" showNameKey="caseId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>
+    <field name="accountHS.caseId" showName="caseId" showNameKey="caseId">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>false</nullable>
+    </field>    
+  </fields>
+<layouts>
+<layout name="dtLy">
+ crdnbr crdbank crdacct,3
+ crdembl1 crdpinbase crdnewnbr,3
+ crddtopen crdexpdte crddtmemb,3
+ crdprvblk crdprvbldt crdprvbdte,3
+ crdfmtid cardcpgcde crdpdtnbr updateFlag
+ cardsrccde crddtusr1 chineseName crdblkdte
+ relationship productCode 
+</layout>
+</layouts>
+    <entityClass>workbench.app.cc.entities.generated.Card</entityClass>
+</meta>

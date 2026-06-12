@@ -1,0 +1,2073 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<meta name="workbench.app.cc.entities.generated.CaseSum" readOnly="true">
+  <pkField>caseId</pkField>
+  <fields>
+   <!--case basic info -->
+   <field name="myCase.createDate" showName="createDate" showNameKey="createDate">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.closeDate" showName="closeDate" showNameKey="closeDate">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.statusId" showName="CaseSum.statusId" showNameKey="CaseSum.statusId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <enum>status</enum>
+    </field>
+    <field name="myCase.caseTypeId" showName="caseTypeId" showNameKey="caseTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+      <enum>CaseTypeId</enum>
+    </field>
+    <field name="myCase.updateFlag" showName="updateFlag" showNameKey="updateFlag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.project.projectName" showName="projectName" showNameKey="projectName">
+      <type></type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   
+    
+    <field name="caseStartDate" showName="caseStartDate" showNameKey="caseStartDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="updateDate" showName="updateDate" showNameKey="updateDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="caseId" showName="caseId" showNameKey="caseId">
+      <type>String</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+     <!-- task field-->
+     <field name="task.taskId" showName="taskId" showNameKey="taskId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="task.lockUserId" showName="lockUserId" showNameKey="lockUserId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.taskStartDate" showName="taskStartDate" showNameKey="taskStartDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.taskDueDate" showName="taskDueDate" showNameKey="taskDueDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.taskFinishedDate" showName="taskFinishedDate" showNameKey="taskFinishedDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.taskNotifyDate" showName="taskNotifyDate" showNameKey="taskNotifyDate">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.taskName" showName="taskName" showNameKey="taskName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.wfStepId" showName="wfStepId" showNameKey="wfStepId">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.statusId" showName="statusId" showNameKey="statusId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="task.user.userId" showName="userId" showNameKey="userId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="task.position.positionId" showName="positionId" showNameKey="positionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <!-- Action fields -->
+     <field name="action.actionName" showName="actionName" showNameKey="actionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.actionUser" showName="actionUser" showNameKey="actionUser">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.createDatetime" showName="createDatetime" showNameKey="createDatetime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.modifyDatetime" showName="modifyDatetime" showNameKey="modifyDatetime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.closeDatetime" showName="closeDatetime" showNameKey="closeDatetime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.isfinished" showName="isfinished" showNameKey="isfinished">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.actionResult" showName="actionResult" showNameKey="actionResult">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.actionComment" showName="actionComment" showNameKey="actionComment">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.actionTypeId" showName="actionTypeId" showNameKey="actionTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.performanceId" showName="performanceId" showNameKey="performanceId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="action.actionId" showName="actionId" showNameKey="actionId">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!--customize action -->
+    <field name="custAction.relation" showName="relation" showNameKey="relation">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.contactPerson" showName="contactPerson" showNameKey="contactPerson">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.contactPlace" showName="contactPlace" showNameKey="contactPlace">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.commitDate" showName="commitDate" showNameKey="commitDate">
+      <type>date</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.commitAmount" showName="commitAmount" showNameKey="commitAmount">
+      <type>java.math.BigDecimal</type>
+      <dataType>currency</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.notifyTime" showName="notifyTime" showNameKey="notifyTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="custAction.actionMethodId" showName="actionMethodId" showNameKey="actionMethodId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+     <field name="userRemindCode" showName="userRemindCode" showNameKey="userRemindCode">
+      <type>string</type>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <nameField>desc</nameField>
+      <enum>remindCodeList</enum>
+    </field>      
+     
+    <!-- Add by jayce 20100613 -->
+     <field name="updateFlag" showName="updateFlag" showNameKey="updateFlag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="isSatisfied" showName="isSatisfied" showNameKey="isSatisfied">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lstActionName" showName="lstActionName" showNameKey="lstActionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lstActionId" showName="lstActionId" showNameKey="lstActionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="currTaskTypeId" showName="currTaskTypeId" showNameKey="currTaskTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="currTaskId" showName="currTaskId" showNameKey="currTaskId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="currPositionId" showName="currPositionId" showNameKey="currPositionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+      <field name="currUserId" showName="currUserId" showNameKey="currUserId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lstActionTime" showName="lstActionTime" showNameKey="lstActionTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="actToWorkDate" showName="actToWorkDate" showNameKey="actToWorkDate">
+      <type>Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="actAppointTime" showName="actAppointTime" showNameKey="actAppointTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="prevAgentId" showName="prevAgentId" showNameKey="prevAgentId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currAgentId" showName="currAgentId" showNameKey="currAgentId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastSmsTmt" showName="lastSmsTmt" showNameKey="lastSmsTmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastSmsTime" showName="lastSmsTime" showNameKey="lastSmsTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastSmsUser" showName="lastSmsUser" showNameKey="lastSmsUser">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastLetterTmt" showName="lastLetterTmt" showNameKey="lastLetterTmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastLetterTime" showName="lastLetterTime" showNameKey="lastLetterTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastLetterUser" showName="lastLetterUser" showNameKey="lastLetterUser">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="corpCaseFlag" showName="corpCaseFlag" showNameKey="corpCaseFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- Borrower Info -->
+    <field name="bpMain.businessPartnerNme" showName="borrowerName" showNameKey="borrowerName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- guiling 12.1.9 -->
+   <field name="bpMain.bpIndividual.idTypeDsc" showName="idTypeDsc" showNameKey="idTypeDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.nidNbr" showName="nidNbr" showNameKey="nidNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.genderSts" showName="genderSts" showNameKey="genderSts" >
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.occupationDsc" showName="occupationDsc" showNameKey="occupationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- Contract Info -->
+     <field name="contract.externalContractNbr" showName="contractNbr" showNameKey="contractNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.liveSts" showName="liveSts" showNameKey="liveSts">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialProductNme" showName="financialProductNme" showNameKey="financialProductNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+       <field name="contract.financialProductId" showName="financialProductId" showNameKey="financialProductId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractTrm" showName="contractTrm" showNameKey="contractTrm">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractStartDte" showName="contractStartDte" showNameKey="contractStartDte">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractEndDte" showName="contractEndDte" showNameKey="contractEndDte">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.paymentDd" showName="paymentDd" showNameKey="paymentDd">
+      <type>Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.loanClassificationDsc" showName="loanClassificationDsc" showNameKey="loanClassificationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.proposalNbr" showName="proposalNbr" showNameKey="proposalNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+	<field name="contract.financialAgreement.financedAmt" showName="financedAmt" showNameKey="financedAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="contract.financialAgreement.cashDepositAmt" showName="cashDepositAmt" showNameKey="cashDepositAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialAgreement.cashDepositPct" showName="cashDepositPct" showNameKey="cashDepositPct">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+   <field name="contract.cityNme" showName="cityNme" showNameKey="cityNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="mulContractFlag" showName="mulContractFlag" showNameKey="mulContractFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- Asset Info -->
+   <field name="contract.vehicleInformation.assetModelDsc" showName="assetModelDsc" showNameKey="assetModelDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.vehicleInformation.assetBrandDsc" showName="assetBrandDsc" showNameKey="assetBrandDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="contract.vehicleInformation.assetConditionDsc" showName="assetConditionDsc" showNameKey="assetConditionDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.vehicleInformation.vinNbr" showName="vinNbr" showNameKey="vinNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.vehicleInformation.vehicleRegistrationNbr" showName="vehicleRegistrationNbr" showNameKey="vehicleRegistrationNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.vehicleInformation.engineNbr" showName="engineNbr" showNameKey="engineNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.delinquencyPenaltyInd" showName="delinquencyPenaltyInd" showNameKey="delinquencyPenaltyInd">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="contract.autoBalloonInd" showName="caseinfo.autoBalloonInd" showNameKey="caseinfo.autoBalloonInd">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="dealerName" showName="dealerName" showNameKey="dealerName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="vehicleRepoFlag" showName="vechicleRepoFlag" showNameKey="vechicleRepoFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="contract.vehicleInformation.assetCost" showName="assetCost" showNameKey="assetCost">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>   
+     <field name="contract.financialAgreement.residualAmt" showName="residualAmt" showNameKey="residualAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>   
+    <!-- Case Info -->
+     <field name="od1DueDate" showName="od1DueDate" showNameKey="od1DueDate">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="od1DueDays" showName="od1DueDays" showNameKey="od1DueDays">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="od2DueDays" showName="od2DueDays" showNameKey="od2DueDays">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.lnclsOverdueDd" showName="lnclsOverdueDd" showNameKey="lnclsOverdueDd">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="od2RentalReport.rentalAmt" showName="rentalAmt2" showNameKey="rentalAmt2">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="od2RentalAmt" showName="rentalAmt" showNameKey="rentalAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="totalOdAmt" showName="totalOdAmt" showNameKey="totalOdAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="principalOsAmt" showName="principalOsAmt" showNameKey="principalOsAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="unexpiredPrincipalAmt" showName="unexpiredPrincipalAmt" showNameKey="unexpiredPrincipalAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odPenaltyAmt" showName="odPenaltyAmt" showNameKey="odPenaltyAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    
+    <field name="lastPaidDate" showName="lastPaidDate" showNameKey="lastPaidDate">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastPaidAmt" showName="lastPaidAmt" showNameKey="lastPaidAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- CaseAndScore info -->
+    <field name="hasStrawBuyer" showName="hasStrawBuyer" showNameKey="hasStrawBuyer">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="realRepaymentName" showName="realRepaymentName" showNameKey="realRepaymentName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="paymentStatus" showName="paymentStatus" showNameKey="paymentStatus">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="etStatus" showName="etStatus" showNameKey="etStatus">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="restructureFlag" showName="restructureFlag" showNameKey="restructureFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionStatus" showName="lstActionStatus" showNameKey="lstActionStatus">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cssLawflag" showName="cssLawflag" showNameKey="cssLawflag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="writeoffFlag" showName="writeoffFlag" showNameKey="writeoffFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    
+    <field name="internalScoreResult" showName="internalScoreResult" showNameKey="internalScoreResult">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- custom info -->
+    <field name="contract.loanClassificationDsc" showName="ClassificationDsc" showNameKey="ClassificationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.businessPartnerNme" showName="fullName" showNameKey="fullName">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.titleDsc" showName="titleDsc" showNameKey="titleDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.dobDte" showName="dobDte" showNameKey="dobDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="bpMain.bpIndividual.industryTypeDsc" showName="industryTypeDsc" showNameKey="industryTypeDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.maritalStatusDsc" showName="maritalStatusDsc" showNameKey="maritalStatusDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.educationDsc" showName="educationDsc" showNameKey="educationDsc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="bpMain.bpIndividual.creationDte" showName="creationDte" showNameKey="creationDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <!--Contract info  -->
+    <field name="contractNo" showName="contractNo" showNameKey="contractNo">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractCreationDte" showName="contractCreationDte" showNameKey="contractCreationDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.contractSignDte" showName="contractSignDte" showNameKey="contractSignDte">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rentalTerms" showName="rentalTerms" showNameKey="rentalTerms">
+      <type>long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialAgreement.interestRte" showName="interestRte" showNameKey="interestRte">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.financialAgreement.overdueInterestRte" showName="overdueInterestRte" showNameKey="overdueInterestRte">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.shortfallAmt" showName="shortfallAmt" showNameKey="shortfallAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="contract.writeoffAmt" showName="writeoffAmt" showNameKey="writeoffAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.score" showName="ACardscore" showNameKey="ACardscore">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contract.proposalApprovedBy" showName="proposalApprovedBy" showNameKey="proposalApprovedBy">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="stateNme" showName="stateNme" showNameKey="stateNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cityNme" showName="cityNme" showNameKey="cityNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <!-- case info -->
+    <field name="inputDate" showName="caseinfo.inputDate" showNameKey="caseinfo.inputDate">
+      <type>java.util.Date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="satisfyFlag" showName="caseinfo.satisfyFlag" showNameKey="caseinfo.satisfyFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.updateFlag" showName="updateFlag" showNameKey="updateFlag">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currTaskId" showName="currTaskId" showNameKey="currTaskId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionId" showName="lstActionId" showNameKey="lstActionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currTaskTypeId" showName="currTaskTypeId" showNameKey="currTaskTypeId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currPositionId" showName="currPositionId" showNameKey="currPositionId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currUserId" showName="currUserId" showNameKey="currUserId">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionName" showName="lstActionName" showNameKey="lstActionName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lstActionTime" showName="lstActionTime" showNameKey="lstActionTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="actAppointTime" showName="actAppointTime" showNameKey="actAppointTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="agentPidPrev" showName="prevAgentId" showNameKey="prevAgentId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="currAgentId" showName="currAgentId" showNameKey="currAgentId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastSmsTmt" showName="lastSmsTmt" showNameKey="lastSmsTmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastSmsTime" showName="lastSmsTime" showNameKey="lastSmsTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastSmsUser" showName="lastSmsUser" showNameKey="lastSmsUser">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastLetterTmt" showName="lastLetterTmt" showNameKey="lastLetterTmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastLetterTime" showName="lastLetterTime" showNameKey="lastLetterTime">
+      <type>java.sql.Timestamp</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastLetterUser" showName="lastLetterUser" showNameKey="lastLetterUser">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="inputTermNo" showName="caseinfo.inputTermNo" showNameKey="caseinfo.inputTermNo">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="cutPaymentFlag" showName="caseinfo.cutPaymentFlag" showNameKey="caseinfo.cutPaymentFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="badAcctFlag" showName="caseinfo.badAcctFlag" showNameKey="caseinfo.badAcctFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="lastdayPaidAmt" showName="caseinfo.lastdayPaidAmt" showNameKey="caseinfo.lastdayPaidAmt">
+      <type>java.math.BigDecimal</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rebackStatus" showName="caseinfo.rebackStatus" showNameKey="caseinfo.rebackStatus">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rebackTerms" showName="caseinfo.rebackTerms" showNameKey="caseinfo.rebackTerms">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="specialCode" showName="caseinfo.specialCode" showNameKey="caseinfo.specialCode">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="specialPhaseCode" showName="caseinfo.specialPhaseCode" showNameKey="caseinfo.specialPhaseCode">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odRentalAmt" showName="caseinfo.odRentalAmt" showNameKey="caseinfo.odRentalAmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    
+    <field name="totalOverdueTerms" showName="caseinfo.totalOverdueTerms" showNameKey="caseinfo.totalOverdueTerms">
+      <type>java.lang.Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odTermsWithin6Months" showName="caseinfo.odTermsWithin6Months" showNameKey="caseinfo.odTermsWithin6Months">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odDaysWithin6Months" showName="caseinfo.odDaysWithin6Months" showNameKey="caseinfo.odDaysWithin6Months">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="maxOverdueDd" showName="caseinfo.maxOverdueDd" showNameKey="caseinfo.maxOverdueDd">
+      <type>java.lang.Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="totalOdTimes" showName="caseinfo.totalOdTimes" showNameKey="caseinfo.totalOdTimes">
+      <type>integer</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="r1OdFlag" showName="caseinfo.r1OdFlag" showNameKey="caseinfo.r1OdFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odE1Flag" showName="caseinfo.odE1Flag" showNameKey="caseinfo.odE1Flag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="fieldFirstFlag" showName="caseinfo.fieldFirstFlag" showNameKey="caseinfo.fieldFirstFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rentalPaid" showName="caseinfo.rentalPaid" showNameKey="caseinfo.rentalPaid">
+      <type>java.lang.Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="rentalUnPaid" showName="caseinfo.rentalUnPaid" showNameKey="caseinfo.rentalUnPaid">
+      <type>java.lang.Long</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.createDate" showName="createDate" showNameKey="createDate">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="myCase.closeDate" showName="closeDate" showNameKey="closeDate">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="balloonResCode" showName="restructureFlag" showNameKey="restructureFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="employerNme" showName="employerNme" showNameKey="employerNme">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odPricipalAmt" showName="caseinfo.odPricipalAmt" showNameKey="caseinfo.odPricipalAmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odInterestAmt" showName="caseinfo.odInterestAmt" showNameKey="caseinfo.odInterestAmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odPenaltyAmt" showName="caseinfo.odPenaltyAmt" showNameKey="caseinfo.odPenaltyAmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="odChargeAmt" showName="caseinfo.odChargeAmt" showNameKey="caseinfo.odChargeAmt">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="firstInputFlag" showName="caseinfo.firstInputFlag" showNameKey="caseinfo.firstInputFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="fraudCode" showName="fraudCode" showNameKey="fraudCode">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="fraudDesc" showName="fraudDesc" showNameKey="fraudDesc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>   
+    <field name="fraudPhase" showName="fraudPhase" showNameKey="fraudPhase">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="riskCode" showName="riskCode" showNameKey="riskCode">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="riskDesc" showName="riskDesc" showNameKey="riskDesc">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>   
+    <field name="riskPhase" showName="riskPhase" showNameKey="riskPhase">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="escrowFlag" showName="escrowFlag" showNameKey="escrow.escrowFlag">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="escrowToDate" showName="escrowToDate" showNameKey="escrow.toDate">
+      <type>date</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="origUserId" showName="origUserId" showNameKey="escrow.origUserId">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+    <field name="contractBankNbr" showName="contractBankNbr" showNameKey="contractBankNbr">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+      <field name="externalscore" showName="externalscore" showNameKey="externalscore">
+      <type>String</type>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+     <field name="lastDebitDate" showName="最后扣款日期" showNameKey="lastDebitDate">
+      <type>Date</type>
+      <visible>false</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>false</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+ </fields>  
+    <layouts>
+    <!--1 Customer Info -->
+	<layout name="custInfo">
+	</layout>
+	<!--2 Main Information of Case-->
+	<layout name="mainInfo">
+		
+ <!--========================客户基本信息========================= -->
+ ========================customerMainInfo=========================
+bpMain.businessPartnerNme bpMain.bpIndividual.genderSts employerNme 
+bpMain.bpIndividual.idTypeDsc bpMain.bpIndividual.nidNbr  
+<!-- ===========================合同基本信息===================-->
+    ===========================contractInfo===================
+contract.proposalNbr contract.externalContractNbr contract.liveSts contract.financialProductNme 
+contract.financialAgreement.financedAmt contract.financialAgreement.cashDepositAmt  contract.loanClassificationDsc contract.financialAgreement.residualAmt
+contract.financialAgreement.cashDepositPct  contract.paymentDd contract.contractTrm mulContractFlag 
+contract.cityNme contract.contractStartDte contract.contractEndDte contract.delinquencyPenaltyInd
+<!-- ===========================车辆基本信息===================-->
+    ===========================assetInfo===================
+contract.vehicleInformation.assetBrandDsc contract.vehicleInformation.assetConditionDsc contract.vehicleInformation.vinNbr contract.vehicleInformation.vehicleRegistrationNbr
+contract.vehicleInformation.engineNbr dealerName vehicleRepoFlag contract.vehicleInformation.assetCost
+<!-- ===========================逾期信息===================-->
+    ===========================OD.Info===================
+od1DueDate od1DueDays od2DueDays contract.lnclsOverdueDd 
+od2RentalReport.rentalAmt totalOdAmt unexpiredPrincipalAmt odRentalAmt 
+odPricipalAmt odInterestAmt odPenaltyAmt odChargeAmt
+lastPaidAmt lastPaidDate 
+<!-- ===========================案件标志及评分结果===================-->
+    ===========================CaseAndScoreInfo===================
+hasStrawBuyer realRepaymentName cssLawflag writeoffFlag
+paymentStatus etStatus balloonResCode lstActionStatus
+internalScoreResult externalscore
+	</layout>
+	<layout name="lastCaseInfo">
+	==========================上一处理案件=====================
+	</layout>
+	  <!--2 Contract Info -->
+    <layout name="contractDetilInfo">
+contract.externalContractNbr contract.liveSts contract.contractStartDte contract.contractEndDte
+contract.contractCreationDte contract.contractSignDte contract.financialAgreement.financedAmt contract.delinquencyPenaltyInd
+rentalTerms contract.financialAgreement.cashDepositAmt contract.financialAgreement.cashDepositPct contract.financialAgreement.interestRte
+contract.paymentDd contract.financialAgreement.overdueInterestRte lastPaidDate lastPaidAmt 
+od1DueDays od2DueDays contract.lnclsOverdueDd contract.autoBalloonInd
+od2RentalAmt totalOdAmt unexpiredPrincipalAmt odRentalAmt
+writeoffFlag contract.shortfallAmt contract.writeoffAmt contract.score
+contract.financialProductNme contract.proposalApprovedBy stateNme cityNme 
+    </layout>
+	<!--3 Case Information-->
+	<layout name="caseInfo">
+	<!-- ==================案件详细信息================ -->
+	==================caseInfo================
+caseId totalOdAmt contract.externalContractNbr inputDate
+updateFlag currTaskId 
+currTaskTypeId currPositionId currUserId 
+lstActionId lstActionName lstActionStatus
+lstActionTime actAppointTime agentPidPrev currAgentId
+lastSmsTmt lastSmsTime lastSmsUser
+lastLetterTmt lastLetterTime lastLetterUser
+inputTermNo hasStrawBuyer realRepaymentName
+paymentStatus etStatus balloonResCode 
+badAcctFlag lastdayPaidAmt rebackStatus rebackTerms
+cssLawflag writeoffFlag internalScoreResult 
+specialCode specialPhaseCode  totalOverdueTerms
+odTermsWithin6Months odDaysWithin6Months maxOverdueDd
+totalOdTimes r1OdFlag odE1Flag firstInputFlag
+rentalPaid rentalUnPaid
+contract.financialProductNme myCase.createDate myCase.closeDate
+fraudCode fraudDesc fraudPhase
+riskCode riskDesc riskPhase
+escrowFlag escrowToDate origUserId
+<!-- 
+caseId 
+ isSatisfied 
+currTaskId  
+lstActionId  
+currTaskTypeId currPositionId lstActionName
+currUserId lstActionTime actToWorkDate
+actAppointTime prevAgentId currAgentId
+lastSmsTmt lastSmsTime lastSmsUser
+lastLetterTmt lastLetterTime lastLetterUser
+myCase.createDate
+ -->	
+	</layout>
+	<!--4 account information -->
+	<layout name="accInfo">
+=========================基本信息===============
+caseId
+========================帐户信息=================
+caseId
+=======================过去24期未还款标记==============
+caseId	
+	</layout>
+	<!--5 case's history information-->
+	<layout name="cshsInfo">
+====================基本信息===================
+<!--  
+caseId totalAmountDue currBalance caseRuleRisk 
+caseRuleCategory caseRuleScore actionScore -->
+caseId 
+	</layout>
+	<!--6 modify History of case -->
+<layout name="mdyhsInfo">
+====================基本信息===================
+caseId
+</layout>
+    <!--7 modify History of case -->
+<layout name="csfldInfo">
+====================基本信息===================
+caseId
+</layout>
+
+</layouts>
+  <entityClass>workbench.app.cc.entities.generated.CaseSum</entityClass>
+</meta>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+	<channel channelId="4" actionTypeId="00000009" showName="转发">
+	<![CDATA[
+	/workbench/base/general/channel/TransmitApprovalListBean.jsp?objectName=ChannelApproval&objectEvent=ApprovalList
+	]]>
+	</channel>
+	<channel channelId="5" actionTypeId="00000055" showName="待核销">
+	<![CDATA[
+	/workbench/collection/csshx/PendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+	<channel channelId="6" actionTypeId="00000058" showName="诉讼申请">
+	<![CDATA[
+	/workbench/collection/csshx/PendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+	<channel channelId="8" actionTypeId="00000060" showName="诉讼关闭申请">
+	<![CDATA[
+	/workbench/collection/csshx/PendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+	<channel channelId="7" actionTypeId="00000051" showName="实地协办申请">
+	<![CDATA[
+	/workbench/base/general/channel/FieldAssistApply_ApprovalPendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+	<channel channelId="9" actionTypeId="00000068" showName="外包申请">
+	<![CDATA[
+	/workbench/collection/csshx/PendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+	<channel channelId="10" actionTypeId="00000069" showName="终止外包">
+	<![CDATA[
+	/workbench/collection/csshx/PendingList.jsp?objectName=StatusHandler&objectEvent=PendingList
+	]]>
+	</channel>
+</channels>

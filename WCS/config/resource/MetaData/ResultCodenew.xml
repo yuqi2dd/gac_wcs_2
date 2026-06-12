@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ResultCode" showName="结果码" showNameKey="ResultCode">
+  <pkField>resultCode</pkField>
+  <fields>
+    <field name="resultCode" showName="结果码ID" showNameKey="ResultCode">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="resultName" showName="名称" showNameKey="ResultName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="resultDescription" showName="描述" showNameKey="Description">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>true</nullable>
+    </field>
+    <field name="resultType" showName="类型" showNameKey="ResultType">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>true</nullable>
+    </field>
+  </fields>
+  <entityClass>workbench.function.cases.entities.ResultCode</entityClass>
+</meta>

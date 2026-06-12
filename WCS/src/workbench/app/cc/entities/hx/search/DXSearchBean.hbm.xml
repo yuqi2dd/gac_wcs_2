@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hx.search">
+
+
+    <class name="DXSearchBean" table="GETDXACCOUNTS">		
+		<id name="caseId" column="CASE_ID" type="string">
+		</id>
+ 		<property name="accountNbr" column="ACCTNBR" type="string" />
+ 		<property name="customerName" column="CUSTLNAME" type="string" />
+ 		<property name="cardNbr" column="CRDNBR" type="string" />
+ 		<property name="custIdNbr" column="CUSTIDNBR" type="string" />
+ 		<property name="custNbr" column="CUSTNBR" type="string" />
+ 		<property name="acctUpAmt" column="ACCTUPAMT" type="big_decimal" />
+        <property name="acctDtlmt" column="ACCTDTLPMT" type="date"  not-null="true" />
+        <property name="acctDtldlq" column="ACCTDTLDLQ" type="date"  not-null="true" />
+    </class>
+    
+</hibernate-mapping>

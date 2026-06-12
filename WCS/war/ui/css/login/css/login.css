@@ -1,0 +1,21 @@
+
+body{margin:0px;}
+body, td, div{font-size:13px;}
+a:hover,a:link,a:visited{color:#236BBC;}
+
+.login{background-color:#5797B7;margin:0px;}
+.login .top{height:152px;background-color:#FFFFFF;background-image:url(logo.jpg);
+background-repeat:no-repeat;background-position:center center;
+}
+.login .welcome{text-align:center;padding-top:80px;height:360px;}
+.login .logintable{border:0px;width:500px;background:white;}
+.login .logintable .logo{height:85px;background-image:url(worldline-logo.jpg);background-repeat:no-repeat;background-position:center center;}
+.login .logintable .des{text-align:right;color:#148971;width:100px !important;padding-right:10px;font-weight:bold;font-size:14px;}
+.login .logintable td{color:#FFFFFF;width:400px;text-align:left;font-size:14px; height:35px;line-height:30px;}
+.login .logintable td input{border:solid 1px #DDE0E3;width:90%;background:#EDEFF1;}
+.login .logintable td input[name='verificationCode']{border:solid 1px #DDE0E3;width:56%;background:#EDEFF1;}
+.login .logintable td input[name='getVildCode']{width:30%;height:100%;}
+.login .logintable input{height:35px;line-height:35px;width:200px;border:solid 1px blue;}
+.login .logintable .btn{text-align:center;padding-right:26px;height:100px;}
+.login .logintable .btn input{border-width:0px;background:url(loginbtn.jpg);width:83px;height:33px;margin-top:10px;cursor:hand;}
+

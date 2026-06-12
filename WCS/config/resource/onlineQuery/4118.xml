@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="4118" name="CardWildSearch" showNameKey="CardWildSearch" totalLength="160" resultSetType="2">
+	<Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"    iotype="io"                length="4"         type="n" ></Field>
+    <Field name="BankNo"            showNameKey="BankNo"           showName="银行代号 "     iotype="io"       length="4"       type="n"         ></Field>
+    <Field name="CustomerID"        showNameKey="CustomerID"       showName="证件号码 "     iotype="io"       length="18"       type="an"       ></Field>
+    <Field name="LocalName"         showNameKey="LocalName"         showName="姓名"        iotype="io"    length="30"       type="ans"      ></Field>
+    <Field name="CardNo"            showNameKey="CardNo"           showName="卡号"         iotype="io"   length="19"       type="an"       ></Field>
+    <Field name="CustomerNo"        showNameKey="CustomerNo"       showName="持卡人代号"    iotype="io"        length="18"       type="an"    ></Field>
+    <Field name="DetailNum"        showNameKey="DetailNum"         showName="明细笔数 "            length="2"       type="n"       ></Field>                                                                
+    
+    <Field name="CardNo1"              showNameKey="CardNo"         showName="卡号"            length="19"       type="an"   isDetail="true"    ></Field>
+    <Field name="CardStatus"          showNameKey="CardStatus"   showName="卡片状态"            length="1"       type="an"   isDetail="true"  ></Field>
+    <Field name="EmbossName"           showNameKey="EmbossName"   showName="姓名"            length="16"       type="ans"    isDetail="true"  ></Field>
+    <Field name="Product"             showNameKey="Product"        showName="卡类"            length="3"       type="n"      isDetail="true"   ></Field>
+    <Field name="CardRelation"        showNameKey="CardRelation"   showName="主副卡标志"            length="2"       type="a" isDetail="true"     ></Field>
+    <Field name="Account"        showNameKey="Account"             showName="户口号"            length="19"       type="an"    isDetail="true"  ></Field>
+    <Field name="CustomerNo"        showNameKey="CustomerNo"      showName="主卡持卡人代号"            length="16"       type="an"   isDetail="true"   ></Field>
+    <Field name="CustomerID"        showNameKey="CustomerID"      showName="主卡持卡人证件号"            length="18"       type="an"   isDetail="true"   ></Field>
+    <Field name="CollectionRsn"          showNameKey="CollectionRsn"          showName="催收原因"            length="2"       type="a"   isDetail="true"    ></Field>
+
+                                                                                                              
+   <input>
+       <part id="1" name="Search1" showName="Search:BankNo+CustId"    showNameKey="Search:BankNo+CustId" >
+            <item  dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>   
+            <item  dataType="AN"  inputLength="18" length="18"   name="CustomerID"      showName="CustomerID"  showNameKey="CustomerID" nullable="false" value="_$custidnbr"></item>
+       </part>
+       <part id="2" name="Search2" showName="Search:BankNo+CustName"    showNameKey="Search:BankNo+CustName" >
+            <item    dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>   
+            <item    dataType="string"   inputLength="30" length="30"   name="LocalName"      showName="中文姓名"  showNameKey="LocalName" nullable="false" value="_$custlname"></item>
+       </part>
+       <part id="3" name="Search3" showName="Search:BankNo+CustomerNo"    showNameKey="Search:BankNo+CustomerNo" >
+            <item dataType="int" inputLength="4" length="4" name="BankNo" showName="银行号" showNameKey="BankNo" nullable="false" value="_$custbank"></item>   
+			<item dataType="AN" inputLength="19" length="19" name="CustomerNo" showName="持卡人代号"  showNameKey="CustomerNo" value="_$custnbr"></item>
+       </part>
+    </input>
+    
+  <output>  
+        <nonDetail>
+             BankNo CustomerID LocalName CardNo CustomerNo
+        </nonDetail>
+		<Detail length="62">
+            CardNo1 CardStatus EmbossName Product CardRelation Account CustomerNo CustomerID CollectionRsn
+		</Detail>
+  </output>
+    
+</OLQuery>

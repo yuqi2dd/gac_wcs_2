@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="net.atos.wcs.entity.collectioncode.CollectionCodeMap" table="BD_COLLECTIONCODE_MAP" >
+        <id name="id" type="string">
+            <column name="ID" length="20" />
+             <generator class="uuid.hex" />
+        </id>
+        <property name="code" type="string">
+            <column name="CODE" length="20"  />
+        </property>
+        <property name="collectionCodeId" type="string">
+            <column name="COLLECTION_CODE_ID" length="8" />
+        </property>
+       
+    </class>
+</hibernate-mapping>

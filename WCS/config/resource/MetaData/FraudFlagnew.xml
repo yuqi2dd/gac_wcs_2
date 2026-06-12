@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="FraudFlag" showName="欺诈标识" showNameKey="fraudCode">
+	<pkField>fraudId</pkField>
+	<nameField>fraudName</nameField>
+	<fields>
+		<field name="fraudId" showName="欺诈标识ID" >
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<updatable>false</updatable>
+			<addable>true</addable>
+			<nullable>false</nullable>
+			<maxLength>5</maxLength>
+		</field>
+		
+		<field name="fraudName" showName="标识名称" showNameKey="FlagName">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>true</addable>
+			<updatable>true</updatable>
+			<nullable>false</nullable>
+		</field>
+		
+		<field name="description" showName="标识描述" showNameKey="fraudDesc">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<updatable>true</updatable>
+			<addable>true</addable>
+		</field>
+		<field name="updateUserId" showName="更新人ID" showNameKey="updateUserId">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>false</addable>
+			<updatable>false</updatable>
+		</field>
+
+		<field name="updateDt" showName="更新日期" showNameKey="updateDt">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>false</addable>
+			<updatable>false</updatable>
+		</field>
+	</fields>
+	<entityClass>net.atos.wcs.entity.caseflag。FraudFlag</entityClass>
+</meta>

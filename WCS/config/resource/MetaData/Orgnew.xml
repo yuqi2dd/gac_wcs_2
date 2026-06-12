@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="Org" showName="组织机构" showNameKey="Org">
+<pkField>orgId</pkField>
+<nameField>orgNameI18N</nameField>
+<orderField>orgId</orderField>
+<defaultOrder>desc</defaultOrder>
+<fields>
+ <field name="orgId" showName="机构代码" showNameKey="orgID">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>10</maxLength>
+    <minLength>10</minLength>
+  	<dataType>CompStrMaxMin</dataType>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="orgName" showName="机构名称" showNameKey="OrgName">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<!--<field name="orgNameEn" showName="机构名称(英)" showNameKey="OrgNameEn">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<addable>true</addable>	
+	<updatable>true</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+--><field name="orgNameI18N" showName="机构名称" showNameKey="OrgNameI18N">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<addable>false</addable>	
+	<updatable>false</updatable>
+	<maxLength>30</maxLength>
+	<nullable>false</nullable>
+	<enum></enum>
+</field>
+<field name="orgDesc" showName="机构描述" showNameKey="OrgDescription">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable> 
+	<updatable>true</updatable>
+	<maxLength>45</maxLength>   
+	<nullable>true</nullable>
+    <enum></enum>
+</field>
+<!--<field name="orgDescEn" showName="机构描述(英)" showNameKey="OrgDescriptionEn">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+    <editable>true</editable>
+	<addable>true</addable> 
+	<updatable>true</updatable>
+	<maxLength>45</maxLength>   
+	<nullable>true</nullable>
+    <enum></enum>
+</field>
+--><field name="orgDescI18N" showName="机构描述" showNameKey="OrgDescriptionI18N">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+    <editable>false</editable>
+	<addable>false</addable> 
+	<updatable>false</updatable>
+	<maxLength>45</maxLength>   
+	<nullable>true</nullable>
+    <enum></enum>
+</field>
+<field name="parentOrgId" showName="上级机构" showNameKey="ParentOrg">
+	<type>string</type>
+	<dataType>Require</dataType>
+    <visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>	
+	<maxLength>10</maxLength>
+	<nullable>false</nullable>
+	<!--<enum>parentOrg</enum>-->
+</field>
+</fields>
+
+<relations>
+	<relation name="parentOrgId" showName="上级机构" type="to-one" showNameKey="ParentOrg">
+		<relatedEntity>Org</relatedEntity>
+		<localField>parentOrgId</localField>
+		<relatedField>orgId</relatedField>
+		<allowOps>view,update</allowOps>
+	</relation>
+	<relation name="positions" showName="岗位" type="to-many" showNameKey="Position1">
+		<relatedEntity>Position</relatedEntity>
+		<relatedField>org</relatedField>
+		<relatedNameField>orgId</relatedNameField>
+		<allowOps>view,update</allowOps>
+	</relation>	
+	<relation name="userinfos" showName="用户" type="to-many" showNameKey="User1">
+		<relatedEntity>User</relatedEntity>
+		<relatedField>org</relatedField>
+		<relatedNameField>orgId</relatedNameField>
+		<allowOps>view,update</allowOps>
+	</relation>	
+</relations>
+<entityClass>workbench.entities.generated.Org</entityClass>
+</Meta>

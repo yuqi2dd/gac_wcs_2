@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<meta name="net.atos.wcs.entity.proc.ProcessDef" readOnly="true">
+  <pkField>procDefKey</pkField>
+  <fields>
+   <!--case basic info -->
+   <field name="procDefKey" showName="createDate" showNameKey="createDate">
+      <type>DateTime</type>
+      <dataType>Date</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength></maxLength>
+    </field>
+  </fields>
+
+  <entityClass>net.atos.wcs.entity.proc.ProcessDef</entityClass>
+</meta>

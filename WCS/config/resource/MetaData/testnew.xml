@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitySearch EntityClass="ApsCase" showName="申请件">
+  <select>
+       <Field name="caseID">
+         <showName>申请件索引号</showName>
+         <isReturn ID="1">true</isReturn>
+         <isSelect>false</isSelect>
+         <type>String</type>
+      </Field>
+      <Field name="nameCh">
+        <showName>申请人中文名字</showName>
+        <isReturn ID="2">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="nameEn">
+        <showName>申请人英文名字</showName>
+        <isReturn ID="3">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="p_Gender">
+        <showName>性别</showName>
+        <isReturn ID="4">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="marriage">
+        <showName>婚姻状况</showName>
+        <isReturn ID="5">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="paperType">
+        <showName>证件类型</showName>
+        <isReturn ID="6">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+      <Field name="p_PaperId">
+        <showName>证件号码</showName>
+        <isReturn ID="7">true</isReturn>
+        <isSelect>false</isSelect>
+        <type>String</type>
+      </Field>
+  </select>
+  <where>
+     <AND>
+    <left  FieldName="caseID"  operator="=" value=""/>
+    <right FieldName="caseID"  operator="=" value=""/>
+   </AND>
+   <AND>
+        <OR>
+           <left  FieldName="caseID"  operator="=" value=""/>
+           <right FieldName="p_PaperId"  operator="=" value=""/>
+        </OR>
+        <right FieldName="nameEn"  operator="=" value=""/>
+    </AND>
+    <AND>
+       <left FieldName="nameCh"  operator="=" value=""/>
+    </AND>
+  </where>
+  <orderby>
+    <orderby_field>
+     <seq_id>1</seq_id>
+     <orderby_fieldname>caseID</orderby_fieldname>
+     <order_type>asc</order_type>
+    </orderby_field>
+       <orderby_field>
+     <seq_id>2</seq_id>
+     <orderby_fieldname>nameCh</orderby_fieldname>
+     <order_type>asc</order_type>
+    </orderby_field>
+  </orderby>
+</EntitySearch>  

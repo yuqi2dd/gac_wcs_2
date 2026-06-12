@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta name="ClientGroupCode" showName="敏感客户群标识" showNameKey="ClientGroupCode">
+	<pkField>clientGroupId</pkField>
+	<nameField>clientGroupName</nameField>
+	<fields>
+		<field name="clientGroupId" showName="敏感客户群ID" showNameKey="ClientGroupId">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<updatable>false</updatable>
+			<addable>true</addable>
+			<nullable>false</nullable>
+			<maxLength>5</maxLength>
+		</field>
+		
+		<field name="clientGroupName" showName="标识名称" showNameKey="FlagName">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>true</addable>
+			<updatable>true</updatable>
+			<nullable>false</nullable>
+		</field>
+		
+		<field name="description" showName="标识描述" showNameKey="CodeDesc">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<updatable>true</updatable>
+			<addable>true</addable>
+		</field>
+		<field name="updateUserId" showName="更新人ID" showNameKey="updateUserId">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>false</addable>
+			<updatable>false</updatable>
+		</field>
+
+		<field name="updateDt" showName="更新日期" showNameKey="updateDt">
+			<visible>true</visible>
+			<listable>true</listable>
+			<viewable>true</viewable>
+			<addable>false</addable>
+			<updatable>false</updatable>
+		</field>
+	</fields>
+	<entityClass>net.atos.wcs.entity.caseflag。ClientGroupCode</entityClass>
+</meta>

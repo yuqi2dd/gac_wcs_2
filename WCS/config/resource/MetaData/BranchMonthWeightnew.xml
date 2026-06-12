@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="BranchMonthWeight" showName="月份计算比重" showNameKey="BranchMonthWeight">
+<pkField>branch</pkField>
+<fields>
+ <field name="branch" showName="分行代码" showNameKey="BranchNumber">
+	<type>string</type>
+    <dataType>Require</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable><queriable>true</queriable>
+</field>
+
+<field name="month1Weight" showName="一月前比重" showNameKey="month1Weight">
+	<type>BigDecimal</type>
+	<dataType max="1" min="0">Range</dataType>
+	<listable>true</listable>
+	<visible>true</visible>	
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable><queriable>true</queriable>
+</field>
+<field name="month2Weight" showName="两月前比重" showNameKey="month2Weight">
+	<type>BigDecimal</type>
+	<dataType max="1" min="0">Range</dataType>
+	<listable>true</listable>
+	<visible>true</visible>	
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable><queriable>true</queriable>
+</field>
+<field name="month3Weight" showName="三月前比重" showNameKey="month3Weight">
+	<type>BigDecimal</type>
+	<dataType max="1" min="0">Range</dataType>
+	<listable>true</listable>
+	<visible>true</visible>	
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+	<nullable>true</nullable>
+</field>
+</fields>
+<entityClass>workbench.app.cc.entities.generated.BranchMonthWeight</entityClass>
+</Meta
+
+>

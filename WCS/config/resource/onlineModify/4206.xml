@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OLQuery id="4206" name="ForceCloseCase" showName="ForceCloseCase" desc="强行结案" totalLength="21" resultSetType="4">
+	<Field name="_$FLGH"  desc="域长度" type="n" length="4" iotype="io" />
+	<Field name="acctbank" showName="BankNo" desc="账户号" length="4" type="n" iotype="io" />
+	<Field name="acctnbr" showName="AccountNo" desc="户口号"  length="19" type="an" iotype="io" />
+	<input>
+		<part id="1">
+			<item dataType="int" inputlength="4" name="acctbank" showName="BankNo" desc="银行代号"></item>
+			<item dataType="String" inputlength="19" name="acctnbr" showName="AccountNo" desc="户口号"></item>
+		</part>
+	</input>
+	<output>
+		<Detail>
+			acctbank acctnbr
+		</Detail>
+	</output>
+</OLQuery>

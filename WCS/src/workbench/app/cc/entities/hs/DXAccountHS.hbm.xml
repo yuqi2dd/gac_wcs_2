@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+                            "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                            "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<!-- DO NOT EDIT: This is a generated file that is synchronized -->
+<!-- by MyEclipse Hibernate tool integration.                   -->
+<!-- Created Mon Sep 04 16:46:22 GMT+08:00 2006                         -->
+<hibernate-mapping package="workbench.app.cc.entities.hs">
+    <class name="DXAccountHS" table="CM_DX_ACCOUNT_HS">
+     <cache usage="read-only"/>
+		<id name="acctEntityId" column="ACCT_ENTITY_ID"
+			type="string">
+		</id>
+ 		<property name="caseId" column="CASE_ID" type="string" />
+        <property name="dxId" column="DX_ID" type="string"  not-null="true" />
+        <property name="createTime" column="CREATE_TIME" type="date"/>
+        <property name="ifHx" column="IF_HX" type="string"  not-null="true" />
+    </class>
+    
+</hibernate-mapping>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Meta name="ReportCategory" showName="报表分类" showNameKey="ReportCategory">
+<pkField>reportCategoryId</pkField>
+<nameField>reportCategoryId</nameField>
+<orderField>reportCategoryId</orderField>
+<defaultOrder>desc</defaultOrder>
+<!-- 修改人：王鑫 日期：2008-11-18 增加entityClass属性 -->
+<entityClass>workbench.entities.generated.ReportCategory</entityClass>
+
+
+<fields>
+ <field name="reportCategoryId" showName="报表分类ID" showNameKey="ReportCategoryId">
+	<type>string</type>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<minLength>4</minLength>
+	<dataType>CompStrMaxMin</dataType>
+	<nullable>false</nullable>
+	<queriable>true</queriable>
+</field>
+ <field name="reportCategoryName" showName="报表分类名称" showNameKey="ReportCategoryName">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>60</maxLength>
+	<nullable>false</nullable><queriable>true</queriable>
+</field>
+ <!--<field name="reportCategoryNameEn" showName="报表分类名称(英)" showNameKey="ReportCategoryNameEn">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>false</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>60</maxLength>
+	<nullable>false</nullable><queriable>true</queriable>
+</field>
+ --><field name="reportCategoryNameI18N" showName="报表分类名称" showNameKey="ReportCategoryNameI18N">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>false</viewable>
+	<editable>false</editable>
+	<updatable>false</updatable>
+	<addable>false</addable>
+    <maxLength>60</maxLength>
+	<nullable>false</nullable><queriable>true</queriable>
+</field><!--
+ <field name="caseType" showName="案件类型" showNameKey="CaseType">
+	<type>string</type>
+    <dataType>string</dataType>
+	<visible>true</visible>
+	<listable>true</listable>
+	<viewable>true</viewable>
+	<editable>true</editable>
+	<updatable>true</updatable>
+	<addable>true</addable>
+    <maxLength>4</maxLength>
+	<nullable>false</nullable>
+	<enum>caseTypeId</enum><queriable>true</queriable>
+</field>
+--></fields>
+</Meta>

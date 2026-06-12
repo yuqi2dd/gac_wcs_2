@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Meta name="ApsConfig" showName="申请系统配置文件" showNameKey="ApsConfig" cacheable="false">
+     <pkField>configId</pkField>
+     <fields>
+         <field name="configId" showName="配置代码" showNameKey="ApsConfigID">
+                <type>string</type>
+                <dataType>Require</dataType>
+                <visible>true</visible>
+                <viewable>true</viewable>
+                <listable>true</listable>
+                <addable>true</addable>
+                <editable>false</editable>
+                <updatable>false</updatable>
+                <nullable>false</nullable>
+                <maxLength>10</maxLength>
+         </field>
+         <field name="configName" showName="配置名称" showNameKey="ApsConfigName">
+                <type>string</type>
+                <dataType>Require</dataType>
+                <visible>true</visible>
+                <viewable>true</viewable>
+                <listable>true</listable>
+                <editable>true</editable>
+                <addable>true</addable>
+                <updatable>true</updatable>
+                <nullable>false</nullable>
+                <maxLength>25</maxLength>
+         </field>
+         <field name="configContent" showName="配置内容" showNameKey="ApsConfigContent">
+              <type>string</type>
+              <dataType>Require</dataType>
+              <visiable>true</visiable>
+              <viewable>true</viewable>
+              <listable>false</listable>
+              <editable>true</editable>
+              <addable>true</addable>
+              <updatable>true</updatable>
+              <nullable>false</nullable>
+              <maxLength>50</maxLength>
+         
+         </field>
+     </fields>
+     
+     <relations>
+         <relation name = "cardTypes" showName = "卡类型" type = "to-mapping"   showNameKey = "CardType">
+                <relatedEntity>CardType</relatedEntity>
+                <relatedField>cardTypeID</relatedField>
+                <allowOps>view,update</allowOps>
+         </relation>
+     </relations>
+     <entityClass>app.workbench.aps.config.ApsConfig</entityClass>
+</Meta>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-23 12:21:52 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CalcAssignWeight" table="PM_CALC_ASSIGN_WEIGHT" >
+        <composite-id name="id" class="workbench.app.cc.entities.generated.CalcAssignWeightId">
+            <key-property name="branch" type="string">
+                <column name="BRANCH" length="4" />
+            </key-property>
+            <key-property name="hand" type="integer">
+                <column name="HAND" />
+            </key-property>
+            <key-property name="assignHand" type="integer">
+                <column name="ASSIGN_HAND" />
+            </key-property>
+        </composite-id>
+        <property name="calcWeight" type="java.math.BigDecimal">
+            <column name="CALC_WEIGHT" />
+        </property>
+    </class>
+</hibernate-mapping>

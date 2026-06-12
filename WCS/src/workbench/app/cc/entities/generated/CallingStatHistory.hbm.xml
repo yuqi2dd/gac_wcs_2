@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 2007-3-20 21:39:23 by Hibernate Tools 3.2.0.b9 -->
+<hibernate-mapping default-lazy="true">
+    <class name="workbench.app.cc.entities.generated.CallingStatHistory" table="RP_CALLING_STAT_HISTORY" >
+        <id name="id" type="java.lang.Long">
+            <column name="ID" />
+            <generator class="sequence">
+                <param name="sequence">CALLING_STAT_HISTORY_SEQUENCE</param>
+            </generator>
+        </id>
+        <property name="recordDate" type="date">
+        	<column name="RECORD_DATE" >
+            	<comment></comment>
+            </column>
+        </property>
+        <property name="userId" type="string">
+            <column name="USER_ID" length="255" >
+            	<comment></comment>
+            </column>
+        </property>
+        <property name="agentId" type="string">
+            <column name="AGENT_ID" length="15" >
+            	<comment></comment>
+            </column>
+        </property>
+        <property name="outBoundCount" type="integer">
+            <column name="OUTBOUND_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>    
+        <property name="outBoundSuccCount" type="integer">
+            <column name="OUTBOUND_SUCC_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="inBoundCount" type="integer">
+            <column name="INBOUND_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>       
+        <property name="inBoundSuccCount" type="integer">
+            <column name="INBOUND_SUCC_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="totalCallingCount" type="integer">
+            <column name="TOTAL_CALLING_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>   
+        <property name="totalCallingSuccCount" type="integer">
+            <column name="TOTAL_CALLING_SUCC_COUNT" >
+            	<comment></comment> 
+            </column>
+        </property>    
+        <property name="inBoundDuration" type="integer">
+            <column name="INBOUND_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>  
+        <property name="outBoundDuration" type="integer">
+            <column name="OUTBOUND_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>  
+        <property name="totalCallingDuration" type="integer">
+            <column name="TOTAL_CALLING_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>    
+        <property name="dialingDuration" type="integer">
+            <column name="DIALING_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property> 
+        <property name="readyDuration" type="integer">
+            <column name="READY_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property> 
+        <property name="breakDuration" type="integer">
+            <column name="BREAK_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="holdDuration" type="integer">
+            <column name="HOLD_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="meetingDuration" type="integer">
+            <column name="MEETING_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="trainingDuration" type="integer">
+            <column name="TRAINING_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="afterTreatmentDuration" type="integer">
+            <column name="AFTER_TREATMENT_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="otherDuration" type="integer">
+            <column name="OTHER_DURATION" >
+            	<comment></comment> 
+            </column>
+        </property>
+  
+        <property name="inBoundDurationSec" type="integer">
+            <column name="INBOUND_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>  
+        <property name="outBoundDurationSec" type="integer">
+            <column name="OUTBOUND_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>  
+        <property name="totalCallDurationSec" type="integer">
+            <column name="TOTAL_CALL_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>    
+        <property name="dialingDurationSec" type="integer">
+            <column name="DIALING_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property> 
+        <property name="readyDurationSec" type="integer">
+            <column name="READY_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property> 
+        <property name="breakDurationSec" type="integer">
+            <column name="BREAK_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="holdDurationSec" type="integer">
+            <column name="HOLD_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="meetingDurationSec" type="integer">
+            <column name="MEETING_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="trainingDurationSec" type="integer">
+            <column name="TRAINING_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="afterDurationSec" type="integer">
+            <column name="AFTER_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+        <property name="otherDurationSec" type="integer">
+            <column name="OTHER_DURATION_SEC" >
+            	<comment></comment> 
+            </column>
+        </property>
+    </class>
+</hibernate-mapping>

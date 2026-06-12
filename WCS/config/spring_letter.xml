@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	<import resource="spring_customization.xml"/>
+	<import resource="configuration-hibernate-oracle.xml"/>
+	<import resource="hibernate_cfg_wcs.xml"/>
+	<import resource="spring_handler.xml"/>
+	
+	<bean id="batchLetter" class="workbench.apps.cc.functions.channel.batch.CITICLetterBatchJobTask">
+		<property name="seq" value="2090" />
+	</bean>
+	<bean id="triadBatchLetter" class="workbench.apps.cc.functions.channel.batch.CITICTriadLetterBatchSendJobTask">
+		<property name="seq" value="1080" />
+	</bean>
+</beans>

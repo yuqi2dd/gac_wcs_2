@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="BpAddress" showName="BpAddress" showNameKey="Address">
+  <fields>
+     <field name="bpMain" showName="businessPartnerNme" showNameKey="fullName">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <nameField>businessPartnerNme</nameField>
+      <queriable>false</queriable>
+    </field>
+     <field name="addressTypeDsc" showName="addressTypeDsc" showNameKey="adsTypeDsc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="stateDsc" showName="stateDsc" showNameKey="staDsc">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="cityNme" showName="cityNme" showNameKey="citNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="buildingNme" showName="buildingNme" showNameKey="buidNme">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+    <field name="postalCde" showName="postalCde" showNameKey="postCde">
+      <type>string</type>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength></maxLength>
+      <queriable>false</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.apps.css.entities.generated.BpAddress</entityClass>
+</meta>

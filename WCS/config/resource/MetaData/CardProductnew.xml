@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="CardProduct" showName="卡类" showNameKey="CardProduct">
+  <pkField>cardProductId</pkField>
+  <fields>
+      <field name="cardProductId" showName="卡类代码" showNameKey="cardProductId">
+      <type>string</type>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>3</maxLength>
+	  <minLength>3</minLength>
+	  <dataType>CompStrMaxMin</dataType>
+      <queriable>true</queriable>
+    </field>
+    <field name="pdtDesc" showName="卡类描述" showNameKey="pdtDesc">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>true</nullable>
+      <maxLength>30</maxLength><queriable>true</queriable>
+    </field>
+    <field name="isGold" showName="是否金卡" showNameKey="isGold">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+    <field name="isPlatium" showName="是否是白金卡" showNameKey="isPlatium">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <nullable>false</nullable>
+      <maxLength>1</maxLength>
+      <enum>YesOrNo</enum><queriable>true</queriable>
+    </field>
+  </fields>
+  <entityClass>workbench.app.cc.entities.generated.CardProduct</entityClass>
+</meta>

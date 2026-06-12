@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FileStyle name="AGENT" description="委外资料批量更新输入文件 " outputpath="" outFileName="GDBWUAIP" fileType="AGENT" recordLength="29">
+ <Field name="ACCTBANK" type="S" length="4" >
+   <Description>BANK NUMBER 银行</Description>
+   <AlterName>CRDACCT_BANK_NBR</AlterName> 
+ </Field>
+  <Field name="ACCTNBR" type="A" length="19" fillType="R">
+   <Description>ACCT NUMBER户口</Description>
+   <AlterName>CRDACCT_NBR</AlterName>
+ </Field>
+  <Field name="UPDTYP" type="A" length="1">
+   <Description>更新类型</Description>
+   <AlterName>CRDACCT_UPD_TYP</AlterName> 
+   <Comment>
+    CRDACCT_UPD_TYP
+    1-委外标志
+    2-催收特别标志
+   </Comment>
+    <DefaultValue>1</DefaultValue>
+ </Field>
+  <Field name="UPDDATA" type="A" length="5" fillType="R">
+   <Description></Description>
+   <AlterName>CRDACCT_UPD_DATA</AlterName>
+   <Comment>
+    数据左对齐存放，右补空格
+    委外标志为3字节
+    催收特别标志为2字节
+   </Comment>
+    <DefaultValue>WW</DefaultValue>
+ </Field>
+</FileStyle>

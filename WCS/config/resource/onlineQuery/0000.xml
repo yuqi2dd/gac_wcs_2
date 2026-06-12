@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OLQuery id="0000" name="HeartBeat" showName="心跳交易"  totalLength="6" resultSetType="1">
+    <Field name="TotalLength"            showNameKey="TotalLength"             showName="总长度"                    length="4"     isDetail="false"   type="n" iotype="io"></Field>    
+	<Field name="time" showName="时间" length="6" isDetail="false" type="a" iotype="o"/>
+    <output>
+          <Detail>
+              ====================查询条件===================
+              HeartBeat 
+          </Detail>
+  	 </output>
+           
+</OLQuery> 
+                       

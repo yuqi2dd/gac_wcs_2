@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.archive.SmArchiveRestoreCaseTemp" table="SM_ARCHIVE_RESTORE_CASE_TEMP">
+        <id name="caseId" type="java.lang.String">
+            <column name="CASE_ID" length="20" />
+            <generator class="assigned"></generator>
+        </id>
+        
+        <property name="contractNo" type="java.lang.String">
+            <column name="CONTRACT_NO" length="50" />
+        </property>
+        
+        <property name="contractId" type="java.lang.String">
+            <column name="CONTRACT_ID" length="20" />
+        </property>
+        
+        <property name="createTime" type="java.util.Date">
+            <column name="CREATE_TIME" length="7" />
+        </property>
+    </class>
+</hibernate-mapping>

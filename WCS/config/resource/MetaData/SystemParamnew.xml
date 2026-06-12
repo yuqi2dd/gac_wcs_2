@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="SystemParam" showName="系统参数" showNameKey="SystemParam">
+  <pkField>id</pkField>
+  <nameField>paramName</nameField>
+  <fields>
+  	<field name="id">
+  		<addable>false</addable>
+  		<listable>false</listable>
+  		<updatable>false</updatable>
+  		<visible>false</visible>
+  		<viewable>false</viewable>
+  	</field>
+  	
+    <!--<field name="paramId" showName="系统参数ID" showNameKey="ParamID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>-->  
+    <field name="taskTypeId" showName="任务队列" showNameKey="TaskTypeID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <enum>taskTypeForParam</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="paramName" showName="参数名称" showNameKey="paramName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <showForEdit>true</showForEdit>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>	
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+    <field name="orgId" showName="机构代码" showNameKey="OrgID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>10</maxLength>
+      <nullable>false</nullable>
+      <enum>orgForParam</enum>
+      <queriable>true</queriable>
+      <isCompositeId>true</isCompositeId>
+    </field>
+ 
+    <field name="paramValue" showName="参数值" showNameKey="ParamValue">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>300</maxLength>
+      <nullable>false</nullable>
+       <queriable>true</queriable>
+    </field>
+    <field name="paramDesc" showName="参数描述" showNameKey="ParamDescription">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field><!--
+     <field name="paramDescEn" showName="参数描述(英)" showNameKey="ParamDescriptionEn">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>false</listable>
+      <viewable>true</viewable>
+      <maxLength>200</maxLength>
+      <nullable>true</nullable>
+      <queriable>true</queriable>
+    </field>
+        --><field name="paramDescI18N" showName="参数描述" showNameKey="ParamDescriptionI18N">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>false</addable>
+      <updatable>false</updatable>
+      <listable>true</listable>
+      <viewable>false</viewable>
+      <maxLength>200</maxLength>
+      <nullable>false</nullable>
+      <queriable>false</queriable>
+    </field>
+    <field name="isvalid" showName="有效标志" showNameKey="isValid">
+      <type>string</type>
+      <dataType>string</dataType>
+      <visible>true</visible>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>1</maxLength>
+      <nullable>false</nullable>
+      <queriable>true</queriable>
+      <enum>YesOrNo</enum>
+    </field>
+    <field name="updateDate" showName="更新日期" showNameKey="updateDate">
+  		<type>string</type>
+  		<dataType>date</dataType>
+  		<visible>true</visible>
+  		<addable>false</addable>
+  		<updatable>false</updatable>
+  		<listable>true</listable>
+  		<viewable>false</viewable>
+  		<maxLength>10</maxLength>
+  		<nullable>false</nullable>
+  		<queriable>true</queriable>
+  	</field>
+  </fields>
+  <entityClass>workbench.entities.generated.SystemParam</entityClass>
+</meta>

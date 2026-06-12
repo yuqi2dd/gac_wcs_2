@@ -1,0 +1,2042 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	    
+		
+		<bean name="TeleTask" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="TeleTask"></property>
+		
+		<property name="queryFields">
+			<list>
+			<!-- 电话号码 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>				
+				<!-- 车牌号 -->				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 当事人姓名 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<!-- 客户身份证 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>		
+				<!-- 职业类型 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.occupationDsc"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 经销商 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.dealerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 合同号 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<!-- 队列名称 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="RuTask.taskCategoryId"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="enumName" value="taskTypeNameP_F"></property>
+				</bean>
+				<!-- 合同状态 -->			
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.requestStatusDsc"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- ET状态 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.etStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 展期状态 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.restructureStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 承诺兑现标识-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.ptpResult"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 贷款期数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.rentalTerms"></property>
+					<property name="dataType" value="Integer"></property>
+				    <property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<!-- 贷款金额-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.financedAmt"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<!-- 未偿还期数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.unPaidRentals"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 合同还款日-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.paymentDD"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<!-- 逾期天数-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,>=]]></value></property>
+				</bean>
+				<!-- 逾期天数2-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.overdueDD1"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=]]></value></property>
+				</bean>
+				<!-- 区域-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+				</bean>
+				<!-- 省份-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 城市-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<!-- 车辆存放位置是否确认-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="YesOrNo"></property>
+				</bean>
+				<!--是否收到客户签署的还款承诺函 
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.paymentDd"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				-->
+				<!--是否收到客户签收的车辆处置授权书
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.od1RentalId"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				-->
+				<!--是否收到客户签署的变更管辖权协议
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.lstActionTime"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				 -->
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.bpMain.businessPartnerNme</value>
+				<value>RuTask.taskCategoryName</value>
+				<value>CaseSumNew.dealerNme</value>
+				<value>CaseSumNew.odPricipalAmt</value>
+				<value>CaseSumNew.residueTotalAmt</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>RuTask.taskId</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.bpMain.businessPartnerNme</value>
+				<value>CaseSumNew.financedAmt</value>
+				<value>CaseSumNew.odPricipalAmt</value>
+				<value>CaseSumNew.residueTotalAmt</value>
+				<value>CaseSumNew.dealerNme</value>
+				<value>CaseSumNew.financialProductNme</value>
+				<value>CaseSumNew.assetModelDsc</value>
+				<value>CaseSumNew.cashDepositPct</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>RuTask.appointDate</value>
+				<value>CaseSumNew.lastCollectionCode</value>
+				<value>CaseSumNew.lastCollectionTime</value>
+				<value>RuTask.taskCategoryName</value>
+				<value>CaseSumNew.ptpResult</value>
+				<value>RuTask.status</value>
+				<value>CaseSumNew.occupationDsc</value>
+				<value>RuTask.taskCategoryName</value>
+				<value>CaseSumNew.repossStatus</value>
+				<value>CaseSumNew.writeOffFlag</value>
+			</list>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					 CaseSumNew.caseId = RuTask.caseId 
+					 and CaseSumNew.contractId = Contract.contractId 
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value>CaseSumNew</value>
+			    <value>RuTask</value>
+			    <value>Contract</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean name="TeleCase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="TeleCase"></property>
+		
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmPhone.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbrR"></property>
+					<property name="realFieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ Contract.contractId= CmPhone.contractId and CmPhone.bpRoleCde ='10002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.id.roleCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="roleList4Query"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpMain.employerName"></property>
+					<property name="realFieldName" value="BpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+							<value>BpRelationship</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005') and BpRelationship.id.relationshipCde='00001' and ContractBp.id.businessPartnerId=BpRelationship.id.bpSecondaryId and BpMain.businessPartnerId=BpRelationship.id.bpPrimaryId ]]></value>
+					</property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpAddress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpAddress.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmAdress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmAdress.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') and CmAdress.addressTypeCde='00002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.financialProductNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.actToWorkDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currUserId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subUsers"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currPositionId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subPositions"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="TaskType.taskTypeName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.paymentStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.etStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.balloonResCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.ptpBroken"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lastdayPaidAmt"></property>
+					<property name="dataType" value="BigDecimal"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalUnPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode= CaseSum.cityCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.paymentDd"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1RentalId"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionTime"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.totalOverdueTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1DueDays"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cssLawflag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>					
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.lstActionName</value>
+				<value>TaskType.taskTypeName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>Contract.paymentDd</value>
+				<value>CaseSum.od1RentalId</value>
+				<value>CaseSum.lstActionTime</value>
+				<value>CaseSum.totalOverdueTerms</value>
+				<value>CaseSum.ptpBroken</value>
+				
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.currUserId</value>
+				<value>CaseSum.lstActionName</value>
+				<value>TaskType.taskTypeName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.ptpBroken</value>
+				<value>Contract.autoBalloonInd</value>
+			</list>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					 CaseSum.contractId = Contract.contractId 
+					 and CaseSum.currTaskTypeId = TaskType.taskTypeId
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>TaskType</value>
+			</list>
+		</property>
+	</bean>
+ 
+ <bean name="AgentCase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="AgentCase"></property>
+		
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmPhone.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbrR"></property>
+					<property name="realFieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ Contract.contractId= CmPhone.contractId and CmPhone.bpRoleCde ='10002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.agent.agentName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=,like]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate1"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="TaskType.taskTypeName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.paymentStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.etStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.balloonResCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.ptpBroken"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>		
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalUnPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode= CaseSumNew.cityCde ]]></value>
+					</property>
+				</bean>
+				<!-- 鍚堝悓杩樻鏃�-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.paymentDd"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+				<!-- 閫炬湡澶╂暟 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1DueDays"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+				<!-- 鐪佷唤 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<!-- 宸茶繕娆鹃噾棰�-->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.totalPaidAmt"></property>
+					<property name="dataType" value="BigDecimal"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpAddress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpAddress.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmAdress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmAdress.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') and CmAdress.addressTypeCde='00002' ]]></value>
+					</property>
+				</bean>				
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.contractId</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSum.currTask.taskId</value>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.regionName</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.stateNme</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.currAgentName</value>
+				<value>CaseSum.firstAgentName</value>
+				<value>CaseSum.secondAgentName</value>
+				<value>CaseSum.thirdAgentName</value>
+				<value>CaseSum.prevAgentName</value>
+				<value>TaskType.hand3</value>
+				<value>AgentCase.placDate</value>
+				<value>AgentCase.dueDate</value>
+				<value>AgentCase.placAmt</value>
+				<value>CaseSum.cssLawflag</value>
+				<value>CaseSum.writeoffFlag</value>
+				<!-- 妗堜欢灞炴� -->
+				<value>CaseSum.hasStrawBuyer</value>
+				<value>CaseSum.totalOdTimes</value>
+				<!-- end of 妗堜欢灞炴� -->
+				<value>TaskType.taskTypeName</value>
+				<value>CaseSum.updateFlag</value>
+				<!-- 鎶曡瘔鐘舵�銆佺粨娓呮爣璇嗐�涓鐘舵� -->
+				<value>CaseSum.litigationSuspendFlg</value>
+				<value>CaseSum.agentSuspendFlg</value>
+				<value>CaseSum.payoutStat</value>
+				<value>CaseSum.riskCode</value>
+				<value>CaseSum.fraudCode</value>
+				<!-- Customized return fields-->
+				<!-- <value>CaseSum</value> -->
+				<!-- End of customized return fields -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSum.contractId = Contract.contractId
+					 and AgentCase.caseId = CaseSum.caseId
+					 and Contract.contractId = CaseSum.contractId
+					 and CaseSum.currTaskTypeId = TaskType.taskTypeId
+					 and AgentCase.agentStatus ='0'
+		]]></value>
+		</property>
+				<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>AgentCase</value>
+   			    <value>TaskType</value>
+			</list>
+		</property>
+	</bean>
+ 
+   	<bean name="Agent" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="WBCX"></property>
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="TaskType.taskTypeName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate1"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate2"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.agent.agentName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=,like]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode = CaseSum.cityCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.externalContractNbr"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId = Contract.contractId and ContractBp.id.businessPartnerId = BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cssLawflag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="enumName" value="cssLawflagList"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.writeoffFlag"></property>
+					<property name="enumName" value="writeoffList"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.hand3"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.contractId</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSum.currTask.taskId</value>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.regionName</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.stateNme</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.currAgentName</value>
+				<value>CaseSum.firstAgentName</value>
+				<value>CaseSum.secondAgentName</value>
+				<value>CaseSum.thirdAgentName</value>
+				<value>CaseSum.prevAgentName</value>
+				<value>TaskType.hand3</value>
+				<value>AgentCase.placDate</value>
+				<value>AgentCase.dueDate</value>
+				<value>AgentCase.placAmt</value>
+				<value>CaseSum.cssLawflag</value>
+				<value>CaseSum.writeoffFlag</value>
+				<!-- 妗堜欢灞炴� -->
+				<value>CaseSum.hasStrawBuyer</value>
+				<value>CaseSum.totalOdTimes</value>
+				<!-- end of 妗堜欢灞炴� -->
+				<value>TaskType.taskTypeName</value>
+				<value>CaseSum.updateFlag</value>
+				<!-- 鎶曡瘔鐘舵�銆佺粨娓呮爣璇嗐�涓鐘舵� -->
+				<value>CaseSum.litigationSuspendFlg</value>
+				<value>CaseSum.agentSuspendFlg</value>
+				<value>CaseSum.payoutStat</value>
+				<value>CaseSum.riskCode</value>
+				<value>CaseSum.fraudCode</value>
+				<!-- Customized return fields-->
+				<!-- <value>CaseSum</value> -->
+				<!-- End of customized return fields -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSum.contractId = Contract.contractId
+					 and AgentCase.caseId = CaseSum.caseId
+					 and Contract.contractId = CaseSum.contractId
+					 and CaseSum.currTaskTypeId = TaskType.taskTypeId
+					 and AgentCase.agentStatus ='0'
+		]]></value>
+		</property>
+				<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>AgentCase</value>
+   			    <value>TaskType</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean name="AgentProlong" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="Agent"></property>
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskType.taskTypeName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate1"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate2"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.agent.agentName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode = CaseSum.cityCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.externalContractNbr"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId = Contract.contractId and ContractBp.id.businessPartnerId = BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cssLawflag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.writeoffFlag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.hand3"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.contractId</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>Task.taskId</value>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.regionName</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.stateNme</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.currAgentName</value>
+				<value>CaseSum.firstAgentName</value>
+				<value>CaseSum.secondAgentName</value>
+				<value>CaseSum.thirdAgentName</value>
+				<value>CaseSum.prevAgentName</value>
+				<value>Task.taskType.hand3</value>
+				<value>AgentCase.placDate</value>
+				<value>AgentCase.dueDate</value>
+				<value>AgentCase.placAmt</value>
+				<value>CaseSum.cssLawflag</value>
+				<value>CaseSum.writeoffFlag</value>
+				<!-- 妗堜欢灞炴� -->
+				<value>CaseSum.hasStrawBuyer</value>
+				<value>CaseSum.totalOdTimes</value>
+				<!-- end of 妗堜欢灞炴� -->
+				<value>Task.taskType.taskTypeName</value>
+				<value>CaseSum.updateFlag</value>
+				<!-- Customized return fields-->
+				<!-- <value>CaseSum</value> -->
+				<!-- End of customized return fields -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSum.contractId = Contract.contractId
+					 and AgentCase.caseId = CaseSum.caseId
+					 and Contract.contractId = CaseSum.contractId
+					 and CaseSum.caseId = Task.myCase.caseId
+					 and Task.statusId in ('0300','0410')
+					 and AgentCase.agentStatus = '0'
+		]]></value>
+		</property>
+				<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>AgentCase</value>
+   			    <value>Task</value>
+			</list>
+		</property>
+	</bean>
+	
+		<bean name="AgentReback" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="Agent"></property>
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskType.taskTypeName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate1"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.dueDate2"></property>
+					<property name="realFieldName" value="AgentCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.agent.agentName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode = CaseSum.cityCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.externalContractNbr"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId = Contract.contractId and ContractBp.id.businessPartnerId = BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cssLawflag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.writeoffFlag"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.hand3"></property>
+					<property name="dataType" value="long"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.contractId</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>Task.taskId</value>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.regionName</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.stateNme</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.currAgentName</value>
+				<value>CaseSum.firstAgentName</value>
+				<value>CaseSum.secondAgentName</value>
+				<value>CaseSum.thirdAgentName</value>
+				<value>CaseSum.prevAgentName</value>
+				<value>Task.taskType.hand3</value>
+				<value>AgentCase.placDate</value>
+				<value>AgentCase.dueDate</value>
+				<value>AgentCase.placAmt</value>
+				<value>CaseSum.cssLawflag</value>
+				<value>CaseSum.writeoffFlag</value>
+				<!-- 妗堜欢灞炴� -->
+				<value>CaseSum.hasStrawBuyer</value>
+				<value>CaseSum.totalOdTimes</value>
+				<!-- end of 妗堜欢灞炴� -->
+				<value>Task.taskType.taskTypeName</value>
+				<value>CaseSum.updateFlag</value>
+				<!-- Customized return fields-->
+				<!-- <value>CaseSum</value> -->
+				<!-- End of customized return fields -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSum.contractId = Contract.contractId
+					 and AgentCase.caseId = CaseSum.caseId
+					 and Contract.contractId = CaseSum.contractId
+					 and CaseSum.caseId = Task.myCase.caseId
+					 and Task.statusId in ('0300','0410')
+					 and AgentCase.agentStatus = '0'
+		]]></value>
+		</property>
+				<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>AgentCase</value>
+   			    <value>Task</value>
+			</list>
+		</property>
+	</bean>
+	
+	
+	<bean name="OutsourcingMonitor" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="Agent"></property>
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.batchNumber"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="AgentCase.agentId"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.caseId</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>Task.taskId</value>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.regionName</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.stateNme</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.currAgentName</value>
+				<value>CaseSum.firstAgentName</value>
+				<value>CaseSum.secondAgentName</value>
+				<value>CaseSum.thirdAgentName</value>
+				<value>CaseSum.prevAgentName</value>
+				<value>Task.taskType.hand3</value>
+				<value>AgentCase.placDate</value>
+				<value>AgentCase.dueDate</value>
+				<value>AgentCase.placAmt</value>
+				<value>CaseSum.cssLawflag</value>
+				<value>CaseSum.writeoffFlag</value>
+				<!-- 妗堜欢灞炴� -->
+				<value>CaseSum.hasStrawBuyer</value>
+				<value>CaseSum.totalOdTimes</value>
+				<!-- end of 妗堜欢灞炴� -->
+				<value>Task.taskType.taskTypeName</value>
+				<value>CaseSum.updateFlag</value>
+				<value>CaseSum.payoutStat</value>
+				<!-- Customized return fields-->
+				<!-- <value>CaseSum</value> -->
+				<!-- End of customized return fields -->
+			</list>
+		</property>
+		<property name="conditionExpression">
+			<value><![CDATA[
+					 CaseSum.contractId = Contract.contractId
+					 and AgentCase.caseId = CaseSum.caseId
+					 and Contract.contractId = CaseSum.contractId
+					 and CaseSum.caseId = Task.myCase.caseId
+					 and Task.statusId in ('0300','0410')
+					 and AgentCase.agentStatus = '0'
+		]]></value>
+		</property>
+				<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Contract</value>
+			    <value>AgentCase</value>
+   			    <value>Task</value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- added by jayce 20120305 -->
+	<bean name="TeleTaskBatch" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="TeleTaskBatch"></property>
+		
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="enumName" value="taskTypeList"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmPhone.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbrR"></property>
+					<property name="realFieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ Contract.contractId= CmPhone.contractId and CmPhone.bpRoleCde ='10002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.id.roleCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="roleList4Query"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>		
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpMain.employerName"></property>
+					<property name="realFieldName" value="BpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+							<value>BpRelationship</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005') and BpRelationship.id.relationshipCde='00001' and ContractBp.id.businessPartnerId=BpRelationship.id.bpSecondaryId and BpMain.businessPartnerId=BpRelationship.id.bpPrimaryId ]]></value>
+					</property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpAddress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpAddress.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmAdress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmAdress.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') and CmAdress.addressTypeCde='00002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.financialProductNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.actToWorkDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currUserId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subUsers"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currPositionId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subPositions"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<!-- 
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.paymentStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.etStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.balloonResCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.ptpBroken"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalUnPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.regionCode= CaseSumNew.regionCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.paymentDd"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1RentalId"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionTime"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.totalOverdueTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1DueDays"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.lstActionName</value>
+				<value>Task.taskName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>Contract.paymentDd</value>
+				<value>CaseSum.od1RentalId</value>
+				<value>CaseSum.lstActionTime</value>
+				<value>CaseSum.totalOverdueTerms</value>
+				<value>CaseSum.ptpBroken</value>
+				
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>Task.taskId</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.currUserId</value>
+				<value>CaseSum.lstActionName</value>
+				<value>Task.taskName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.ptpBroken</value>
+				<value>Contract.autoBalloonInd</value>
+			</list>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					 Task.statusId in ('0300','0410') 
+					 and CaseSum.caseId = Task.myCase.caseId 
+					 and CaseSum.contractId = Contract.contractId 
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Task</value>
+			    <value>Contract</value>
+			</list>
+		</property>
+	</bean>
+	
+		<!-- added by jayce 20120503 -->
+	<bean name="EscrowTask" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="EscrowTask"></property>		
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="enumName" value="taskTypeList"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currUserId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subUsers"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="enumNullValue" value="false" ></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpPhone.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmPhone.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmPhone.phoneNbrR"></property>
+					<property name="realFieldName" value="CmPhone.phoneNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ Contract.contractId= CmPhone.contractId and CmPhone.bpRoleCde ='10002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.vehicleInformation.vehicleRegistrationNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.id.roleCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="roleList4Query"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="ContractBp.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005')]]></value>
+					</property>
+				</bean>		
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpMain.employerName"></property>
+					<property name="realFieldName" value="BpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+							<value>BpRelationship</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.roleCde in('00003','00004','00005') and BpRelationship.id.relationshipCde='00001' and ContractBp.id.businessPartnerId=BpRelationship.id.bpSecondaryId and BpMain.businessPartnerId=BpRelationship.id.bpPrimaryId ]]></value>
+					</property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="BpAddress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= BpAddress.id.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CmAdress.buildingNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like]]></value></property>
+					<property name="extraFromEntity">
+						<list>
+							<value>ContractBp</value>
+						</list>	
+					</property>
+					<property name="extraCondition">
+						<value><![CDATA[ ContractBp.id.contractId= Contract.contractId and ContractBp.id.businessPartnerId= CmAdress.businessPartnerId and ContractBp.id.roleCde in('00003','00004','00005') and CmAdress.addressTypeCde='00002' ]]></value>
+					</property>
+				</bean>
+								
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.financialProductNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.actToWorkDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>	
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.currPositionId"></property>
+					<property name="dataType" value="String"></property>
+				    <property name="enumName" value="subPositions"></property>
+					<property name="tempEnum" value="true"></property>
+					<property name="operators">
+						<value><![CDATA[=]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+				</bean>
+				<!-- 
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Task.taskName"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				 -->
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.paymentStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.etStatus"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.balloonResCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.ptpBroken"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.rentalUnPaid"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CityInfo.regionCode"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in]]></value></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="extraCondition">
+						<value><![CDATA[ CityInfo.cityCode= CaseSum.cityCde ]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="Contract.paymentDd"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1RentalId"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.lstActionTime"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.totalOverdueTerms"></property>
+					<property name="dataType" value="Long"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSum.od1DueDays"></property>
+					<property name="dataType" value="Integer"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>	
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.lstActionName</value>
+				<value>Task.taskName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>Contract.paymentDd</value>
+				<value>CaseSum.od1RentalId</value>
+				<value>CaseSum.lstActionTime</value>
+				<value>CaseSum.totalOverdueTerms</value>
+				<value>CaseSum.ptpBroken</value>
+				
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>CaseSum.caseId</value>
+				<value>CaseSum.bpMain.businessPartnerNme</value>
+				<value>CaseSum.od1DueDays</value>
+				<value>CaseSum.totalOdAmt</value>
+				<value>CaseSum.contractNo</value>
+				<value>CaseSum.lstActionStatus</value>
+				<value>CaseSum.actAppointTime</value>
+				<value>CaseSum.cityNme</value>
+				<value>CaseSum.currUserId</value>
+				<value>CaseSum.lstActionName</value>
+				<value>Task.taskName</value>
+				<value>CaseSum.paymentStatus</value>
+				<value>CaseSum.ptpBroken</value>
+				<value>Contract.autoBalloonInd</value>
+			</list>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+					 Task.statusId in ('0300','0410') 
+					 and CaseSum.caseId = Task.myCase.caseId 
+					 and CaseSum.contractId = Contract.contractId 
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value>CaseSum</value>
+			    <value>Task</value>
+			    <value>Contract</value>
+			</list>
+		</property>
+	</bean>
+	
+	<!-- Task Query BEGIN -->
+	<bean name="OutCase" class="workbench.functions.query.QueryDefinition">
+		<property name="queryName" value="OutCase"></property>
+		<property name="queryFields">
+			<list>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="OutsourceCase.taskCategoryId"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="enumName" value="taskTypeName"></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="OutsourceCase.dueDate1"></property>
+					<property name="realFieldName" value="OutsourceCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="OutsourceCase.dueDate2"></property>
+					<property name="realFieldName" value="OutsourceCase.dueDate"></property>
+					<property name="dataType" value="Date"></property>
+					<property name="operators"><value><![CDATA[=,<=,>=]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.vehicleRegNbr"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,like,in]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.bpMain.businessPartnerNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+					<property name="extraCondition">
+						<value><![CDATA[=,like]]></value>
+					</property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.contractNo"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.cityNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.stateNme"></property>
+					<property name="dataType" value="String"></property>
+					<property name="operators"><value><![CDATA[=,in,like]]></value></property>
+				</bean>
+				<bean class="workbench.functions.query.QueryField">
+					<property name="fieldName" value="CaseSumNew.regionCde"></property>
+					<property name="dataType" value="String"></property>
+					<property name="enumName" value="cityRegionList"></property>
+					<property name="operators"><value><![CDATA[=]]></value></property>
+				</bean>
+			</list>
+		</property>
+		<property name="orderByFields">
+			<list>
+				<value>OutsourceCase.dueDate</value>
+			</list>
+		</property>
+		<property name="resultFields">
+			<list>
+				<value>OutsourceCase.taskId</value>
+				<value>CaseSumNew.caseId</value>
+				<value>CaseSumNew.regionCde</value>
+				<value>CaseSumNew.cityNme</value>
+				<value>CaseSumNew.stateNme</value>
+				<value>CaseSumNew.bpMain.businessPartnerNme</value>
+				<value>CaseSumNew.contractNo</value>
+				<value>CaseSumNew.overdueDD</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>CaseSumNew.totalOdAmt</value>
+				<value>OutsourceCase.agentCode</value>
+				<value>OutsourceCase.hand</value>
+				<value>OutsourceCase.placDate</value>
+				<value>OutsourceCase.dueDate</value>
+				<value>OutsourceCase.placAmount</value>
+				<value>OutsourceCase.taskCategoryId</value>
+			</list>
+		</property>
+		<property name="conditionExpression"><value><![CDATA[
+		 OutsourceCase.caseId = CaseSumNew.caseId
+					and OutsourceCase.status = 'A'
+		]]></value></property>
+		<property name="fromEntities">
+			<list>
+			    <value>CaseSumNew</value>
+			    <value>OutsourceCase</value>
+			</list>
+		</property>
+	</bean>
+	<!-- Task Query END -->
+</beans>

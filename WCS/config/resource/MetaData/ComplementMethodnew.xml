@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<meta name="ComplementMethod" showName="附件方式" showNameKey="ComplementMethod">
+  <pkField>complementMethodID</pkField>
+  <fields>
+    <field name="complementMethodID" showName="补件方式ID" showNameKey="ComplementMethodID">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>false</updatable>
+      <listable>fasle</listable>
+      <viewable>false</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>  
+    <field name="complementMethodName" showName="名称" showNameKey="ComplementMethodName">
+      <type>string</type>
+      <dataType>string</dataType>
+      <addable>true</addable>
+      <updatable>true</updatable>
+      <listable>true</listable>
+      <viewable>true</viewable>
+      <maxLength>20</maxLength>
+      <nullable>false</nullable>
+    </field>
+ </fields>
+  <entityClass>app.workbench.aps.entities.ComplementMethod</entityClass>
+</meta>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="GBK"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="net.atos.wcs.entity.outAutoAssign.ExportDownloadLog" table="PM_EXPORT_DOWNLOAD_LOG" lazy="false">
+        <id name="id" type="string">
+            <column name="ID" length="20"/>
+            <generator class="sequence">
+                <param name="sequence">seq_export_download_log</param>
+            </generator>
+        </id>
+        <property name="functionName" type="string">
+            <column name="FUNCTION_NAME" length="100" not-null="true"/>
+        </property>
+        <property name="functionCode" type="string">
+            <column name="FUNCTION_CODE" length="50" not-null="true"/>
+        </property>
+        <property name="operatorId" type="string">
+            <column name="OPERATOR_ID" length="20" not-null="true"/>
+        </property>
+        <property name="operatorName" type="string">
+            <column name="OPERATOR_NAME" length="100" not-null="true"/>
+        </property>
+        <property name="positionId" type="string">
+            <column name="POSITION_ID" length="20" not-null="true"/>
+        </property>
+        <property name="operationTime" type="timestamp">
+            <column name="OPERATION_TIME" length="7" not-null="true"/>
+        </property>
+        <property name="ipAddress" type="string">
+            <column name="IP_ADDRESS" length="50"/>
+        </property>
+        <property name="userAgent" type="string">
+            <column name="USER_AGENT" length="500"/>
+        </property>
+        <property name="createTime" type="timestamp">
+            <column name="CREATE_TIME" length="7" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>
