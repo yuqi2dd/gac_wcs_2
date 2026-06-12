@@ -1,0 +1,91 @@
+<div class="normal-table-wrap">
+  <app-query-form
+    [config]="queryFormConfig"
+    [queryParams]="searchParam"
+    (queryParamsChange)="handleParamsChange($event)"
+    (reset)="handleReset()"
+    (search)="handleSearch($event)"
+  />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'文本模板'"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.contentTemplateId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.contentTemplateId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.contentTemplateId)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>
+
+<ng-template #documentTpl let-field="现场" let-form="form" let-formControl="formControl">
+  <nz-form-item>
+    <nz-form-label [nzRequired]="field.required" [nzSpan]="6">
+      {{ field.label | translate }}
+    </nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="getDocumentError(field, formControl)">
+      <div class="template-doc-toolbar">
+        <nz-select
+          class="template-doc-select"
+          nzShowSearch
+          nzAllowClear
+          [nzPlaceHolder]="'选择占位符' | translate"
+          [(ngModel)]="selectedPlaceholder"
+        >
+          @for (option of placeholderOptions; track option.value) {
+            <nz-option [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+          }
+        </nz-select>
+        <button nz-button nzSize="small" (click)="insertPlaceholder(form, field.field, docInput)">{{ '插入占位符' | translate }}</button>
+      </div>
+      <textarea
+        #docInput
+        nz-input
+        [formControl]="formControl"
+        [nzAutosize]="field.textareaRows || { minRows: 4, maxRows: 10 }"
+        [placeholder]="'请输入' | translate"
+      ></textarea>
+    </nz-form-control>
+  </nz-form-item>
+</ng-template>
+
+<ng-template #documentEnTpl let-field="现场" let-form="form" let-formControl="formControl">
+  <nz-form-item>
+    <nz-form-label [nzRequired]="field.required" [nzSpan]="6">
+      {{ field.label | translate }}
+    </nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="getDocumentError(field, formControl)">
+      <div class="template-doc-toolbar">
+        <nz-select
+          class="template-doc-select"
+          nzShowSearch
+          nzAllowClear
+          [nzPlaceHolder]="'选择占位符' | translate"
+          [(ngModel)]="selectedPlaceholderEn"
+        >
+          @for (option of placeholderOptions; track option.value) {
+            <nz-option [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+          }
+        </nz-select>
+        <button nz-button nzSize="small" (click)="insertPlaceholder(form, field.field, docEnInput)">{{ '插入占位符' | translate }}</button>
+      </div>
+      <textarea
+        #docEnInput
+        nz-input
+        [formControl]="formControl"
+        [nzAutosize]="field.textareaRows || { minRows: 4, maxRows: 10 }"
+        [placeholder]="'请输入' | translate"
+      ></textarea>
+    </nz-form-control>
+  </nz-form-item>
+</ng-template>

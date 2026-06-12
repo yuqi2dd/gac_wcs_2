@@ -1,0 +1,33 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'用户列表'"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.userId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.userId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="viewPositions(data.userId)">{{ '岗位' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="viewRoles(data.userId)">{{ '角色' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="delete(data.userId)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>
+
+<ng-template #userPositionsTpl>
+  <app-data-list [tableConfig]="userPositionsTableConfig" [tableData]="userPositions" [useWrapper]="false" />
+</ng-template>
+
+<ng-template #userRolesTpl>
+  <app-data-list [tableConfig]="userRolesTableConfig" [tableData]="userRoles" [useWrapper]="false" />
+</ng-template>

@@ -1,0 +1,202 @@
+﻿.rule-edit-table-container {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+@import '../../../../../styles/rule-result-highlight.less';
+
+:host ::ng-deep .ant-modal-content {
+  padding: 24px;
+}
+
+:host ::ng-deep .ant-modal-header {
+  background: #1890ff;
+  color: white;
+  padding: 12px 24px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+:host ::ng-deep .ant-modal-close {
+  color: white;
+}
+
+:host ::ng-deep .ant-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #d9d9d9;
+  text-align: right;
+}
+
+.add-table-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+
+  input {
+    width: 200px;
+  }
+}
+
+:host ::ng-deep .result-column-highlight {
+  .rule-result-cell-highlight();
+}
+
+:host ::ng-deep .ant-table-thead > tr > th.result-column-highlight {
+  .rule-result-header-highlight();
+}
+
+.table-content {
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+:host ::ng-deep .deleted-row {
+  background-color: #fff2f0;
+  color: #999;
+
+  td {
+    text-decoration: line-through;
+  }
+}
+
+:host ::ng-deep .operations-column {
+  .operate-text {
+    color: #1890ff;
+    cursor: pointer;
+    margin-right: 12px;
+    font-size: 12px;
+
+    &:hover {
+      color: #40a9ff;
+      text-decoration: underline;
+    }
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+// 规则行支持双击编辑，保持可交互提示。
+:host ::ng-deep tbody tr {
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+:host ::ng-deep .form-group-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 0 8px;
+
+  .form-label {
+    min-width: 120px;
+    flex-shrink: 0;
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  .form-input {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    .select-box {
+      :deep * {
+        width: 200px;
+        padding: 8px 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+    }
+
+    .input-box {
+      :deep * {
+        width: 200px;
+        padding: 8px 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// 弹窗动态字段存在行内和垂直两种模板，保留垂直布局作为后备。
+:host ::ng-deep .form-group {
+  margin-bottom: 20px;
+
+  .form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+  }
+
+  .select-box {
+    margin-bottom: 8px;
+
+    :deep * {
+      width: 100%;
+      margin-bottom: 4px;
+      padding: 8px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+  }
+
+  .input-box {
+    :deep * {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  padding: 10px;
+
+  .add-table-footer {
+    flex-direction: column;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: stretch;
+
+    input {
+      width: 100%;
+    }
+  }
+
+  .add-panel,
+  .edit-panel {
+    position: fixed;
+    left: 10px !important;
+    right: 10px;
+    width: auto !important;
+  }
+}
+
+.add-panel,
+.edit-panel {
+  position: fixed;
+  left: 10px !important;
+  right: 10px;
+  width: auto !important;
+}

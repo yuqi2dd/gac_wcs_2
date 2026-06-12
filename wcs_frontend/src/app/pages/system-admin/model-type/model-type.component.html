@@ -1,0 +1,23 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'systemAdmin.modelType.title' | translate"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.modelTypeId)">{{ 'common.button.view' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.modelTypeId)">{{ 'common.button.edit' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.modelTypeId)">{{ 'common.button.delete' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ 'common.button.add' | translate }}</button>
+</ng-template>

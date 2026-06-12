@@ -1,0 +1,68 @@
+.spin-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.message-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .detail-row {
+    display: flex;
+    gap: 12px;
+
+    .label {
+      min-width: 90px;
+      color: #666;
+    }
+
+    &.body {
+      flex-direction: column;
+    }
+  }
+
+  .reply-section {
+    margin-top: 16px;
+  }
+
+  .reply-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .reply-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      border: 1px solid #f0f0f0;
+      padding: 8px;
+      text-align: left;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+    }
+  }
+
+  .detail-actions {
+    margin-top: 12px;
+  }
+}
+
+.message-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

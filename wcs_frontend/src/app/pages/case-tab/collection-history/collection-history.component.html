@@ -1,0 +1,63 @@
+<div>
+  <!-- Collection Log 催收日志 -->
+  <app-data-list [tableConfig]="collectionLogConfig" [tableData]="collectionList()" [tableTitle]="'催收日志' | translate">
+    <!-- 联系类型模板 -->
+    <ng-template #contactTypeTpl let-data="$$dataItem">
+      {{ getContactName(data.contact_type) || '-' }}
+    </ng-template>
+
+    <!-- 催收备注内容模板 -->
+    <ng-template #reminderContentTpl let-data="$$dataItem">
+      @if (data.COLLECTION_COMMENT) {
+        <div class="text-ellipsis" [nz-tooltip]="data.COLLECTION_COMMENT">
+          {{ data.COLLECTION_COMMENT }}
+        </div>
+      } @else {
+        -
+      }
+    </ng-template>
+  </app-data-list>
+
+  <!-- SMS Record 短信记录 -->
+  <app-data-list [tableConfig]="smsRecordTableConfig" [tableData]="smsList()" [tableTitle]="'短信记录' | translate">
+    <!-- 短信内容模板 -->
+    <ng-template #smsContentTpl let-data="$$dataItem">
+      @if (data.smsContent) {
+        <div class="text-ellipsis" [nz-tooltip]="data.smsContent">
+          {{ data.smsContent }}
+        </div>
+      } @else {
+        -
+      }
+    </ng-template>
+  </app-data-list>
+
+  <!-- Call Record 电话记录 -->
+  <app-data-list [tableConfig]="callRecordTableConfig" [tableData]="callRecordList()" [tableTitle]="'电话记录' | translate">
+    <!-- 录音链接列模板 -->
+    <ng-template #recordingUrlTpl let-data="$$dataItem">
+      @if (data.recordingUrl) {
+        <a [href]="data.recordingUrl" target="_blank">
+          {{ '录音' | translate }}
+        </a>
+      } @else {
+        -
+      }
+    </ng-template>
+  </app-data-list>
+
+  <!-- Field Visit Log 外访日志 -->
+  <app-data-list [tableConfig]="fieldVisitLogConfig" [tableData]="fieldVisitList()" [tableTitle]="'外访日志' | translate"> </app-data-list>
+
+  <!-- Case Track 案件追踪 -->
+  <app-data-list [tableConfig]="caseTrackTableConfig" [tableData]="caseTrackList()" [tableTitle]="'案件追踪' | translate">
+    <!-- 操作内容模板 -->
+    <ng-template #operationContentTpl let-data="$$dataItem">
+      @if (data.operationContent) {
+        <a>{{ '详情' | translate }}</a>
+      } @else {
+        -
+      }
+    </ng-template>
+  </app-data-list>
+</div>

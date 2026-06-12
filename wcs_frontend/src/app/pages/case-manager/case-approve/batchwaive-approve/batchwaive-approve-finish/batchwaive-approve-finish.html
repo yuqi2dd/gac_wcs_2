@@ -1,0 +1,5 @@
+<div class="batchwaive-finish-container">
+  <app-data-list [tableConfig]="dynamicWaiverListConfig()" [tableData]="waiverList()" [tableTitle]="'审批申请记录' | translate"> </app-data-list>
+
+  <app-data-table className="info-card" [cardBordered]="false" [config]="batchwaiveConfig" [data]="displayData()"> </app-data-table>
+</div>

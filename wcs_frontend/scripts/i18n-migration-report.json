@@ -1,0 +1,1281 @@
+{
+  "messageKeysBefore": 2605,
+  "messageKeysAfter": 1829,
+  "duplicateGroups": 399,
+  "replacedLiterals": 3931,
+  "sourceFiles": 673,
+  "missingLikelyKeys": [
+    {
+      "file": "src\\app\\pages\\case-tab\\call-records\\call-records.component.html",
+      "key": "clickToCall.card.callRecords"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\related-customers\\related-customers.component.ts",
+      "key": "relatedcustomer.message.loadError"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\report-outsourcing\\report-outsourcing.component.ts",
+      "key": "outsource.message.loadError"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.html",
+      "key": "ruleEditCondition.selectPlaceholder"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "ruleEditCondition.selectToAdd"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "ruleEditCondition.duplicateCondition"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.addSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.addFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.deleteSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.deleteFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-detail\\rule-edit-detail.component.ts",
+      "key": "ruleTesrscript.message.Success"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-table\\rule-edit-table.component.ts",
+      "key": "ruleEditTable.message.enterTableName"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.html",
+      "key": "ruleTestScript.scriptContent"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.html",
+      "key": "ruleTestScript.checkResult"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.ts",
+      "key": "ruletable.message.noruleKeyORruleType"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.ts",
+      "key": "ruletable.message.loadFailed"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-query\\rule-table-view\\rule-table-view.component.ts",
+      "key": "ruletable.message.noruleKeyORruleType"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-query\\rule-table-view\\rule-table-view.component.ts",
+      "key": "caseApprove.message.getTableFailed"
+    }
+  ],
+  "remainingLegacyKeys": [
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.code"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.open"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.code"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.open"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuSecond.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.code"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.open"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menuThird.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "forthThird.code"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "forthThird.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "forthThird.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "forthThird.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.code"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.selected"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.icon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\nav-bar\\nav-bar.component.html",
+      "key": "menu.alIcon"
+    },
+    {
+      "file": "src\\app\\layout\\default\\setting-drawer\\setting-drawer.component.html",
+      "key": "theme.image"
+    },
+    {
+      "file": "src\\app\\layout\\default\\setting-drawer\\setting-drawer.component.html",
+      "key": "color.color"
+    },
+    {
+      "file": "src\\app\\layout\\default\\setting-drawer\\setting-drawer.component.html",
+      "key": "mode.image"
+    },
+    {
+      "file": "src\\app\\layout\\default\\tab\\tab.component.html",
+      "key": "tab.title"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\system-entity-manage\\system-entity-manage.component.html",
+      "key": "entity.route"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\tab-page-link\\tab-page-link.component.ts",
+      "key": "caseView.tab.loanAccount"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\tab-page-link\\tab-page-link.component.ts",
+      "key": "tabPageLink.form.addTitle"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\tab-page-link\\tab-page-link.component.ts",
+      "key": "tabPageLink.form.taskQueue"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\tab-page-link\\tab-page-link.component.ts",
+      "key": "tabPageLink.form.sort"
+    },
+    {
+      "file": "src\\app\\pages\\biz-parameters\\waive-off-approval\\waive-off-approval-form.config.ts",
+      "key": "waive.off.form.viewTitle"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\agentRate-approve\\agentRate-approve.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\agentRate-approve\\agentRate-approve.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\batchwaive-approve\\batchwaive-approve.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\batchwaive-approve\\batchwaive-approve.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\delayCase-approve\\delayCase-approve-table.config.ts",
+      "key": "caseApprove.field.positionname"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\rentalInst-approve\\rentalInst-approve.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\rentalInst-approve\\rentalInst-approve.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\rentalOverInst-approve\\rentalOverInst-approve.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\rentalOverInst-approve\\rentalOverInst-approve.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\stageTransfer-approve\\stageTransfer-approve.component.html",
+      "key": "row.accountId"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\stageTransfer-approve\\stageTransfer-approve.component.html",
+      "key": "row.caseId"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\waiveoff-approve\\waiveoff-approve.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-approve\\waiveoff-approve\\waiveoff-approve.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-entrustment-setting\\case-entrustment-setting.component.html",
+      "key": "p.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-entrustment-setting\\case-entrustment-setting.component.html",
+      "key": "p.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-entrustment-setting\\case-entrustment-setting.component.html",
+      "key": "u.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\case-entrustment-setting\\case-entrustment-setting.component.html",
+      "key": "u.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.appoint_date_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.appoint_date_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "bcc.collection_code2_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "bcc.collection_code2_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "ccsj.last_collection_time_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "ccsj.last_collection_time_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "ccsj.ptp_result_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "ccsj.ptp_result_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.customer_name_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.customer_name_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.no_followup_days_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.no_followup_days_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.overdue_dd_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.overdue_dd_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.total_od_amt_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.total_od_amt_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.reside_due_principal_amt_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "cc.reside_due_principal_amt_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.create_time_asc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\my-collection-tasks\\my-collection-tasks.component.ts",
+      "key": "task.create_time_desc"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "c.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "c.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "p.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "p.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "u.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-queue-transfer\\task-queue-transfer.component.html",
+      "key": "u.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-reassign\\task-reassign.component.html",
+      "key": "p.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-reassign\\task-reassign.component.html",
+      "key": "p.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-reassign\\task-reassign.component.html",
+      "key": "u.label"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-reassign\\task-reassign.component.html",
+      "key": "u.value"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-view\\task-view.component.ts",
+      "key": "caseView.tab.loanAccount"
+    },
+    {
+      "file": "src\\app\\pages\\case-manager\\task-view\\task-view.component.ts",
+      "key": "caseView.tab.loanAccount"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\call-records\\call-records.component.html",
+      "key": "clickToCall.card.callRecords"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\call-records\\call-records.component.html",
+      "key": "data.recordingUrl"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\case-info\\contract-email\\contract-email-form.config.ts",
+      "key": "Co.Borrower"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\case-info\\contract-phone\\contract-phone-form.config.ts",
+      "key": "Co.Borrower"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\collection-history\\collection-history.component.html",
+      "key": "data.COLLECTION_COMMENT"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\collection-history\\collection-history.component.html",
+      "key": "data.smsContent"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\collection-history\\collection-history.component.html",
+      "key": "data.recordingUrl"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\litigation-info\\litigation-info.component.ts",
+      "key": "litigationInfo.propertyProtect.ppLitPre"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\litigation-info\\litigation-info.component.ts",
+      "key": "litigationInfo.propertyProtect.ppLitDoing"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\related-customers\\related-customers.component.html",
+      "key": "data.account_id"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\related-customers\\related-customers.component.html",
+      "key": "data.case_id"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\related-customers\\related-customers.component.ts",
+      "key": "relatedcustomer.message.loadError"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\report-outsourcing\\report-outsourcing.component.ts",
+      "key": "outsource.message.loadError"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\write-off-process\\write-off-table.config.ts",
+      "key": "writeoffs.field.INTEREST_RTE"
+    },
+    {
+      "file": "src\\app\\pages\\case-tab\\write-off-process\\write-off-table.config.ts",
+      "key": "writeoffs.field.litiFee"
+    },
+    {
+      "file": "src\\app\\pages\\collection-query\\case-query\\case-query.component.html",
+      "key": "data.riskLevel"
+    },
+    {
+      "file": "src\\app\\pages\\collection-query\\case-query\\case-query.component.html",
+      "key": "data.riskLevel"
+    },
+    {
+      "file": "src\\app\\pages\\collection-query\\case-query\\case-query.component.html",
+      "key": "data.riskLevel"
+    },
+    {
+      "file": "src\\app\\pages\\collection-query\\case-query\\case-query.component.html",
+      "key": "data.riskLevel"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.html",
+      "key": "item.icon"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.attach"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.letter"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.closeLitigaApply"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.exportLitigaDoc"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.deduction"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.delayCase"
+    },
+    {
+      "file": "src\\app\\pages\\common\\operate-drawer\\operate-drawer.component.ts",
+      "key": "caseView.operate.skipApply"
+    },
+    {
+      "file": "src\\app\\pages\\home\\home.component.html",
+      "key": "opt.value"
+    },
+    {
+      "file": "src\\app\\pages\\home\\home.component.html",
+      "key": "opt.label"
+    },
+    {
+      "file": "src\\app\\pages\\home\\home.component.ts",
+      "key": "productivity_dashboard.csv"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "replyForm.replyBody"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "createForm.messageTitle"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "createForm.receiverIds"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\message\\message-management\\message-management.component.html",
+      "key": "createForm.messageBody"
+    },
+    {
+      "file": "src\\app\\pages\\reports\\report-view\\report-view.component.html",
+      "key": "item.reportName"
+    },
+    {
+      "file": "src\\app\\pages\\reports\\report-view\\report-view.component.html",
+      "key": "item.reportNumber"
+    },
+    {
+      "file": "src\\app\\pages\\reports\\report-view\\report-view.component.html",
+      "key": "item.label"
+    },
+    {
+      "file": "src\\app\\pages\\reports\\report-view\\report-view.component.html",
+      "key": "item.value"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-approve\\rule-approve-detail\\rule-approve-detail-routing.ts",
+      "key": "ruleApproveDetail.title"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.html",
+      "key": "ruleEditCondition.selectPlaceholder"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.html",
+      "key": "option.optionKey"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.html",
+      "key": "option.optionValue"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "ruleEditCondition.selectToAdd"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "ruleEditCondition.duplicateCondition"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.addSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.addFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.deleteSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.deleteFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveSuccess"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-condition\\rule-edit-condition.component.ts",
+      "key": "message.moveFail"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-detail\\rule-edit-detail.component.ts",
+      "key": "ruleTesrscript.message.Success"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-edit-table\\rule-edit-table.component.ts",
+      "key": "ruleEditTable.message.enterTableName"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.html",
+      "key": "ruleTestScript.scriptContent"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.html",
+      "key": "ruleTestScript.checkResult"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.ts",
+      "key": "ruletable.message.noruleKeyORruleType"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-edit\\rule-test-script\\rule-test-script.component.ts",
+      "key": "ruletable.message.loadFailed"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-query\\rule-table-view\\rule-table-view.component.html",
+      "key": "cellData.title"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-query\\rule-table-view\\rule-table-view.component.ts",
+      "key": "ruletable.message.noruleKeyORruleType"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\rule-query\\rule-table-view\\rule-table-view.component.ts",
+      "key": "caseApprove.message.getTableFailed"
+    },
+    {
+      "file": "src\\app\\pages\\rule-manager\\sms-rule\\sms-rule-condition\\sms-rule-condition.component.html",
+      "key": "item.required"
+    },
+    {
+      "file": "src\\app\\pages\\system\\category-position\\category-position.component.html",
+      "key": "item.positionId"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-role\\position-role.component.html",
+      "key": "addSearchParam.roleId"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-role\\position-role.component.html",
+      "key": "addSearchParam.roleName"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-tree\\position-tree.component.html",
+      "key": "positionTreeService.dataSource"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-tree\\position-tree.component.html",
+      "key": "node.disabled"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-tree\\position-tree.component.html",
+      "key": "node.disabled"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-user\\position-user.component.html",
+      "key": "addSearchParam.userId"
+    },
+    {
+      "file": "src\\app\\pages\\system\\position-user\\position-user.component.html",
+      "key": "addSearchParam.userNameCn"
+    },
+    {
+      "file": "src\\app\\pages\\system\\role\\role-model\\role-model.component.html",
+      "key": "addSearchParam.modelName"
+    },
+    {
+      "file": "src\\app\\pages\\system-admin\\process-definition\\process-definition.component.html",
+      "key": "option.positionName"
+    },
+    {
+      "file": "src\\app\\pages\\system-admin\\process-definition\\process-definition.component.html",
+      "key": "option.positionId"
+    },
+    {
+      "file": "src\\app\\pages\\system-admin\\process-definition\\process-definition.component.html",
+      "key": "option.userNameCn"
+    },
+    {
+      "file": "src\\app\\pages\\system-admin\\process-definition\\process-definition.component.html",
+      "key": "option.userId"
+    },
+    {
+      "file": "src\\app\\pages\\template\\file-template\\file-template.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\pages\\template\\text-template\\text-template.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\icon-sel\\icon-sel.component.html",
+      "key": "item.icon"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\icon-sel\\icon-sel.component.html",
+      "key": "pageObj.pageSize"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\icon-sel\\icon-sel.component.html",
+      "key": "iconsStrAllArray.length"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\icon-sel\\icon-sel.component.html",
+      "key": "pageObj.pageIndex"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\password-strength-meter\\psm-progress-bar.directive.ts",
+      "key": "attr.aria-valuemin"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\password-strength-meter\\psm-progress-bar.directive.ts",
+      "key": "attr.aria-valuemax"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\password-strength-meter\\psm-progress-bar.directive.ts",
+      "key": "attr.aria-valuenow"
+    },
+    {
+      "file": "src\\app\\shared\\biz-components\\password-strength-meter\\psm-progress-bar.directive.ts",
+      "key": "attr.data-strength"
+    },
+    {
+      "file": "src\\app\\shared\\components\\ant-table\\ant-table.component.html",
+      "key": "tableConfig.loading"
+    },
+    {
+      "file": "src\\app\\shared\\components\\ant-table\\ant-table.component.html",
+      "key": "tableConfig.pageIndex"
+    },
+    {
+      "file": "src\\app\\shared\\components\\ant-table\\ant-table.component.html",
+      "key": "tableConfig.pageSize"
+    },
+    {
+      "file": "src\\app\\shared\\components\\ant-table\\ant-table.component.html",
+      "key": "tableConfig.total"
+    },
+    {
+      "file": "src\\app\\shared\\components\\card-table-wrap\\card-table-wrap.component.html",
+      "key": "item.selected"
+    },
+    {
+      "file": "src\\app\\shared\\components\\card-table-wrap\\card-table-wrap.component.html",
+      "key": "item.show"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.template"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "operator.label"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "operator.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\form-modal\\form-modal.component.html",
+      "key": "btn.icon"
+    },
+    {
+      "file": "src\\app\\shared\\components\\page-header\\page-header.component.html",
+      "key": "pageHeaderInfo.title"
+    },
+    {
+      "file": "src\\app\\shared\\components\\page-header\\page-header.component.html",
+      "key": "pageHeaderInfo.extra"
+    },
+    {
+      "file": "src\\app\\shared\\components\\page-header\\page-header.component.html",
+      "key": "pageHeaderInfo.desc"
+    },
+    {
+      "file": "src\\app\\shared\\components\\page-header\\page-header.component.html",
+      "key": "pageHeaderInfo.footer"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.required"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.max"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.field"
+    },
+    {
+      "file": "src\\app\\shared\\components\\query-form\\query-form.component.html",
+      "key": "field.template"
+    },
+    {
+      "file": "src\\app\\shared\\components\\tree-table\\tree-table.component.html",
+      "key": "tableConfig.loading"
+    },
+    {
+      "file": "src\\app\\shared\\components\\tree-table\\tree-table.component.html",
+      "key": "tableConfig.pageIndex"
+    },
+    {
+      "file": "src\\app\\shared\\components\\tree-table\\tree-table.component.html",
+      "key": "tableConfig.pageSize"
+    },
+    {
+      "file": "src\\app\\shared\\components\\tree-table\\tree-table.component.html",
+      "key": "tableConfig.total"
+    },
+    {
+      "file": "src\\app\\shared\\components\\tree-table\\tree-table.component.html",
+      "key": "item.expand"
+    },
+    {
+      "file": "src\\app\\shared\\directives\\disabled.directive.ts",
+      "key": "class.operate-text"
+    },
+    {
+      "file": "src\\app\\shared\\directives\\disabled.directive.ts",
+      "key": "class.operate-text-disabled"
+    },
+    {
+      "file": "src\\app\\utils\\locale-option.ts",
+      "key": "co.borrower"
+    },
+    {
+      "file": "src\\app\\utils\\locale-option.ts",
+      "key": "co.borrower"
+    },
+    {
+      "file": "src\\app\\widget\\biz-widget\\system\\account-modal\\account-modal.component.html",
+      "key": "option.label"
+    },
+    {
+      "file": "src\\app\\widget\\biz-widget\\system\\account-modal\\account-modal.component.html",
+      "key": "option.value"
+    },
+    {
+      "file": "src\\app\\widget\\common-widget\\search-route\\search-route.component.html",
+      "key": "item.selItem"
+    }
+  ],
+  "duplicateSamples": [
+    {
+      "zh": "退出登录",
+      "preferredKey": "layout.header.logout",
+      "keys": [
+        "layout.header.logout",
+        "common.button.logout"
+      ],
+      "enUS": "Logout"
+    },
+    {
+      "zh": "取消",
+      "preferredKey": "common.button.cancel",
+      "keys": [
+        "common.button.cancel",
+        "dialog.smsDefaultSet.cancel",
+        "dialog.mailingDefaultSet.cancel"
+      ],
+      "enUS": "Cancel"
+    },
+    {
+      "zh": "确认",
+      "preferredKey": "common.button.confirm",
+      "keys": [
+        "common.button.confirm",
+        "search.confirm",
+        "dialog.smsDefaultSet.confirm",
+        "dialog.mailingDefaultSet.confirm",
+        "action.button.submit"
+      ],
+      "enUS": "Confirm"
+    },
+    {
+      "zh": "重置",
+      "preferredKey": "common.button.reset",
+      "keys": [
+        "common.button.reset",
+        "etApply.button.reset"
+      ],
+      "enUS": "Reset"
+    },
+    {
+      "zh": "搜索",
+      "preferredKey": "common.button.search",
+      "keys": [
+        "common.button.search",
+        "common.placeholder.search",
+        "layout.header.search",
+        "search.placeholder",
+        "button.search"
+      ],
+      "enUS": "Search"
+    },
+    {
+      "zh": "操作成功",
+      "preferredKey": "common.message.operationSuccess",
+      "keys": [
+        "common.message.operationSuccess",
+        "caseApprove.message.submitSuccessTitle"
+      ],
+      "enUS": "Operation successful"
+    },
+    {
+      "zh": "操作失败",
+      "preferredKey": "common.message.operationFailed",
+      "keys": [
+        "common.message.operationFailed",
+        "caseApprove.message.submitFailedTitle"
+      ],
+      "enUS": "Operation failed"
+    },
+    {
+      "zh": "是",
+      "preferredKey": "common.yes",
+      "keys": [
+        "common.yes",
+        "caseEntrustmentSetting.option.yes",
+        "contractPhone.option.yes",
+        "caseTag.whiteList.yes"
+      ],
+      "enUS": "Yes"
+    },
+    {
+      "zh": "否",
+      "preferredKey": "common.no",
+      "keys": [
+        "common.no",
+        "caseEntrustmentSetting.option.no",
+        "contractPhone.option.no",
+        "caseTag.whiteList.no"
+      ],
+      "enUS": "No"
+    },
+    {
+      "zh": "暂无数据",
+      "preferredKey": "common.noData",
+      "keys": [
+        "common.noData",
+        "caseInfo.message.noData",
+        "dashboard.common.noData"
+      ],
+      "enUS": "No data"
+    },
+    {
+      "zh": "返回",
+      "preferredKey": "button.back",
+      "keys": [
+        "button.back",
+        "common.button.back",
+        "ruleImportFile.button.back"
+      ],
+      "enUS": "Back"
+    },
+    {
+      "zh": "序号",
+      "preferredKey": "ruleQuery.field.Seq",
+      "keys": [
+        "ruleQuery.field.Seq",
+        "ruleImportFile.table.index",
+        "smsRule.field.seq",
+        "ruleApprove.field.seq",
+        "batch.monitor.detail.seq",
+        "collectionHistory.smsRecord.sequence",
+        "collectionHistory.fieldVisitLog.sequence",
+        "letterRule.field.seq"
+      ],
+      "enUS": "Seq No"
+    },
+    {
+      "zh": "修改时间",
+      "preferredKey": "ruleImportFile.table.modifyTime",
+      "keys": [
+        "ruleImportFile.table.modifyTime",
+        "message.notice.field.modifyDatetime",
+        "message.notice.table.modifyDatetime"
+      ],
+      "enUS": "Modified time"
+    },
+    {
+      "zh": "操作",
+      "preferredKey": "common.table.operation",
+      "keys": [
+        "common.table.operation",
+        "caseInfo.field.operation",
+        "ruleQuery.field.operation",
+        "ruleApprove.field.operation",
+        "ruleImportFile.table.actions",
+        "caseQuery.table.actions",
+        "caseApprove.field.operation",
+        "smsRule.field.operation",
+        "operationLink.table.action",
+        "tabPageLink.table.action",
+        "myCollectionTasks.table.operation",
+        "taskQuery.table.operation",
+        "caseEntrustmentHandling.table.action",
+        "letterRule.field.operation"
+      ],
+      "enUS": "Actions"
+    },
+    {
+      "zh": "查看",
+      "preferredKey": "common.button.view",
+      "keys": [
+        "common.button.view",
+        "ruleQuery.field.view",
+        "ruleImportFile.action.view",
+        "caseApprove.field.View"
+      ],
+      "enUS": "View"
+    },
+    {
+      "zh": "删除",
+      "preferredKey": "common.button.delete",
+      "keys": [
+        "common.button.delete",
+        "button.delete",
+        "ruleImportFile.action.delete"
+      ],
+      "enUS": "Delete"
+    },
+    {
+      "zh": "删除成功",
+      "preferredKey": "common.message.deleteSuccess",
+      "keys": [
+        "common.message.deleteSuccess",
+        "ruleImportFile.message.deleteSuccess",
+        "contractPhone.message.deleteSuccess",
+        "contractAddress.message.deleteSuccess",
+        "contractEmail.message.deleteSuccess",
+        "ruleEdit.message.deleteSuccess",
+        "cityRegion.delete.success",
+        "fraudFlag.delete.success",
+        "clientGroupCode.delete.success",
+        "overdueFlag.delete.success",
+        "ruleEditTable.message.removeSuccess",
+        "smsRule.message.deleteSuccess",
+        "letterRule.message.deleteSuccess"
+      ],
+      "enUS": "Deleted successfully"
+    },
+    {
+      "zh": "删除失败",
+      "preferredKey": "ruleImportFile.message.deleteFailed",
+      "keys": [
+        "ruleImportFile.message.deleteFailed",
+        "ruleEdit.message.deleteFailed",
+        "ruleEditTable.message.removeFailed",
+        "smsRule.message.deleteFailed",
+        "letterRule.message.deleteFailed"
+      ],
+      "enUS": "Delete failed"
+    },
+    {
+      "zh": "外访结果",
+      "preferredKey": "collectionHistory.fieldVisitLog.visitResults",
+      "keys": [
+        "collectionHistory.fieldVisitLog.visitResults",
+        "fieldVisit.field.visitorResult",
+        "collectionHistory.fieldVisitLog.visitorResult"
+      ],
+      "enUS": "Visit Results"
+    },
+    {
+      "zh": "用户名",
+      "preferredKey": "system.user.field.userId",
+      "keys": [
+        "system.user.field.userId",
+        "system.user.table.userId",
+        "login.username",
+        "waiveoffApprove.field.UserID"
+      ],
+      "enUS": "Username"
+    }
+  ]
+}

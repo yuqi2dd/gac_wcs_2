@@ -1,0 +1,13 @@
+<div class="loan-account-container">
+  <!-- 账户列表 Account List -->
+  <app-data-list [tableConfig]="accountListTableConfig" [tableData]="accountList()" [tableTitle]="'账户列表' | translate">
+    <!-- 账户ID列模板 -->
+    <ng-template #accountIdTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="onAccountClick(data.account_id)">
+        {{ data.account_id || '-' }}
+      </button>
+    </ng-template>
+  </app-data-list>
+  <!-- 账户详细信息 Loan Account Detail Information -->
+  <app-data-table className="info-card" [cardBordered]="false" [config]="accountDetailTableConfig" [data]="accountDetail()"> </app-data-table>
+</div>

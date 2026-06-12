@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: wcs_web
+  profiles:
+    active: dev
+
+server:
+  port: ${WCS_WEB_PORT:8088}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+wcs:
+  datasource:
+    primary:
+      jdbc-url: ${WCS_DB_PRIMARY_URL:jdbc:oracle:thin:@//122.152.231.60:1521/wcspdb1}
+      username: ${WCS_DB_PRIMARY_USERNAME:gac_wcs}
+      password: ${WCS_DB_PRIMARY_PASSWORD:Atos_4321}
+      maximum-pool-size: ${WCS_DB_PRIMARY_MAX_POOL_SIZE:20}
+      minimum-idle: ${WCS_DB_PRIMARY_MIN_IDLE:2}
+    archive:
+      jdbc-url: ${WCS_DB_ARCHIVE_URL:jdbc:oracle:thin:@//122.152.231.60:1522/wcs_ofl_pdb}
+      username: ${WCS_DB_ARCHIVE_USERNAME:gac_wcs}
+      password: ${WCS_DB_ARCHIVE_PASSWORD:Atos_4321}
+      maximum-pool-size: ${WCS_DB_ARCHIVE_MAX_POOL_SIZE:10}
+      minimum-idle: ${WCS_DB_ARCHIVE_MIN_IDLE:1}
+    wcs-md:
+      jdbc-url: ${WCS_DB_MD_URL:jdbc:oracle:thin:@//122.152.231.60:1521/wcspdb1}
+      username: ${WCS_DB_MD_USERNAME:wcsmd}
+      password: ${WCS_DB_MD_PASSWORD:Atos_4321}
+      maximum-pool-size: ${WCS_DB_MD_MAX_POOL_SIZE:10}
+      minimum-idle: ${WCS_DB_MD_MIN_IDLE:1}
+    wcs-md-archive:
+      jdbc-url: ${WCS_DB_MD_ARCHIVE_URL:jdbc:oracle:thin:@//122.152.231.60:1522/wcs_ofl_pdb}
+      username: ${WCS_DB_MD_ARCHIVE_USERNAME:wcsmd}
+      password: ${WCS_DB_MD_ARCHIVE_PASSWORD:Atos_4321}
+      maximum-pool-size: ${WCS_DB_MD_ARCHIVE_MAX_POOL_SIZE:10}
+      minimum-idle: ${WCS_DB_MD_ARCHIVE_MIN_IDLE:1}
+  hibernate:
+    enabled: false
+    mapping-locations:
+      - classpath*:legacy-hbm/**/*.hbm.xml
+  security:
+    jwt:
+      issuer: ${WCS_JWT_ISSUER:wcs_backend}
+      secret: ${WCS_JWT_SECRET:change-me-dev-secret-at-least-32-chars}
+      ttl: ${WCS_JWT_TTL:8h}
+    bootstrap-admin:
+      user-id: ${WCS_BOOTSTRAP_ADMIN_USER_ID:admin}
+      username: ${WCS_BOOTSTRAP_ADMIN_USERNAME:admin}
+      password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD:admin}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

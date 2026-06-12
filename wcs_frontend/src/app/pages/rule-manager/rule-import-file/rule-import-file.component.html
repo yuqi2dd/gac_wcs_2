@@ -1,0 +1,65 @@
+<div class="rule-import-file-page">
+  <app-card-table-wrap [tableTitle]="'规则文件上传管理' | translate">
+    <div class="upload-toolbar">
+      <nz-upload [nzAccept]="'.csv'" [nzBeforeUpload]="beforeUpload" [nzFileList]="uploadFileList()" [nzMultiple]="false" [nzShowUploadList]="true">
+        <button nz-button>
+          <i nz-icon nzType="upload"></i>
+          {{ '选择CSV文件' | translate }}
+        </button>
+      </nz-upload>
+
+      <button nz-button nzType="primary" [disabled]="!selectedUploadFile()" [nzLoading]="uploading()" (click)="uploadSelectedFile()">
+        {{ '上传' | translate }}
+      </button>
+
+      <button nz-button [disabled]="!selectedUploadFile()" (click)="clearSelectedFile()">{{ '清空' | translate }}</button>
+    </div>
+
+    @if (error()) {
+      <div class="error-text">{{ error() }}</div>
+    }
+
+    <nz-spin [nzSpinning]="isLoading()">
+      <nz-table nzSize="small" [nzData]="fileList()" [nzFrontPagination]="false" [nzShowPagination]="false">
+        <thead>
+          <tr>
+            <th width="80">{{ '序号' | translate }}</th>
+            <th>{{ '文件名' | translate }}</th>
+            <th width="220">{{ '修改时间' | translate }}</th>
+            <th width="140">{{ '文件大小' | translate }}</th>
+            <th width="220">{{ '操作' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of fileList(); track row.fileName; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.fileName }}</td>
+              <td>{{ row.createTime }}</td>
+              <td>{{ row.size }}</td>
+              <td>
+                <button nz-button nzType="link" [nzLoading]="!!previewLoadingMap()[row.fileName]" (click)="viewFile(row)">
+                  {{ '查看' | translate }}
+                </button>
+                <button
+                  nz-button
+                  nz-popconfirm
+                  nzDanger
+                  nzType="link"
+                  [nzPopconfirmTitle]="'确认删除文件 {fileName} ?' | translate: { fileName: row.fileName }"
+                  (nzOnConfirm)="deleteFile(row)"
+                >
+                  {{ '删除' | translate }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-spin>
+
+    <div class="footer-actions">
+      <button nz-button (click)="goBack()">{{ '返回' | translate }}</button>
+    </div>
+  </app-card-table-wrap>
+</div>

@@ -1,0 +1,26 @@
+<div class="normal-table-wrap">
+  <nz-spin [nzSpinning]="loading()">
+    @if (decisionTableConfig()?.headers?.length) {
+      <app-data-list [tableConfig]="decisionTableConfig()!" [tableData]="decTableData()" [tableTitle]="'决策表' | translate"> </app-data-list>
+    } @else {
+      @if (!loading()) {
+        <!-- 数据加载完毕但无数据显示的情况 -->
+        <div class="no-data-placeholder">
+          {{ '暂无数据' | translate }}
+        </div>
+      }
+    }
+  </nz-spin>
+  <!-- <ng-template #dynamicCellTpl let-row let-col="col">
+      @if (row[col.field]; as cellData) {
+        <div
+          [ngClass]="{
+            'table-field-err': cellData.invalidVal,
+            'table-content-remark': !cellData.invalidVal
+          }"
+          [title]="cellData.title"
+          [innerHTML]="sanitizeHtml(cellData.value)">
+        </div>
+      }
+    </ng-template> -->
+</div>

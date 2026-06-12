@@ -1,0 +1,66 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="queryParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'批处理监控'"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="viewTaskDetails(data)">
+        {{ '查看明细' | translate }}
+      </button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #detailTpl>
+  <div class="task-detail">
+    <div class="detail-header">
+      <span>{{ '业务日期' | translate }}: {{ currentDetail?.bizDate }}</span>
+      <span>{{ '任务数' | translate }}: {{ currentDetail?.taskList?.length || 0 }}</span>
+    </div>
+
+    @if (!currentDetail?.taskList?.length) {
+      <div class="empty">{{ '暂无任务明细' | translate }}</div>
+    } @else {
+      @for (task of currentDetail?.taskList || []; track task.taskKey) {
+        <table class="detail-table task-block">
+          <tbody>
+            <tr>
+              <td class="label">{{ '序号' | translate }}</td>
+              <td>{{ task.seq || '-' }}</td>
+              <td class="label">{{ '任务名称' | translate }}</td>
+              <td>{{ task.taskName || task.taskKey }}</td>
+              <td class="label">{{ '依赖' | translate }}</td>
+              <td>{{ task.dependentSeq || '-' }}</td>
+            </tr>
+            <tr>
+              <td class="label">{{ '开始时间' | translate }}</td>
+              <td>{{ task.startTime || '-' }}</td>
+              <td class="label">{{ '结束时间' | translate }}</td>
+              <td>{{ task.stopTime || '-' }}</td>
+              <td class="label">{{ '状态' | translate }}</td>
+              <td>{{ task.status || '-' }}</td>
+            </tr>
+            <tr>
+              <td class="label">{{ '日志' | translate }}</td>
+              <td colspan="5">
+                @if (!task.logs?.length) {
+                  <div>-</div>
+                } @else {
+                  @for (log of task.logs || []; track $index) {
+                    <div>[ {{ log.logTime || '-' }} ] {{ log.message || '' }}</div>
+                  }
+                }
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+</ng-template>

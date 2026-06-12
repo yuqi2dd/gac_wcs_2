@@ -1,0 +1,22 @@
+<div class="normal-table-wrap">
+  <app-card-table-wrap [tableTitle]="'定义条件列表' | translate">
+    <app-ant-table [tableConfig]="ruleEditConditionConfig" [tableData]="dataList">
+      <!-- 操作列模板 -->
+      <ng-template #operationTpl let-data="$$dataItem">
+        <span class="operate-text" (click)="delete(data)">{{ '删除' | translate }}</span>
+        <span class="operate-text" (click)="moveUp(data)">{{ '上移' | translate }}</span>
+        <span class="operate-text" (click)="moveDown(data)">{{ '下移' | translate }}</span>
+      </ng-template>
+    </app-ant-table>
+    <div class="add-condition-footer" style="margin-top: 16px; display: flex; align-items: center; gap: 8px">
+      <nz-select style="width: 240px" [nzPlaceHolder]="'请选择条件' | translate" [(ngModel)]="selectedNewCondition">
+        <nz-option *ngFor="let option of availableConditions" [nzLabel]="option.optionKey" [nzValue]="option.optionValue">> </nz-option>
+      </nz-select>
+      <button nz-button nzType="primary" (click)="addCondition()">{{ '新增' | translate }}</button>
+      &nbsp; &nbsp;
+      <button nz-button nzType="primary" (click)="toggleEdit()">{{ '编辑' | translate }}</button>
+      &nbsp;
+      <button nz-button nzType="primary" (click)="backToRuleEditDetail()">{{ '返回' | translate }}</button>
+    </div>
+  </app-card-table-wrap>
+</div>

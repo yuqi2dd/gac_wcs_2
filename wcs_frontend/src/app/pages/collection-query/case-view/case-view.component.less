@@ -1,0 +1,33 @@
+// 紧凑的 Tabs 样式
+::ng-deep {
+    .normal-table-wrap {
+      padding: 8px 0;
+      .ant-tabs-card {
+          
+        // Tab 标签紧凑样式
+        .ant-tabs-nav {
+          margin-bottom: 2px;
+          
+          .ant-tabs-tab {
+            padding: 6px 4px;  // 减少内边距，原来默认是 8px 16px
+            //margin: 0 2px 0 0;  // 减少标签间距
+            //font-size: 12px;  // 减小字体
+            //line-height: 1.5;
+          }
+          
+          // 激活状态的标签
+          .ant-tabs-tab-active {
+            font-weight: 500;
+          }
+        }
+        
+        // Tab 内容区域
+        .ant-tabs-content-holder {
+          .ant-tabs-content {
+            padding: 2px 0;  // 减少内容区域的内边距
+          }
+        }
+      }
+    }
+  }
+  

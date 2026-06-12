@@ -1,0 +1,14 @@
+<div class="transaction-log-container">
+  <!-- 交易流水列表 Transaction List -->
+  <app-data-list [tableConfig]="transactionListTableConfig" [tableData]="transactionList()" [tableTitle]="'交易流水列表' | translate">
+    <!-- 交易参考号列模板 -->
+    <ng-template #refNoTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="onTransactionClick(data.transactionReferenceNumber)">
+        {{ data.transactionReferenceNumber || '-' }}
+      </button>
+    </ng-template>
+  </app-data-list>
+
+  <!-- 交易详情 Transaction Detail Information -->
+  <app-data-table className="info-card" [cardBordered]="false" [config]="transactionDetailTableConfig" [data]="transactionDetail()"> </app-data-table>
+</div>

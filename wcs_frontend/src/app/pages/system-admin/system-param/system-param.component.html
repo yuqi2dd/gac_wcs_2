@@ -1,0 +1,23 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'系统参数列表'"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.orgId, data.taskTypeId, data.paramName)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.orgId, data.taskTypeId, data.paramName)">{{ '编辑' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.orgId, data.taskTypeId, data.paramName)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>

@@ -1,0 +1,19 @@
+<!-- Contact Address 联系地址 -->
+<app-data-list [btnTemplate]="tableBtns" [tableConfig]="tableConfig" [tableData]="addressList()" [tableTitle]="'联系地址' | translate">
+  <!-- 操作列模板 -->
+  <ng-template #operationTpl let-data="$$dataItem">
+    <button nz-button nzSize="small" nzType="link" (click)="openEditDialog(data)">
+      {{ '编辑' | translate }}
+    </button>
+    <button nz-button nzSize="small" nzType="link" (click)="deleteAddress(data)">
+      {{ '删除' | translate }}
+    </button>
+  </ng-template>
+</app-data-list>
+
+<!-- 表格顶部按钮 -->
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="openAddDialog()">
+    {{ '新增' | translate }}
+  </button>
+</ng-template>

@@ -1,0 +1,6 @@
+<div class="report-outsource-container">
+  <!-- 外包基本信息 outsourcing Info-->
+  <app-data-list [tableConfig]="outsourceTableConfig" [tableData]="[outsource()]" [tableTitle]="'外包信息' | translate"> </app-data-list>
+  <!-- 历史外包 outsourcing History -->
+  <app-data-list [tableConfig]="outsourceHistoryTableConfig" [tableData]="outsourceHis()" [tableTitle]="'历史外包信息' | translate"> </app-data-list>
+</div>

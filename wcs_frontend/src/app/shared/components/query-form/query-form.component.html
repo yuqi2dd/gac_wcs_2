@@ -1,0 +1,150 @@
+<nz-card class="m-b-10" [nzBodyStyle]="{ 'padding-bottom': 0 }">
+  <app-water-mark />
+  <form nz-form>
+    <div nz-row [nzGutter]="gutter()">
+      @for (field of visibleFields(); track field.field) {
+        <div
+          nz-col
+          [nzLg]="getFieldSpan(field).lg"
+          [nzMd]="getFieldSpan(field).md"
+          [nzSm]="getFieldSpan(field).sm"
+          [nzXl]="getFieldSpan(field).xl"
+          [nzXs]="getFieldSpan(field).xs"
+          [nzXXl]="getFieldSpan(field).xxl"
+        >
+          <nz-form-item>
+            <nz-form-label [nzRequired]="field.required">{{ field.label | translate }}</nz-form-label>
+            <nz-form-control>
+              <!-- 输入框 -->
+              @if (field.type === QueryFieldType.INPUT) {
+                <input
+                  nz-input
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [placeholder]="field.placeholder || '请输入' | translate"
+                  [required]="field.required ?? false"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                />
+              }
+
+              <!-- 下拉选择 -->
+              @if (field.type === QueryFieldType.SELECT) {
+                <nz-select
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [nzAllowClear]="field.allowClear !== false"
+                  [nzPlaceHolder]="field.placeholder || '请选择' | translate"
+                  [required]="field.required ?? false"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                >
+                  @for (option of getSelectOptions(field); track option.value) {
+                    <nz-option [nzLabel]="option.label | translate" [nzValue]="option.value"></nz-option>
+                  }
+                </nz-select>
+              }
+
+              <!-- 单选按钮 -->
+              @if (field.type === QueryFieldType.RADIO) {
+                <nz-radio-group [name]="field.field" [ngModel]="queryParams()[field.field]" [required]="field.required ?? false" (ngModelChange)="updateQueryParam(field.field, $event)">
+                  @for (option of getSelectOptions(field); track option.value) {
+                    <label nz-radio [nzValue]="option.value">{{ option.label | translate }}</label>
+                  }
+                </nz-radio-group>
+              }
+
+              <!-- 日期选择 -->
+              @if (field.type === QueryFieldType.DATE) {
+                <nz-date-picker
+                  class="w-full"
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [nzPlaceHolder]="field.placeholder || '请选择' | translate"
+                  [required]="field.required ?? false"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                >
+                </nz-date-picker>
+              }
+
+              <!-- 日期范围选择 -->
+              @if (field.type === QueryFieldType.DATE_RANGE) {
+                <nz-range-picker
+                  class="w-full"
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [required]="field.required ?? false"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                >
+                </nz-range-picker>
+              }
+
+              <!-- 数字输入 -->
+              @if (field.type === QueryFieldType.NUMBER) {
+                <nz-input-number
+                  class="w-full"
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [nzMax]="field.max"
+                  [nzMin]="field.min ?? 0"
+                  [nzPlaceHolder]="field.placeholder || '请输入' | translate"
+                  [nzStep]="field.step ?? 1"
+                  [required]="field.required ?? false"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                >
+                </nz-input-number>
+              }
+
+              <!-- 文本域 -->
+              @if (field.type === QueryFieldType.TEXTAREA) {
+                <textarea
+                  nz-input
+                  [name]="field.field"
+                  [ngModel]="queryParams()[field.field]"
+                  [placeholder]="field.placeholder || '请输入' | translate"
+                  [required]="field.required ?? false"
+                  [rows]="3"
+                  (ngModelChange)="updateQueryParam(field.field, $event)"
+                >
+                </textarea>
+              }
+
+              <!-- 自定义模板 -->
+              @if (field.type === QueryFieldType.CUSTOM && field.template) {
+                <ng-container
+                  [ngTemplateOutlet]="field.template"
+                  [ngTemplateOutletContext]="{
+                    field: field,
+                    value: queryParams()[field.field],
+                    onChange: updateQueryParam.bind(this)
+                  }"
+                >
+                </ng-container>
+              }
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      }
+
+      <!-- 操作按钮区域 -->
+      <div class="m-b-8 text-right p-0" nz-col [nzLg]="8" [nzMd]="12" [nzSm]="24" [nzXl]="8" [nzXs]="24" [nzXXl]="8">
+        <button nz-button nzType="primary" [disabled]="hasMissingRequired()" (click)="handleSearch()">
+          <i nz-icon nzType="search"></i>
+          {{ '搜索' | translate }}
+        </button>
+        <button class="m-l-15" nz-button (click)="handleReset()">
+          <i nz-icon nzTheme="outline" nzType="close-circle"></i>
+          {{ '重置' | translate }}
+        </button>
+        @if (config().collapsible) {
+          <a class="collapse operate-text" (click)="toggleCollapse()">
+            @if (isCollapsed()) {
+              <span>{{ '展开' | translate }}</span>
+            } @else {
+              <span>{{ '收起' | translate }}</span>
+            }
+            <i nz-icon [nzType]="isCollapsed() ? 'down' : 'up'"></i>
+          </a>
+        }
+      </div>
+    </div>
+  </form>
+</nz-card>

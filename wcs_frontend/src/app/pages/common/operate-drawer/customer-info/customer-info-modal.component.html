@@ -1,0 +1,14 @@
+<div>
+  <!-- Contact Phone Info 联系电话信息 -->
+  <app-contract-phone [accountId]="accountId()" [caseId]="caseId()" [phoneList]="phoneList()"> </app-contract-phone>
+
+  <!-- Contact Address 联系地址 -->
+  <app-contract-address [accountId]="accountId()" [addressList]="addressList()" [caseId]="caseId()" [taskId]="taskId()"> </app-contract-address>
+
+  <!-- Email Info 邮箱信息 -->
+  <app-contract-email [accountId]="accountId()" [caseId]="caseId()" [emailList]="emailList()" (emailChange)="onEmailChange()"> </app-contract-email>
+
+  <!-- Default Info 默认信息区域 -->
+  <app-default-info-section [defaultMailingAddress]="defaultMailingAddress()" [defaultSms]="defaultSms()" (addressChange)="onDefaultAddressChange($event)" (smsChange)="onDefaultSmsChange($event)">
+  </app-default-info-section>
+</div>

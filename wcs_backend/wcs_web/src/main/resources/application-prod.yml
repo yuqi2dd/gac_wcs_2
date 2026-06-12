@@ -1,0 +1,37 @@
+logging:
+  level:
+    root: INFO
+    com.worldline.wcs: INFO
+    WCS_TRANSACTION: INFO
+
+wcs:
+  datasource:
+    primary:
+      jdbc-url: ${WCS_DB_PRIMARY_URL}
+      username: ${WCS_DB_PRIMARY_USERNAME}
+      password: ${WCS_DB_PRIMARY_PASSWORD}
+    archive:
+      jdbc-url: ${WCS_DB_ARCHIVE_URL}
+      username: ${WCS_DB_ARCHIVE_USERNAME}
+      password: ${WCS_DB_ARCHIVE_PASSWORD}
+    wcs-md:
+      jdbc-url: ${WCS_DB_MD_URL}
+      username: ${WCS_DB_MD_USERNAME}
+      password: ${WCS_DB_MD_PASSWORD}
+    wcs-md-archive:
+      jdbc-url: ${WCS_DB_MD_ARCHIVE_URL}
+      username: ${WCS_DB_MD_ARCHIVE_USERNAME}
+      password: ${WCS_DB_MD_ARCHIVE_PASSWORD}
+  security:
+    jwt:
+      secret: ${WCS_JWT_SECRET}
+    bootstrap-admin:
+      user-id: ${WCS_BOOTSTRAP_ADMIN_USER_ID}
+      username: ${WCS_BOOTSTRAP_ADMIN_USERNAME}
+      password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

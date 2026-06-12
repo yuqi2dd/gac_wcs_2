@@ -1,0 +1,11 @@
+<div class="normal-table-wrap">
+  <app-card-table-wrap [tableTitle]="'规则编辑列表' | translate">
+    <app-ant-table [tableConfig]="ruleEditConfig" [tableData]="dataList">
+      <!-- 操作列模板 -->
+      <ng-template #operationTpl let-data="$$dataItem">
+        <span class="operate-text" (click)="edit(data)">{{ '编辑' | translate }}</span>
+        <span class="operate-text" (click)="history(data)">{{ '历史' | translate }}</span>
+      </ng-template>
+    </app-ant-table>
+  </app-card-table-wrap>
+</div>

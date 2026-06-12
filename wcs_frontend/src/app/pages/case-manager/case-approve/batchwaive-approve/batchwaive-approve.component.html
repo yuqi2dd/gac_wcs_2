@@ -1,0 +1,50 @@
+<div class="batchwaive-approve-container">
+  <app-data-list [tableConfig]="waivehistoryConfig" [tableData]="waiverList()" [tableTitle]="'审批申请记录' | translate"> </app-data-list>
+
+  <!-- 审批表格 -->
+  <app-data-table className="info-card" [cardBordered]="false" [config]="batchwaiveConfig" [data]="displayData()">
+    <ng-template #accountIdLinkTpl let-row="row">
+      <span class="operate-text" (click)="openHistoryModal()">
+        {{ row.accountId || '-' }}
+      </span>
+    </ng-template>
+  </app-data-table>
+
+  <!-- 审批按钮 -->
+  <app-approval-actions
+    [loading]="submitting()"
+    [objectName]="objectName"
+    [procInstId]="procInstId()"
+    [status]="approveData()?.procInstId?.status"
+    (approve)="submitApproval()"
+    (reject)="submitReject()"
+  >
+  </app-approval-actions>
+
+  <!-- 审批节点 -->
+  <app-trace-list [data]="approvalTraceList()"> </app-trace-list>
+</div>
+
+<ng-template #approverControlTpl>
+  @if (approverOptions()) {
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="'请选择下一审批人' | translate">
+        <nz-select [formControl]="approverControl" [nzPlaceHolder]="'请选择下一审批人' | translate">
+          @for (option of approverOptions(); track option.value) {
+            <nz-option [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+          }
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  } @else {
+    -
+  }
+</ng-template>
+
+<ng-template #commentsControlTpl>
+  <nz-form-item>
+    <nz-form-control [nzErrorTip]="'请输入审批意见' | translate">
+      <textarea nz-input [formControl]="commentsControl" [rows]="4"></textarea>
+    </nz-form-control>
+  </nz-form-item>
+</ng-template>

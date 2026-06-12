@@ -1,0 +1,29 @@
+@import '../../../../../styles/rule-result-highlight.less';
+
+// 结果列高亮样式 - 与编辑决策表保持一致
+:host ::ng-deep .result-column-highlight {
+  .rule-result-cell-highlight();
+}
+
+// 结果列标题高亮样式
+:host ::ng-deep .ant-table-thead > tr > th.result-column-highlight {
+  .rule-result-header-highlight();
+}
+
+// 表格容器样式
+.normal-table-wrap {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+
+  // 无数据占位符样式
+  .no-data-placeholder {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 14px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}

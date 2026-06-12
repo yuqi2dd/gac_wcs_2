@@ -1,0 +1,84 @@
+<div class="process-definition-wrap">
+  <nz-spin [nzSpinning]="loading">
+    <div class="process-list">
+      @for (proc of processDefs; track proc.procDefKey) {
+        <nz-card class="process-card" [nzExtra]="extraTpl" [nzTitle]="titleTpl">
+          <ng-template #titleTpl>
+            <div class="process-title">
+              <div class="cn">{{ proc.procDefNameCn || proc.procDefKey }}</div>
+              <div class="en">{{ proc.procDefNameEn }}</div>
+            </div>
+          </ng-template>
+
+          <ng-template #extraTpl>
+            <button nz-button nzSize="small" nzType="primary" (click)="addNode(proc.procDefKey)">{{ '新增' | translate }}</button>
+          </ng-template>
+
+          <div class="nodes">
+            @if (!proc.nodeList.length) {
+              <div class="empty">{{ '暂无节点' | translate }}</div>
+            }
+
+            @for (node of proc.nodeList; track node.nodeDefKey; let isLast = $last) {
+              <div class="node-item">
+                <div class="node-card">
+                  <div class="node-main">
+                    <div class="name-cn">{{ node.nodeDefNameCn || node.nodeDefKey }}</div>
+                    <div class="name-en">{{ node.nodeDefNameEn }}</div>
+                  </div>
+                  <div class="node-meta">#{{ node.nodeSort || '-' }}</div>
+                  <div class="node-actions">
+                    <button nz-button nzSize="small" nzType="link" (click)="openPrivilege(node)">{{ '审批权限' | translate }}</button>
+                    <button nz-button nzDanger nzSize="small" nzType="link" (click)="deleteNode(node)">{{ '删除' | translate }}</button>
+                  </div>
+                </div>
+                @if (!isLast) {
+                  <div class="node-connector" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="arrow"></span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </nz-card>
+      }
+    </div>
+  </nz-spin>
+</div>
+
+<nz-modal
+  [nzCancelText]="'取消' | translate"
+  [nzOkLoading]="privilegeLoading"
+  [nzOkText]="'确认' | translate"
+  [nzTitle]="'审批权限配置' | translate"
+  [nzVisible]="privilegeVisible"
+  (nzOnCancel)="closePrivilege()"
+  (nzOnOk)="submitPrivilege()"
+>
+  <ng-container *nzModalContent>
+    <form nz-form nzLayout="vertical" [formGroup]="privilegeForm">
+      <nz-form-item>
+        <nz-form-label nzRequired>{{ '审批岗位' | translate }}</nz-form-label>
+        <nz-form-control [nzErrorTip]="'请选择审批岗位' | translate">
+          <nz-select formControlName="apprPositionId" (ngModelChange)="onPrivilegePositionChange($event)">
+            @for (option of positionOptions; track option.positionId) {
+              <nz-option [nzLabel]="option.positionName" [nzValue]="option.positionId"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>{{ '审批用户' | translate }}</nz-form-label>
+        <nz-form-control>
+          <nz-select formControlName="apprUserId" nzAllowClear>
+            @for (option of userOptions; track option.userId) {
+              <nz-option [nzLabel]="option.userNameCn" [nzValue]="option.userId"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

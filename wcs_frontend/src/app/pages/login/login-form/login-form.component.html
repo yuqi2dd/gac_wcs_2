@@ -1,0 +1,53 @@
+  @if (isExternalLogin) {
+    @if (isBusy()) {
+      <!-- ✅ 3 次嘗試後顯示忙碌訊息 -->
+      <div style="position:fixed;top:0;left:0;width:100%;height:100%;
+                  z-index:1001;background:rgba(24,144,255,0.1);">
+        <div style="position:absolute;top:50%;left:50%;
+                    transform:translate(-50%, -50%);text-align:center;">
+          <p style="font-size:30px;color:#1890ff;margin:0;">
+           {{ "现在系统忙碌，请稍後再试。" | translate}}
+          </p>
+        </div>
+      </div>
+    } @else {
+    <!-- 外部登入模式：僅顯示 loading，等待 ExternalLoginService 導頁 -->
+      <div style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:1001;background:rgba(24,144,255,0.1);">
+        <div style="position:absolute;top:50%;left:50%;margin:-16px 0 0 -16px;">
+          <nz-spin nzSize="large"></nz-spin>
+        </div>
+      </div>
+    }
+  }  @else {
+  <div class="login-form-wrap">
+    <form class="login-form" nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+      <nz-tabs [nzAnimated]="false">
+        <nz-tab [nzTitle]="'账户密码登录' | translate">
+          <nz-form-item>
+            <nz-form-control [nzErrorTip]="'请输入用户名' | translate">
+              <nz-input-group nzPrefixIcon="user" [nzSize]="'large'">
+                <input type="text" formControlName="userName" nz-input [placeholder]="'请输入用户名' | translate" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-control [nzErrorTip]="'请输入密码' | translate">
+              <nz-input-group nzPrefixIcon="lock" [nzSize]="'large'">
+                <input type="password" autocomplete="on" formControlName="password" nz-input [placeholder]="'请输入密码' | translate" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-tab>
+      </nz-tabs>
+      <div class="login-form-margin" nz-row>
+        <div nz-col [nzSpan]="12">
+          <a class="login-form-forgot">{{ '忘记密码' | translate }}</a>
+        </div>
+      </div>
+      <button class="login-form-button login-form-margin" nz-button nzSize="large" [nzType]="'primary'">
+        {{ '登 录' | translate }}
+      </button>
+    </form>
+
+  </div>
+  }

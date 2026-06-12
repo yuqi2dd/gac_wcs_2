@@ -1,0 +1,22 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    *ngIf="currentTableConfig"
+    [btnTemplate]="tableBtns"
+    [tableConfig]="currentTableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'附件类型管理' | translate"
+    (pageIndexChange)="onQueryParamsChange($event)"
+  >
+    <ng-template #operationTpl let-dataItem="$$dataItem">
+      <div class="operation-cell">
+        <button nz-button nzType="link" (click)="view(dataItem.attachmentTypeId)">{{ '查看' | translate }}</button>
+        <button nz-button nzType="link" (click)="edit(dataItem.attachmentTypeId)">{{ '编辑' | translate }}</button>
+        <button nz-button nzDanger nzType="link" (click)="deleteItem(dataItem.attachmentTypeId)">{{ '删除' | translate }}</button>
+      </div>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>

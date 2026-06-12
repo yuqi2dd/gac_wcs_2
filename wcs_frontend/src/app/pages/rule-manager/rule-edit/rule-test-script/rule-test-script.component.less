@@ -1,0 +1,20 @@
+@import '../../../../../styles/rule-result-highlight.less';
+
+.normal-table-wrap {
+  padding: 12px;
+}
+
+.script-loading-wrap {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host ::ng-deep .result-column-highlight {
+  .rule-result-cell-highlight();
+}
+
+:host ::ng-deep .ant-table-thead > tr > th.result-column-highlight {
+  .rule-result-header-highlight();
+}

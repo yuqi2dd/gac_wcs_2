@@ -1,0 +1,14 @@
+<div class="payment-log-container">
+  <!-- 还款流水列表 Payment History List -->
+  <app-data-list [tableConfig]="paymentListTableConfig" [tableData]="paymentList()" [tableTitle]="'还款流水列表' | translate">
+    <!-- 还款日期列模板 -->
+    <ng-template #paymentDateTpl let-data="$$dataItem" let-index="index">
+      <button nz-button nzSize="small" nzType="link" (click)="onPaymentClick(index)">
+        {{ data.paymentDate || '-' }}
+      </button>
+    </ng-template>
+  </app-data-list>
+
+  <!-- 还款流水详情 Payment History Detail Information -->
+  <app-data-table className="info-card" [cardBordered]="false" [config]="paymentDetailTableConfig" [data]="paymentDetail()"> </app-data-table>
+</div>

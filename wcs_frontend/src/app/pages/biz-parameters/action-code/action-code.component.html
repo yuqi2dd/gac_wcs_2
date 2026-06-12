@@ -1,0 +1,24 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'行动代码 '"
+    (pageIndexChange)="getActionCodes($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.collectionCodeId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.collectionCodeId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="delete(data.collectionCodeId)">{{ '删除' | translate }}</button>
+    </ng-template>
+    <ng-template #dateCell let-rowData="rowData">
+      {{ rowData.modifyDatetime | date : 'yyyy-MM-dd' }}
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>

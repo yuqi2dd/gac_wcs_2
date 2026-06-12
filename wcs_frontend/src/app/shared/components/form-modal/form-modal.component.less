@@ -1,0 +1,185 @@
+.checkbox-group-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  label {
+    margin-right: 0 !important;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.w-full {
+  width: 100%;
+}
+
+:host ::ng-deep {
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  .ant-form-item:last-of-type {
+    margin-bottom: 0;
+  }
+
+  // 后端HTML渲染的表单元素样式 - 匹配 nz-input 和 nz-select
+  .backend-html-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    // 匹配 nz-input 样式
+    input[type='text'],
+    input[type='number'],
+    input[type='password'] {
+      height: 32px;
+      padding: 4px 11px;
+      font-size: 14px;
+      line-height: 1.5715;
+      color: rgba(0, 0, 0, 0.88);
+      background-color: #ffffff;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      transition: all 0.2s;
+      outline: none;
+
+      &:hover {
+        border-color: #4096ff;
+      }
+
+      &:focus {
+        border-color: #4096ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+
+      &::placeholder {
+        color: #bfbfbf;
+      }
+
+      &:disabled {
+        background-color: rgba(0, 0, 0, 0.04);
+        cursor: not-allowed;
+      }
+    }
+
+    // 匹配 nz-select 样式
+    select {
+      height: 32px;
+      padding: 4px 11px;
+      font-size: 14px;
+      line-height: 1.5715;
+      color: rgba(0, 0, 0, 0.88);
+      background-color: #ffffff;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      transition: all 0.2s;
+      outline: none;
+      cursor: pointer;
+      min-width: 80px;
+
+      &:hover {
+        border-color: #4096ff;
+      }
+
+      &:focus {
+        border-color: #4096ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+
+      &:disabled {
+        background-color: rgba(0, 0, 0, 0.04);
+        cursor: not-allowed;
+      }
+
+      option {
+        padding: 4px 8px;
+      }
+    }
+  }
+
+  // 结果字段高亮样式
+  .result-field-highlight {
+    .ant-input,
+    .ant-select-selector {
+      background: linear-gradient(135deg, #fff7e6 0%, #ffe7ba 100%);
+      border: 2px solid #faad14;
+      border-left: 4px solid #fa8c16;
+      box-shadow:
+        0 2px 8px rgba(250, 173, 20, 0.15),
+        0 0 0 1px rgba(250, 173, 20, 0.1) inset;
+      font-weight: 600;
+      color: #874d00;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+
+      &:focus,
+      &.ant-select-focused .ant-select-selector {
+        border-color: #fa8c16;
+        box-shadow:
+          0 0 0 3px rgba(250, 173, 20, 0.3),
+          0 4px 12px rgba(250, 173, 20, 0.25);
+        background: linear-gradient(135deg, #fffbe6 0%, #fff1b8 100%);
+        transform: translateY(-1px);
+      }
+
+      &:hover {
+        border-color: #ffc53d;
+        box-shadow: 0 4px 12px rgba(255, 196, 61, 0.2);
+        background: linear-gradient(135deg, #ffe7ba 0%, #ffd666 100%);
+      }
+
+      &::placeholder {
+        color: #b37e00;
+        opacity: 0.8;
+      }
+
+      // 添加特殊标记（仅用于输入框）
+      &.ant-input::after {
+        content: '✦';
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #faad14;
+        font-size: 12px;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  // 后端HTML渲染的表单元素应用高亮样式
+  .backend-html-form.result-field-highlight {
+    input,
+    select {
+      background: linear-gradient(135deg, #fff7e6 0%, #ffe7ba 100%);
+      border: 2px solid #faad14;
+      border-left: 4px solid #fa8c16;
+      box-shadow:
+        0 2px 8px rgba(250, 173, 20, 0.15),
+        0 0 0 1px rgba(250, 173, 20, 0.1) inset;
+      font-weight: 600;
+      color: #874d00;
+
+      &:focus {
+        border-color: #fa8c16;
+        box-shadow:
+          0 0 0 3px rgba(250, 173, 20, 0.3),
+          0 4px 12px rgba(250, 173, 20, 0.25);
+      }
+
+      &:hover {
+        border-color: #ffc53d;
+        background: linear-gradient(135deg, #ffe7ba 0%, #ffd666 100%);
+      }
+    }
+  }
+}

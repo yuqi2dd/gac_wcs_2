@@ -1,0 +1,18 @@
+<div class="drawer-handle" cdkDrag cdkDragLockAxis="y" [class.open]="isCollapsed()" (cdkDragEnded)="dragEnd()" (cdkDragStarted)="dragging = true" (click)="changeCollapsed()">
+  <i nz-icon nzTheme="outline" [nzType]="!isCollapsed() ? 'appstore' : 'close'"></i>
+</div>
+
+<nz-drawer [nzClosable]="false" [nzTitle]="'功能操作' | translate" [nzVisible]="isCollapsed()" [nzWidth]="220" (nzOnClose)="isCollapsed.set(false)">
+  <ng-container *nzDrawerContent>
+    <nz-list nzSize="small" [nzDataSource]="visibleOperateButtons()" [nzRenderItem]="operateItem">
+      <ng-template #operateItem let-item>
+        <nz-list-item class="operate-item" (click)="item.handler()">
+          <div class="operate-item-content">
+            <i class="operate-icon" nz-icon [nzType]="item.icon"></i>
+            <span class="operate-label">{{ item.label }}</span>
+          </div>
+        </nz-list-item>
+      </ng-template>
+    </nz-list>
+  </ng-container>
+</nz-drawer>

@@ -1,0 +1,13 @@
+<!-- Call Records 通话记录 -->
+<app-data-list [tableConfig]="tableConfig" [tableData]="recordList()" [tableTitle]="'通话记录' | translate">
+  <!-- 录音链接列模板 -->
+  <ng-template #recordingUrlTpl let-data="$$dataItem">
+    @if (data.recordingUrl) {
+      <a [href]="data.recordingUrl" target="_blank">
+        {{ '录音' | translate }}
+      </a>
+    } @else {
+      -
+    }
+  </ng-template>
+</app-data-list>

@@ -1,0 +1,7 @@
+<div>
+  <!-- 查询表单组件 -->
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <!-- 数据列表组件 -->
+  <app-data-list [tableConfig]="tableConfig" [tableData]="dataList()" [tableTitle]="'扣款流水' | translate" />
+</div>

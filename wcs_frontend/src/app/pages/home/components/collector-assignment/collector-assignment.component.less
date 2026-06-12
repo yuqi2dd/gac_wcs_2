@@ -1,0 +1,65 @@
+.collector-assignment {
+  .section-title {
+    margin: 0 0 6px;
+    color: #262626;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .as-of-date {
+    color: #8c8c8c;
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+
+  .pie-row {
+    margin-bottom: 16px;
+  }
+
+  .chart-panel {
+    height: 100%;
+    padding: 12px 12px 4px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .chart-label {
+    text-align: center;
+    color: #262626;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  .chart-container {
+    height: 300px;
+    width: 100%;
+  }
+
+  .collector-table {
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+
+    ::ng-deep .ant-table-thead > tr > th {
+      background: #fafafa;
+      color: #262626;
+      font-weight: 500;
+    }
+
+    ::ng-deep .ant-table-tbody > tr > td {
+      color: #262626;
+    }
+
+    ::ng-deep .ant-table-tbody > tr:hover > td {
+      background: #fafafa;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .section-title {
+      font-size: 16px;
+    }
+  }
+}

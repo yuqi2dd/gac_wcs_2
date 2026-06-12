@@ -1,0 +1,102 @@
+<div class="sms-rule-condition-wrap">
+  <nz-spin [nzSpinning]="loading()">
+    <form nz-form nzLayout="horizontal" [formGroup]="form">
+      <!-- Conditions Section -->
+      <div formArrayName="conditions">
+        @for (item of formItems(); track $index; let i = $index) {
+          <div nz-row [formGroupName]="i" [nzGutter]="16">
+            <div nz-col [nzSpan]="24">
+
+              @if (item.type === 'range') {
+                <!-- ========== 范围字段：From ~ To 输入 ========== -->
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="4">
+                    {{ item.label }}
+                  </nz-form-label>
+                  <nz-form-control [nzSpan]="18"
+                    [nzValidateStatus]="conditionsArray.at(i)"
+                    nzErrorTip="{{ '起始值不能大于结束值' | translate }}">
+                    <div class="range-row">
+                      <input formControlName="fromValue" nz-input
+                        class="range-input"
+                        [placeholder]="'起始值' | translate" />
+                      <span class="range-separator">~</span>
+                      <input formControlName="toValue" nz-input
+                        class="range-input"
+                        [placeholder]="'结束值' | translate" />
+                    </div>
+                  </nz-form-control>
+                </nz-form-item>
+              } @else {
+                <!-- ========== 普通 single 字段 ========== -->
+                <nz-form-item>
+                  <nz-form-label [nzRequired]="item.required" [nzSpan]="4">
+                    {{ item.label }}
+                  </nz-form-label>
+                  <nz-form-control [nzSpan]="18">
+                    <div class="condition-row">
+                      <!-- Operator Select -->
+                      <nz-select formControlName="operator" style="width: 120px">
+                        @for (operator of getOperators(i); track operator) {
+                          <nz-option [nzLabel]="operator" [nzValue]="operator"></nz-option>
+                        }
+                      </nz-select>
+
+                      <!-- Value Input/Select -->
+                      @if (isRiskLevelItem(i)) {
+                        <!-- Special case: RISK_LEVEL has a fixed dropdown -->
+                        <nz-select formControlName="value" style="flex: 1" [nzPlaceHolder]="'请选择值' | translate">
+                          <nz-option nzLabel="L (Low)" nzValue="L"></nz-option>
+                          <nz-option nzLabel="LL (Very Low)" nzValue="LL"></nz-option>
+                          <nz-option nzLabel="M (Medium)" nzValue="M"></nz-option>
+                          <nz-option nzLabel="H (High)" nzValue="H"></nz-option>
+                          <nz-option nzLabel="HH (Very High)" nzValue="HH"></nz-option>
+                        </nz-select>
+                      } @else {
+                        <input formControlName="value" nz-input style="flex: 1" [placeholder]="'请输入值' | translate" />
+                      }
+                    </div>
+                  </nz-form-control>
+                </nz-form-item>
+              }
+
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Result Section - Moved to last with highlight style -->
+      <div class="result-section" nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="24">
+          <nz-form-item>
+            <nz-form-label nzRequired [nzSpan]="4">
+              {{ '选择结果' | translate }}
+            </nz-form-label>
+            <nz-form-control nzErrorTip="{{ '请选择结果' | translate }}" [nzSpan]="18">
+              <nz-select class="result-select" formControlName="rowResult" [nzPlaceHolder]="'请选择结果' | translate">
+                @for (result of resultList(); track $index) {
+                  <nz-option
+                    [nzLabel]="result.templateName || result.contentTemplateName || result.label || result.key"
+                    [nzValue]="result.templateCode || result.contentTemplateId || result.key"
+                  ></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div nz-row [nzGutter]="16">
+        <div class="button-group" nz-col [nzSpan]="24">
+          <button nz-button nzType="default" (click)="onCancel()">
+            {{ '取消' | translate }}
+          </button>
+          <button nz-button nzType="primary" [nzLoading]="loading()" (click)="onSubmit()">
+            {{ '确认' | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </nz-spin>
+</div>

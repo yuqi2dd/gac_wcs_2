@@ -1,0 +1,77 @@
+<nz-card [nzBodyStyle]="{ padding: 0 }">
+  <nz-tabs nzCentered [nzTabBarStyle]="{ paddingLeft: '15px', paddingRight: '15px' }">
+    <nz-tab [nzTitle]="'通知' | translate">
+      <nz-spin class="list-spin" [nzSpinning]="noticeLoading()">
+        <nz-list nzItemLayout="horizontal">
+          @if (noticeList().length === 0) {
+            <div class="list-empty">{{ '暂无数据' | translate }}</div>
+          } @else {
+            @for (item of noticeList(); track item.noticeId) {
+              <nz-list-item (click)="openNoticeDetail(item)">
+                <nz-list-item-meta>
+                  <nz-list-item-meta-title>
+                    <div class="flex p-l-10 p-r-10">
+                      <span class="flex-1" nz-typography nzEllipsis>{{ item.title }}</span>
+                    </div>
+                  </nz-list-item-meta-title>
+                  <nz-list-item-meta-description>
+                    <div class="p-l-10 p-r-10">
+                      <p nz-typography nzEllipsis nzType="secondary" [nzEllipsisRows]="3">{{ item.body }}</p>
+                      <p nz-typography nzType="secondary">
+                        {{ '创建时间' | translate }}：
+                        {{ item.createDatetime ? (item.createDatetime | date: 'yyyy-MM-dd HH:mm:ss') : '-' }}
+                      </p>
+                    </div>
+                  </nz-list-item-meta-description>
+                </nz-list-item-meta>
+              </nz-list-item>
+            }
+          }
+        </nz-list>
+      </nz-spin>
+    </nz-tab>
+    <nz-tab [nzTitle]="messageTabTitle">
+      <nz-spin class="list-spin" [nzSpinning]="messageLoading()">
+        <nz-list nzItemLayout="horizontal">
+          @if (messageList().length === 0) {
+            <div class="list-empty">{{ '暂无数据' | translate }}</div>
+          } @else {
+            @for (item of messageList(); track item.receiveId) {
+              <nz-list-item (click)="onMessageClick(item)">
+                <nz-list-item-meta>
+                  <nz-list-item-meta-title>
+                    <div class="flex p-l-10 p-r-10">
+                      <span class="flex-1" nz-typography nzEllipsis>{{ item.messageTitle }}</span>
+                    </div>
+                  </nz-list-item-meta-title>
+                  <nz-list-item-meta-description>
+                    <div class="p-l-10 p-r-10">
+                      <p nz-typography nzEllipsis nzType="secondary" [nzEllipsisRows]="3">{{ item.messageBody }}</p>
+                      <p nz-typography nzType="secondary">
+                        {{ '发送时间' | translate }}：
+                        {{ item.createTime ? (item.createTime | date: 'yyyy-MM-dd HH:mm:ss') : '-' }}
+                      </p>
+                    </div>
+                  </nz-list-item-meta-description>
+                </nz-list-item-meta>
+              </nz-list-item>
+            }
+          }
+          @if (messageList().length > 0) {
+            <nz-list-footer>
+              <div class="center operate-text full-with full-height" (click)="goMessageManagement()">
+                {{ '查看更多' | translate }}
+              </div>
+            </nz-list-footer>
+          }
+        </nz-list>
+      </nz-spin>
+    </nz-tab>
+  </nz-tabs>
+</nz-card>
+
+<ng-template #messageTabTitle>
+  <nz-badge class="inbox-badge" [nzCount]="messageUnreadCount()" [nzOverflowCount]="99" [nzShowZero]="false">
+    <span>{{ '收件消息' | translate }}</span>
+  </nz-badge>
+</ng-template>

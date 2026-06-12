@@ -1,0 +1,23 @@
+<div class="transmitCase-approve-container">
+  <!-- 审批表格 -->
+  <app-data-table className="info-card" [cardBordered]="false" [config]="transmitCaseConfig" [data]="displayData()"> </app-data-table>
+
+  <!-- 审批按钮 -->
+  <app-approval-actions
+    [loading]="submitting()"
+    [objectName]="objectName"
+    [procInstId]="procInstId()"
+    [status]="approveData()?.procInstId?.status"
+    (approve)="submitApproval()"
+    (reject)="submitReject()"
+  >
+  </app-approval-actions>
+</div>
+
+<ng-template #commentsControlTpl>
+  <nz-form-item>
+    <nz-form-control [nzErrorTip]="'请输入审批意见' | translate">
+      <textarea nz-input [formControl]="commentsControl" [rows]="4"></textarea>
+    </nz-form-control>
+  </nz-form-item>
+</ng-template>

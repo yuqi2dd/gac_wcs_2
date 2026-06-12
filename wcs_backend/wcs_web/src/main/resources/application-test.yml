@@ -1,0 +1,52 @@
+server:
+  port: 0
+
+spring:
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: false
+
+wcs:
+  datasource:
+    primary:
+      jdbc-url: jdbc:oracle:thin:@//localhost:1521/TESTPDB
+      username: test
+      password: test
+      maximum-pool-size: 1
+      minimum-idle: 0
+    archive:
+      jdbc-url: jdbc:oracle:thin:@//localhost:1521/TESTPDB
+      username: test
+      password: test
+      maximum-pool-size: 1
+      minimum-idle: 0
+    wcs-md:
+      jdbc-url: jdbc:oracle:thin:@//localhost:1521/TESTPDB
+      username: test
+      password: test
+      maximum-pool-size: 1
+      minimum-idle: 0
+    wcs-md-archive:
+      jdbc-url: jdbc:oracle:thin:@//localhost:1521/TESTPDB
+      username: test
+      password: test
+      maximum-pool-size: 1
+      minimum-idle: 0
+  security:
+    jwt:
+      secret: test-secret-value-with-at-least-32-chars
+    bootstrap-admin:
+      user-id: admin
+      username: admin
+      password: admin
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

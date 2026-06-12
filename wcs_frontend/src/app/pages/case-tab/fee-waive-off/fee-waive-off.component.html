@@ -1,0 +1,60 @@
+<div class="fee-waive-off-container">
+  <!-- 申请按钮模板 -->
+  <ng-template #applyButtonTpl>
+    <button nz-button nzType="primary" [disabled]="selectedItems().length === 0 || submitting()" [nzLoading]="submitting()" (click)="onWaiveOffClick()">
+      {{ '减免申请' | translate }}
+    </button>
+  </ng-template>
+
+  <!-- 费用减免 -->
+  <app-data-list
+    [btnTemplate]="applyButtonTpl"
+    [checkedArray]="selectedItems()"
+    [tableConfig]="feeResultsConfig"
+    [tableData]="feeResults()"
+    [tableTitle]="'费用减免' | translate"
+    (selectedChange)="onSelectionChange($event)"
+  >
+  </app-data-list>
+
+  <!-- 减免历史信息 -->
+  <app-data-list [tableConfig]="waiveoffHistoryConfig" [tableData]="waiveoffHistoryList()" [tableTitle]="'减免历史' | translate">
+    <!-- 状态列模板 -->
+    <ng-template #statusTpl let-data="$$dataItem">
+      {{ getStatusText(data.status) }}
+    </ng-template>
+
+    <!-- 文件ID列模板 -->
+    <ng-template #fileIdTpl let-data="$$dataItem">
+      @if (data.file_id) {
+        <button nz-button nzType="link" (click)="getAttachment(data.file_id)">
+          {{ '减免凭证' | translate }}
+        </button>
+      } @else {
+        -
+      }
+    </ng-template>
+
+    <!-- 查看详情列模板 -->
+    <ng-template #checkDetailsTpl let-data="$$dataItem">
+      @if (data.procInstId) {
+        <button nz-button nzType="link" (click)="showDetailTab(data.procInstId)">
+          {{ '查看明细' | translate }}
+        </button>
+      } @else {
+        -
+      }
+    </ng-template>
+
+    <!-- 操作列模板 -->
+    <ng-template #operationTpl let-data="$$dataItem">
+      @if (data.status === '0') {
+        <button nz-button nzDanger nzType="link" (click)="waiveOffCancel(data.procInstId)">
+          {{ '撤销申请' | translate }}
+        </button>
+      } @else {
+        -
+      }
+    </ng-template>
+  </app-data-list>
+</div>

@@ -1,0 +1,35 @@
+<div class="rule-edit-table-container">
+  <app-card-table-wrap [tableTitle]="'编辑决策表' | translate">
+    <nz-spin [nzSpinning]="loading()">
+      <app-ant-table [tableConfig]="tableConfig()" [tableData]="decTableData()">
+        <!-- 操作列模板 -->
+        <ng-template #operationTpl let-data="$$dataItem">
+          <span class="operate-text" (click)="onCopyRow(data.rowKey)">{{ '复制' | translate }}</span>
+          <span class="operate-text" (click)="onPasteRow(data.seq, data.rowKey)">{{ '粘贴' | translate }}</span>
+          <span *ngIf="data.statusCode === 'delete'" class="operate-text" (click)="onRecoverRow(data.rowKey)">{{ '恢复' | translate }}</span>
+        </ng-template>
+      </app-ant-table>
+    </nz-spin>
+
+    <!-- 底部工具栏 -->
+    <div class="add-table-footer">
+      <input
+        autocomplete="off"
+        nz-input
+        placeholder="{{ '请输入表名' | translate }}"
+        style="width: 200px"
+        [ngModel]="tableNoteValue()"
+        (ngModelChange)="tableNoteValue.set($event)"
+      />
+      <button nz-button nzType="primary" (click)="onModifyTableName(tableNoteValue())">
+        {{ '修改表名' | translate }}
+      </button>
+      <button nz-button nzType="primary" (click)="onAddRow()">
+        {{ '新增' | translate }}
+      </button>
+      <button nz-button nzType="primary" (click)="backToRuleEditDetail()">
+        {{ '返回' | translate }}
+      </button>
+    </div>
+  </app-card-table-wrap>
+</div>

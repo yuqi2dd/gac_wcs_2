@@ -1,0 +1,120 @@
+<ng-container *ngTemplateOutlet="headRight"></ng-container>
+<ng-template #headRight>
+  <div id="tools" class="bst-header-wrap">
+    <!-- 业务日期 -->
+    <span *appScreenLessHidden="393" class="bst-header-icon" nz-tooltip nzTooltipPlacement="bottom" [nzTooltipTitle]="'业务日期' | translate">
+      <i nz-icon nzTheme="outline" nzType="calendar"></i>
+      <span class="base-font-size m-l-8">{{ $businessDate() }}</span>
+    </span>
+
+    <span *appScreenLessHidden="320" class="bst-header-icon" nz-tooltip nzTooltipPlacement="bottom" [nzTooltipTitle]="'搜索' | translate" (click)="showSearchModal()">
+      <i nz-icon nzTheme="outline" nzType="search"></i>
+    </span>
+
+    <span
+      *appScreenLessHidden="393"
+      #toogleFullScreenDir="appToggleFullscreen"
+      class="bst-header-icon"
+      appToggleFullscreen
+      nz-tooltip
+      nzTooltipPlacement="bottom"
+      [nzTooltipTitle]="toogleFullScreenDir.isFullscreenFlag ? ('全屏' | translate) : ('退出全屏' | translate)"
+    >
+      @if (toogleFullScreenDir.isFullscreenFlag) {
+        <i nz-icon nzTheme="outline" nzType="fullscreen"></i>
+      } @else {
+        <i nz-icon nzTheme="outline" nzType="fullscreen-exit"></i>
+      }
+    </span>
+
+    <span class="bst-header-icon" nz-dropdown nzPlacement="bottomRight" nzTrigger="click" [nzDropdownMenu]="noticeMenu" (nzVisibleChange)="handleNoticeVisible($event)">
+      <nz-badge class="bst-badge" [nzCount]="(unreadCount$ | async) ?? 0" [nzOverflowCount]="99" [nzShowZero]="false">
+        <i nz-icon nzTheme="outline" nzType="bell"></i>
+      </nz-badge>
+    </span>
+
+    <!-- 岗位选择下拉 -->
+    <span
+      class="bst-header-icon"
+      nz-dropdown
+      nz-tooltip
+      nzPlacement="bottomRight"
+      nzTooltipPlacement="bottom"
+      [nzDropdownMenu]="positionMenu"
+      [nzTooltipTitle]="'切换岗位' | translate"
+    >
+      <i nz-icon nzTheme="outline" nzType="team"></i>
+      <span class="base-font-size m-l-8">{{ $currentPosition()?.positionName || ('选择岗位' | translate) }}</span>
+    </span>
+
+    <!-- 用户设置下拉 -->
+    <span class="bst-header-icon" nz-dropdown [nzDropdownMenu]="userSettingMenu">
+      <!-- <img class="avatar" alt="" src="imgs/default_face.png" /> -->
+      <span class="base-font-size">{{ userInfo().userId }}</span>
+    </span>
+    <nz-dropdown-menu #userSettingMenu>
+      <ul nz-menu>
+        <!-- <li nz-menu-item (click)="goPage('personal-center')">
+          <i class="m-r-8" nz-icon nzTheme="outline" nzType="user"></i>
+          <span>{{ '个人中心' | translate }}</span>
+        </li>
+        <li nz-menu-item (click)="goPage('personal-setting')">
+          <i class="m-r-8" nz-icon nzTheme="outline" nzType="setting"></i>
+          <span>{{ '个人设置' | translate }}</span>
+        </li> -->
+        <li nz-menu-item (click)="changePassWorld()">
+          <i class="m-r-8" nz-icon nzTheme="outline" nzType="lock"></i>
+          <span>{{ '修改密码' | translate }}</span>
+        </li>
+        <li nz-menu-divider></li>
+        <li nz-menu-item (click)="clean()">
+          <i class="m-r-8" nz-icon nzTheme="outline" nzType="clear"></i>
+          <span>{{ '清除缓存' | translate }}</span>
+        </li>
+        <li nz-menu-item>
+          <div (click)="goLogin()">
+            <i class="m-r-8" nz-icon nzTheme="outline" nzType="logout"></i>
+            <span>{{ '退出登录' | translate }}</span>
+          </div>
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+
+    <span class="bst-header-icon" nz-dropdown nz-tooltip nzTooltipPlacement="bottom" [nzDropdownMenu]="language" [nzTooltipTitle]="'语言' | translate">
+      <i nz-icon nzTheme="outline" nzType="global"></i>
+      <span class="base-font-size m-l-8">{{ currentLocaleName() }}</span>
+    </span>
+    <nz-dropdown-menu #language="nzDropdownMenu">
+      <ul nz-menu nzSelectable>
+        @for (lang of languages; track lang.locale) {
+          <li nz-menu-item [nzSelected]="currentLocale() === lang.locale" (click)="changeLanguage(lang.locale)">
+            {{ lang.name }}
+          </li>
+        }
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+  <nz-dropdown-menu #noticeMenu="nzDropdownMenu">
+    <app-home-notice (messageClick)="onNoticeMessageClick($event)"></app-home-notice>
+  </nz-dropdown-menu>
+
+  <!-- 岗位选择下拉菜单 -->
+  <nz-dropdown-menu #positionMenu="nzDropdownMenu">
+    <ul nz-menu nzSelectable>
+      @for (position of $positions(); track position.positionId) {
+        <li nz-menu-item [nzSelected]="$currentPosition()?.positionId === position.positionId" (click)="changePosition(position)">
+          <i class="m-r-8" nz-icon nzTheme="outline" nzType="team"></i>
+          <span>{{ position.positionName }}</span>
+          @if (position.positionDesc && position.positionDesc !== position.positionName) {
+            <span class="m-l-8" style="color: #999; font-size: 12px">({{ position.positionDesc }})</span>
+          }
+        </li>
+      }
+      @if ($positions().length === 0) {
+        <li nz-menu-item nzDisabled>
+          <span style="color: #999">{{ '暂无岗位' | translate }}</span>
+        </li>
+      }
+    </ul>
+  </nz-dropdown-menu>
+</ng-template>

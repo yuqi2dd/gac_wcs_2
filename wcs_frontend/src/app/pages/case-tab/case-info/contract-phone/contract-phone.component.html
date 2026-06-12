@@ -1,0 +1,30 @@
+<!-- Contact Phone Info 联系电话信息 -->
+<app-data-list [btnTemplate]="tableBtns" [tableConfig]="tableConfig" [tableData]="phoneList()" [tableTitle]="'联系电话信息' | translate">
+  <!-- 电话号码列模板 -->
+  <ng-template #phoneNumberTpl let-data="$$dataItem">
+    @if (data.phoneNumber) {
+      <a (click)="dialPhone(data)" title="{{ '拨号' | translate }}">
+        <i nz-icon nzType="phone" nzTheme="outline" style="margin-right: 4px;"></i>{{ data.phoneNumber }}
+      </a>
+    } @else {
+      <span>-</span>
+    }
+  </ng-template>
+
+  <!-- 操作列模板 -->
+  <ng-template #operationTpl let-data="$$dataItem">
+    <!-- <button nz-button nzSize="small" nzType="link" (click)="openEditDialog(data)">
+      {{ '编辑' | translate }}
+    </button>
+    <button nz-button nzSize="small" nzType="link" (click)="deletePhone(data)">
+      {{ '删除' | translate }}
+    </button> -->
+  </ng-template>
+</app-data-list>
+
+<!-- 表格顶部按钮 -->
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="openAddDialog()">
+    {{ '新增' | translate }}
+  </button>
+</ng-template>

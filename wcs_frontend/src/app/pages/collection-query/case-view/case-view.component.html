@@ -1,0 +1,64 @@
+<!-- <app-page-header [pageHeaderInfo]="pageHeaderInfo()"></app-page-header> -->
+
+<ng-template #extraTemplate>
+  <button nz-button nzType="default" (click)="goBack()">
+    <i nz-icon nzType="arrow-left"></i>
+    {{ '返回' | translate }}
+  </button>
+</ng-template>
+
+<div class="normal-table-wrap">
+  <nz-tabs nzSize="small" nzType="card" [(nzSelectedIndex)]="selectedTabIndex" (nzSelectedIndexChange)="onTabChange($event)">
+    <!-- 案件信息 Tab -->
+    <nz-tab [nzTitle]="'案件信息' | translate">
+      @if (selectedTabIndex() === 0) {
+        <app-case-info [accountId]="accountId()" [caseId]="caseId()" [taskId]="taskId()" [taskTypeId]="taskCategoryId()"> </app-case-info>
+      }
+    </nz-tab>
+
+    <!-- 客户信息 Tab -->
+    <nz-tab [nzTitle]="'客户信息' | translate">
+      @if (selectedTabIndex() === 1) {
+        <app-customer-info [caseId]="caseId()"></app-customer-info>
+      }
+    </nz-tab>
+
+    <!-- 催收历史 Tab -->
+    <nz-tab [nzTitle]="'催收历史' | translate">
+      @if (selectedTabIndex() === 2) {
+        <app-collection-history [caseId]="caseId()"></app-collection-history>
+      }
+    </nz-tab>
+
+    <!-- 费用减免 Tab -->
+    <nz-tab [nzTitle]="'费用减免' | translate">
+      @if (selectedTabIndex() === 3) {
+        <app-fee-waive-off [caseId]="caseId()" [taskId]="taskId()"></app-fee-waive-off>
+      }
+    </nz-tab>
+
+    <!-- 交易流水 Tab -->
+    <nz-tab [nzTitle]="'交易流水' | translate">
+      @if (selectedTabIndex() === 4) {
+        <app-transaction-log [caseId]="caseId()" [accountId]="accountId()" [taskId]="taskId()"></app-transaction-log>
+      }
+    </nz-tab>
+
+    <!-- 还款计划 Tab -->
+    <nz-tab [nzTitle]="'还款计划' | translate">
+      @if (selectedTabIndex() === 5) {
+        <app-repayment-plan [caseId]="caseId()" [accountId]="accountId()" [taskId]="taskId()"></app-repayment-plan>
+      }
+    </nz-tab>
+
+    <!-- 还款流水 Tab -->
+    <nz-tab [nzTitle]="'还款流水' | translate">
+      @if (selectedTabIndex() === 6) {
+        <app-payment-log [caseId]="caseId()"></app-payment-log>
+      }
+    </nz-tab>
+  </nz-tabs>
+</div>
+
+<!-- 操作抽屉 -->
+<app-operate-drawer [accountId]="accountId()" [caseId]="caseId()" [taskId]="taskId()" [taskTypeId]="taskCategoryId()" />

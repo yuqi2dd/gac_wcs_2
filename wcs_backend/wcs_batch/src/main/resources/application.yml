@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: wcs_batch
+
+wcs:
+  datasource:
+    primary:
+      jdbc-url: ${WCS_DB_PRIMARY_URL:jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}
+      username: ${WCS_DB_PRIMARY_USERNAME:wcs}
+      password: ${WCS_DB_PRIMARY_PASSWORD:wcs}
+    archive:
+      jdbc-url: ${WCS_DB_ARCHIVE_URL:jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}
+      username: ${WCS_DB_ARCHIVE_USERNAME:wcs}
+      password: ${WCS_DB_ARCHIVE_PASSWORD:wcs}
+    wcs-md:
+      jdbc-url: ${WCS_DB_MD_URL:jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}
+      username: ${WCS_DB_MD_USERNAME:wcsmd}
+      password: ${WCS_DB_MD_PASSWORD:wcsmd}
+    wcs-md-archive:
+      jdbc-url: ${WCS_DB_MD_ARCHIVE_URL:jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}
+      username: ${WCS_DB_MD_ARCHIVE_USERNAME:wcsmd}
+      password: ${WCS_DB_MD_ARCHIVE_PASSWORD:wcsmd}
+  hibernate:
+    enabled: false
+  batch:
+    enabled: false

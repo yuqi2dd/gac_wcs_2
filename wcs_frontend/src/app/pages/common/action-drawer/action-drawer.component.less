@@ -1,0 +1,66 @@
+@import 'mixin';
+
+.themeMixin({
+  :host {
+    .drawer-handle.action-handle {
+      position: fixed;
+      z-index: 999;
+      top: calc(50% - 60px); // 在 operate-drawer 上方 60px
+      right: 0;
+      background: @primary-color;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px 0 0 4px;
+      transition: right 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+      i {
+        color: #ffffff;
+        font-size: 20px;
+      }
+
+      &:hover {
+        opacity: 0.85;
+      }
+
+      &.open {
+        right: 450px; // 抽屉宽度
+        z-index: 9999;
+      }
+    }
+  }
+});
+
+:host ::ng-deep {
+  .ant-drawer-content-wrapper {
+    height: 100vh !important;
+  }
+
+  .ant-drawer-body {
+    padding: 24px;
+    height: calc(100vh - 55px);
+    overflow-y: auto;
+  }
+
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  .ant-form-item-label {
+    text-align: right !important;
+
+    > label {
+      justify-content: flex-start;
+    }
+
+    > label::after {
+      margin-right: 4px;
+    }
+  }
+}
+
+

@@ -1,0 +1,42 @@
+<!--头部版块
+<app-page-header [pageHeaderInfo]="pageHeaderInfo()" />
+-->
+<div class="normal-table-wrap">
+  <ng-template #emptyContentTpl>
+    <span>{{ emptyText() }}</span>
+  </ng-template>
+
+  <div nz-row [nzGutter]="[16, 16]">
+    <div nz-col [nzSpan]="24">
+      <app-card-table-wrap [isNormalTable]="false" [tableTitle]="ptpChartTitle()">
+        @if (loading) {
+          <div class="chart-state">
+            <nz-spin nzSimple></nz-spin>
+          </div>
+        } @else if (trendData && hasChartData(trendData.ptpAmountTrend)) {
+          <div #ptpChartRef class="chart-container"></div>
+        } @else {
+          <div class="chart-state">
+            <nz-empty [nzNotFoundContent]="emptyContentTpl"></nz-empty>
+          </div>
+        }
+      </app-card-table-wrap>
+    </div>
+
+    <div nz-col [nzSpan]="24">
+      <app-card-table-wrap [isNormalTable]="false" [tableTitle]="paymentChartTitle()">
+        @if (loading) {
+          <div class="chart-state">
+            <nz-spin nzSimple></nz-spin>
+          </div>
+        } @else if (trendData && hasChartData(trendData.paymentAmountTrend)) {
+          <div #paymentChartRef class="chart-container"></div>
+        } @else {
+          <div class="chart-state">
+            <nz-empty [nzNotFoundContent]="emptyContentTpl"></nz-empty>
+          </div>
+        }
+      </app-card-table-wrap>
+    </div>
+  </div>
+</div>

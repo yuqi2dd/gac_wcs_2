@@ -1,0 +1,17 @@
+<div class="left-nav-wrap" [class.dark-scrollbar]="$themesOptions().theme === 'dark'">
+  @if ($themesOptions().hasNavHeadArea) {
+    <div class="sidebar-logo" [class.collapsed]="$isCollapsed()">
+      @if ($isCollapsed()) {
+        <span class="logo-collapsed-w">W</span>
+      } @else {
+        <a class="logo-link" href="#" target="_blank">
+          <img class="logo-img" alt="logo" src="imgs/worldline-logo.png" />
+          <h1 class="logo-text animate-02">Workbench</h1>
+        </a>
+      }
+    </div>
+  }
+  <div class="nav-ul-wrap">
+    <app-nav-bar />
+  </div>
+</div>

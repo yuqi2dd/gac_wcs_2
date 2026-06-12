@@ -1,0 +1,9 @@
+<div class="normal-table-wrap">
+  <app-card-table-wrap [tableTitle]="'规则审批' | translate">
+    <app-ant-table [tableConfig]="tableConfig" [tableData]="dataList">
+      <ng-template #operationTpl let-data="$$dataItem">
+        <span class="operate-text" (click)="approve(data.seq)">{{ '审批' | translate }}</span>
+      </ng-template>
+    </app-ant-table>
+  </app-card-table-wrap>
+</div>

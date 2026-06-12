@@ -1,0 +1,24 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'外呼号码配置'"
+    (pageIndexChange)="getOutboundphones($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.sapId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.sapId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="delete(data.sapId)">{{ '删除' | translate }}</button>
+    </ng-template>
+    <ng-template #dateCell let-rowData="rowData">
+      {{ rowData.updateDt | date : 'yyyy-MM-dd' }}
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>

@@ -1,0 +1,60 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [checkedArray]="checkedRows"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'批量转队列' | translate"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+    (selectedChange)="selectedChecked($event)"
+  />
+</div>
+
+<ng-template #tableBtns>
+  <span class="selection-mode">
+    <span>{{ '选择模式：' | translate }}</span>
+    <nz-radio-group [(ngModel)]="selectMode" (ngModelChange)="onSelectModeChange($event)">
+      <label nz-radio nzValue="IDS">{{ '本页勾选' | translate }}</label>
+      <label nz-radio nzValue="ALL">{{ '全选全部（跨页）' | translate }}</label>
+    </nz-radio-group>
+  </span>
+
+  <button nz-button nzType="primary" (click)="transferQueue()">
+    {{ '批量转队' | translate }}
+  </button>
+</ng-template>
+
+<ng-template #reassignTpl>
+  <form nz-form>
+    <nz-form-item>
+      <nz-form-label nzRequired [nzSpan]="6">{{ '目标任务队列' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-select name="targetTaskCategoryId" [nzPlaceHolder]="'请选择' | translate" [(ngModel)]="targetTaskCategoryId" (ngModelChange)="onTargetTaskCategoryChange($event)">
+          <nz-option *ngFor="let c of dialogTaskCategoryOptions" [nzLabel]="c.label" [nzValue]="c.value"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired [nzSpan]="6">{{ '岗位' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-select name="targetPositionId" [nzPlaceHolder]="'请选择' | translate" [(ngModel)]="targetPositionId" (ngModelChange)="onTargetPositionChange($event)">
+          <nz-option *ngFor="let p of dialogPositionOptions" [nzLabel]="p.label" [nzValue]="p.value"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzRequired]="isUserRequired" [nzSpan]="6">{{ '用户' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-select name="targetUserId" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate" [(ngModel)]="targetUserId">
+          <nz-option *ngFor="let u of dialogUserOptions" [nzLabel]="u.label" [nzValue]="u.value"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</ng-template>

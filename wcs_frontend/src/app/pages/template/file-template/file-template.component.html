@@ -1,0 +1,51 @@
+<div class="normal-table-wrap">
+  <app-query-form
+    [config]="queryFormConfig"
+    [queryParams]="searchParam"
+    (queryParamsChange)="handleParamsChange($event)"
+    (reset)="handleReset()"
+    (search)="handleSearch($event)"
+  />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'文档模板'"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="reupload(data)">{{ '重新上传' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="delete(data)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '上传模板' | translate }}</button>
+</ng-template>
+
+<ng-template #fileUploadTpl let-field="现场" let-form="form">
+  <nz-form-item>
+    <nz-form-label [nzRequired]="field.required" [nzSpan]="6">
+      {{ field.label | translate }}
+    </nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="getFileErrorTip(field, form)">
+      <nz-upload
+        nzAccept=".doc,.docx"
+        [nzBeforeUpload]="createBeforeUpload(form)"
+        [nzFileList]="uploadFileList()"
+        [nzLimit]="1"
+        [nzRemove]="createRemoveHandler(form)"
+        [nzShowUploadList]="{ showRemoveIcon: true, showDownloadIcon: false }"
+      >
+        <button type="button" nz-button>
+          <span nz-icon nzType="upload"></span>
+          {{ '选择文件' | translate }}
+        </button>
+      </nz-upload>
+    </nz-form-control>
+  </nz-form-item>
+</ng-template>

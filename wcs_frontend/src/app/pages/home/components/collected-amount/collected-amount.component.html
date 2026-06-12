@@ -1,0 +1,42 @@
+<div class="collected-amount">
+  <h3 class="section-title">{{ '催收金额' | translate }}</h3>
+  @if (asOfDate()) {
+    <p class="as-of-date">{{ '截至日期' | translate }}: {{ asOfDate() }} | {{ '月份' | translate }}: {{ month() }}</p>
+  }
+
+  @if (data(); as d) {
+    <!-- Summary Cards -->
+    <div nz-row [nzGutter]="[16, 16]" class="summary-row">
+      <div nz-col [nzSpan]="6">
+        <nz-card class="summary-card">
+          <div class="summary-label">{{ 'MTD总催收金额' | translate }}</div>
+          <div class="summary-value">{{ d.totalMtdAmount | number:'1.0-0' }}</div>
+        </nz-card>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <nz-card class="summary-card">
+          <div class="summary-label">{{ '日均催收金额' | translate }}</div>
+          <div class="summary-value">{{ d.totalDailyAvgAmount | number:'1.0-0' }}</div>
+        </nz-card>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <nz-card class="summary-card">
+          <div class="summary-label">{{ 'MTD催收账户数' | translate }}</div>
+          <div class="summary-value">{{ d.totalMtdAccounts | number }}</div>
+        </nz-card>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <nz-card class="summary-card">
+          <div class="summary-label">{{ '日均催收账户数' | translate }}</div>
+          <div class="summary-value">{{ d.totalDailyAvgAccounts | number:'1.1-1' }}</div>
+        </nz-card>
+      </div>
+    </div>
+
+    @if (mtdBarOptions(); as opts) {
+      <div class="chart-panel">
+        <div echarts [options]="opts" [autoResize]="true" class="chart-container"></div>
+      </div>
+    }
+  }
+</div>
