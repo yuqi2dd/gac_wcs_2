@@ -7410,5 +7410,13 @@
   "获取表格失败": {
     "zh-CN": "获取表格失败",
     "en-US": "Failed to get table"
+  },
+  "敏感操作管理": {
+    "zh-CN": "敏感操作管理",
+    "en-US": "Sensitive Operation Management"
+  },
+  "敏感操作历史": {
+    "zh-CN": "敏感操作历史",
+    "en-US": "Sensitive Operation History"
   }
 }

@@ -25,5 +25,11 @@ export default [
     title: 'systemAdmin.processDefinition.routeTitle',
     data: { key: 'process-definition' },
     loadComponent: () => import('./process-definition/process-definition.component').then(m => m.ProcessDefinitionComponent)
+  },
+  {
+    path: 'sensitive-operation',
+    title: '敏感操作管理',
+    data: { key: 'sensitive-operation' },
+    loadComponent: () => import('./sensitive-operation/sensitive-operation.component').then(m => m.SensitiveOperationComponent)
   }
 ] satisfies Route[];

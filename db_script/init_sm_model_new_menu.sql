@@ -67,6 +67,7 @@ JOIN (
     SELECT '0000000106' MODEL_ID, '模块管理' MODEL_NAME, '/default/system-admin/model' MODEL_URL, 'build' ICON FROM DUAL UNION ALL
     SELECT '0000000109' MODEL_ID, '系统参数' MODEL_NAME, '/default/system-admin/system-param' MODEL_URL, 'control' ICON FROM DUAL UNION ALL
     SELECT '2000000502' MODEL_ID, '审批流程定义' MODEL_NAME, '/default/system-admin/process-definition' MODEL_URL, 'node-index' ICON FROM DUAL UNION ALL
+    SELECT '2000000504' MODEL_ID, '敏感操作管理' MODEL_NAME, '/default/system-admin/sensitive-operation' MODEL_URL, 'alert' ICON FROM DUAL UNION ALL
     SELECT '0000000111' MODEL_ID, '代码表管理' MODEL_NAME, '/default/biz-parameters/system-entity-manage' MODEL_URL, 'code' ICON FROM DUAL UNION ALL
     SELECT '0000000118' MODEL_ID, '行动代码管理' MODEL_NAME, '/default/biz-parameters/action-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
     SELECT '0000000301' MODEL_ID, '外呼号码配置' MODEL_NAME, '/default/biz-parameters/outbound-phone' MODEL_URL, 'phone' ICON FROM DUAL UNION ALL
