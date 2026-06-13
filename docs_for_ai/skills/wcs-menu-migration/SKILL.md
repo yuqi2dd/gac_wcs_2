@@ -1,0 +1,122 @@
+---
+name: wcs-menu-migration
+description: Migrate one legacy WCS menu from the old JSP/Spring WebAction system into the new Angular wcs_frontend and Spring Boot wcs_backend. Use when Codex is asked to migrate, inspect, plan, document, or verify a WCS menu, including tracing old MODEL_ID/MODEL_URL/objectName/objectEvent, JSP page functionality, workbench_strings internationalization keys, backend APIs, frontend routes, menu SQL, and menu migration logs.
+---
+
+# WCS Menu Migration
+
+Use this skill for one menu at a time. Treat `WCS/` as read-only source evidence and implement only in `wcs_frontend`, `wcs_backend`, `db_script`, and `docs_for_ai/menu_migration_logs`.
+
+## Required Reading
+
+Read in this order before changing code:
+
+1. `docs_for_ai/README.md`
+2. `docs_for_ai/standards/wcs-migration-workflow.md`
+3. `WCS/README.md`
+4. `docs_for_ai/standards/api-contract.md`
+5. `docs_for_ai/standards/backend-data-access.md`
+6. `docs_for_ai/standards/menu-routing.md`
+7. Target frontend/backend `docs_for_ai/README.md` when editing that side.
+8. Existing menu migration log, if present.
+
+## Menu Discovery
+
+Start from `旧系统菜单l.sql`.
+
+- Locate by `MODEL_ID` or menu name.
+- Record `MODEL_ID`, `MODEL_TYPE_ID`, `MODEL_NAME`, `MODEL_URL`, `MODEL_NAME_ENG`, `MODEL_KEY`.
+- Parse `MODEL_URL` into JSP path, `objectName`, `objectEvent`, and query parameters.
+- Decide the new route using existing route groups under `/default/<domain>/<feature>`.
+- Check `db_script/init_sm_model_new_menu.sql` for existing migrated menu data.
+
+Useful commands:
+
+```powershell
+rg -n "MODEL_ID|菜单名称|objectName|objectEvent" "旧系统菜单l.sql"
+rg -n "objectName|objectEvent" WCS\war -g "*.jsp"
+rg -n "<bean id=\"ObjectNameWebAction\"|ObjectName" WCS\config WCS\src WCS\app_src
+```
+
+## Legacy JSP Inventory
+
+Inventory the entry JSP and all directly reachable JSPs, dialogs, result pages, iframe targets, and export/download pages.
+
+Capture every visible or triggerable function:
+
+- Search fields, hidden fields, default values, validation, reset, sort, pagination.
+- Table columns, detail fields, enum labels, formatting, totals, selected rows.
+- Buttons and links: query, create, edit, delete, detail, save, back, assign, authorize, import, export, print, download.
+- JavaScript behavior: `onclick`, form submit, `window.open`, `showModalDialog`, iframe updates, synchronous Ajax, asynchronous Ajax.
+- Conditions: session/request/transient variables, permission checks, readonly/disabled logic, feature flags.
+- All `objectEvent` values and the parameters passed to each event.
+
+Do not mark a menu complete until every JSP function is implemented in the new system or explicitly listed in the migration log as intentionally deferred.
+
+## Internationalization
+
+When JSP fields use keys, resolve them before designing the new UI.
+
+Look for:
+
+- `<fmt:message key="..."/>`
+- `showNameKey`
+- JS strings containing `<fmt:message ...>`
+- XML metadata display keys
+
+Resolve keys from:
+
+- `WCS/config/workbench_strings_zh.properties`
+- `WCS/config/workbench_strings_en.properties`
+
+Record each field as `key -> zh -> en`. Preserve both Chinese and English in the new frontend i18n/config. If a key is missing or inconsistent, record it in the menu migration log.
+
+## Backend Mapping
+
+Map each old `objectEvent` to a new API.
+
+- Locate Spring Bean in `WCS/config/spring_web*.xml`.
+- Map `objectEvent=Query` to `actQuery`, `objectEvent=PreAdd` to `actPreAdd`, and so on.
+- Trace WebAction into Handler/Helper/Service/Command code.
+- Trace entities through `*.hbm.xml`, table names, fields, HQL, SQL, `JdbcTemplateEx`, `HibernateTemplateEx`, and stored procedures.
+- Prefer project-standard JPA repositories for clear CRUD. Use native query or `JdbcTemplate` only when the legacy query shape, performance, or Oracle-specific behavior justifies it.
+- Expose DTO-based APIs and return the project `ApiResponse` format.
+
+## Frontend Mapping
+
+Map the old JSP page set to a new Angular feature.
+
+- Place pages under `wcs_frontend/src/app/pages/<domain>/<feature>/`.
+- Register route under the domain routing file so it matches `SM_MODEL_NEW.MODEL_URL`.
+- Put HTTP calls and types in the feature service.
+- Put query form, table, modal, and enum config in feature config files when the local pattern supports it.
+- Reuse existing shared components and i18n patterns.
+- Implement all old visible functions or log explicit deferrals.
+
+## Migration Log Checklist
+
+Create or update:
+
+```text
+docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md
+```
+
+Include:
+
+- Menu information: old URL, new route, menu SQL status.
+- Legacy entrypoints: JSPs, `objectName`, `objectEvent`, WebAction methods.
+- JSP function inventory: fields, columns, buttons, links, dialogs, AJAX, import/export, validation, conditions.
+- Internationalization inventory: key, Chinese value, English value, missing or inconsistent keys.
+- New frontend entrypoints: route, page directory, service, config, i18n.
+- New backend entrypoints: Controller, Service, DTO, Repository, API list.
+- Database dependencies and data access decision.
+- Problems, deferrals, and verification checklist.
+
+## Completion Criteria
+
+A menu migration is complete only when:
+
+- Menu SQL, Angular route, frontend page, backend API, and migration log agree.
+- Every old JSP visible/triggerable function is implemented or explicitly deferred with reason.
+- All JSP i18n keys used by migrated UI are resolved from old zh/en properties or logged as missing.
+- Backend smoke tests and frontend build or targeted manual verification have been run, or any skipped verification is documented with reason.
