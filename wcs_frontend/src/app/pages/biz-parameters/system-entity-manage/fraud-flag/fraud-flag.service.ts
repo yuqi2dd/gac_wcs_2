@@ -1,45 +1,37 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { BaseHttpService } from '@core/services/http/base-http.service';
-
-interface FraudFlagQueryResponse {
-  pager: {
-    items: RawFraudFlagDetail[];
-    total: number;
-  };
-}
-
-interface RawFraudFlagDetail {
-  fraudId: string;
-  fraudName: string;
-  description: string | null;
-  updateUserId: string;
-  updateDt: string;
-}
 
 export interface FraudFlagDetail {
   fraudId: string;
   fraudName: string;
-  description: string | null;
-  updateUserId: string;
-  updateDt: string;
+  description?: string | null;
+  updateUserId?: string | null;
+  updateDt?: string | null;
 }
 
-export interface FraudFlagAddRequest {
+export interface FraudFlagQueryResponse {
+  items: FraudFlagDetail[];
+  total: number;
+  page: number;
+  size: number;
+  pages: number;
+  first: boolean;
+  last: boolean;
+}
+
+export interface FraudFlagPreUpdateResponse {
+  record: FraudFlagDetail;
+}
+
+export interface FraudFlagSaveRequest {
   fraudId: string;
   fraudName: string;
-  description: string | null;
+  description?: string | null;
 }
 
-export interface FraudFlagUpdateRequest {
-  fraudId: string;
-  fraudName: string;
-  description: string | null;
-}
-
-export interface FraudFlagDeleteRequest {
+export interface FraudFlagRemoveRequest {
   fraudId: string[];
 }
 
@@ -47,48 +39,34 @@ export interface FraudFlagDeleteRequest {
   providedIn: 'root'
 })
 export class FraudFlagService {
-  private http = inject(BaseHttpService);
+  private readonly http = inject(BaseHttpService);
+  private readonly baseUrl = '/wcs/systementity/fraudflag';
 
-  query(params: { page?: number; size?: number; sys_query_field?: string; sys_query_value?: string }): Observable<{ list: FraudFlagDetail[]; total: number }> {
-    return this.http.get<FraudFlagQueryResponse>('/wcs/caseflag/fraudFlag/query', params).pipe(
-      map(response => ({
-        list: response.pager.items.map(this.toFraudFlagDetail),
-        total: response.pager.total
-      }))
-    );
+  query(page: number, size: number): Observable<FraudFlagQueryResponse> {
+    return this.http.get(`${this.baseUrl}/query`, { page, size });
   }
 
-  getDetail(fraudId: string): Observable<FraudFlagDetail> {
-    return this.http.get<RawFraudFlagDetail>('/wcs/caseflag/fraudFlag/detail', { fraudId }).pipe(map(this.toFraudFlagDetail));
+  preAdd(): Observable<void> {
+    return this.http.get(`${this.baseUrl}/preadd`);
   }
 
-  preAdd(fraudId?: string): Observable<any> {
-    return this.http.get('/wcs/caseflag/fraudFlag/pre-add', { fraudId });
+  detail(fraudId: string): Observable<FraudFlagDetail> {
+    return this.http.get(`${this.baseUrl}/detail`, { fraudId });
   }
 
-  add(req: FraudFlagAddRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/fraudFlag/add', req);
+  preUpdate(fraudId: string): Observable<FraudFlagPreUpdateResponse> {
+    return this.http.get(`${this.baseUrl}/preupdate`, { fraudId });
   }
 
-  preUpdate(fraudId: string): Observable<FraudFlagDetail> {
-    return this.http.get<RawFraudFlagDetail>('/wcs/caseflag/fraudFlag/pre-update', { fraudId }).pipe(map(this.toFraudFlagDetail));
+  add(request: FraudFlagSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/add`, request, { needSuccessInfo: true });
   }
 
-  update(req: FraudFlagUpdateRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/fraudFlag/update', req);
+  update(request: FraudFlagSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/update`, request, { needSuccessInfo: true });
   }
 
-  remove(req: FraudFlagDeleteRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/fraudFlag/remove', req);
-  }
-
-  private toFraudFlagDetail(item: RawFraudFlagDetail): FraudFlagDetail {
-    return {
-      fraudId: item.fraudId,
-      fraudName: item.fraudName,
-      description: item.description,
-      updateUserId: item.updateUserId,
-      updateDt: item.updateDt
-    };
+  remove(request: FraudFlagRemoveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/remove`, request, { needSuccessInfo: true });
   }
 }

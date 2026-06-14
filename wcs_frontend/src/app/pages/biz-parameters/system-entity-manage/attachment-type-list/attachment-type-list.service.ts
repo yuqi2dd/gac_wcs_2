@@ -1,89 +1,72 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { BaseHttpService } from '@core/services/http/base-http.service';
 
-import { NzSafeAny } from 'ng-zorro-antd/core/types';
-
-interface AttachmentTypeQueryResponse {
-  items: RawAttachmentTypeDetail[];
-  total: number;
-}
-
-interface RawAttachmentTypeDetail {
-  typId: string;
-  typName: string;
-  typDesc: string | null;
-  isvalid: 'Y' | 'N';
-}
-
 export interface AttachmentTypeDetail {
-  attachmentTypeId: string;
-  attachmentTypeName: string;
-  description: string | null;
-  status: 'Y' | 'N';
-}
-
-export interface AttachmentTypeAddRequest {
   typId: string;
   typName: string;
+  typDesc?: string | null;
   isvalid: 'Y' | 'N';
-  typDesc: string | null;
 }
 
-export interface AttachmentTypeDeleteRequest {
+export interface AttachmentTypeQueryResponse {
+  items: AttachmentTypeDetail[];
+  total: number;
+  page: number;
+  size: number;
+  pages: number;
+  first: boolean;
+  last: boolean;
+}
+
+export interface AttachmentTypePreUpdateResponse {
+  record: AttachmentTypeDetail;
+}
+
+export interface AttachmentTypeSaveRequest {
+  typId: string;
+  typName: string;
+  typDesc?: string | null;
+  isvalid: 'Y' | 'N';
+}
+
+export interface AttachmentTypeRemoveRequest {
   typId: string[];
 }
 
 @Injectable({
   providedIn: 'root'
 })
-export class SystemEntityManageService {
-  private http = inject(BaseHttpService);
+export class AttachmentTypeService {
+  private readonly http = inject(BaseHttpService);
+  private readonly baseUrl = '/wcs/systementity/attachmenttype';
 
-  query(param: { pageIndex: number; pageSize: number }): Observable<{ list: AttachmentTypeDetail[]; total: number }> {
-    return this.http.get<AttachmentTypeQueryResponse>('/supplement/attachmentType/query', param).pipe(
-      map(response => {
-        return {
-          list: response.items.map(item => ({
-            attachmentTypeId: item.typId,
-            attachmentTypeName: item.typName,
-            description: item.typDesc,
-            status: item.isvalid
-          })),
-          total: response.total
-        };
-      })
-    );
+  query(page: number, size: number): Observable<AttachmentTypeQueryResponse> {
+    return this.http.get(`${this.baseUrl}/query`, { page, size });
   }
 
-  getDetail(attachmentTypeId: string): Observable<AttachmentTypeDetail> {
-    return this.http.get<NzSafeAny>(`/supplement/attachmentType/detail`, { typId: attachmentTypeId }).pipe(
-      map(item => {
-        return {
-          attachmentTypeId: item.typId,
-          attachmentTypeName: item.typName,
-          description: item.typDesc,
-          status: item.isvalid
-        };
-      })
-    );
+  preAdd(): Observable<void> {
+    return this.http.get(`${this.baseUrl}/preadd`);
   }
 
-  add(req: AttachmentTypeAddRequest): Observable<void> {
-    return this.http.post('/supplement/attachmentType/add', req);
+  detail(typId: string): Observable<AttachmentTypeDetail> {
+    return this.http.get(`${this.baseUrl}/detail`, { typId });
   }
 
-  update(attachmentTypeId: string, req: AttachmentTypeAddRequest): Observable<void> {
-    return this.http.post(`/supplement/attachmentType/update`, { attachmentTypeId, ...req });
+  preUpdate(typId: string): Observable<AttachmentTypePreUpdateResponse> {
+    return this.http.get(`${this.baseUrl}/preupdate`, { typId });
   }
 
-  delete(req: AttachmentTypeDeleteRequest): Observable<void> {
-    return this.http.post(`/supplement/attachmentType/remove`, req);
+  add(request: AttachmentTypeSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/add`, request, { needSuccessInfo: true });
   }
 
-  queryCodeTable(): Observable<Array<{ code: string; value: string }>> {
-    return this.http.get('/supplement/attachmentType/query-code-table');
+  update(request: AttachmentTypeSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/update`, request, { needSuccessInfo: true });
+  }
+
+  remove(request: AttachmentTypeRemoveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/remove`, request, { needSuccessInfo: true });
   }
 }

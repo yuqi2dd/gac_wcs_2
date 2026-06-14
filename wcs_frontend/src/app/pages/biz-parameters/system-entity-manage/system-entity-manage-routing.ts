@@ -29,27 +29,6 @@ export default [
         data: { key: 'client-group-code' },
         loadComponent: () => import('./client-group-code/client-group-code.component').then(m => m.ClientGroupCodeComponent)
       },
-      {
-        path: 'overdue-flag',
-        title: '代码表管理',
-        data: { key: 'overdue-flag' },
-        loadComponent: () => import('./overdue-flag/overdue-flag.component').then(m => m.OverdueFlagComponent)
-      },
-      {
-        path: 'fraud-flag',
-        title: '代码表管理',
-        loadComponent: () => import('./fraud-flag/fraud-flag.component').then(m => m.FraudFlagComponent)
-      },
-      {
-        path: 'client-group-code',
-        title: '代码表管理',
-        loadComponent: () => import('./client-group-code/client-group-code.component').then(m => m.ClientGroupCodeComponent)
-      },
-      {
-        path: 'overdue-flag',
-        title: '代码表管理',
-        loadComponent: () => import('./overdue-flag/overdue-flag.component').then(m => m.OverdueFlagComponent)
-      },
       { path: '', redirectTo: 'attachment-type-list', pathMatch: 'full' }
     ]
   }

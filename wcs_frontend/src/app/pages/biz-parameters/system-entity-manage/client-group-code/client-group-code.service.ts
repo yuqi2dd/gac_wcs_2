@@ -1,45 +1,37 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { BaseHttpService } from '@core/services/http/base-http.service';
 
-interface ClientGroupCodeQueryResponse {
-  pager: {
-    items: RawClientGroupCodeDetail[];
-    total: number;
-  };
-}
-
-interface RawClientGroupCodeDetail {
-  clientGroupId: string;
-  groupName: string;
-  description: string | null;
-  updateUserId: string;
-  updateDt: string;
-}
-
 export interface ClientGroupCodeDetail {
   clientGroupId: string;
-  groupName: string;
-  description: string | null;
-  updateUserId: string;
-  updateDt: string;
+  clientGroupName: string;
+  description?: string | null;
+  updateUserId?: string | null;
+  updateDt?: string | null;
 }
 
-export interface ClientGroupCodeAddRequest {
+export interface ClientGroupCodeQueryResponse {
+  items: ClientGroupCodeDetail[];
+  total: number;
+  page: number;
+  size: number;
+  pages: number;
+  first: boolean;
+  last: boolean;
+}
+
+export interface ClientGroupCodePreUpdateResponse {
+  record: ClientGroupCodeDetail;
+}
+
+export interface ClientGroupCodeSaveRequest {
   clientGroupId: string;
   clientGroupName: string;
-  description: string | null;
+  description?: string | null;
 }
 
-export interface ClientGroupCodeUpdateRequest {
-  clientGroupId: string;
-  clientGroupName: string;
-  description: string | null;
-}
-
-export interface ClientGroupCodeDeleteRequest {
+export interface ClientGroupCodeRemoveRequest {
   clientGroupId: string[];
 }
 
@@ -47,48 +39,34 @@ export interface ClientGroupCodeDeleteRequest {
   providedIn: 'root'
 })
 export class ClientGroupCodeService {
-  private http = inject(BaseHttpService);
+  private readonly http = inject(BaseHttpService);
+  private readonly baseUrl = '/wcs/systementity/clientgroupcode';
 
-  query(params: { page?: number; size?: number; sys_query_field?: string; sys_query_value?: string }): Observable<{ list: ClientGroupCodeDetail[]; total: number }> {
-    return this.http.get<ClientGroupCodeQueryResponse>('/wcs/caseflag/clientGroupCode/query', params).pipe(
-      map(response => ({
-        list: response.pager.items.map(this.toClientGroupCodeDetail),
-        total: response.pager.total
-      }))
-    );
+  query(page: number, size: number): Observable<ClientGroupCodeQueryResponse> {
+    return this.http.get(`${this.baseUrl}/query`, { page, size });
   }
 
-  getDetail(clientGroupId: string): Observable<ClientGroupCodeDetail> {
-    return this.http.get<RawClientGroupCodeDetail>('/wcs/caseflag/clientGroupCode/detail', { clientGroupId }).pipe(map(this.toClientGroupCodeDetail));
+  preAdd(): Observable<void> {
+    return this.http.get(`${this.baseUrl}/preadd`);
   }
 
-  preAdd(clientGroupId?: string): Observable<any> {
-    return this.http.get('/wcs/caseflag/clientGroupCode/pre-add', { clientGroupId });
+  detail(clientGroupId: string): Observable<ClientGroupCodeDetail> {
+    return this.http.get(`${this.baseUrl}/detail`, { clientGroupId });
   }
 
-  add(req: ClientGroupCodeAddRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/clientGroupCode/add', req);
+  preUpdate(clientGroupId: string): Observable<ClientGroupCodePreUpdateResponse> {
+    return this.http.get(`${this.baseUrl}/preupdate`, { clientGroupId });
   }
 
-  preUpdate(clientGroupId: string): Observable<ClientGroupCodeDetail> {
-    return this.http.get<RawClientGroupCodeDetail>('/wcs/caseflag/clientGroupCode/pre-update', { clientGroupId }).pipe(map(this.toClientGroupCodeDetail));
+  add(request: ClientGroupCodeSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/add`, request, { needSuccessInfo: true });
   }
 
-  update(req: ClientGroupCodeUpdateRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/clientGroupCode/update', req);
+  update(request: ClientGroupCodeSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/update`, request, { needSuccessInfo: true });
   }
 
-  remove(req: ClientGroupCodeDeleteRequest): Observable<void> {
-    return this.http.post('/wcs/caseflag/clientGroupCode/remove', req);
-  }
-
-  private toClientGroupCodeDetail(item: RawClientGroupCodeDetail): ClientGroupCodeDetail {
-    return {
-      clientGroupId: item.clientGroupId,
-      groupName: item.groupName,
-      description: item.description,
-      updateUserId: item.updateUserId,
-      updateDt: item.updateDt
-    };
+  remove(request: ClientGroupCodeRemoveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/remove`, request, { needSuccessInfo: true });
   }
 }

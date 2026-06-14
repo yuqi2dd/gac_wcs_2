@@ -1,47 +1,41 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { BaseHttpService } from '@core/services/http/base-http.service';
-
-interface CityRegionQueryResponse {
-  pager: {
-    items: RawCityRegionDetail[];
-    total: number;
-  };
-}
-
-interface RawCityRegionDetail {
-  regionCode: string;
-  regionName: string;
-  regionDescription: string | null;
-  isActive: 'Y' | 'N';
-}
 
 export interface CityRegionDetail {
   regionCode: string;
   regionName: string;
-  regionDescription: string | null;
-  isActive: 'Y' | 'N';
-}
-
-export interface CityRegionAddRequest {
-  regionCode: string;
-  regionName: string;
-  regionDesc: string | null;
-  regionNameEn: string;
-  regionDescEn: string | null;
+  regionDescription?: string | null;
+  regionNameEn?: string | null;
+  regionDescriptionEn?: string | null;
   isvalid: 'Y' | 'N';
 }
 
-export interface CityRegionUpdateRequest {
-  regionCode: string;
-  regionName: string;
-  regionDescription: string | null;
-  isActive: 'Y' | 'N';
+export interface CityRegionQueryResponse {
+  items: CityRegionDetail[];
+  total: number;
+  page: number;
+  size: number;
+  pages: number;
+  first: boolean;
+  last: boolean;
 }
 
-export interface CityRegionDeleteRequest {
+export interface CityRegionPreUpdateResponse {
+  record: CityRegionDetail;
+}
+
+export interface CityRegionSaveRequest {
+  regionCode: string;
+  regionName: string;
+  regionDescription?: string | null;
+  regionNameEn?: string | null;
+  regionDescriptionEn?: string | null;
+  isvalid: 'Y' | 'N';
+}
+
+export interface CityRegionRemoveRequest {
   regionCode: string[];
 }
 
@@ -49,48 +43,34 @@ export interface CityRegionDeleteRequest {
   providedIn: 'root'
 })
 export class CityRegionService {
-  private http = inject(BaseHttpService);
+  private readonly http = inject(BaseHttpService);
+  private readonly baseUrl = '/wcs/systementity/cityregion';
 
-  query(params: { sys_query_field?: string; sys_query_value?: string }): Observable<{ list: CityRegionDetail[]; total: number }> {
-    // No pagination for this module
-    return this.http.get<CityRegionQueryResponse>('/workbench/cityRegion/query', params).pipe(
-      map(response => ({
-        list: response.pager.items.map(this.toCityRegionDetail),
-        total: response.pager.total
-      }))
-    );
+  query(page: number, size: number): Observable<CityRegionQueryResponse> {
+    return this.http.get(`${this.baseUrl}/query`, { page, size });
   }
 
-  getDetail(regionCode: string): Observable<CityRegionDetail> {
-    return this.http.get<RawCityRegionDetail>('/workbench/cityRegion/detail', { regionCode }).pipe(map(this.toCityRegionDetail));
+  preAdd(): Observable<void> {
+    return this.http.get(`${this.baseUrl}/preadd`);
   }
 
-  // preAdd(regionCode?: string): Observable<any> {
-  //   return this.http.get('/workbench/cityRegion/pre-add', { regionCode });
-  // }
-
-  add(req: CityRegionAddRequest): Observable<void> {
-    return this.http.post('/workbench/cityRegion/add', req);
+  detail(regionCode: string): Observable<CityRegionDetail> {
+    return this.http.get(`${this.baseUrl}/detail`, { regionCode });
   }
 
-  preUpdate(regionCode: string): Observable<CityRegionDetail> {
-    return this.http.get<RawCityRegionDetail>('/workbench/cityRegion/pre-update', { regionCode }).pipe(map(this.toCityRegionDetail));
+  preUpdate(regionCode: string): Observable<CityRegionPreUpdateResponse> {
+    return this.http.get(`${this.baseUrl}/preupdate`, { regionCode });
   }
 
-  update(req: CityRegionUpdateRequest): Observable<void> {
-    return this.http.post('/workbench/cityRegion/update', req);
+  add(request: CityRegionSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/add`, request, { needSuccessInfo: true });
   }
 
-  remove(req: CityRegionDeleteRequest): Observable<void> {
-    return this.http.post('/workbench/cityRegion/remove', req);
+  update(request: CityRegionSaveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/update`, request, { needSuccessInfo: true });
   }
 
-  private toCityRegionDetail(item: RawCityRegionDetail): CityRegionDetail {
-    return {
-      regionCode: item.regionCode,
-      regionName: item.regionName,
-      regionDescription: item.regionDescription,
-      isActive: item.isActive
-    };
+  remove(request: CityRegionRemoveRequest): Observable<void> {
+    return this.http.post(`${this.baseUrl}/remove`, request, { needSuccessInfo: true });
   }
 }

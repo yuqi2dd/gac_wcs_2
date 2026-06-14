@@ -1,11 +1,17 @@
 <div class="normal-table-wrap">
-  <app-data-list [btnTemplate]="tableBtns" [tableConfig]="currentTableConfig" [tableData]="dataList" [tableTitle]="'欺诈标识管理' | translate" (pageIndexChange)="onQueryParamsChange($event)">
-    <ng-template #operationTpl let-dataItem="$$dataItem">
-      <div class="operation-cell">
-        <button nz-button nzType="link" (click)="view(dataItem.fraudId)">{{ '查看' | translate }}</button>
-        <button nz-button nzType="link" (click)="edit(dataItem.fraudId)">{{ '编辑' | translate }}</button>
-        <button nz-button nzDanger nzType="link" (click)="deleteItem(dataItem.fraudId)">{{ '删除' | translate }}</button>
-      </div>
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'欺诈标识管理' | translate"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.fraudId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.fraudId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="delete(data.fraudId)">{{ '删除' | translate }}</button>
     </ng-template>
   </app-data-list>
 </div>

@@ -1,7 +1,7 @@
 <div class="normal-table-wrap">
   <div nz-row [nzGutter]="12">
     <div nz-col [nzSpan]="7">
-      <nz-card [nzBodyStyle]="{ padding: '8px' }" [nzTitle]="'代码类型列表' | translate">
+      <nz-card [nzBodyStyle]="{ padding: '8px' }" [nzTitle]="'代码表管理' | translate">
         <ul nz-menu nzMatchRouter nzMode="inline">
           <li *ngFor="let entity of entityLinks" nz-menu-item routerLinkActive="ant-menu-item-selected" [routerLink]="entity.route">
             {{ entity.name | translate }}
@@ -11,7 +11,7 @@
     </div>
 
     <div nz-col [nzSpan]="17">
-      <nz-card [nzBodyStyle]="{ padding: '0' }" [nzTitle]="'代码管理' | translate">
+      <nz-card [nzBodyStyle]="{ padding: '0' }" [nzTitle]="'代码表管理' | translate">
         <router-outlet></router-outlet>
       </nz-card>
     </div>

@@ -21,33 +21,8 @@ export default [
     loadChildren: () => import('./system-entity-manage/system-entity-manage-routing')
   },
   {
-    path: 'action-code',
-    title: '行动代码 ',
-    loadChildren: () => import('./action-code/action-code-routing')
-  },
-  {
-    path: 'outbound-phone',
-    title: '外呼号码配置',
-    loadChildren: () => import('./outbound-phone/outbound-phone-routing')
-  },
-  {
-    path: 'waive-off-approval',
-    title: '费用减免配置',
-    loadChildren: () => import('./waive-off-approval/waive-off-approval-routing')
-  },
-  {
     path: 'collection-que-define',
     title: '任务类型配置',
     loadChildren: () => import('./collection-que-define/collection-que-define-routing')
-  },
-  {
-    path: 'email-setting',
-    title: '邮箱管理',
-    loadChildren: () => import('./email-setting/email-setting-routing')
-  },
-  {
-    path: 'enum-setting',
-    title: '枚举值管理',
-    loadChildren: () => import('./enum-setting/enum-setting-routing')
   }
 ] satisfies Route[];
