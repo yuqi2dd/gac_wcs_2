@@ -88,13 +88,13 @@ public class UserService {
     public LegacyUserDto getDetail(String userId) {
         return userRepository.findById(userId)
                 .map(this::toDto)
-                .orElseThrow(() -> new WcsException("NOT_FOUND", "User not found: " + userId));
+                .orElseThrow(() -> new WcsException("NOT_FOUND", "用户不存在：" + userId));
     }
 
     @Transactional
     public void create(UserCreateRequest req) {
         if (userRepository.existsById(req.getUserId())) {
-            throw new WcsException("BAD_REQUEST", "User already exists: " + req.getUserId());
+            throw new WcsException("BAD_REQUEST", "用户已存在：" + req.getUserId());
         }
         validatePassword(req.getPassword());
 
@@ -118,7 +118,7 @@ public class UserService {
     @Transactional
     public void update(String userId, UserUpdateRequest req) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new WcsException("NOT_FOUND", "User not found: " + userId));
+                .orElseThrow(() -> new WcsException("NOT_FOUND", "用户不存在：" + userId));
         applyUpdateFields(user, req);
 
         if (req.getPassword() != null && !req.getPassword().isBlank()) {
@@ -139,7 +139,7 @@ public class UserService {
     @Transactional
     public void delete(String userId) {
         if (!userRepository.existsById(userId)) {
-            throw new WcsException("NOT_FOUND", "User not found: " + userId);
+            throw new WcsException("NOT_FOUND", "用户不存在：" + userId);
         }
         userPositionRepository.deleteByUserId(userId);
         userPasswordHistoryRepository.deleteByUserId(userId);
@@ -159,9 +159,9 @@ public class UserService {
     @Transactional
     public void changePassword(String userId, String oldPassword, String newPassword) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new WcsException("NOT_FOUND", "User not found: " + userId));
+                .orElseThrow(() -> new WcsException("NOT_FOUND", "用户不存在：" + userId));
         if (!isPasswordMatch(user, oldPassword)) {
-            throw new WcsException("VALIDATION_ERROR", "Original password is incorrect");
+            throw new WcsException("VALIDATION_ERROR", "原密码错误");
         }
         validatePassword(newPassword);
         String encryptedPassword = encryptPwd(user.getUserId(), newPassword);
@@ -211,21 +211,21 @@ public class UserService {
 
     private void assertUserExists(String userId) {
         if (!userRepository.existsById(userId)) {
-            throw new WcsException("NOT_FOUND", "User not found: " + userId);
+            throw new WcsException("NOT_FOUND", "用户不存在：" + userId);
         }
     }
 
     private void validatePassword(String password) {
         if (password == null || password.isBlank()) {
-            throw new WcsException("VALIDATION_ERROR", "Password is required");
+            throw new WcsException("VALIDATION_ERROR", "密码不能为空");
         }
         if (password.length() < 8) {
-            throw new WcsException("VALIDATION_ERROR", "Password too short");
+            throw new WcsException("VALIDATION_ERROR", "密码长度不足");
         }
         boolean hasLetter = password.chars().anyMatch(Character::isLetter);
         boolean hasDigit = password.chars().anyMatch(Character::isDigit);
         if (!hasLetter || !hasDigit) {
-            throw new WcsException("VALIDATION_ERROR", "Password must include letters and digits");
+            throw new WcsException("VALIDATION_ERROR", "密码必须同时包含字母和数字");
         }
     }
 
@@ -241,7 +241,7 @@ public class UserService {
         boolean reused = userPasswordHistoryRepository.findTop10ByUserIdOrderByCreateTimeDesc(userId).stream()
                 .anyMatch(history -> encryptedPassword.equals(history.getPassWord()));
         if (reused) {
-            throw new WcsException("VALIDATION_ERROR", "Password has been used in recent history");
+            throw new WcsException("VALIDATION_ERROR", "新密码不能与近期使用过的密码相同");
         }
     }
 

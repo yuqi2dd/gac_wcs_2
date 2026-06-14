@@ -79,16 +79,16 @@ public class CategoryPositionService {
     @Transactional
     public void create(CategoryPositionCreateRequest req) {
         if (req == null) {
-            throw new WcsException("CATEGORY_POSITION_INVALID_REQUEST", "request body is required");
+            throw new WcsException("CATEGORY_POSITION_INVALID_REQUEST", "请求体不能为空");
         }
-        String taskCategoryId = requireText(req.getTaskCategoryId(), "taskCategoryId is required");
-        String positionId = requireText(req.getPositionId(), "positionId is required");
+        String taskCategoryId = requireText(req.getTaskCategoryId(), "任务分类编号不能为空");
+        String positionId = requireText(req.getPositionId(), "岗位编号不能为空");
         int power = requirePower(req.getPower());
 
         findTaskCategory(taskCategoryId);
         findPosition(positionId);
         if (categoryPositionRepository.existsByTaskCategoryIdAndPositionId(taskCategoryId, positionId)) {
-            throw new WcsException("CATEGORY_POSITION_EXISTS", "Category position mapping already exists: " + taskCategoryId + "/" + positionId);
+            throw new WcsException("CATEGORY_POSITION_EXISTS", "任务分类岗位映射已存在：" + taskCategoryId + "/" + positionId);
         }
 
         TaskCategoryPosition mapping = new TaskCategoryPosition();
@@ -109,7 +109,7 @@ public class CategoryPositionService {
     @Transactional
     public void update(String taskCategoryId, String positionId, CategoryPositionUpdateRequest req) {
         if (req == null) {
-            throw new WcsException("CATEGORY_POSITION_INVALID_REQUEST", "request body is required");
+            throw new WcsException("CATEGORY_POSITION_INVALID_REQUEST", "请求体不能为空");
         }
         TaskCategoryPosition mapping = findMapping(taskCategoryId, positionId);
         mapping.setPower(requirePower(req.getPower()));
@@ -123,24 +123,24 @@ public class CategoryPositionService {
     }
 
     private TaskCategoryPosition findMapping(String taskCategoryId, String positionId) {
-        String normalizedTaskCategoryId = requireText(taskCategoryId, "taskCategoryId is required");
-        String normalizedPositionId = requireText(positionId, "positionId is required");
+        String normalizedTaskCategoryId = requireText(taskCategoryId, "任务分类编号不能为空");
+        String normalizedPositionId = requireText(positionId, "岗位编号不能为空");
         return categoryPositionRepository.findByTaskCategoryIdAndPositionId(normalizedTaskCategoryId, normalizedPositionId)
                 .orElseThrow(() -> new WcsException(
                         "CATEGORY_POSITION_NOT_FOUND",
-                        "Category position mapping not found: " + normalizedTaskCategoryId + "/" + normalizedPositionId));
+                        "任务分类岗位映射不存在：" + normalizedTaskCategoryId + "/" + normalizedPositionId));
     }
 
     private TaskCategory findTaskCategory(String taskCategoryId) {
-        String normalized = requireText(taskCategoryId, "taskCategoryId is required");
+        String normalized = requireText(taskCategoryId, "任务分类编号不能为空");
         return taskCategoryRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "Task category not found: " + normalized));
+                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "任务分类不存在：" + normalized));
     }
 
     private Position findPosition(String positionId) {
-        String normalized = requireText(positionId, "positionId is required");
+        String normalized = requireText(positionId, "岗位编号不能为空");
         return positionRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("POSITION_NOT_FOUND", "Position not found: " + normalized));
+                .orElseThrow(() -> new WcsException("POSITION_NOT_FOUND", "岗位不存在：" + normalized));
     }
 
     private CategoryPositionItemDto toItemDto(TaskCategoryPosition mapping, TaskCategory taskCategory, Position position) {
@@ -163,7 +163,7 @@ public class CategoryPositionService {
 
     private int requirePower(Integer power) {
         if (power == null || power < 0 || power > 999) {
-            throw new WcsException("CATEGORY_POSITION_INVALID_POWER", "power must be an integer between 0 and 999");
+            throw new WcsException("CATEGORY_POSITION_INVALID_POWER", "权重必须是 0 到 999 之间的整数");
         }
         return power;
     }

@@ -44,7 +44,7 @@ public class CityRegionService {
     public void create(CityRegionSaveRequest request) {
         String regionCode = requireRegionCode(request.regionCode());
         if (cityRegionRepository.existsById(regionCode)) {
-            throw new WcsException("CITY_REGION_EXISTS", "Region already exists: " + regionCode);
+            throw new WcsException("CITY_REGION_EXISTS", "区域已存在：" + regionCode);
         }
         CityRegion entity = new CityRegion();
         entity.setRegionCode(regionCode);
@@ -76,14 +76,14 @@ public class CityRegionService {
             cityRegionRepository.deleteAllByIdInBatch(ids);
             cityRegionRepository.flush();
         } catch (DataIntegrityViolationException ex) {
-            throw new WcsException("CITY_REGION_IN_USE", "Region is referenced and cannot be deleted");
+            throw new WcsException("CITY_REGION_IN_USE", "区域已被引用，无法删除");
         }
     }
 
     private void applyFields(CityRegion entity, CityRegionSaveRequest request) {
-        String regionName = requireText(request.regionName(), "Region name is required");
+        String regionName = requireText(request.regionName(), "区域名称不能为空");
         if (regionName.length() > 30) {
-            throw new WcsException("CITY_REGION_INVALID_NAME", "Region name must be at most 30 characters");
+            throw new WcsException("CITY_REGION_INVALID_NAME", "区域名称长度不能超过 30 个字符");
         }
         entity.setRegionName(regionName);
         entity.setRegionDesc(blankToNull(request.regionDescription()));
@@ -93,9 +93,9 @@ public class CityRegionService {
     }
 
     private CityRegion findById(String regionCode) {
-        String normalized = requireText(regionCode, "Region code is required");
+        String normalized = requireText(regionCode, "区域编号不能为空");
         return cityRegionRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("CITY_REGION_NOT_FOUND", "Region not found: " + normalized));
+                .orElseThrow(() -> new WcsException("CITY_REGION_NOT_FOUND", "区域不存在：" + normalized));
     }
 
     private CityRegionDto toDto(CityRegion entity) {
@@ -110,15 +110,15 @@ public class CityRegionService {
 
     private List<String> normalizeIds(List<String> values, String label) {
         if (values == null || values.isEmpty()) {
-            throw new WcsException("CITY_REGION_INVALID_REQUEST", "No " + label + " ids were provided");
+            throw new WcsException("CITY_REGION_INVALID_REQUEST", "未提供" + label + "编号");
         }
-        return values.stream().map(value -> requireText(value, "Region code is required")).distinct().toList();
+        return values.stream().map(value -> requireText(value, "区域编号不能为空")).distinct().toList();
     }
 
     private String requireRegionCode(String value) {
-        String normalized = requireText(value, "Region code is required");
+        String normalized = requireText(value, "区域编号不能为空");
         if (!REGION_CODE_PATTERN.matcher(normalized).matches()) {
-            throw new WcsException("CITY_REGION_INVALID_CODE", "Region code must be 4 characters using letters, digits, or underscore");
+            throw new WcsException("CITY_REGION_INVALID_CODE", "区域编号必须为 4 位，只能包含字母、数字或下划线");
         }
         return normalized;
     }
@@ -136,7 +136,7 @@ public class CityRegionService {
         }
         String normalized = value.trim().toUpperCase(Locale.ROOT);
         if (!normalized.equals("Y") && !normalized.equals("N")) {
-            throw new WcsException("CITY_REGION_INVALID_STATUS", "Status must be Y or N");
+            throw new WcsException("CITY_REGION_INVALID_STATUS", "状态只能是 Y 或 N");
         }
         return normalized;
     }

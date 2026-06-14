@@ -46,7 +46,7 @@ public class FraudFlagService {
     public void create(FraudFlagSaveRequest request, String operator) {
         String fraudId = requireFraudId(request.fraudId());
         if (fraudFlagRepository.existsById(fraudId)) {
-            throw new WcsException("FRAUD_FLAG_EXISTS", "Fraud flag already exists: " + fraudId);
+            throw new WcsException("FRAUD_FLAG_EXISTS", "欺诈标识已存在：" + fraudId);
         }
         FraudFlag entity = new FraudFlag();
         entity.setFraudId(fraudId);
@@ -78,21 +78,21 @@ public class FraudFlagService {
             fraudFlagRepository.deleteAllByIdInBatch(ids);
             fraudFlagRepository.flush();
         } catch (DataIntegrityViolationException ex) {
-            throw new WcsException("FRAUD_FLAG_IN_USE", "Fraud flag is referenced and cannot be deleted");
+            throw new WcsException("FRAUD_FLAG_IN_USE", "欺诈标识已被引用，无法删除");
         }
     }
 
     private void applyFields(FraudFlag entity, FraudFlagSaveRequest request, String operator) {
-        entity.setFraudName(requireText(request.fraudName(), "Fraud flag name is required"));
+        entity.setFraudName(requireText(request.fraudName(), "欺诈标识名称不能为空"));
         entity.setDescription(blankToNull(request.description()));
         entity.setUpdateUserId(blankToNull(operator));
         entity.setUpdateDt(new Timestamp(System.currentTimeMillis()));
     }
 
     private FraudFlag findById(String fraudId) {
-        String normalized = requireText(fraudId, "Fraud flag id is required");
+        String normalized = requireText(fraudId, "欺诈标识编号不能为空");
         return fraudFlagRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("FRAUD_FLAG_NOT_FOUND", "Fraud flag not found: " + normalized));
+                .orElseThrow(() -> new WcsException("FRAUD_FLAG_NOT_FOUND", "欺诈标识不存在：" + normalized));
     }
 
     private FraudFlagDto toDto(FraudFlag entity) {
@@ -106,15 +106,15 @@ public class FraudFlagService {
 
     private List<String> normalizeIds(List<String> values, String label) {
         if (values == null || values.isEmpty()) {
-            throw new WcsException("FRAUD_FLAG_INVALID_REQUEST", "No " + label + " ids were provided");
+            throw new WcsException("FRAUD_FLAG_INVALID_REQUEST", "未提供" + label + "编号");
         }
-        return values.stream().map(value -> requireText(value, "Fraud flag id is required")).distinct().toList();
+        return values.stream().map(value -> requireText(value, "欺诈标识编号不能为空")).distinct().toList();
     }
 
     private String requireFraudId(String value) {
-        String normalized = requireText(value, "Fraud flag id is required");
+        String normalized = requireText(value, "欺诈标识编号不能为空");
         if (!FRAUD_ID_PATTERN.matcher(normalized).matches()) {
-            throw new WcsException("FRAUD_FLAG_INVALID_ID", "Fraud flag id must be a 5-digit number");
+            throw new WcsException("FRAUD_FLAG_INVALID_ID", "欺诈标识编号必须为 5 位数字");
         }
         return normalized;
     }

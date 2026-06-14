@@ -59,22 +59,22 @@ public class SystemParamService {
     public SystemParamDetailDto getDetail(String orgId, String taskTypeId, String paramName) {
         return systemParamRepository.findById(buildId(orgId, taskTypeId, paramName))
                 .map(this::toDto)
-                .orElseThrow(() -> new WcsException("SYSTEM_PARAM_NOT_FOUND", "System param not found: " + orgId + "/" + taskTypeId + "/" + paramName));
+                .orElseThrow(() -> new WcsException("SYSTEM_PARAM_NOT_FOUND", "系统参数不存在：" + orgId + "/" + taskTypeId + "/" + paramName));
     }
 
     @Transactional
     public void create(SystemParamCreateRequest req) {
         if (req == null) {
-            throw new WcsException("SYSTEM_PARAM_INVALID_REQUEST", "request body is required");
+            throw new WcsException("SYSTEM_PARAM_INVALID_REQUEST", "请求体不能为空");
         }
         SystemParamId id = buildId(req.getOrgId(), req.getTaskTypeId(), req.getParamName());
         if (systemParamRepository.existsById(id)) {
-            throw new WcsException("SYSTEM_PARAM_EXISTS", "System param already exists: " + id.getOrgId() + "/" + id.getTaskTypeId() + "/" + id.getParamName());
+            throw new WcsException("SYSTEM_PARAM_EXISTS", "系统参数已存在：" + id.getOrgId() + "/" + id.getTaskTypeId() + "/" + id.getParamName());
         }
 
         SystemParam systemParam = new SystemParam();
         systemParam.setId(id);
-        systemParam.setParamValue(requireText(req.getParamValue(), "paramValue is required"));
+        systemParam.setParamValue(requireText(req.getParamValue(), "paramValue 不能为空"));
         systemParam.setParamDesc(trimToNull(req.getParamDesc()));
         systemParam.setParamDescEn(trimToNull(req.getParamDescEn()));
         systemParam.setIsvalid(validateYesNo(req.getIsvalid()));
@@ -85,10 +85,10 @@ public class SystemParamService {
     @Transactional
     public void update(String orgId, String taskTypeId, String paramName, SystemParamUpdateRequest req) {
         if (req == null) {
-            throw new WcsException("SYSTEM_PARAM_INVALID_REQUEST", "request body is required");
+            throw new WcsException("SYSTEM_PARAM_INVALID_REQUEST", "请求体不能为空");
         }
         SystemParam systemParam = systemParamRepository.findById(buildId(orgId, taskTypeId, paramName))
-                .orElseThrow(() -> new WcsException("SYSTEM_PARAM_NOT_FOUND", "System param not found: " + orgId + "/" + taskTypeId + "/" + paramName));
+                .orElseThrow(() -> new WcsException("SYSTEM_PARAM_NOT_FOUND", "系统参数不存在：" + orgId + "/" + taskTypeId + "/" + paramName));
 
         if (req.getParamValue() != null) {
             systemParam.setParamValue(req.getParamValue().trim());
@@ -110,7 +110,7 @@ public class SystemParamService {
     public void delete(String orgId, String taskTypeId, String paramName) {
         SystemParamId id = buildId(orgId, taskTypeId, paramName);
         if (!systemParamRepository.existsById(id)) {
-            throw new WcsException("SYSTEM_PARAM_NOT_FOUND", "System param not found: " + orgId + "/" + taskTypeId + "/" + paramName);
+            throw new WcsException("SYSTEM_PARAM_NOT_FOUND", "系统参数不存在：" + orgId + "/" + taskTypeId + "/" + paramName);
         }
         systemParamRepository.deleteById(id);
     }
@@ -175,16 +175,16 @@ public class SystemParamService {
 
     private SystemParamId buildId(String orgId, String taskTypeId, String paramName) {
         SystemParamId id = new SystemParamId();
-        id.setOrgId(requireText(orgId, "orgId is required"));
-        id.setTaskTypeId(requireText(taskTypeId, "taskTypeId is required"));
-        id.setParamName(requireText(paramName, "paramName is required"));
+        id.setOrgId(requireText(orgId, "orgId 不能为空"));
+        id.setTaskTypeId(requireText(taskTypeId, "taskTypeId 不能为空"));
+        id.setParamName(requireText(paramName, "paramName 不能为空"));
         return id;
     }
 
     private String validateYesNo(String value) {
-        String normalized = requireText(value, "isvalid is required").toUpperCase();
+        String normalized = requireText(value, "isvalid 不能为空").toUpperCase();
         if (!YES_NO_VALUES.contains(normalized)) {
-            throw new WcsException("SYSTEM_PARAM_INVALID_VALUE", "isvalid is invalid: " + value);
+            throw new WcsException("SYSTEM_PARAM_INVALID_VALUE", "isvalid 的值不合法：" + value);
         }
         return normalized;
     }

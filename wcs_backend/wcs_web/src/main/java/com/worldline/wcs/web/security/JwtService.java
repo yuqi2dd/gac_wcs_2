@@ -20,7 +20,7 @@ public class JwtService {
 
     public JwtService(JwtProperties properties) {
         if (!StringUtils.hasText(properties.getSecret()) || properties.getSecret().length() < 32) {
-            throw new IllegalStateException("wcs.security.jwt.secret must be at least 32 characters");
+            throw new IllegalStateException("wcs.security.jwt.secret 至少需要 32 个字符");
         }
         this.properties = properties;
         this.secretKey = Keys.hmacShaKeyFor(properties.getSecret().getBytes(StandardCharsets.UTF_8));

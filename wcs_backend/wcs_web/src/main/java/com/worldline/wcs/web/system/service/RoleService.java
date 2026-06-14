@@ -81,9 +81,9 @@ public class RoleService {
 
     @Transactional
     public void create(RoleCreateRequest req) {
-        String roleId = requireText(req.getRoleId(), "roleId is required");
+        String roleId = requireText(req.getRoleId(), "roleId 不能为空");
         if (roleRepository.existsById(roleId)) {
-            throw new WcsException("ROLE_EXISTS", "Role already exists: " + roleId);
+            throw new WcsException("ROLE_EXISTS", "角色已存在：" + roleId);
         }
 
         Role role = new Role();
@@ -108,12 +108,12 @@ public class RoleService {
 
         long modelCount = roleModelRepository.countByRoleId(role.getRoleId());
         if (modelCount > 0) {
-            throw new WcsException("ROLE_HAS_MODELS", "Role has assigned menus, please unassign menus before deleting: " + role.getRoleId());
+            throw new WcsException("ROLE_HAS_MODELS", "角色已分配菜单，请先解除菜单关联后再删除：" + role.getRoleId());
         }
 
         long positionCount = rolePositionRepository.countByRoleId(role.getRoleId());
         if (positionCount > 0) {
-            throw new WcsException("ROLE_HAS_POSITIONS", "Role has assigned positions, please unassign positions before deleting: " + role.getRoleId());
+            throw new WcsException("ROLE_HAS_POSITIONS", "角色已分配岗位，请先解除岗位关联后再删除：" + role.getRoleId());
         }
 
         roleRepository.delete(role);
@@ -167,9 +167,9 @@ public class RoleService {
     }
 
     private Role findRole(String roleId) {
-        String normalized = requireText(roleId, "roleId is required");
+        String normalized = requireText(roleId, "roleId 不能为空");
         return roleRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("ROLE_NOT_FOUND", "Role not found: " + normalized));
+                .orElseThrow(() -> new WcsException("ROLE_NOT_FOUND", "角色不存在：" + normalized));
     }
 
     private void assertModelsExist(List<String> modelIds) {
@@ -182,7 +182,7 @@ public class RoleService {
         if (existing.size() != modelIds.size()) {
             Set<String> existingSet = new LinkedHashSet<>(existing);
             List<String> missing = modelIds.stream().filter(modelId -> !existingSet.contains(modelId)).toList();
-            throw new WcsException("MODEL_NOT_FOUND", "Some menus are missing: " + String.join(",", missing));
+            throw new WcsException("MODEL_NOT_FOUND", "部分菜单不存在：" + String.join(",", missing));
         }
     }
 

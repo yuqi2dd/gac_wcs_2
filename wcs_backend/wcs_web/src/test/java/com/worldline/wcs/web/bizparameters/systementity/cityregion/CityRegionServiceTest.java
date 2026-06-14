@@ -28,7 +28,7 @@ class CityRegionServiceTest {
 
         assertThatThrownBy(() -> cityRegionService.create(request))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("letters, digits, or underscore");
+                .hasMessageContaining("字母、数字或下划线");
     }
 
     @Test

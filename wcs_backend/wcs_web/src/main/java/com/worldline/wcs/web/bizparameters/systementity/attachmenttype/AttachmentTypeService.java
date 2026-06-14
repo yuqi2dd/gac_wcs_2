@@ -44,7 +44,7 @@ public class AttachmentTypeService {
     public void create(AttachmentTypeSaveRequest request) {
         String typId = requireTypeId(request.typId());
         if (attachmentTypeRepository.existsById(typId)) {
-            throw new WcsException("ATTACHMENT_TYPE_EXISTS", "Attachment type already exists: " + typId);
+            throw new WcsException("ATTACHMENT_TYPE_EXISTS", "附件类型已存在：" + typId);
         }
         AttachmentType entity = new AttachmentType();
         entity.setTypId(typId);
@@ -76,20 +76,20 @@ public class AttachmentTypeService {
             attachmentTypeRepository.deleteAllByIdInBatch(ids);
             attachmentTypeRepository.flush();
         } catch (DataIntegrityViolationException ex) {
-            throw new WcsException("ATTACHMENT_TYPE_IN_USE", "Attachment type is referenced and cannot be deleted");
+            throw new WcsException("ATTACHMENT_TYPE_IN_USE", "附件类型已被引用，无法删除");
         }
     }
 
     private void applyFields(AttachmentType entity, AttachmentTypeSaveRequest request) {
-        entity.setTypName(requireText(request.typName(), "Attachment type name is required"));
+        entity.setTypName(requireText(request.typName(), "附件类型名称不能为空"));
         entity.setTypDesc(blankToNull(request.typDesc()));
         entity.setIsvalid(normalizeFlag(request.isvalid()));
     }
 
     private AttachmentType findById(String typId) {
-        String normalized = requireText(typId, "Attachment type id is required");
+        String normalized = requireText(typId, "附件类型编号不能为空");
         return attachmentTypeRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("ATTACHMENT_TYPE_NOT_FOUND", "Attachment type not found: " + normalized));
+                .orElseThrow(() -> new WcsException("ATTACHMENT_TYPE_NOT_FOUND", "附件类型不存在：" + normalized));
     }
 
     private AttachmentTypeDto toDto(AttachmentType entity) {
@@ -102,15 +102,15 @@ public class AttachmentTypeService {
 
     private List<String> normalizeIds(List<String> values, String label) {
         if (values == null || values.isEmpty()) {
-            throw new WcsException("ATTACHMENT_TYPE_INVALID_REQUEST", "No " + label + " ids were provided");
+            throw new WcsException("ATTACHMENT_TYPE_INVALID_REQUEST", "未提供" + label + "编号");
         }
-        return values.stream().map(value -> requireText(value, "Attachment type id is required")).distinct().toList();
+        return values.stream().map(value -> requireText(value, "附件类型编号不能为空")).distinct().toList();
     }
 
     private String requireTypeId(String value) {
-        String normalized = requireText(value, "Attachment type id is required");
+        String normalized = requireText(value, "附件类型编号不能为空");
         if (!TYPE_ID_PATTERN.matcher(normalized).matches()) {
-            throw new WcsException("ATTACHMENT_TYPE_INVALID_ID", "Attachment type id must contain only letters or digits");
+            throw new WcsException("ATTACHMENT_TYPE_INVALID_ID", "附件类型编号只能包含字母或数字");
         }
         return normalized;
     }
@@ -128,7 +128,7 @@ public class AttachmentTypeService {
         }
         String normalized = value.trim().toUpperCase(Locale.ROOT);
         if (!normalized.equals("Y") && !normalized.equals("N")) {
-            throw new WcsException("ATTACHMENT_TYPE_INVALID_STATUS", "Status must be Y or N");
+            throw new WcsException("ATTACHMENT_TYPE_INVALID_STATUS", "状态只能是 Y 或 N");
         }
         return normalized;
     }

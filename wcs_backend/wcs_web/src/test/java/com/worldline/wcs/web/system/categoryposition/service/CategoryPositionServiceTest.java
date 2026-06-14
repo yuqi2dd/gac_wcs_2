@@ -78,7 +78,7 @@ class CategoryPositionServiceTest {
 
         assertThatThrownBy(() -> categoryPositionService.create(request))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("already exists");
+                .hasMessageContaining("已存在");
         verify(categoryPositionRepository, never()).save(any(TaskCategoryPosition.class));
     }
 
@@ -111,7 +111,7 @@ class CategoryPositionServiceTest {
 
         assertThatThrownBy(() -> categoryPositionService.update("D1", "POS001", request))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("between 0 and 999");
+                .hasMessageContaining("0 到 999");
         verify(categoryPositionRepository, never()).save(any(TaskCategoryPosition.class));
     }
 

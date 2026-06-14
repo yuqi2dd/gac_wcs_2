@@ -107,7 +107,7 @@ public class OperationLinkService {
     public void create(OperationLinkAddRequest req) {
         String type = normalizeType(req == null ? null : req.getType());
         String isSme = normalizeIsSme(req == null ? null : req.getIsSme());
-        String operateCode = requireText(req == null ? null : req.getOperateCode(), "operateCode is required");
+        String operateCode = requireText(req == null ? null : req.getOperateCode(), "功能按钮编号不能为空");
         String caseTypeId = TASK_TYPE.equals(type) ? blankToNull(req.getCaseTypeId()) : null;
         String taskCategoryId = TASK_TYPE.equals(type) ? blankToNull(req.getTaskCategoryId()) : null;
         String position = blankToNull(req.getPosition());
@@ -131,7 +131,7 @@ public class OperationLinkService {
 
     @Transactional
     public void delete(String id) {
-        String normalized = requireText(id, "id is required");
+        String normalized = requireText(id, "id 不能为空");
         OperationLink link = operationLinkRepository.findById(normalized)
                 .orElseThrow(() -> new WcsException("OPERATION_LINK_NOT_FOUND", "功能按钮配置不存在"));
         operationLinkRepository.delete(link);
@@ -141,7 +141,7 @@ public class OperationLinkService {
     public OperationLinkCheckAddResponse checkAdd(String type, String isSme, String caseTypeId, String taskCategoryId, String operateCode, String position) {
         String normalizedType = normalizeType(type);
         String normalizedIsSme = normalizeIsSme(isSme);
-        String normalizedOperateCode = requireText(operateCode, "operateCode is required");
+        String normalizedOperateCode = requireText(operateCode, "功能按钮编号不能为空");
         String normalizedCaseTypeId = TASK_TYPE.equals(normalizedType) ? blankToNull(caseTypeId) : null;
         String normalizedTaskCategoryId = TASK_TYPE.equals(normalizedType) ? blankToNull(taskCategoryId) : null;
         String normalizedPosition = blankToNull(position);
@@ -323,20 +323,20 @@ public class OperationLinkService {
             throw new WcsException("OPERATION_NOT_FOUND", "功能按钮不存在");
         }
         if (caseTypeId != null && !taskCaseTypeRepository.existsById(caseTypeId)) {
-            throw new WcsException("CASE_TYPE_NOT_FOUND", "Case type not found: " + caseTypeId);
+            throw new WcsException("CASE_TYPE_NOT_FOUND", "案件类型不存在：" + caseTypeId);
         }
         if (taskCategoryId != null && !taskCategoryRepository.existsById(taskCategoryId)) {
-            throw new WcsException("TASK_CATEGORY_NOT_FOUND", "Task category not found: " + taskCategoryId);
+            throw new WcsException("TASK_CATEGORY_NOT_FOUND", "任务分类不存在：" + taskCategoryId);
         }
         if (position != null && !positionRepository.existsById(position)) {
-            throw new WcsException("POSITION_NOT_FOUND", "Position not found: " + position);
+            throw new WcsException("POSITION_NOT_FOUND", "岗位不存在：" + position);
         }
     }
 
     private String normalizeType(String type) {
-        String normalized = requireText(type, "type is required").toUpperCase(Locale.ROOT);
+        String normalized = requireText(type, "类型不能为空").toUpperCase(Locale.ROOT);
         if (!CASE_TYPE.equals(normalized) && !TASK_TYPE.equals(normalized)) {
-            throw new WcsException("OPERATION_LINK_INVALID_TYPE", "Invalid type: " + type);
+            throw new WcsException("OPERATION_LINK_INVALID_TYPE", "类型不合法：" + type);
         }
         return normalized;
     }
@@ -360,7 +360,7 @@ public class OperationLinkService {
             return RETAIL;
         }
         if (!RETAIL.equals(normalized) && !SME.equals(normalized)) {
-            throw new WcsException("OPERATION_LINK_INVALID_IS_SME", "Invalid isSme: " + isSme);
+            throw new WcsException("OPERATION_LINK_INVALID_IS_SME", "isSme 的值不合法：" + isSme);
         }
         return normalized;
     }

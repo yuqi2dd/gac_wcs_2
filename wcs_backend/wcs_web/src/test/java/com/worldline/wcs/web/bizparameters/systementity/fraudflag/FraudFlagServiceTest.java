@@ -28,7 +28,7 @@ class FraudFlagServiceTest {
 
         assertThatThrownBy(() -> fraudFlagService.create(request, "tester"))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("5-digit");
+                .hasMessageContaining("5 位数字");
     }
 
     @Test

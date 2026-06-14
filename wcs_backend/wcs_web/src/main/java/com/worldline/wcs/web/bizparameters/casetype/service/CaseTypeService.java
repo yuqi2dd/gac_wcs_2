@@ -58,9 +58,9 @@ public class CaseTypeService {
 
     @Transactional
     public void create(CaseTypeSaveRequest req) {
-        String caseTypeId = requireText(req == null ? null : req.getCaseTypeId(), "caseTypeId is required");
+        String caseTypeId = requireText(req == null ? null : req.getCaseTypeId(), "案件类型编号不能为空");
         if (taskCaseTypeRepository.existsById(caseTypeId)) {
-            throw new WcsException("CASE_TYPE_EXISTS", "Case type already exists: " + caseTypeId);
+            throw new WcsException("CASE_TYPE_EXISTS", "案件类型已存在：" + caseTypeId);
         }
 
         TaskCaseType caseType = new TaskCaseType();
@@ -76,7 +76,7 @@ public class CaseTypeService {
 
     @Transactional
     public void update(CaseTypeSaveRequest req) {
-        String caseTypeId = requireText(req == null ? null : req.getCaseTypeId(), "caseTypeId is required");
+        String caseTypeId = requireText(req == null ? null : req.getCaseTypeId(), "案件类型编号不能为空");
         TaskCaseType caseType = findCaseType(caseTypeId);
         applyFields(caseType, req);
         taskCaseTypeRepository.save(caseType);
@@ -92,20 +92,20 @@ public class CaseTypeService {
         TaskCaseType caseType = findCaseType(caseTypeId);
         long boundCount = taskCategoryRepository.countByCaseTypeIdTrimmed(caseType.getCaseTypeId());
         if (boundCount > 0) {
-            throw new WcsException("CASE_TYPE_HAS_TASK_CATEGORY", "Case type has task categories, cannot delete: " + caseType.getCaseTypeId());
+            throw new WcsException("CASE_TYPE_HAS_TASK_CATEGORY", "案件类型下存在任务分类，无法删除：" + caseType.getCaseTypeId());
         }
         taskCaseTypeRepository.delete(caseType);
     }
 
     private void applyFields(TaskCaseType caseType, CaseTypeSaveRequest req) {
-        caseType.setCaseTypeNameCn(requireText(req.getCaseTypeNameCn(), "caseTypeNameCn is required"));
+        caseType.setCaseTypeNameCn(requireText(req.getCaseTypeNameCn(), "案件类型中文名称不能为空"));
         caseType.setCaseTypeNameEn(blankToNull(req.getCaseTypeNameEn()));
     }
 
     private TaskCaseType findCaseType(String caseTypeId) {
-        String normalized = requireText(caseTypeId, "caseTypeId is required");
+        String normalized = requireText(caseTypeId, "案件类型编号不能为空");
         return taskCaseTypeRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("CASE_TYPE_NOT_FOUND", "Case type not found: " + normalized));
+                .orElseThrow(() -> new WcsException("CASE_TYPE_NOT_FOUND", "案件类型不存在：" + normalized));
     }
 
     private Specification<TaskCaseType> buildSpec(CaseTypeQueryFilter filter) {
@@ -133,7 +133,7 @@ public class CaseTypeService {
             case "caseTypeId" -> "caseTypeId";
             case "caseTypeNameCn" -> "caseTypeNameCn";
             case "caseTypeNameEn" -> "caseTypeNameEn";
-            default -> throw new WcsException("CASE_TYPE_INVALID_QUERY_FIELD", "Invalid query field: " + queryField);
+            default -> throw new WcsException("CASE_TYPE_INVALID_QUERY_FIELD", "非法查询字段：" + queryField);
         };
     }
 

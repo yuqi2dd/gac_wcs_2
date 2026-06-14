@@ -88,17 +88,17 @@ public class TerminalUserService {
     @Transactional
     public void create(TerminalUserCreateRequest req) {
         if (req == null) {
-            throw new WcsException("TERMINAL_USER_INVALID_REQUEST", "request body is required");
+            throw new WcsException("TERMINAL_USER_INVALID_REQUEST", "请求体不能为空");
         }
-        String userId = requireText(req.getUserId(), "userId is required");
-        String terminalId = requireText(req.getTerminalId(), "terminalId is required");
+        String userId = requireText(req.getUserId(), "userId 不能为空");
+        String terminalId = requireText(req.getTerminalId(), "terminalId 不能为空");
         assertDuplicate(userId, terminalId, null);
 
         TerminalUser terminalUser = new TerminalUser();
         terminalUser.setId(UUID.randomUUID().toString().replace("-", ""));
         terminalUser.setUserId(userId);
         terminalUser.setTerminalId(terminalId);
-        terminalUser.setPositionId(requireText(req.getPositionId(), "positionId is required"));
+        terminalUser.setPositionId(requireText(req.getPositionId(), "positionId 不能为空"));
         terminalUser.setIsValid(validateYesNo(req.getIsValid(), "isValid"));
         terminalUser.setIsMonitor(validateYesNo(req.getIsMonitor(), "isMonitor"));
         terminalUser.setIsLeader(validateYesNo(req.getIsLeader(), "isLeader"));
@@ -110,17 +110,17 @@ public class TerminalUserService {
     @Transactional
     public void update(TerminalUserUpdateRequest req) {
         if (req == null) {
-            throw new WcsException("TERMINAL_USER_INVALID_REQUEST", "request body is required");
+            throw new WcsException("TERMINAL_USER_INVALID_REQUEST", "请求体不能为空");
         }
-        String id = requireText(req.getId(), "id is required");
+        String id = requireText(req.getId(), "id 不能为空");
         TerminalUser terminalUser = getById(id);
-        String userId = requireText(req.getUserId(), "userId is required");
-        String terminalId = requireText(req.getTerminalId(), "terminalId is required");
+        String userId = requireText(req.getUserId(), "userId 不能为空");
+        String terminalId = requireText(req.getTerminalId(), "terminalId 不能为空");
         assertDuplicate(userId, terminalId, id);
 
         terminalUser.setUserId(userId);
         terminalUser.setTerminalId(terminalId);
-        terminalUser.setPositionId(requireText(req.getPositionId(), "positionId is required"));
+        terminalUser.setPositionId(requireText(req.getPositionId(), "positionId 不能为空"));
         terminalUser.setIsValid(validateYesNo(req.getIsValid(), "isValid"));
         terminalUser.setIsMonitor(validateYesNo(req.getIsMonitor(), "isMonitor"));
         terminalUser.setIsLeader(validateYesNo(req.getIsLeader(), "isLeader"));
@@ -137,8 +137,8 @@ public class TerminalUserService {
     @Transactional(readOnly = true)
     public TerminalUserCheckAddResponse checkAdd(String userId, String terminalId, String excludeId) {
         long count = terminalUserRepository.countDuplicate(
-                requireText(userId, "userId is required"),
-                requireText(terminalId, "terminalId is required"),
+                requireText(userId, "userId 不能为空"),
+                requireText(terminalId, "terminalId 不能为空"),
                 blankToNull(excludeId));
         return new TerminalUserCheckAddResponse(count > 0 ? "Y" : "N");
     }
@@ -197,20 +197,20 @@ public class TerminalUserService {
 
     private void assertDuplicate(String userId, String terminalId, String excludeId) {
         if (terminalUserRepository.countDuplicate(userId, terminalId, excludeId) > 0) {
-            throw new WcsException("TERMINAL_USER_EXISTS", "Terminal user already exists for the same userId and terminalId");
+            throw new WcsException("TERMINAL_USER_EXISTS", "相同 userId 和 terminalId 的终端用户已存在");
         }
     }
 
     private TerminalUser getById(String id) {
-        String normalizedId = requireText(id, "id is required");
+        String normalizedId = requireText(id, "id 不能为空");
         return terminalUserRepository.findById(normalizedId)
-                .orElseThrow(() -> new WcsException("TERMINAL_USER_NOT_FOUND", "Terminal user not found: " + normalizedId));
+                .orElseThrow(() -> new WcsException("TERMINAL_USER_NOT_FOUND", "终端用户不存在：" + normalizedId));
     }
 
     private String validateYesNo(String value, String field) {
-        String normalized = requireText(value, field + " is required").toUpperCase();
+        String normalized = requireText(value, field + "不能为空").toUpperCase();
         if (!YES_NO_VALUES.contains(normalized)) {
-            throw new WcsException("TERMINAL_USER_INVALID_VALUE", field + " is invalid: " + value);
+            throw new WcsException("TERMINAL_USER_INVALID_VALUE", field + "的值不合法：" + value);
         }
         return normalized;
     }

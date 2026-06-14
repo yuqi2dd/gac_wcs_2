@@ -55,7 +55,7 @@ public class ModelTypeService {
     public ModelTypeDto getDetail(String modelTypeId) {
         return findModelType(modelTypeId)
                 .map(this::toDto)
-                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + modelTypeId));
+                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "菜单类型不存在：" + modelTypeId));
     }
 
     @Transactional(readOnly = true)
@@ -66,16 +66,16 @@ public class ModelTypeService {
     @Transactional
     public void create(ModelTypeCreateRequest req) {
         if (req == null) {
-            throw new WcsException("MODEL_TYPE_INVALID_REQUEST", "request body is required");
+            throw new WcsException("MODEL_TYPE_INVALID_REQUEST", "请求体不能为空");
         }
-        String modelTypeId = requireText(req.getModelTypeId(), "modelTypeId is required");
+        String modelTypeId = requireText(req.getModelTypeId(), "modelTypeId 不能为空");
         if (modelTypeRepository.existsById(modelTypeId)) {
-            throw new WcsException("MODEL_TYPE_EXISTS", "Model type already exists: " + modelTypeId);
+            throw new WcsException("MODEL_TYPE_EXISTS", "菜单类型已存在：" + modelTypeId);
         }
 
         ModelType modelType = new ModelType();
         modelType.setModelTypeId(modelTypeId);
-        modelType.setModeltypeName(requireText(req.getModeltypeName(), "modeltypeName is required"));
+        modelType.setModeltypeName(requireText(req.getModeltypeName(), "modeltypeName 不能为空"));
         modelType.setModeltypeNameEn(trimToNull(req.getModeltypeNameEn()));
         modelType.setIsvalid(validateYesNo(req.getIsvalid()));
         modelType.setIcon(trimToNull(req.getIcon()));
@@ -86,10 +86,10 @@ public class ModelTypeService {
     @Transactional
     public void update(String modelTypeId, ModelTypeUpdateRequest req) {
         if (req == null) {
-            throw new WcsException("MODEL_TYPE_INVALID_REQUEST", "request body is required");
+            throw new WcsException("MODEL_TYPE_INVALID_REQUEST", "请求体不能为空");
         }
         ModelType modelType = findModelType(modelTypeId)
-                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + modelTypeId));
+                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "菜单类型不存在：" + modelTypeId));
 
         if (req.getModeltypeName() != null) {
             modelType.setModeltypeName(requireText(req.getModeltypeName(), "modeltypeName cannot be blank"));
@@ -111,19 +111,19 @@ public class ModelTypeService {
 
     @Transactional
     public void delete(String modelTypeId) {
-        String normalizedId = requireText(modelTypeId, "modelTypeId is required");
+        String normalizedId = requireText(modelTypeId, "modelTypeId 不能为空");
         ModelType modelType = findModelType(normalizedId)
-                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + normalizedId));
-        String persistedId = requireText(modelType.getModelTypeId(), "modelTypeId is required");
+                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "菜单类型不存在：" + normalizedId));
+        String persistedId = requireText(modelType.getModelTypeId(), "modelTypeId 不能为空");
 
         if (modelRepository.countByModelTypeIdIgnoreCase(persistedId) > 0) {
-            throw new WcsException("MODEL_TYPE_REFERENCED", "Model type is referenced by models, cannot delete: " + persistedId);
+            throw new WcsException("MODEL_TYPE_REFERENCED", "菜单类型已被菜单引用，无法删除：" + persistedId);
         }
         modelTypeRepository.deleteById(persistedId);
     }
 
     private java.util.Optional<ModelType> findModelType(String modelTypeId) {
-        String normalizedId = requireText(modelTypeId, "modelTypeId is required");
+        String normalizedId = requireText(modelTypeId, "modelTypeId 不能为空");
         java.util.Optional<ModelType> exact = modelTypeRepository.findById(normalizedId);
         if (exact.isPresent()) {
             return exact;
@@ -133,7 +133,7 @@ public class ModelTypeService {
             return compatible;
         }
         if (modelRepository.countByModelTypeIdIgnoreCase(normalizedId) > 0) {
-            throw new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + normalizedId);
+            throw new WcsException("MODEL_TYPE_NOT_FOUND", "菜单类型不存在：" + normalizedId);
         }
         return java.util.Optional.empty();
     }
@@ -175,9 +175,9 @@ public class ModelTypeService {
     }
 
     private String validateYesNo(String value) {
-        String normalized = requireText(value, "isvalid is required").toUpperCase();
+        String normalized = requireText(value, "isvalid 不能为空").toUpperCase();
         if (!YES_NO_VALUES.contains(normalized)) {
-            throw new WcsException("MODEL_TYPE_INVALID_VALUE", "isvalid is invalid: " + value);
+            throw new WcsException("MODEL_TYPE_INVALID_VALUE", "isvalid 的值不合法：" + value);
         }
         return normalized;
     }

@@ -18,13 +18,13 @@ public class PositionCreateRequest {
     private String positionName;
 
     @Size(max = 60)
-    @Pattern(regexp = "^[^\\u4E00-\\u9FFF]*$", message = "positionNameEn must not contain Chinese characters")
+    @Pattern(regexp = "^[^\\u4E00-\\u9FFF]*$", message = "positionNameEn 不能包含中文字符")
     private String positionNameEn;
 
     @Size(max = 90)
     private String positionDesc;
 
-    @Pattern(regexp = "^[YN]?$", message = "isOutsource must be Y or N")
+    @Pattern(regexp = "^[YN]?$", message = "isOutsource 只能是 Y 或 N")
     private String isOutsource;
 
     public String getPositionId() { return positionId; }

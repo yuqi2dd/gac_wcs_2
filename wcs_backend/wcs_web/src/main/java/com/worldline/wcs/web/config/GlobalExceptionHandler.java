@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * REST 寮傚父澶勭悊鍣紝灏嗕笟鍔°€佽璇併€佹牎楠屽拰鏁版嵁搴撳紓甯歌浆鎹负缁熶竴鍝嶅簲缁撴瀯銆? */
+ * REST 全局异常处理，统一记录带 traceId 的日志并返回一致的错误结构。
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -24,36 +25,36 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(WcsException.class)
     public ResponseEntity<ApiResponse<Void>> handleWcsException(WcsException ex) {
-        log.warn("Business exception, traceId={}, code={}, message={}", MDC.get(TraceIds.MDC_KEY), ex.getCode(), ex.getMessage());
+        log.warn("业务异常，traceId={}，code={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getCode(), ex.getMessage());
         return ResponseEntity.badRequest().body(error(HttpStatus.BAD_REQUEST.value(), ex.getMessage()));
     }
 
     @ExceptionHandler({MethodArgumentNotValidException.class, ConstraintViolationException.class})
     public ResponseEntity<ApiResponse<Void>> handleValidation(Exception ex) {
-        log.warn("Validation exception, traceId={}, message={}", MDC.get(TraceIds.MDC_KEY), ex.getMessage());
-        return ResponseEntity.badRequest().body(error(HttpStatus.BAD_REQUEST.value(), "request validation failed"));
+        log.warn("参数校验异常，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getMessage());
+        return ResponseEntity.badRequest().body(error(HttpStatus.BAD_REQUEST.value(), "请求参数校验失败"));
     }
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ApiResponse<Void>> handleAuthentication(AuthenticationException ex) {
-        log.warn("Authentication exception, traceId={}, message={}", MDC.get(TraceIds.MDC_KEY), ex.getMessage());
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error(HttpStatus.UNAUTHORIZED.value(), "authentication failed"));
+        log.warn("认证异常，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error(HttpStatus.UNAUTHORIZED.value(), "身份验证失败"));
     }
 
     @ExceptionHandler({DataAccessException.class, jakarta.persistence.PersistenceException.class})
     public ResponseEntity<ApiResponse<Void>> handleDatabaseException(Exception ex) {
         String message = rootCauseMessage(ex);
-        log.error("Database exception, traceId={}, message={}", MDC.get(TraceIds.MDC_KEY), message, ex);
+        log.error("数据库异常，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), message, ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(error(HttpStatus.INTERNAL_SERVER_ERROR.value(), "database error: " + message));
+                .body(error(HttpStatus.INTERNAL_SERVER_ERROR.value(), "数据库异常：" + message));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception ex) {
         String message = rootCauseMessage(ex);
-        log.error("Unexpected exception, traceId={}, message={}", MDC.get(TraceIds.MDC_KEY), message, ex);
+        log.error("未预期异常，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), message, ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(error(HttpStatus.INTERNAL_SERVER_ERROR.value(), "internal server error: " + message));
+                .body(error(HttpStatus.INTERNAL_SERVER_ERROR.value(), "系统内部异常：" + message));
     }
 
     private ApiResponse<Void> error(int code, String message) {

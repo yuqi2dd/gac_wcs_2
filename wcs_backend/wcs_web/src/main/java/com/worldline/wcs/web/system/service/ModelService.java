@@ -52,21 +52,21 @@ public class ModelService {
 
     @Transactional(readOnly = true)
     public ModelDto getDetail(String modelId) {
-        String normalizedId = requireText(modelId, "modelId is required");
+        String normalizedId = requireText(modelId, "modelId 不能为空");
         return modelRepository.findDtoByModelId(normalizedId)
                 .or(() -> modelRepository.findByIdIgnoreCase(normalizedId)
                         .flatMap(model -> modelRepository.findDtoByModelId(model.getModelId())))
-                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "Model not found: " + normalizedId));
+                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "菜单不存在：" + normalizedId));
     }
 
     @Transactional
     public void create(ModelCreateRequest req) {
         if (req == null) {
-            throw new WcsException("MODEL_INVALID_REQUEST", "request body is required");
+            throw new WcsException("MODEL_INVALID_REQUEST", "请求体不能为空");
         }
-        String modelId = requireText(req.getModelId(), "modelId is required");
+        String modelId = requireText(req.getModelId(), "modelId 不能为空");
         if (modelRepository.existsById(modelId) || modelRepository.findByIdIgnoreCase(modelId).isPresent()) {
-            throw new WcsException("MODEL_EXISTS", "Model already exists: " + modelId);
+            throw new WcsException("MODEL_EXISTS", "菜单已存在：" + modelId);
         }
 
         ModelType modelType = requireModelType(req.getModelTypeId());
@@ -74,7 +74,7 @@ public class ModelService {
         Model model = new Model();
         model.setModelId(modelId);
         model.setModelTypeId(modelType.getModelTypeId());
-        model.setModelName(requireText(req.getModelName(), "modelName is required"));
+        model.setModelName(requireText(req.getModelName(), "modelName 不能为空"));
         model.setModelNameEng(trimToNull(req.getModelNameEng()));
         model.setModelUrl(trimToNull(req.getModelUrl()));
         model.setModelKey(trimToNull(req.getModelKey()));
@@ -85,10 +85,10 @@ public class ModelService {
     @Transactional
     public void update(String modelId, ModelUpdateRequest req) {
         if (req == null) {
-            throw new WcsException("MODEL_INVALID_REQUEST", "request body is required");
+            throw new WcsException("MODEL_INVALID_REQUEST", "请求体不能为空");
         }
         Model model = findModel(modelId)
-                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "Model not found: " + modelId));
+                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "菜单不存在：" + modelId));
 
         if (req.getModelTypeId() != null) {
             ModelType modelType = requireModelType(req.getModelTypeId());
@@ -112,16 +112,16 @@ public class ModelService {
     @Transactional
     public void delete(String modelId) {
         Model model = findModel(modelId)
-                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "Model not found: " + modelId));
-        String persistedId = requireText(model.getModelId(), "modelId is required");
+                .orElseThrow(() -> new WcsException("MODEL_NOT_FOUND", "菜单不存在：" + modelId));
+        String persistedId = requireText(model.getModelId(), "modelId 不能为空");
         if (roleModelRepository.countByModelId(persistedId) > 0) {
-            throw new WcsException("MODEL_REFERENCED", "Model is referenced by roles, cannot delete: " + persistedId);
+            throw new WcsException("MODEL_REFERENCED", "菜单已被角色引用，无法删除：" + persistedId);
         }
         modelRepository.delete(model);
     }
 
     private java.util.Optional<Model> findModel(String modelId) {
-        String normalizedId = requireText(modelId, "modelId is required");
+        String normalizedId = requireText(modelId, "modelId 不能为空");
         java.util.Optional<Model> exact = modelRepository.findById(normalizedId);
         if (exact.isPresent()) {
             return exact;
@@ -130,10 +130,10 @@ public class ModelService {
     }
 
     private ModelType requireModelType(String modelTypeId) {
-        String normalizedId = requireText(modelTypeId, "modelTypeId is required");
+        String normalizedId = requireText(modelTypeId, "modelTypeId 不能为空");
         return modelTypeRepository.findById(normalizedId)
                 .or(() -> modelTypeRepository.findByIdIgnoreCase(normalizedId))
-                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + normalizedId));
+                .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "菜单类型不存在：" + normalizedId));
     }
 
     private String requireText(String value, String message) {

@@ -84,13 +84,13 @@ public class PositionService {
 
     @Transactional
     public void create(PositionCreateRequest req) {
-        String positionId = requireText(req.getPositionId(), "positionId is required");
-        String parentPositionId = requireText(req.getParentPositionId(), "parentPositionId is required");
+        String positionId = requireText(req.getPositionId(), "positionId 不能为空");
+        String parentPositionId = requireText(req.getParentPositionId(), "parentPositionId 不能为空");
         if (positionId.equals(parentPositionId)) {
-            throw new WcsException("POSITION_PARENT_SELF", "Position cannot use itself as parent");
+            throw new WcsException("POSITION_PARENT_SELF", "岗位不能将自己设为上级岗位");
         }
         if (positionRepository.existsById(positionId)) {
-            throw new WcsException("POSITION_EXISTS", "Position already exists: " + positionId);
+            throw new WcsException("POSITION_EXISTS", "岗位已存在：" + positionId);
         }
 
         Position parent = findPosition(parentPositionId);
@@ -106,9 +106,9 @@ public class PositionService {
     @Transactional
     public void update(String positionId, PositionUpdateRequest req) {
         Position position = findPosition(positionId);
-        String parentPositionId = requireText(req.getParentPositionId(), "parentPositionId is required");
+        String parentPositionId = requireText(req.getParentPositionId(), "parentPositionId 不能为空");
         if (normalize(position.getPositionId()).equals(parentPositionId)) {
-            throw new WcsException("POSITION_PARENT_SELF", "Position cannot use itself as parent");
+            throw new WcsException("POSITION_PARENT_SELF", "岗位不能将自己设为上级岗位");
         }
 
         Position parent = findPosition(parentPositionId);
@@ -128,15 +128,15 @@ public class PositionService {
         Position position = findPosition(positionId);
         long childCount = positionRepository.countByParentPositionId(position.getPositionId());
         if (childCount > 0) {
-            throw new WcsException("POSITION_HAS_CHILDREN", "Position has child positions, cannot delete: " + position.getPositionId());
+            throw new WcsException("POSITION_HAS_CHILDREN", "岗位存在下级岗位，无法删除：" + position.getPositionId());
         }
         long userCount = userPositionRepository.countByPositionId(position.getPositionId());
         if (userCount > 0) {
-            throw new WcsException("POSITION_HAS_USERS", "Position has assigned users, cannot delete: " + position.getPositionId());
+            throw new WcsException("POSITION_HAS_USERS", "岗位已分配用户，无法删除：" + position.getPositionId());
         }
         long roleCount = rolePositionRepository.countByPositionId(position.getPositionId());
         if (roleCount > 0) {
-            throw new WcsException("POSITION_HAS_ROLES", "Position has assigned roles, cannot delete: " + position.getPositionId());
+            throw new WcsException("POSITION_HAS_ROLES", "岗位已分配角色，无法删除：" + position.getPositionId());
         }
         positionRepository.delete(position);
     }
@@ -182,17 +182,17 @@ public class PositionService {
     @Transactional
     public void removeAssignedUser(String positionId, String userId) {
         Position position = findPosition(positionId);
-        String normalizedUserId = requireText(userId, "userId is required");
+        String normalizedUserId = requireText(userId, "userId 不能为空");
         userPositionRepository.deleteByPositionIdAndUserId(position.getPositionId(), normalizedUserId);
     }
 
     @Transactional
     public void updateAssignedUserPower(String positionId, String userId, PositionUserPowerUpdateRequest req) {
         Position position = findPosition(positionId);
-        String normalizedUserId = requireText(userId, "userId is required");
-        int power = requireNonNegative(req == null ? null : req.getPower(), "power must be a non-negative integer");
+        String normalizedUserId = requireText(userId, "userId 不能为空");
+        int power = requireNonNegative(req == null ? null : req.getPower(), "power 必须是非负整数");
         UserPosition userPosition = userPositionRepository.findById(new UserPositionId(normalizedUserId, position.getPositionId()))
-                .orElseThrow(() -> new WcsException("POSITION_USER_NOT_FOUND", "Position user assignment not found: " + position.getPositionId() + "/" + normalizedUserId));
+                .orElseThrow(() -> new WcsException("POSITION_USER_NOT_FOUND", "岗位用户分配不存在：" + position.getPositionId() + "/" + normalizedUserId));
         userPosition.setPower(power);
         userPositionRepository.save(userPosition);
     }
@@ -239,13 +239,13 @@ public class PositionService {
     }
 
     private Position findPosition(String positionId) {
-        String normalized = requireText(positionId, "positionId is required");
+        String normalized = requireText(positionId, "positionId 不能为空");
         return positionRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("POSITION_NOT_FOUND", "Position not found: " + normalized));
+                .orElseThrow(() -> new WcsException("POSITION_NOT_FOUND", "岗位不存在：" + normalized));
     }
 
     private void applyMutableFields(Position position, String name, String nameEn, String desc, String isOutsource) {
-        position.setPositionName(requireText(name, "positionName is required"));
+        position.setPositionName(requireText(name, "positionName 不能为空"));
         position.setPositionNameEn(blankToNull(nameEn));
         position.setPositionDesc(blankToNull(desc));
         position.setIsOutsource("Y".equalsIgnoreCase(isOutsource) ? "Y" : "N");
@@ -274,8 +274,8 @@ public class PositionService {
                     continue;
                 }
                 String userId = user.getUserId().trim();
-                int power = user.getPower() == null ? defaultPower : requireNonNegative(user.getPower(), "power must be a non-negative integer");
-                Integer capacity = user.getCapacity() == null ? null : requireNonNegative(user.getCapacity(), "capacity must be a non-negative integer");
+                int power = user.getPower() == null ? defaultPower : requireNonNegative(user.getPower(), "power 必须是非负整数");
+                Integer capacity = user.getCapacity() == null ? null : requireNonNegative(user.getCapacity(), "capacity 必须是非负整数");
                 normalized.putIfAbsent(userId, new PositionUserAssignment(userId, power, capacity));
             }
         }
@@ -297,7 +297,7 @@ public class PositionService {
                 .filter(userId -> !userRepository.existsById(userId))
                 .toList();
         if (!missing.isEmpty()) {
-            throw new WcsException("USER_NOT_FOUND", "User not found: " + String.join(",", missing));
+            throw new WcsException("USER_NOT_FOUND", "用户不存在：" + String.join(",", missing));
         }
     }
 
@@ -319,7 +319,7 @@ public class PositionService {
                 .filter(roleId -> !roleRepository.existsById(roleId))
                 .toList();
         if (!missing.isEmpty()) {
-            throw new WcsException("ROLE_NOT_FOUND", "Role not found: " + String.join(",", missing));
+            throw new WcsException("ROLE_NOT_FOUND", "角色不存在：" + String.join(",", missing));
         }
     }
 

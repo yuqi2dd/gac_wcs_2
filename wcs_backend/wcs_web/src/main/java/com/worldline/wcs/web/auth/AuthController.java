@@ -31,11 +31,11 @@ public class AuthController {
     public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
         if (!StringUtils.hasText(bootstrapUserProperties.getUsername())
                 || !StringUtils.hasText(bootstrapUserProperties.getPassword())) {
-            throw new WcsException("AUTH_BOOTSTRAP_DISABLED", "bootstrap admin user is not configured");
+            throw new WcsException("AUTH_BOOTSTRAP_DISABLED", "未配置 bootstrap 管理员用户");
         }
         if (!bootstrapUserProperties.getUsername().equals(request.username())
                 || !bootstrapUserProperties.getPassword().equals(request.password())) {
-            throw new WcsException("AUTH_BAD_CREDENTIALS", "invalid username or password");
+            throw new WcsException("AUTH_BAD_CREDENTIALS", "用户名或密码错误");
         }
 
         UserPrincipal principal = new UserPrincipal(

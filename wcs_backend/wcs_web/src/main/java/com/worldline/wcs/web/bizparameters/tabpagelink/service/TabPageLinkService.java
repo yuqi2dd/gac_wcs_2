@@ -140,7 +140,7 @@ public class TabPageLinkService {
     @Transactional
     public void create(TabPageLinkAddRequest req) {
         String type = normalizeType(req == null ? null : req.getType());
-        String tabPageCode = requireText(req == null ? null : req.getTabPageCode(), "tabPageCode is required");
+        String tabPageCode = requireText(req == null ? null : req.getTabPageCode(), "页签页面编码不能为空");
         String position = blankToNull(req.getPosition());
         String isSme = normalizeIsSme(req.getIsSme());
         String caseTypeId = TabPageResolveService.TASK_TYPE.equals(type) ? blankToNull(req.getCaseTypeId()) : null;
@@ -149,7 +149,7 @@ public class TabPageLinkService {
 
         String checkResult = checkAdd(type, caseTypeId, taskCategoryId, tabPageCode, position, isSme).ajaxString();
         if (StringUtils.hasText(checkResult)) {
-            throw new WcsException("TAB_PAGE_LINK_EXISTS", "Tab page link conflicts with existing configuration: " + checkResult);
+            throw new WcsException("TAB_PAGE_LINK_EXISTS", "页签页面配置与现有配置冲突：" + checkResult);
         }
 
         TabPageLink link = new TabPageLink();
@@ -167,9 +167,9 @@ public class TabPageLinkService {
 
     @Transactional
     public void update(TabPageLinkUpdateRequest req) {
-        String id = requireText(req == null ? null : req.getId(), "id is required");
+        String id = requireText(req == null ? null : req.getId(), "id 不能为空");
         String type = normalizeType(req.getType());
-        String tabPageCode = requireText(req.getTabPageCode(), "tabPageCode is required");
+        String tabPageCode = requireText(req.getTabPageCode(), "页签页面编码不能为空");
         String position = blankToNull(req.getPosition());
         String isSme = normalizeIsSme(req.getIsSme());
         String caseTypeId = TabPageResolveService.TASK_TYPE.equals(type) ? blankToNull(req.getCaseTypeId()) : null;
@@ -178,11 +178,11 @@ public class TabPageLinkService {
 
         String checkResult = checkAdd(id, type, caseTypeId, taskCategoryId, tabPageCode, position, isSme).ajaxString();
         if (StringUtils.hasText(checkResult)) {
-            throw new WcsException("TAB_PAGE_LINK_EXISTS", "Tab page link conflicts with existing configuration: " + checkResult);
+            throw new WcsException("TAB_PAGE_LINK_EXISTS", "页签页面配置与现有配置冲突：" + checkResult);
         }
 
         TabPageLink link = tabPageLinkRepository.findById(id)
-                .orElseThrow(() -> new WcsException("TAB_PAGE_LINK_NOT_FOUND", "Tab page link not found: " + id));
+                .orElseThrow(() -> new WcsException("TAB_PAGE_LINK_NOT_FOUND", "页签页面配置不存在：" + id));
         link.setCaseTypeId(caseTypeId);
         link.setTabPageCode(tabPageCode);
         link.setPositionId(position);
@@ -196,9 +196,9 @@ public class TabPageLinkService {
 
     @Transactional
     public void delete(String id) {
-        String normalized = requireText(id, "id is required");
+        String normalized = requireText(id, "id 不能为空");
         TabPageLink link = tabPageLinkRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("TAB_PAGE_LINK_NOT_FOUND", "Tab page link not found: " + normalized));
+                .orElseThrow(() -> new WcsException("TAB_PAGE_LINK_NOT_FOUND", "页签页面配置不存在：" + normalized));
         tabPageLinkRepository.delete(link);
         tabPageResolveService.reload();
     }
@@ -210,7 +210,7 @@ public class TabPageLinkService {
 
     private TabPageLinkCheckAddResponse checkAdd(String excludedId, String type, String caseTypeId, String taskCategoryId, String tabPageCode, String position, String isSme) {
         String normalizedType = normalizeType(type);
-        String normalizedTabPageCode = requireText(tabPageCode, "tabPageCode is required");
+        String normalizedTabPageCode = requireText(tabPageCode, "页签页面编码不能为空");
         String normalizedCaseTypeId = blankToNull(caseTypeId);
         String normalizedTaskCategoryId = blankToNull(taskCategoryId);
         String normalizedPosition = blankToNull(position);
@@ -435,9 +435,9 @@ public class TabPageLinkService {
     }
 
     private String normalizeType(String type) {
-        String normalized = requireText(type, "type is required").toUpperCase(Locale.ROOT);
+        String normalized = requireText(type, "类型不能为空").toUpperCase(Locale.ROOT);
         if (!TabPageResolveService.CASE_TYPE.equals(normalized) && !TabPageResolveService.TASK_TYPE.equals(normalized)) {
-            throw new WcsException("TAB_PAGE_LINK_INVALID_TYPE", "Invalid type: " + type);
+            throw new WcsException("TAB_PAGE_LINK_INVALID_TYPE", "类型不合法：" + type);
         }
         return normalized;
     }
@@ -448,7 +448,7 @@ public class TabPageLinkService {
         }
         String normalized = isSme.trim().toUpperCase(Locale.ROOT);
         if (!"0".equals(normalized) && !"1".equals(normalized)) {
-            throw new WcsException("TAB_PAGE_LINK_INVALID_IS_SME", "Invalid isSme: " + isSme);
+            throw new WcsException("TAB_PAGE_LINK_INVALID_IS_SME", "isSme 的值不合法：" + isSme);
         }
         return normalized;
     }

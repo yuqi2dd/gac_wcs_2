@@ -32,7 +32,7 @@ class AttachmentTypeServiceTest {
 
         assertThatThrownBy(() -> attachmentTypeService.create(request))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("letters or digits");
+                .hasMessageContaining("字母或数字");
     }
 
     @Test
@@ -56,6 +56,6 @@ class AttachmentTypeServiceTest {
 
         assertThatThrownBy(() -> attachmentTypeService.remove(new AttachmentTypeRemoveRequest(List.of("A001"))))
                 .isInstanceOf(WcsException.class)
-                .hasMessageContaining("cannot be deleted");
+                .hasMessageContaining("无法删除");
     }
 }

@@ -110,6 +110,6 @@ public class UserController {
         if (req.getId() != null && !req.getId().isBlank()) {
             return req.getId();
         }
-        throw new WcsException("AUTH_REQUIRED", "Current user is required");
+        throw new WcsException("AUTH_REQUIRED", "当前用户不能为空");
     }
 }

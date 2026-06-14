@@ -46,7 +46,7 @@ public class ClientGroupCodeService {
     public void create(ClientGroupCodeSaveRequest request, String operator) {
         String clientGroupId = requireClientGroupId(request.clientGroupId());
         if (clientGroupCodeRepository.existsById(clientGroupId)) {
-            throw new WcsException("CLIENT_GROUP_EXISTS", "Client group code already exists: " + clientGroupId);
+            throw new WcsException("CLIENT_GROUP_EXISTS", "客户群组代码已存在：" + clientGroupId);
         }
         ClientGroupCode entity = new ClientGroupCode();
         entity.setClientGroupId(clientGroupId);
@@ -78,21 +78,21 @@ public class ClientGroupCodeService {
             clientGroupCodeRepository.deleteAllByIdInBatch(ids);
             clientGroupCodeRepository.flush();
         } catch (DataIntegrityViolationException ex) {
-            throw new WcsException("CLIENT_GROUP_IN_USE", "Client group code is referenced and cannot be deleted");
+            throw new WcsException("CLIENT_GROUP_IN_USE", "客户群组代码已被引用，无法删除");
         }
     }
 
     private void applyFields(ClientGroupCode entity, ClientGroupCodeSaveRequest request, String operator) {
-        entity.setClientGroupName(requireText(request.clientGroupName(), "Client group name is required"));
+        entity.setClientGroupName(requireText(request.clientGroupName(), "客户群组名称不能为空"));
         entity.setDescription(blankToNull(request.description()));
         entity.setUpdateUserId(blankToNull(operator));
         entity.setUpdateDt(new Timestamp(System.currentTimeMillis()));
     }
 
     private ClientGroupCode findById(String clientGroupId) {
-        String normalized = requireText(clientGroupId, "Client group id is required");
+        String normalized = requireText(clientGroupId, "客户群组编号不能为空");
         return clientGroupCodeRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("CLIENT_GROUP_NOT_FOUND", "Client group code not found: " + normalized));
+                .orElseThrow(() -> new WcsException("CLIENT_GROUP_NOT_FOUND", "客户群组代码不存在：" + normalized));
     }
 
     private ClientGroupCodeDto toDto(ClientGroupCode entity) {
@@ -106,15 +106,15 @@ public class ClientGroupCodeService {
 
     private List<String> normalizeIds(List<String> values, String label) {
         if (values == null || values.isEmpty()) {
-            throw new WcsException("CLIENT_GROUP_INVALID_REQUEST", "No " + label + " ids were provided");
+            throw new WcsException("CLIENT_GROUP_INVALID_REQUEST", "未提供" + label + "编号");
         }
-        return values.stream().map(value -> requireText(value, "Client group id is required")).distinct().toList();
+        return values.stream().map(value -> requireText(value, "客户群组编号不能为空")).distinct().toList();
     }
 
     private String requireClientGroupId(String value) {
-        String normalized = requireText(value, "Client group id is required");
+        String normalized = requireText(value, "客户群组编号不能为空");
         if (!CLIENT_GROUP_ID_PATTERN.matcher(normalized).matches()) {
-            throw new WcsException("CLIENT_GROUP_INVALID_ID", "Client group id must be a 5-digit number");
+            throw new WcsException("CLIENT_GROUP_INVALID_ID", "客户群组编号必须为 5 位数字");
         }
         return normalized;
     }

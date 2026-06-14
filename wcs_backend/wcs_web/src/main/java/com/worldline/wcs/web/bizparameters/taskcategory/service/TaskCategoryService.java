@@ -77,9 +77,9 @@ public class TaskCategoryService {
      */
     @Transactional
     public void create(TaskCategorySaveRequest req) {
-        String taskCategoryId = requireText(req == null ? null : req.getTaskCategoryId(), "taskCategoryId is required");
+        String taskCategoryId = requireText(req == null ? null : req.getTaskCategoryId(), "任务分类编号不能为空");
         if (taskCategoryRepository.existsById(taskCategoryId)) {
-            throw new WcsException("TASK_CATEGORY_EXISTS", "Task category already exists: " + taskCategoryId);
+            throw new WcsException("TASK_CATEGORY_EXISTS", "任务分类已存在：" + taskCategoryId);
         }
 
         TaskCategory taskCategory = new TaskCategory();
@@ -101,7 +101,7 @@ public class TaskCategoryService {
      */
     @Transactional
     public void update(TaskCategorySaveRequest req) {
-        String taskCategoryId = requireText(req == null ? null : req.getTaskCategoryId(), "taskCategoryId is required");
+        String taskCategoryId = requireText(req == null ? null : req.getTaskCategoryId(), "任务分类编号不能为空");
         TaskCategory taskCategory = findTaskCategory(taskCategoryId);
         applyFields(taskCategory, req, false);
         taskCategoryRepository.save(taskCategory);
@@ -128,18 +128,18 @@ public class TaskCategoryService {
         TaskCategory taskCategory = findTaskCategory(taskCategoryId);
         long boundCount = taskCategoryRepository.countPositionMappingsByTaskCategoryIdTrimmed(taskCategory.getTaskCategoryId());
         if (boundCount > 0) {
-            throw new WcsException("TASK_CATEGORY_HAS_POSITION", "Task category has position mappings, cannot delete: " + taskCategory.getTaskCategoryId());
+            throw new WcsException("TASK_CATEGORY_HAS_POSITION", "任务分类已存在岗位映射，无法删除：" + taskCategory.getTaskCategoryId());
         }
         taskCategoryRepository.delete(taskCategory);
     }
 
     private void applyFields(TaskCategory taskCategory, TaskCategorySaveRequest req, boolean creating) {
-        String caseTypeId = requireText(req.getCaseTypeId(), "caseTypeId is required");
+        String caseTypeId = requireText(req.getCaseTypeId(), "案件类型编号不能为空");
         if (!taskCaseTypeRepository.existsById(caseTypeId)) {
-            throw new WcsException("CASE_TYPE_NOT_FOUND", "Case type not found: " + caseTypeId);
+            throw new WcsException("CASE_TYPE_NOT_FOUND", "案件类型不存在：" + caseTypeId);
         }
         taskCategory.setCaseTypeId(caseTypeId);
-        taskCategory.setTaskCategoryNameCn(requireText(req.getTaskCategoryNameCn(), "taskCategoryNameCn is required"));
+        taskCategory.setTaskCategoryNameCn(requireText(req.getTaskCategoryNameCn(), "任务分类中文名称不能为空"));
         taskCategory.setTaskCategoryNameEn(blankToNull(req.getTaskCategoryNameEn()));
         taskCategory.setHangupFlag(validateOptionalValue(req.getHangupFlag(), YES_NO_VALUES, "hangupFlag"));
         taskCategory.setAssignMethod(validateOptionalValue(req.getAssignMethod(), ASSIGN_METHOD_VALUES, "assignMethod"));
@@ -161,9 +161,9 @@ public class TaskCategoryService {
     }
 
     private TaskCategory findTaskCategory(String taskCategoryId) {
-        String normalized = requireText(taskCategoryId, "taskCategoryId is required");
+        String normalized = requireText(taskCategoryId, "任务分类编号不能为空");
         return taskCategoryRepository.findById(normalized)
-                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "Task category not found: " + normalized));
+                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "任务分类不存在：" + normalized));
     }
 
     private List<TaskCaseTypeDto> caseTypes() {
@@ -206,7 +206,7 @@ public class TaskCategoryService {
             case "assignStrategy" -> "assignStrategy";
             case "hand" -> "hand";
             case "isSysCategory" -> "isSysCategory";
-            default -> throw new WcsException("TASK_CATEGORY_INVALID_QUERY_FIELD", "Invalid query field: " + queryField);
+            default -> throw new WcsException("TASK_CATEGORY_INVALID_QUERY_FIELD", "非法查询字段：" + queryField);
         };
     }
 
@@ -235,7 +235,7 @@ public class TaskCategoryService {
         }
         String upper = normalized.toUpperCase();
         if (!allowedValues.contains(upper)) {
-            throw new WcsException("TASK_CATEGORY_INVALID_VALUE", fieldName + " is invalid: " + normalized);
+            throw new WcsException("TASK_CATEGORY_INVALID_VALUE", fieldName + " 的值不合法：" + normalized);
         }
         return upper;
     }
