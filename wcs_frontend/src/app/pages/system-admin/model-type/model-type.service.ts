@@ -14,6 +14,13 @@ export interface SystemModelType {
   sort?: number | null;
 }
 
+export interface ModelTypeOption {
+  modelTypeId: string;
+  modeltypeName?: string | null;
+  modeltypeNameEn?: string | null;
+  modeltypeNameI18N?: string | null;
+}
+
 export type ModelTypeCreateRequest = SystemModelType;
 export type ModelTypeUpdateRequest = Omit<SystemModelType, 'modelTypeId' | 'modeltypeNameI18N'>;
 
@@ -29,6 +36,10 @@ export class SystemModelTypeService {
 
   getDetail(modelTypeId: string): Observable<SystemModelType> {
     return this.http.get(`/model-type/detail/${encodeURIComponent(modelTypeId)}`);
+  }
+
+  getOptions(): Observable<ModelTypeOption[]> {
+    return this.http.get('/model-type/options');
   }
 
   create(req: ModelTypeCreateRequest): Observable<void> {

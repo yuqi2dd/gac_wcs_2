@@ -10,6 +10,5 @@ public record ModelDto(
         String modelNameEng,
         String modelUrl,
         String modelKey,
-        String icon,
-        Integer sort) {
+        String icon) {
 }

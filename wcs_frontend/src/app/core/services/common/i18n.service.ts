@@ -1,7 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-import legacyKeyMapJson from '@assets/i18n/legacy-key-map.json';
 import messagesJson from '@assets/i18n/messages.json';
 
 import { en_US, NzI18nService, zh_CN } from 'ng-zorro-antd/i18n';
@@ -24,7 +23,6 @@ export class I18nService {
     'zh-CN': {},
     'en-US': {}
   };
-  private legacyKeyMap = legacyKeyMapJson as Record<string, string>;
   locale = computed(() => this.$locale());
 
   constructor() {
@@ -94,9 +92,7 @@ export class I18nService {
   }
 
   translate(key: string, params?: Record<string, string | number>): string {
-    const locale = this.$locale();
-    const resolvedKey = this.resolveKey(key);
-    const translation = this.getTranslation(resolvedKey, locale);
+    const translation = this.getTranslation(key, this.$locale());
 
     if (!translation || translation.trim() === '') {
       return key;
@@ -105,13 +101,6 @@ export class I18nService {
       return this.interpolate(translation, params);
     }
     return translation;
-  }
-
-  private resolveKey(key: string): string {
-    if (this.translations['zh-CN'][key]) {
-      return key;
-    }
-    return this.legacyKeyMap[key] || key;
   }
 
   private getTranslation(key: string, locale: Locale): string {

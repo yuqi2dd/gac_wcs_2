@@ -25,6 +25,7 @@
 
 - 页面按业务域放在 `src/app/pages/<domain>/<feature>/`。
 - HTTP 调用集中在页面 service，统一使用 `BaseHttpService`。
+- 前端新增或修改的源码、样式、模板、JSON 和文档默认使用 UTF-8 编码。
 - 查询表单优先用 `app-query-form`。
 - 列表优先用 `app-data-list`。
 - 弹窗表单优先用 `FormModalService`。

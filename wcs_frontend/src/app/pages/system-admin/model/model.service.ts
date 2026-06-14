@@ -15,7 +15,6 @@ export interface SystemModel {
   modelUrl?: string | null;
   modelKey?: string | null;
   icon?: string | null;
-  sort?: number | null;
 }
 
 export type ModelCreateRequest = Omit<SystemModel, 'modelTypeName' | 'modelTypeNameEn' | 'modelTypeNameI18N'>;

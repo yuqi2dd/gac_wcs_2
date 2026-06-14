@@ -41,6 +41,11 @@ public class ModelTypeController {
         return ApiResponse.ok(modelTypeService.getDetail(modelTypeId));
     }
 
+    @GetMapping("/options")
+    public ApiResponse<java.util.List<ModelTypeDto>> options() {
+        return ApiResponse.ok(modelTypeService.getOptions());
+    }
+
     @PostMapping("/create")
     public ApiResponse<Void> create(@Valid @RequestBody ModelTypeCreateRequest req) {
         modelTypeService.create(req);

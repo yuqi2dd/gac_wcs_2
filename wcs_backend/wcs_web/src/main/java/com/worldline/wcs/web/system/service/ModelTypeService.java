@@ -58,6 +58,11 @@ public class ModelTypeService {
                 .orElseThrow(() -> new WcsException("MODEL_TYPE_NOT_FOUND", "Model type not found: " + modelTypeId));
     }
 
+    @Transactional(readOnly = true)
+    public List<ModelTypeDto> getOptions() {
+        return modelTypeRepository.findAllForOptions().stream().map(this::toDto).toList();
+    }
+
     @Transactional
     public void create(ModelTypeCreateRequest req) {
         if (req == null) {

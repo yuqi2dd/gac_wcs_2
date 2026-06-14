@@ -24,6 +24,12 @@ export default [
   },
   { path: 'role-manager', title: '角色管理', data: { key: 'role-manager' }, loadComponent: () => import('./role/role.component').then(m => m.RoleComponent) },
   {
+    path: 'logon-his',
+    title: '用户登录日志',
+    data: { key: 'logon-his' },
+    loadComponent: () => import('./logon-his/logon-his.component').then(m => m.LogonHisComponent)
+  },
+  {
     path: 'role-model/:roleId',
     title: '角色模块配置',
     data: { key: 'role-model' },

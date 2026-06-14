@@ -104,14 +104,14 @@ export class OperationLinkComponent implements OnInit, OnDestroy {
   private initTable(): void {
     this.tableConfig = {
       headers: [
-        { title: '操作', tdTemplate: this.operationTpl(), width: 80 },
         { title: '类型', field: this.currentLocale() === 'en-US' ? 'typeNameEn' : 'typeNameCn' },
         { title: '零售/SME', field: this.currentLocale() === 'en-US' ? 'isSmeNameEn' : 'isSmeNameCn' },
         { title: '功能按钮', field: this.currentLocale() === 'en-US' ? 'operateNameEn' : 'operateName' },
         { title: '阶段', field: this.currentLocale() === 'en-US' ? 'caseTypeNameEn' : 'caseTypeNameCn' },
         { title: '任务队列', field: this.currentLocale() === 'en-US' ? 'taskCategoryNameEn' : 'taskCategoryNameCn' },
         { title: '岗位', field: this.currentLocale() === 'en-US' ? 'positionNameEn' : 'positionName' },
-        { title: '排序', field: 'buttonOrder' }
+        { title: '排序', field: 'buttonOrder' },
+        { title: '操作', tdTemplate: this.operationTpl(), width: 80 }
       ],
       total: this.tableConfig?.total ?? 0,
       showCheckbox: false,

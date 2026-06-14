@@ -44,6 +44,8 @@ public class HomeService {
     private static final String CASE_TYPE_ROUTE = "/default/biz-parameters/case-type";
     private static final String TASK_CATEGORY_JSP = "base/taskcategory/taskcategorylist.jsp?objectName=TaskCategory&objectEvent=Query";
     private static final String TASK_CATEGORY_ROUTE = "/default/biz-parameters/collection-que-define";
+    private static final String MAINTAIN_HISTORY_JSP = "base/log/maintainHistory.jsp?objectName=MaintainHistory&objectEvent=ViewList";
+    private static final String MAINTAIN_HISTORY_ROUTE = "/default/system-admin/maintain-history";
 
     private final PositionRepository positionRepository;
     private final RolePositionRepository rolePositionRepository;
@@ -191,6 +193,9 @@ public class HomeService {
         }
         if (normalized.contains(TASK_CATEGORY_JSP)) {
             return TASK_CATEGORY_ROUTE;
+        }
+        if (normalized.contains(MAINTAIN_HISTORY_JSP)) {
+            return MAINTAIN_HISTORY_ROUTE;
         }
         if (normalized.startsWith("/default/")) {
             return normalized;

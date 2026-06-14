@@ -10,6 +10,8 @@ public interface RoleModelRepository extends JpaRepository<RoleModel, RoleModelI
 
     long countByRoleId(String roleId);
 
+    long countByModelId(String modelId);
+
     void deleteByRoleId(String roleId);
 
     List<RoleModel> findByRoleIdOrderByModelId(String roleId);

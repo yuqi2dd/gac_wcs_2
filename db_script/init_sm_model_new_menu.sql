@@ -38,6 +38,7 @@ SELECT
     migrated.ICON
 FROM SM_MODEL m
 JOIN (
+    SELECT '2000000505' MODEL_ID, '用户登录日志' MODEL_NAME, '/default/system/logon-his' MODEL_URL, 'history' ICON FROM DUAL UNION ALL
     SELECT '4000000100' MODEL_ID, '催收任务分布' MODEL_NAME, '/default/collection-monitor/task-dispatching' MODEL_URL, 'pie-chart' ICON FROM DUAL UNION ALL
     SELECT '4000000200' MODEL_ID, '催收任务统计' MODEL_NAME, '/default/collection-monitor/task-statistics' MODEL_URL, 'bar-chart' ICON FROM DUAL UNION ALL
     SELECT '4000000201' MODEL_ID, '实时催收趋势' MODEL_NAME, '/default/collection-monitor/progress-trend' MODEL_URL, 'line-chart' ICON FROM DUAL UNION ALL
@@ -67,7 +68,9 @@ JOIN (
     SELECT '0000000106' MODEL_ID, '模块管理' MODEL_NAME, '/default/system-admin/model' MODEL_URL, 'build' ICON FROM DUAL UNION ALL
     SELECT '0000000109' MODEL_ID, '系统参数' MODEL_NAME, '/default/system-admin/system-param' MODEL_URL, 'control' ICON FROM DUAL UNION ALL
     SELECT '2000000502' MODEL_ID, '审批流程定义' MODEL_NAME, '/default/system-admin/process-definition' MODEL_URL, 'node-index' ICON FROM DUAL UNION ALL
+    SELECT '2000000503' MODEL_ID, '终端用户管理' MODEL_NAME, '/default/system-admin/terminal-user' MODEL_URL, 'desktop' ICON FROM DUAL UNION ALL
     SELECT '2000000504' MODEL_ID, '敏感操作管理' MODEL_NAME, '/default/system-admin/sensitive-operation' MODEL_URL, 'alert' ICON FROM DUAL UNION ALL
+    SELECT '4000000208' MODEL_ID, '参数维护日志' MODEL_NAME, '/default/system-admin/maintain-history' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000111' MODEL_ID, '代码表管理' MODEL_NAME, '/default/biz-parameters/system-entity-manage' MODEL_URL, 'code' ICON FROM DUAL UNION ALL
     SELECT '0000000118' MODEL_ID, '行动代码管理' MODEL_NAME, '/default/biz-parameters/action-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
     SELECT '0000000301' MODEL_ID, '外呼号码配置' MODEL_NAME, '/default/biz-parameters/outbound-phone' MODEL_URL, 'phone' ICON FROM DUAL UNION ALL

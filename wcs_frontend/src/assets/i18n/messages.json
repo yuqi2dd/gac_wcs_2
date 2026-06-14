@@ -7418,5 +7418,109 @@
   "敏感操作历史": {
     "zh-CN": "敏感操作历史",
     "en-US": "Sensitive Operation History"
+  },
+  "用户登录日志": {
+    "zh-CN": "用户登录日志",
+    "en-US": "User Login Log"
+  },
+  "请输入用户ID": {
+    "zh-CN": "请输入用户ID",
+    "en-US": "Please enter user ID"
+  },
+  "客户端IP": {
+    "zh-CN": "客户端IP",
+    "en-US": "Client IP"
+  },
+  "请输入客户端IP": {
+    "zh-CN": "请输入客户端IP",
+    "en-US": "Please enter client IP"
+  },
+  "登录时间": {
+    "zh-CN": "登录时间",
+    "en-US": "Login Time"
+  },
+  "退出时间": {
+    "zh-CN": "退出时间",
+    "en-US": "Logout Time"
+  },
+  "登录结果": {
+    "zh-CN": "登录结果",
+    "en-US": "Login Result"
+  },
+  "登录开始时间": {
+    "zh-CN": "登录开始时间",
+    "en-US": "Login Start Time"
+  },
+  "登录结束时间": {
+    "zh-CN": "登录结束时间",
+    "en-US": "Login End Time"
+  },
+  "参数维护日志": {
+    "zh-CN": "参数维护日志",
+    "en-US": "Param Maintenance Log"
+  },
+  "终端用户管理": {
+    "zh-CN": "终端用户管理",
+    "en-US": "Terminal User Management"
+  },
+  "终端用户列表": {
+    "zh-CN": "终端用户列表",
+    "en-US": "Terminal User List"
+  },
+  "用户号": {
+    "zh-CN": "用户号",
+    "en-US": "User ID"
+  },
+  "终端号": {
+    "zh-CN": "终端号",
+    "en-US": "Terminal ID"
+  },
+  "是否监控": {
+    "zh-CN": "是否监控",
+    "en-US": "Monitor Status"
+  },
+  "是否主管": {
+    "zh-CN": "是否主管",
+    "en-US": "Leader Status"
+  },
+  "创建用户": {
+    "zh-CN": "创建用户",
+    "en-US": "Created By"
+  },
+  "更新用户": {
+    "zh-CN": "更新用户",
+    "en-US": "Updated By"
+  },
+  "新增终端用户": {
+    "zh-CN": "新增终端用户",
+    "en-US": "Add Terminal User"
+  },
+  "编辑终端用户": {
+    "zh-CN": "编辑终端用户",
+    "en-US": "Edit Terminal User"
+  },
+  "确认删除终端用户 {id}？": {
+    "zh-CN": "确认删除终端用户 {id}？",
+    "en-US": "Confirm delete terminal user {id}?"
+  },
+  "用户号与终端号组合已存在": {
+    "zh-CN": "用户号与终端号组合已存在",
+    "en-US": "The user ID and terminal ID combination already exists"
+  },
+  "监控": {
+    "zh-CN": "监控",
+    "en-US": "Monitor"
+  },
+  "不监控": {
+    "zh-CN": "不监控",
+    "en-US": "Do not monitor"
+  },
+  "主管": {
+    "zh-CN": "主管",
+    "en-US": "Leader"
+  },
+  "非主管": {
+    "zh-CN": "非主管",
+    "en-US": "Non-leader"
   }
 }

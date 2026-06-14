@@ -16,6 +16,7 @@ Before changing backend code, read these references when they exist:
 - Preserve WCS business behavior first.
 - Prefer moving old service/helper/entity/hbm code in small slices over rewriting broad domains.
 - Keep new API boundaries explicit: REST controllers accept DTOs and return `ApiResponse`.
+- Use UTF-8 as the default encoding for new or modified backend source files, resources, scripts, and documentation.
 - Never commit real database hosts, usernames, passwords, private keys, or JWT secrets.
 - Do not migrate old JSP rendering or Struts navigation.
 - Add concise Chinese class and public method comments where they help current code maintenance.

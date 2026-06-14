@@ -74,7 +74,7 @@ export class ModelTypeComponent implements OnInit {
   }
 
   reloadTable(): void {
-    this.message.info(this.i18n.translate('common.message.refreshSuccess'));
+    this.message.info(this.i18n.translate('刷新成功'));
     this.getDataList({ pageIndex: this.tableConfig.pageIndex, pageSize: this.tableConfig.pageSize, sort: [], filter: [] });
   }
 
@@ -153,12 +153,12 @@ export class ModelTypeComponent implements OnInit {
 
   delete(modelTypeId: string): void {
     this.modalSrv.confirm({
-      nzTitle: this.i18n.translate('systemAdmin.modelType.confirm.deleteTitle'),
-      nzContent: this.i18n.translate('systemAdmin.modelType.confirm.deleteContent', { modelTypeId }),
-      nzOkText: this.i18n.translate('common.button.confirm'),
+      nzTitle: this.i18n.translate('确认删除'),
+      nzContent: this.i18n.translate('确认删除模块类型 {modelTypeId}？', { modelTypeId }),
+      nzOkText: this.i18n.translate('确认'),
       nzOkType: 'primary',
       nzOkDanger: true,
-      nzCancelText: this.i18n.translate('common.button.cancel'),
+      nzCancelText: this.i18n.translate('取消'),
       nzOnOk: () => {
         this.modelTypeService
           .delete(modelTypeId)
@@ -173,8 +173,8 @@ export class ModelTypeComponent implements OnInit {
       collapsible: false,
       defaultCollapsed: false,
       fields: [
-        { field: 'modelTypeId', label: 'systemAdmin.modelType.field.modelTypeId', type: QueryFieldType.INPUT, placeholder: 'common.placeholder.input' },
-        { field: 'modeltypeName', label: 'systemAdmin.modelType.field.modeltypeName', type: QueryFieldType.INPUT, placeholder: 'common.placeholder.input' }
+        { field: 'modelTypeId', label: '模块类型ID', type: QueryFieldType.INPUT, placeholder: '请输入' },
+        { field: 'modeltypeName', label: '模块类型名称', type: QueryFieldType.INPUT, placeholder: '请输入' }
       ]
     };
   }
@@ -182,13 +182,13 @@ export class ModelTypeComponent implements OnInit {
   private initTable(): void {
     this.tableConfig = {
       headers: [
-        { title: 'systemAdmin.modelType.table.modelTypeId', field: 'modelTypeId' },
-        { title: 'systemAdmin.modelType.table.modeltypeName', field: 'modeltypeName' },
-        { title: 'systemAdmin.modelType.table.modeltypeNameEn', field: 'modeltypeNameEn' },
-        { title: 'systemAdmin.modelType.table.isvalid', field: 'isvalid' },
-        { title: 'systemAdmin.modelType.table.icon', field: 'icon' },
-        { title: 'systemAdmin.modelType.table.sort', field: 'sort' },
-        { title: 'common.table.operation', tdTemplate: this.operationTpl(), width: 200 }
+        { title: '模块类型ID', field: 'modelTypeId' },
+        { title: '模块类型名称', field: 'modeltypeName' },
+        { title: '模块类型名称(英)', field: 'modeltypeNameEn' },
+        { title: '有效标志', field: 'isvalid' },
+        { title: '图标', field: 'icon' },
+        { title: '显示顺序', field: 'sort' },
+        { title: '操作', tdTemplate: this.operationTpl(), width: 200 }
       ],
       total: 0,
       pageIndex: 1,

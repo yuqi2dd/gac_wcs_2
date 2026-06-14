@@ -2,14 +2,17 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
+import { ModelTypeOption, SystemModelTypeService } from '@app/pages/system-admin/model-type/model-type.service';
 import { SystemModel, SystemModelService } from '@app/pages/system-admin/model/model.service';
 import { I18nService } from '@core/services/common/i18n.service';
 import { SearchCommonVO } from '@core/services/types';
 import { AntTableConfig } from '@shared/components/ant-table/ant-table.component';
 import { DataListComponent } from '@shared/components/data-list/data-list.component';
 import { FormModalService } from '@shared/components/form-modal/form-modal.service';
+import { FormSelectOption } from '@shared/components/form-modal/form-modal.types';
 import { QueryFormComponent } from '@shared/components/query-form/query-form.component';
 import { QueryFormConfig, QueryFieldType } from '@shared/components/query-form/query-form.types';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
@@ -22,6 +25,8 @@ import { NzTableQueryParams } from 'ng-zorro-antd/table';
 
 import { getModelAddFormConfig, getModelEditFormConfig, getModelViewFormConfig } from './model-form';
 
+type ModelSearch = Partial<Pick<SystemModel, 'modelId' | 'modelName'>>;
+
 @Component({
   selector: 'app-model',
   templateUrl: './model.component.html',
@@ -33,12 +38,13 @@ export class ModelComponent implements OnInit {
   readonly operationTpl = viewChild.required<TemplateRef<NzSafeAny>>('operationTpl');
 
   queryFormConfig!: QueryFormConfig;
-  searchParam: Partial<Pick<SystemModel, 'modelName' | 'modelTypeName'>> = {};
+  searchParam: ModelSearch = {};
   tableConfig!: AntTableConfig;
   dataList: Array<SystemModel & { id: string }> = [];
 
   private destroyRef = inject(DestroyRef);
   private modelService = inject(SystemModelService);
+  private modelTypeService = inject(SystemModelTypeService);
   private formModalService = inject(FormModalService);
   private cdr = inject(ChangeDetectorRef);
   private message = inject(NzMessageService);
@@ -51,12 +57,12 @@ export class ModelComponent implements OnInit {
     this.getDataList({ pageIndex: 1, pageSize: this.tableConfig.pageSize, sort: [], filter: [] });
   }
 
-  handleParamsChange(params: Partial<Pick<SystemModel, 'modelName' | 'modelTypeName'>>): void {
+  handleParamsChange(params: ModelSearch): void {
     this.searchParam = { ...this.searchParam, ...params };
     this.cdr.detectChanges();
   }
 
-  handleSearch(params: Partial<Pick<SystemModel, 'modelName' | 'modelTypeName'>>): void {
+  handleSearch(params: ModelSearch): void {
     this.searchParam = { ...this.searchParam, ...params };
     this.getDataList({ pageIndex: 1, pageSize: this.tableConfig.pageSize, sort: [], filter: [] });
   }
@@ -78,7 +84,7 @@ export class ModelComponent implements OnInit {
 
   getDataList(query?: NzTableQueryParams): void {
     this.tableConfig = { ...this.tableConfig, loading: true };
-    const req: SearchCommonVO<NzSafeAny> = {
+    const req: SearchCommonVO<ModelSearch> = {
       pageSize: this.tableConfig.pageSize,
       pageIndex: query?.pageIndex || this.tableConfig.pageIndex,
       filters: this.searchParam
@@ -101,22 +107,26 @@ export class ModelComponent implements OnInit {
   }
 
   view(modelId: string): void {
-    this.modelService
-      .getDetail(modelId)
+    forkJoin({
+      detail: this.modelService.getDetail(modelId),
+      modelTypes: this.modelTypeService.getOptions()
+    })
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(detail => {
-        const cfg = getModelViewFormConfig();
+      .subscribe(({ detail, modelTypes }) => {
+        const cfg = getModelViewFormConfig(this.mapModelTypeOptions(modelTypes));
         cfg.initialData = { ...detail } as Record<string, NzSafeAny>;
         this.formModalService.open(cfg).subscribe();
       });
   }
 
   edit(modelId: string): void {
-    this.modelService
-      .getDetail(modelId)
+    forkJoin({
+      detail: this.modelService.getDetail(modelId),
+      modelTypes: this.modelTypeService.getOptions()
+    })
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(detail => {
-        const config = getModelEditFormConfig();
+      .subscribe(({ detail, modelTypes }) => {
+        const config = getModelEditFormConfig(this.mapModelTypeOptions(modelTypes));
         const initialData: Record<string, NzSafeAny> = { ...detail };
         this.formModalService
           .openEdit(config, initialData)
@@ -151,19 +161,31 @@ export class ModelComponent implements OnInit {
   }
 
   add(): void {
-    const config = getModelAddFormConfig();
-    this.formModalService
-      .openAdd(config)
+    this.modelTypeService
+      .getOptions()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(formValue => {
-        if (!formValue) {
-          return;
-        }
-        this.modelService
-          .create(formValue)
+      .subscribe(modelTypes => {
+        const config = getModelAddFormConfig(this.mapModelTypeOptions(modelTypes));
+        this.formModalService
+          .openAdd(config)
           .pipe(takeUntilDestroyed(this.destroyRef))
-          .subscribe(() => this.getDataList({ pageIndex: 1, pageSize: this.tableConfig.pageSize, sort: [], filter: [] }));
+          .subscribe(formValue => {
+            if (!formValue) {
+              return;
+            }
+            this.modelService
+              .create(formValue)
+              .pipe(takeUntilDestroyed(this.destroyRef))
+              .subscribe(() => this.getDataList({ pageIndex: 1, pageSize: this.tableConfig.pageSize, sort: [], filter: [] }));
+          });
       });
+  }
+
+  private mapModelTypeOptions(options: ModelTypeOption[]): FormSelectOption[] {
+    return options.map(item => ({
+      label: item.modeltypeNameI18N || item.modeltypeName || item.modeltypeNameEn || item.modelTypeId,
+      value: item.modelTypeId
+    }));
   }
 
   private initQueryForm(): void {
@@ -171,8 +193,8 @@ export class ModelComponent implements OnInit {
       collapsible: false,
       defaultCollapsed: false,
       fields: [
-        { field: 'modelName', label: '模块名称', type: QueryFieldType.INPUT, placeholder: '请输入' },
-        { field: 'modelTypeName', label: '模块类型名称', type: QueryFieldType.INPUT, placeholder: '请输入' }
+        { field: 'modelId', label: '模块ID', type: QueryFieldType.INPUT, placeholder: '请输入' },
+        { field: 'modelName', label: '模块名称', type: QueryFieldType.INPUT, placeholder: '请输入' }
       ]
     };
   }
@@ -186,7 +208,7 @@ export class ModelComponent implements OnInit {
         { title: '模块类型名称', field: 'modelTypeNameI18N' },
         { title: '模块URL', field: 'modelUrl' },
         { title: '模块KEY', field: 'modelKey' },
-        { title: '显示顺序', field: 'sort' },
+        { title: '图标', field: 'icon' },
         { title: '操作', tdTemplate: this.operationTpl(), width: 200 }
       ],
       total: 0,

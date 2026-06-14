@@ -1,6 +1,21 @@
 import { http, HttpResponse } from 'msw';
 import { localUrl } from '@env/environment';
 
+const modelTypeOptions = [
+  {
+    modelTypeId: 'MT000001',
+    modeltypeName: 'System Management',
+    modeltypeNameEn: 'System',
+    modeltypeNameI18N: 'System Management'
+  },
+  {
+    modelTypeId: 'MT000002',
+    modeltypeName: 'Collection Management',
+    modeltypeNameEn: 'Collection',
+    modeltypeNameI18N: 'Collection Management'
+  }
+];
+
 const modelTypeList = http.post(`${localUrl}/model-type/query`, () => {
   return HttpResponse.json({
     code: 200,
@@ -12,19 +27,13 @@ const modelTypeList = http.post(`${localUrl}/model-type/query`, () => {
       pages: 1,
       list: [
         {
-          modelTypeId: 'MT000001',
-          modeltypeName: 'System Management',
-          modeltypeNameEn: 'System',
-          modeltypeNameI18N: 'System Management',
+          ...modelTypeOptions[0],
           isvalid: 'Y',
           icon: 'setting',
           sort: 1
         },
         {
-          modelTypeId: 'MT000002',
-          modeltypeName: 'Collection Management',
-          modeltypeNameEn: 'Collection',
-          modeltypeNameI18N: 'Collection Management',
+          ...modelTypeOptions[1],
           isvalid: 'Y',
           icon: 'profile',
           sort: 2
@@ -47,6 +56,14 @@ const modelTypeDetail = http.get(`${localUrl}/model-type/detail/:modelTypeId`, (
       icon: 'setting',
       sort: 1
     }
+  });
+});
+
+const modelTypeOptionList = http.get(`${localUrl}/model-type/options`, () => {
+  return HttpResponse.json({
+    code: 200,
+    message: 'SUCCESS',
+    data: modelTypeOptions
   });
 });
 
@@ -82,8 +99,7 @@ const modelList = http.post(`${localUrl}/model/query`, () => {
           modelNameEng: 'User',
           modelUrl: '/default/system/user',
           modelKey: 'user',
-          icon: 'user',
-          sort: 1
+          icon: 'user'
         },
         {
           modelId: 'MO000002',
@@ -95,8 +111,7 @@ const modelList = http.post(`${localUrl}/model/query`, () => {
           modelNameEng: 'Role',
           modelUrl: '/default/system/role-manager',
           modelKey: 'role',
-          icon: 'team',
-          sort: 2
+          icon: 'team'
         }
       ]
     }
@@ -117,8 +132,7 @@ const modelDetail = http.get(`${localUrl}/model/detail/:modelId`, ({ params }) =
       modelNameEng: 'User',
       modelUrl: '/default/system/user',
       modelKey: 'user',
-      icon: 'user',
-      sort: 1
+      icon: 'user'
     }
   });
 });
@@ -138,6 +152,7 @@ const modelDelete = http.delete(`${localUrl}/model/delete/:modelId`, () => {
 export const modelAdmin = [
   modelTypeList,
   modelTypeDetail,
+  modelTypeOptionList,
   modelTypeCreate,
   modelTypeUpdate,
   modelTypeDelete,

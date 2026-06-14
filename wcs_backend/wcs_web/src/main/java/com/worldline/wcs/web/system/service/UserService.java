@@ -1,6 +1,9 @@
 package com.worldline.wcs.web.system.service;
 
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.security.UserContext;
+import com.worldline.wcs.web.system.maintainhistory.logger.MaintainLogger;
+import com.worldline.wcs.web.system.maintainhistory.logger.MaintainLoggerSupport;
 import com.worldline.wcs.web.system.dto.LegacyUserDto;
 import com.worldline.wcs.web.system.dto.PageInfo;
 import com.worldline.wcs.web.system.dto.SearchCommonVO;
@@ -25,6 +28,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -36,23 +41,28 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UserService {
 
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
+
     private final UserRepository userRepository;
     private final PositionRepository positionRepository;
     private final RoleRepository roleRepository;
     private final UserPasswordHistoryRepository userPasswordHistoryRepository;
     private final UserPositionRepository userPositionRepository;
+    private final MaintainLoggerSupport maintainLoggerSupport;
 
     public UserService(
             UserRepository userRepository,
             PositionRepository positionRepository,
             RoleRepository roleRepository,
             UserPasswordHistoryRepository userPasswordHistoryRepository,
-            UserPositionRepository userPositionRepository) {
+            UserPositionRepository userPositionRepository,
+            MaintainLoggerSupport maintainLoggerSupport) {
         this.userRepository = userRepository;
         this.positionRepository = positionRepository;
         this.roleRepository = roleRepository;
         this.userPasswordHistoryRepository = userPasswordHistoryRepository;
         this.userPositionRepository = userPositionRepository;
+        this.maintainLoggerSupport = maintainLoggerSupport;
     }
 
     @Transactional(readOnly = true)
@@ -99,6 +109,7 @@ public class UserService {
         user.setUpdateTime(now);
         userRepository.save(user);
         savePasswordHistory(user.getUserId(), encryptedPassword, now);
+        recordCreateHistory(user.getUserId());
     }
 
     /**
@@ -241,6 +252,14 @@ public class UserService {
         history.setPassWord(encryptedPassword);
         history.setCreateTime(createTime);
         userPasswordHistoryRepository.save(history);
+    }
+
+    private void recordCreateHistory(String userId) {
+        try {
+            new MaintainLogger(maintainLoggerSupport, UserContext.currentUserIdOrSystem(), MaintainLogger.USER).recordNew(userId);
+        } catch (RuntimeException ex) {
+            log.warn("Failed to save maintain history for userId={}", userId, ex);
+        }
     }
 
     private void applyCreateFields(User user, UserCreateRequest req) {

@@ -133,14 +133,14 @@ const homeData_OUT1000000 = {
       menuMap: {
         '20000055': {
           id: '20000055',
-          name: 'ä½œä¸šç›‘æ§',
+          name: '×÷Òµ¼à¿Ø',
           url: null,
           icon: 'dashboard',
           soft: null,
           subMenus: [
             {
               id: '4000000100',
-              name: 'å‚¬æ”¶ä»»åŠ¡åˆ†å¸ƒ',
+              name: '´ßÊÕÈÎÎñ·Ö²¼',
               url: '/default/collection-monitor/task-dispatching',
               icon: 'pie-chart',
               soft: null,
@@ -148,7 +148,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '4000000200',
-              name: 'å‚¬æ”¶ä»»åŠ¡ç»Ÿè®¡',
+              name: '´ßÊÕÈÎÎñÍ³¼Æ',
               url: '/default/collection-monitor/task-statistics',
               icon: 'bar-chart',
               soft: null,
@@ -156,7 +156,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '4000000201',
-              name: 'å®æ—¶å‚¬æ”¶è¶‹åŠ¿',
+              name: 'ÊµÊ±´ßÊÕÇ÷ÊÆ',
               url: '/default/collection-monitor/progress-trend',
               icon: 'line-chart',
               soft: null,
@@ -164,7 +164,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '4000000202',
-              name: 'å®æ—¶å‚¬æ¬¾æŸ¥çœ‹',
+              name: 'ÊµÊ±´ß¿î²é¿´',
               url: '/default/collection-monitor/user-task-monitor',
               icon: 'eye',
               soft: null,
@@ -174,14 +174,14 @@ const homeData_OUT1000000 = {
         },
         '20000060': {
           id: '20000060',
-          name: 'å‚¬æ”¶æŸ¥è¯¢',
+          name: '´ßÊÕ²éÑ¯',
           url: null,
           icon: 'search',
           soft: null,
           subMenus: [
             {
               id: '0100000004',
-              name: 'å‚¬æ”¶ä»»åŠ¡æŸ¥è¯¢',
+              name: '´ßÊÕÈÎÎñ²éÑ¯',
               url: '/default/collection-query/task-query',
               icon: 'ordered-list',
               soft: null,
@@ -189,7 +189,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0100000005',
-              name: 'å…¨é‡æ¡ˆä»¶æŸ¥è¯¢',
+              name: 'È«Á¿°¸¼ş²éÑ¯',
               url: '/default/collection-query/case-query',
               icon: 'database',
               soft: null,
@@ -197,7 +197,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000820',
-              name: 'è´¦æˆ·æŸ¥è¯¢',
+              name: 'ÕË»§²éÑ¯',
               url: '/default/collection-query/account-query',
               icon: 'account-book',
               soft: null,
@@ -207,14 +207,14 @@ const homeData_OUT1000000 = {
         },
         '20000040': {
           id: '20000040',
-          name: 'å‚¬æ”¶ç®¡ç†',
+          name: '´ßÊÕ¹ÜÀí',
           url: null,
           icon: 'folder-open',
           soft: null,
           subMenus: [
             {
               id: '0000000201',
-              name: 'ä»»åŠ¡å¤„ç†',
+              name: 'ÈÎÎñ´¦Àí',
               url: '/default/case-manager/my-collection-tasks',
               icon: 'check-circle',
               soft: null,
@@ -222,7 +222,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000212',
-              name: 'å®¡æ‰¹ä»¶å¤„ç†',
+              name: 'ÉóÅú¼ş´¦Àí',
               url: '/default/case-manager/case-approve',
               icon: 'audit',
               soft: null,
@@ -230,7 +230,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0100000007',
-              name: 'æ‰¹é‡è½¬é˜Ÿåˆ—',
+              name: 'ÅúÁ¿×ª¶ÓÁĞ',
               url: '/default/case-manager/task-queue-transfer',
               icon: 'swap',
               soft: null,
@@ -238,7 +238,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0100000008',
-              name: 'ä»»åŠ¡é‡åˆ†é…',
+              name: 'ÈÎÎñÖØ·ÖÅä',
               url: '/default/case-manager/task-reassign',
               icon: 'share-alt',
               soft: null,
@@ -246,7 +246,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '2000004012',
-              name: 'ä»£ç®¡æ¡ˆä»¶è®¾ç½®',
+              name: '´ú¹Ü°¸¼şÉèÖÃ',
               url: '/default/case-manager/case-entrustment-setting',
               icon: 'setting',
               soft: null,
@@ -254,7 +254,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '2000004013',
-              name: 'ä»£ç®¡æ¡ˆä»¶å¤„ç†',
+              name: '´ú¹Ü°¸¼ş´¦Àí',
               url: '/default/case-manager/case-entrustment-handling',
               icon: 'solution',
               soft: null,
@@ -264,14 +264,14 @@ const homeData_OUT1000000 = {
         },
         '20000010': {
           id: '20000010',
-          name: 'ç³»ç»Ÿæƒé™',
+          name: 'ÏµÍ³È¨ÏŞ',
           url: null,
           icon: 'safety',
           soft: null,
           subMenus: [
             {
               id: '0000000102',
-              name: 'å²—ä½ç®¡ç†',
+              name: '¸ÚÎ»¹ÜÀí',
               url: '/default/system/position',
               icon: 'cluster',
               soft: null,
@@ -279,7 +279,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000103',
-              name: 'ç”¨æˆ·ç®¡ç†',
+              name: 'ÓÃ»§¹ÜÀí',
               url: '/default/system/user',
               icon: 'user',
               soft: null,
@@ -287,7 +287,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000104',
-              name: 'å²—ä½ç”¨æˆ·åˆ†é…',
+              name: '¸ÚÎ»ÓÃ»§·ÖÅä',
               url: '/default/system/position-user',
               icon: 'user-add',
               soft: null,
@@ -295,7 +295,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000108',
-              name: 'è§’è‰²ç®¡ç†',
+              name: '½ÇÉ«¹ÜÀí',
               url: '/default/system/role-manager',
               icon: 'idcard',
               soft: null,
@@ -303,7 +303,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000121',
-              name: 'å²—ä½è§’è‰²åˆ†é…',
+              name: '¸ÚÎ»½ÇÉ«·ÖÅä',
               url: '/default/system/position-role',
               icon: 'deployment-unit',
               soft: null,
@@ -311,7 +311,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000205',
-              name: 'é˜Ÿåˆ—å²—ä½æƒé‡',
+              name: '¶ÓÁĞ¸ÚÎ»È¨ÖØ',
               url: '/default/system/category-position',
               icon: 'rise',
               soft: null,
@@ -321,14 +321,14 @@ const homeData_OUT1000000 = {
         },
         '20000096': {
           id: '20000096',
-          name: 'è§„åˆ™ç®¡ç†',
+          name: '¹æÔò¹ÜÀí',
           url: null,
           icon: 'branches',
           soft: null,
           subMenus: [
             {
               id: '0000000701',
-              name: 'è§„åˆ™æŸ¥è¯¢',
+              name: '¹æÔò²éÑ¯',
               url: '/default/rule-manager/rule-query',
               icon: 'file-search',
               soft: null,
@@ -336,7 +336,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000702',
-              name: 'è§„åˆ™ç»´æŠ¤',
+              name: '¹æÔòÎ¬»¤',
               url: '/default/rule-manager/rule-edit',
               icon: 'tool',
               soft: null,
@@ -344,7 +344,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000703',
-              name: 'è§„åˆ™å®¡æ‰¹ä¸å‘å¸ƒ',
+              name: '¹æÔòÉóÅúÓë·¢²¼',
               url: '/default/rule-manager/rule-approve',
               icon: 'check-circle',
               soft: null,
@@ -352,7 +352,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000705',
-              name: 'çŸ­ä¿¡è§„åˆ™',
+              name: '¶ÌĞÅ¹æÔò',
               url: '/default/rule-manager/sms-rule',
               icon: 'message',
               soft: null,
@@ -360,7 +360,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000706',
-              name: 'ä¿¡å‡½è§„åˆ™',
+              name: 'ĞÅº¯¹æÔò',
               url: '/default/rule-manager/letter-rule',
               icon: 'mail',
               soft: null,
@@ -368,7 +368,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000707',
-              name: 'æ¨é€è§„åˆ™',
+              name: 'ÍÆËÍ¹æÔò',
               url: '/default/rule-manager/push-rule',
               icon: 'notification',
               soft: null,
@@ -378,14 +378,14 @@ const homeData_OUT1000000 = {
         },
         '20000005': {
           id: '20000005',
-          name: 'ç³»ç»Ÿç®¡ç†',
+          name: 'ÏµÍ³¹ÜÀí',
           url: null,
           icon: 'setting',
           soft: null,
           subMenus: [
             {
               id: '0000000105',
-              name: 'æ¨¡å—ç±»å‹',
+              name: 'Ä£¿éÀàĞÍ',
               url: '/default/system-admin/model-type',
               icon: 'appstore',
               soft: null,
@@ -393,7 +393,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000106',
-              name: 'æ¨¡å—ç®¡ç†',
+              name: 'Ä£¿é¹ÜÀí',
               url: '/default/system-admin/model',
               icon: 'build',
               soft: null,
@@ -401,7 +401,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000109',
-              name: 'ç³»ç»Ÿå‚æ•°',
+              name: 'ÏµÍ³²ÎÊı',
               url: '/default/system-admin/system-param',
               icon: 'control',
               soft: null,
@@ -409,7 +409,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '2000000502',
-              name: 'å®¡æ‰¹æµç¨‹å®šä¹‰',
+              name: 'ÉóÅúÁ÷³Ì¶¨Òå',
               url: '/default/system-admin/process-definition',
               icon: 'node-index',
               soft: null,
@@ -419,14 +419,14 @@ const homeData_OUT1000000 = {
         },
         '20000030': {
           id: '20000030',
-          name: 'ä¸šåŠ¡å‚æ•°',
+          name: 'ÒµÎñ²ÎÊı',
           url: null,
           icon: 'control',
           soft: null,
           subMenus: [
             {
               id: '0000000111',
-              name: 'ä»£ç è¡¨ç®¡ç†',
+              name: '´úÂë±í¹ÜÀí',
               url: '/default/biz-parameters/system-entity-manage',
               icon: 'code',
               soft: null,
@@ -434,7 +434,7 @@ const homeData_OUT1000000 = {
             },
             // {
             //   id: '0000000116',
-            //   name: 'æ•æ„Ÿæ•°æ®è¡¨ç®¡ç†ï¼ˆå¼ƒç”¨ï¼‰',
+            //   name: 'Ãô¸ĞÊı¾İ±í¹ÜÀí£¨ÆúÓÃ£©',
             //   url: 'base/tablelog/tableloglist.jsp?objectName=TableLog&objectEvent=Query ',
             //   icon: 'stop',
             //   soft: null,
@@ -442,7 +442,7 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '0000000118',
-              name: 'è¡ŒåŠ¨ä»£ç ç®¡ç†',
+              name: 'ĞĞ¶¯´úÂë¹ÜÀí',
               url: '/default/biz-parameters/action-code',
               icon: 'thunderbolt',
               soft: null,
@@ -450,7 +450,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000301',
-              name: 'å¤–å‘¼å·ç é…ç½®',
+              name: 'ÍâºôºÅÂëÅäÖÃ',
               url: '/default/biz-parameters/outbound-phone',
               icon: 'phone',
               soft: null,
@@ -458,7 +458,7 @@ const homeData_OUT1000000 = {
             },
             // {
             //   id: '0000000302',
-            //   name: 'ä¼šè®¡äº‹ä»¶é…ç½®',
+            //   name: '»á¼ÆÊÂ¼şÅäÖÃ',
             //   url: 'base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList',
             //   icon: 'calculator',
             //   soft: null,
@@ -466,7 +466,7 @@ const homeData_OUT1000000 = {
             // },
             // {
             //   id: '0100000002',
-            //   name: 'åŸå¸‚åŒºåŸŸæ˜ å°„ç®¡ç†',
+            //   name: '³ÇÊĞÇøÓòÓ³Éä¹ÜÀí',
             //   url: 'base/cityinfo/cityinfolist.jsp?objectName=CityInfo&objectEvent=Query',
             //   icon: 'aim',
             //   soft: null,
@@ -474,7 +474,7 @@ const homeData_OUT1000000 = {
             // },
             // {
             //   id: '0100000003',
-            //   name: 'å‚¬æ”¶å‘˜åå¸­æ˜ å°„ç®¡ç†',
+            //   name: '´ßÊÕÔ±×øÏ¯Ó³Éä¹ÜÀí',
             //   url: 'base/useragent/useragentlist.jsp?objectName=UserAgent&objectEvent=Query',
             //   icon: 'user-switch',
             //   soft: null,
@@ -482,7 +482,7 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '1220000003',
-              name: 'è´¹ç”¨å‡å…å®¡æ‰¹é…ç½®',
+              name: '·ÑÓÃ¼õÃâÉóÅúÅäÖÃ',
               url: '/default/biz-parameters/waive-off-approval',
               icon: 'interaction',
               soft: null,
@@ -490,7 +490,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '2000000517',
-              name: 'åŠŸèƒ½æŒ‰é’®é…ç½®',
+              name: '¹¦ÄÜ°´Å¥ÅäÖÃ',
               url: '/default/biz-parameters/operation-link',
               icon: 'api',
               soft: null,
@@ -498,7 +498,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '2000000518',
-              name: 'æ¡ˆä»¶Tabé¡µé…ç½®',
+              name: '°¸¼şTabÒ³ÅäÖÃ',
               url: '/default/biz-parameters/tab-page-link',
               icon: 'appstore',
               soft: null,
@@ -506,7 +506,7 @@ const homeData_OUT1000000 = {
             },
             // {
             //   id: '2000050001',
-            //   name: 'å‚¬æ”¶æ–¹å¼é…ç½®',
+            //   name: '´ßÊÕ·½Ê½ÅäÖÃ',
             //   url: 'base/casetype/casetypelist.jsp?objectName=TaskCaseType&objectEvent=Query',
             //   icon: 'build',
             //   soft: null,
@@ -514,7 +514,7 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '2000050002',
-              name: 'å‚¬æ”¶é˜Ÿåˆ—é…ç½®',
+              name: '´ßÊÕ¶ÓÁĞÅäÖÃ',
               url: '/default/biz-parameters/collection-que-define',
               icon: 'unordered-list',
               soft: null,
@@ -522,7 +522,7 @@ const homeData_OUT1000000 = {
             },
             // {
             //   id: '2000050003',
-            //   name: 'ä»»åŠ¡æé†’æ¸ é“é…ç½®',
+            //   name: 'ÈÎÎñÌáĞÑÇşµÀÅäÖÃ',
             //   url: 'collection/remind/roleChannelList.jsp?objectName=PositionChannel&objectEvent=Query',
             //   icon: 'message',
             //   soft: null,
@@ -530,7 +530,7 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '6000000100',
-              name: 'é‚®ç®±ç®¡ç†',
+              name: 'ÓÊÏä¹ÜÀí',
               url: '/default/biz-parameters/email-setting',
               icon: 'mail',
               soft: null,
@@ -538,7 +538,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000126',
-              name: 'æšä¸¾å€¼ç®¡ç†',
+              name: 'Ã¶¾ÙÖµ¹ÜÀí',
               url: '/default/biz-parameters/enum-setting',
               icon: 'ordered-list',
               soft: null,
@@ -548,14 +548,14 @@ const homeData_OUT1000000 = {
         },
         '20000092': {
           id: '20000092',
-          name: 'æŠ¥è¡¨ç®¡ç†',
+          name: '±¨±í¹ÜÀí',
           url: null,
           icon: 'fund',
           soft: null,
           subMenus: [
             // {
             //   id: '0000000502',
-            //   name: 'æŠ¥è¡¨å®ä½“ç»´æŠ¤',
+            //   name: '±¨±íÊµÌåÎ¬»¤',
             //   url: '/default/reports/report-entity',
             //   icon: 'edit',
             //   soft: null,
@@ -563,7 +563,7 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '0000000503',
-              name: 'æŠ¥è¡¨ç±»å‹æŸ¥çœ‹',
+              name: '±¨±íÀàĞÍ²é¿´',
               url: '/default/reports/report-type',
               icon: 'tags',
               soft: null,
@@ -571,7 +571,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000504',
-              name: 'æŠ¥è¡¨å¤§ç±»æŸ¥çœ‹',
+              name: '±¨±í´óÀà²é¿´',
               url: '/default/reports/report-category',
               icon: 'folder',
               soft: null,
@@ -579,7 +579,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000505',
-              name: 'æŠ¥è¡¨æƒé™æŸ¥çœ‹',
+              name: '±¨±íÈ¨ÏŞ²é¿´',
               url: '/default/reports/report-access-control',
               icon: 'safety-certificate',
               soft: null,
@@ -587,7 +587,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000506',
-              name: 'æŠ¥è¡¨æ•°æ®æŸ¥çœ‹',
+              name: '±¨±íÊı¾İ²é¿´',
               url: '/default/reports/report-view',
               icon: 'radar-chart',
               soft: null,
@@ -595,7 +595,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000000507',
-              name: 'æŠ¥è¡¨å®ä½“å®šä¹‰',
+              name: '±¨±íÊµÌå¶¨Òå',
               url: '/default/reports/report-define',
               icon: 'form',
               soft: null,
@@ -605,14 +605,14 @@ const homeData_OUT1000000 = {
         },
         '20000098': {
           id: '20000098',
-          name: 'æ¨¡æ¿ç®¡ç†',
+          name: 'Ä£°å¹ÜÀí',
           url: null,
           icon: 'layout',
           soft: null,
           subMenus: [
             {
               id: '0000000208',
-              name: 'æ¨¡æ¿æƒé™',
+              name: 'Ä£°åÈ¨ÏŞ',
               url: '/default/template/template-auth',
               icon: 'lock',
               soft: null,
@@ -620,7 +620,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '4000000103',
-              name: 'æ–‡æ¡£æ¨¡æ¿',
+              name: 'ÎÄµµÄ£°å',
               url: '/default/template/file-template',
               icon: 'file-word',
               soft: null,
@@ -628,7 +628,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '4000000102',
-              name: 'æ–‡æœ¬æ¨¡æ¿',
+              name: 'ÎÄ±¾Ä£°å',
               url: '/default/template/text-template',
               icon: 'file-text',
               soft: null,
@@ -638,14 +638,14 @@ const homeData_OUT1000000 = {
         },
         '20000105': {
           id: '20000105',
-          name: 'æ¶ˆæ¯å…¬å‘Š',
+          name: 'ÏûÏ¢¹«¸æ',
           url: null,
           icon: 'notification',
           soft: null,
           subMenus: [
             {
               id: '0000001102',
-              name: 'æ¶ˆæ¯ç®¡ç†',
+              name: 'ÏûÏ¢¹ÜÀí',
               url: '/default/message/message-management',
               icon: 'mail',
               soft: null,
@@ -653,7 +653,7 @@ const homeData_OUT1000000 = {
             },
             {
               id: '0000001104',
-              name: 'å…¬å‘Šç®¡ç†',
+              name: '¹«¸æ¹ÜÀí',
               url: '/default/message/notice-management',
               icon: 'sound',
               soft: null,
@@ -663,14 +663,14 @@ const homeData_OUT1000000 = {
         },
         '20000094': {
           id: '20000094',
-          name: 'æ‰¹æ¬¡å¤„ç†',
+          name: 'Åú´Î´¦Àí',
           url: null,
           icon: 'schedule',
           soft: null,
           subMenus: [
             {
               id: '0000000601',
-              name: 'æ‰¹å¤„ç†ç›‘æ§',
+              name: 'Åú´¦Àí¼à¿Ø',
               url: '/default/batch/batch-monitor',
               icon: 'monitor',
               soft: null,

@@ -1,6 +1,7 @@
 package com.worldline.wcs.web.system.repository;
 
 import com.worldline.wcs.web.system.entity.ModelType;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -15,4 +16,11 @@ public interface ModelTypeRepository extends JpaRepository<ModelType, String>, J
             where lower(trim(mt.modelTypeId)) = lower(trim(:modelTypeId))
             """)
     Optional<ModelType> findByIdIgnoreCase(@Param("modelTypeId") String modelTypeId);
+
+    @Query("""
+            select mt
+            from ModelType mt
+            order by mt.sort, mt.modelTypeId
+            """)
+    List<ModelType> findAllForOptions();
 }

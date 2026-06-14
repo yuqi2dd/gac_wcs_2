@@ -1,6 +1,9 @@
 package com.worldline.wcs.web.system.service;
 
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.security.UserContext;
+import com.worldline.wcs.web.system.maintainhistory.logger.MaintainLogger;
+import com.worldline.wcs.web.system.maintainhistory.logger.MaintainLoggerSupport;
 import com.worldline.wcs.web.system.dto.PositionAssignedRoleDto;
 import com.worldline.wcs.web.system.dto.PositionAssignedUserDto;
 import com.worldline.wcs.web.system.dto.PositionCreateRequest;
@@ -30,6 +33,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -40,23 +45,28 @@ import org.springframework.util.StringUtils;
 @Service
 public class PositionService {
 
+    private static final Logger log = LoggerFactory.getLogger(PositionService.class);
+
     private final PositionRepository positionRepository;
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final UserPositionRepository userPositionRepository;
     private final RolePositionRepository rolePositionRepository;
+    private final MaintainLoggerSupport maintainLoggerSupport;
 
     public PositionService(
             PositionRepository positionRepository,
             UserRepository userRepository,
             RoleRepository roleRepository,
             UserPositionRepository userPositionRepository,
-            RolePositionRepository rolePositionRepository) {
+            RolePositionRepository rolePositionRepository,
+            MaintainLoggerSupport maintainLoggerSupport) {
         this.positionRepository = positionRepository;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.userPositionRepository = userPositionRepository;
         this.rolePositionRepository = rolePositionRepository;
+        this.maintainLoggerSupport = maintainLoggerSupport;
     }
 
     @Transactional(readOnly = true)
@@ -90,6 +100,7 @@ public class PositionService {
         position.setOrgId(parent.getOrgId());
         applyMutableFields(position, req.getPositionName(), req.getPositionNameEn(), req.getPositionDesc(), req.getIsOutsource());
         positionRepository.save(position);
+        recordCreateHistory(position.getPositionId());
     }
 
     @Transactional
@@ -379,5 +390,13 @@ public class PositionService {
     }
 
     private record PositionUserAssignment(String userId, int power, Integer capacity) {
+    }
+
+    private void recordCreateHistory(String positionId) {
+        try {
+            new MaintainLogger(maintainLoggerSupport, UserContext.currentUserIdOrSystem(), MaintainLogger.POSITION).recordNew(positionId);
+        } catch (RuntimeException ex) {
+            log.warn("Failed to save maintain history for positionId={}", positionId, ex);
+        }
     }
 }
