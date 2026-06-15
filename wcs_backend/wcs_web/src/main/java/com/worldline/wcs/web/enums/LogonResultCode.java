@@ -1,4 +1,4 @@
-package com.worldline.wcs.web.system.enums;
+package com.worldline.wcs.web.enums;
 
 import java.util.Arrays;
 import java.util.Map;

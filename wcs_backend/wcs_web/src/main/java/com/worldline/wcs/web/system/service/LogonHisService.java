@@ -5,7 +5,7 @@ import com.worldline.wcs.web.system.dto.LogonHisFilterDto;
 import com.worldline.wcs.web.system.dto.PageInfo;
 import com.worldline.wcs.web.system.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.entity.LogonHis;
-import com.worldline.wcs.web.system.enums.LogonResultCode;
+import com.worldline.wcs.web.enums.LogonResultCode;
 import com.worldline.wcs.web.system.repository.LogonHisRepository;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
