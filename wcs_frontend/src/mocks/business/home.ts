@@ -6,9 +6,9 @@ const homeData_OUT1000000 = {
     "positionId": "GAC01A0000",
     "org": "GAC01CD000",
     "parentPosition": "GAC0000000",
-    "positionName": "è¶…çº§ç®¡ç†å‘˜å²—",
+    "positionName": "³¬¼¶¹ÜÀíÔ±¸Ú",
     "positionNameEn": "test",
-    "positionDesc": "å…¨éƒ¨ç®¡ç†æƒé™",
+    "positionDesc": "È«²¿¹ÜÀíÈ¨ÏŞ",
     "positionDescEn": null,
     "phase": null,
     "region": null,
@@ -17,17 +17,17 @@ const homeData_OUT1000000 = {
     "lmDelegOrgName": null,
     "lmDelegOrgPhone": null,
     "lmDelegOrgContact": null,
-    "positionNameI18N": "è¶…çº§ç®¡ç†å‘˜å²—",
-    "positionDescI18N": "å…¨éƒ¨ç®¡ç†æƒé™"
+    "positionNameI18N": "³¬¼¶¹ÜÀíÔ±¸Ú",
+    "positionDescI18N": "È«²¿¹ÜÀíÈ¨ÏŞ"
   },
   "positions": [
     {
       "positionId": "GAC01A0000",
       "org": "GAC01CD000",
       "parentPosition": "GAC0000000",
-      "positionName": "è¶…çº§ç®¡ç†å‘˜å²—",
+      "positionName": "³¬¼¶¹ÜÀíÔ±¸Ú",
       "positionNameEn": "test",
-      "positionDesc": "å…¨éƒ¨ç®¡ç†æƒé™",
+      "positionDesc": "È«²¿¹ÜÀíÈ¨ÏŞ",
       "positionDescEn": null,
       "phase": null,
       "region": null,
@@ -36,16 +36,16 @@ const homeData_OUT1000000 = {
       "lmDelegOrgName": null,
       "lmDelegOrgPhone": null,
       "lmDelegOrgContact": null,
-      "positionNameI18N": "è¶…çº§ç®¡ç†å‘˜å²—",
-      "positionDescI18N": "å…¨éƒ¨ç®¡ç†æƒé™"
+      "positionNameI18N": "³¬¼¶¹ÜÀíÔ±¸Ú",
+      "positionDescI18N": "È«²¿¹ÜÀíÈ¨ÏŞ"
     },
     {
       "positionId": "GAC1040005",
       "org": null,
       "parentPosition": "GAC0000000",
-      "positionName": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
+      "positionName": "Ãô¸ĞĞÅÏ¢ÉóÅú×¨Ô±",
       "positionNameEn": "Sensitive Information Approval Specialist",
-      "positionDesc": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
+      "positionDesc": "Ãô¸ĞĞÅÏ¢ÉóÅú×¨Ô±",
       "positionDescEn": null,
       "phase": null,
       "region": null,
@@ -54,16 +54,16 @@ const homeData_OUT1000000 = {
       "lmDelegOrgName": null,
       "lmDelegOrgPhone": null,
       "lmDelegOrgContact": null,
-      "positionNameI18N": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
-      "positionDescI18N": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜"
+      "positionNameI18N": "Ãô¸ĞĞÅÏ¢ÉóÅú×¨Ô±",
+      "positionDescI18N": "Ãô¸ĞĞÅÏ¢ÉóÅú×¨Ô±"
     },
     {
       "positionId": "GAC1050004",
       "org": null,
       "parentPosition": "GAC1000000",
-      "positionName": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
+      "positionName": "ËßËÏÍâ°ü×¨Ô±",
       "positionNameEn": "Litigation Outsourcing Specialist",
-      "positionDesc": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
+      "positionDesc": "ËßËÏÍâ°ü×¨Ô±",
       "positionDescEn": null,
       "phase": null,
       "region": null,
@@ -72,15 +72,15 @@ const homeData_OUT1000000 = {
       "lmDelegOrgName": null,
       "lmDelegOrgPhone": null,
       "lmDelegOrgContact": null,
-      "positionNameI18N": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
-      "positionDescI18N": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜"
+      "positionNameI18N": "ËßËÏÍâ°ü×¨Ô±",
+      "positionDescI18N": "ËßËÏÍâ°ü×¨Ô±"
     }
   ],
   "menuMap": {
     "20000007": {
       "id": "20000007",
-      "name": "ç»„ç»‡æœºæ„ç®¡ç†",
-      "nameFallback": "ç»„ç»‡æœºæ„ç®¡ç†",
+      "name": "×éÖ¯»ú¹¹¹ÜÀí",
+      "nameFallback": "×éÖ¯»ú¹¹¹ÜÀí",
       "url": null,
       "icon": "fa-user",
       "soft": null,
@@ -88,7 +88,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000102",
           "name": "Org",
-          "nameFallback": "å²—ä½ç®¡ç†",
+          "nameFallback": "¸ÚÎ»¹ÜÀí",
           "url": "/default/system/position",
           "icon": "cluster",
           "soft": null,
@@ -97,7 +97,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000103",
           "name": "User",
-          "nameFallback": "ç”¨æˆ·ç®¡ç†",
+          "nameFallback": "ÓÃ»§¹ÜÀí",
           "url": "/default/system/user",
           "icon": "user",
           "soft": null,
@@ -106,7 +106,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000104",
           "name": "Org",
-          "nameFallback": "å²—ä½ç”¨æˆ·åˆ†é…",
+          "nameFallback": "¸ÚÎ»ÓÃ»§·ÖÅä",
           "url": "/default/system/position-user",
           "icon": "user-add",
           "soft": null,
@@ -115,7 +115,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000108",
           "name": "Role",
-          "nameFallback": "è§’è‰²ç®¡ç†",
+          "nameFallback": "½ÇÉ«¹ÜÀí",
           "url": "/default/system/role-manager",
           "icon": "idcard",
           "soft": null,
@@ -124,7 +124,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000121",
           "name": "Org",
-          "nameFallback": "å²—ä½è§’è‰²åˆ†é…",
+          "nameFallback": "¸ÚÎ»½ÇÉ«·ÖÅä",
           "url": "/default/system/position-role",
           "icon": "deployment-unit",
           "soft": null,
@@ -133,7 +133,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000205",
           "name": "CategoryPosition",
-          "nameFallback": "é˜Ÿåˆ—å²—ä½æƒé‡ç»´æŠ¤",
+          "nameFallback": "¶ÓÁĞ¸ÚÎ»È¨ÖØÎ¬»¤",
           "url": "/default/system/category-position",
           "icon": "rise",
           "soft": null,
@@ -143,8 +143,8 @@ const homeData_OUT1000000 = {
     },
     "20000005": {
       "id": "20000005",
-      "name": "ç³»ç»Ÿç®¡ç†",
-      "nameFallback": "ç³»ç»Ÿç®¡ç†",
+      "name": "ÏµÍ³¹ÜÀí",
+      "nameFallback": "ÏµÍ³¹ÜÀí",
       "url": null,
       "icon": "fa-cogs",
       "soft": null,
@@ -152,7 +152,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000105",
           "name": "ModelType",
-          "nameFallback": "æ¨¡å—ç±»å‹ç®¡ç†",
+          "nameFallback": "Ä£¿éÀàĞÍ¹ÜÀí",
           "url": "/default/system-admin/model-type",
           "icon": "appstore",
           "soft": null,
@@ -161,7 +161,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000106",
           "name": "Model",
-          "nameFallback": "æ¨¡å—ç®¡ç†",
+          "nameFallback": "Ä£¿é¹ÜÀí",
           "url": "/default/system-admin/model",
           "icon": "build",
           "soft": null,
@@ -170,7 +170,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000109",
           "name": "SystemParam",
-          "nameFallback": "ç³»ç»Ÿå‚æ•°ç®¡ç†",
+          "nameFallback": "ÏµÍ³²ÎÊı¹ÜÀí",
           "url": "/default/system-admin/system-param",
           "icon": "control",
           "soft": null,
@@ -179,7 +179,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000000502",
           "name": "ProcessDef",
-          "nameFallback": "å®¡æ‰¹æµç¨‹ç®¡ç†",
+          "nameFallback": "ÉóÅúÁ÷³Ì¹ÜÀí",
           "url": "/default/system-admin/process-definition",
           "icon": "node-index",
           "soft": null,
@@ -188,7 +188,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000000503",
           "name": "Terminal User",
-          "nameFallback": "ç»ˆç«¯ç”¨æˆ·ç®¡ç†",
+          "nameFallback": "ÖÕ¶ËÓÃ»§¹ÜÀí",
           "url": "/default/system-admin/terminal-user",
           "icon": "desktop",
           "soft": null,
@@ -196,8 +196,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "2000000504",
-          "name": "æ•æ„Ÿæ“ä½œç®¡ç†",
-          "nameFallback": "æ•æ„Ÿæ“ä½œç®¡ç†",
+          "name": "Ãô¸Ğ²Ù×÷¹ÜÀí",
+          "nameFallback": "Ãô¸Ğ²Ù×÷¹ÜÀí",
           "url": "/default/system-admin/sensitive-operation",
           "icon": "alert",
           "soft": null,
@@ -205,8 +205,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "2000000505",
-          "name": "ç”¨æˆ·ç™»å½•æ—¥å¿—",
-          "nameFallback": "ç”¨æˆ·ç™»å½•æ—¥å¿—",
+          "name": "ÓÃ»§µÇÂ¼ÈÕÖ¾",
+          "nameFallback": "ÓÃ»§µÇÂ¼ÈÕÖ¾",
           "url": "/default/system/logon-his",
           "icon": "history",
           "soft": null,
@@ -215,7 +215,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000000517",
           "name": "OperateLink",
-          "nameFallback": "åŠŸèƒ½æŒ‰é’®é…ç½®",
+          "nameFallback": "¹¦ÄÜ°´Å¥ÅäÖÃ",
           "url": "/default/biz-parameters/operation-link",
           "icon": "api",
           "soft": null,
@@ -224,7 +224,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000000518",
           "name": "TabPageLink",
-          "nameFallback": "æ¡ˆä»¶Tabé¡µé…ç½®",
+          "nameFallback": "°¸¼şTabÒ³ÅäÖÃ",
           "url": "/default/biz-parameters/tab-page-link",
           "icon": "appstore",
           "soft": null,
@@ -232,8 +232,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "4000000208",
-          "name": "å‚æ•°ç»´æŠ¤æ—¥å¿—",
-          "nameFallback": "å‚æ•°ç»´æŠ¤æ—¥å¿—",
+          "name": "²ÎÊıÎ¬»¤ÈÕÖ¾",
+          "nameFallback": "²ÎÊıÎ¬»¤ÈÕÖ¾",
           "url": "/default/system-admin/maintain-history",
           "icon": "file-search",
           "soft": null,
@@ -243,8 +243,8 @@ const homeData_OUT1000000 = {
     },
     "20000040": {
       "id": "20000040",
-      "name": "å‚¬æ”¶ç®¡ç†",
-      "nameFallback": "å‚¬æ”¶ç®¡ç†",
+      "name": "´ßÊÕ¹ÜÀí",
+      "nameFallback": "´ßÊÕ¹ÜÀí",
       "url": null,
       "icon": "fa-sitemap",
       "soft": null,
@@ -252,7 +252,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000201",
           "name": "TaskManager",
-          "nameFallback": "ä»»åŠ¡å¤„ç†",
+          "nameFallback": "ÈÎÎñ´¦Àí",
           "url": "/default/case-manager/my-collection-tasks",
           "icon": "check-circle",
           "soft": null,
@@ -261,7 +261,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000212",
           "name": "ProcessInst",
-          "nameFallback": "å®¡æ‰¹ä»¶å¤„ç†",
+          "nameFallback": "ÉóÅú¼ş´¦Àí",
           "url": "/default/case-manager/case-approve",
           "icon": "audit",
           "soft": null,
@@ -269,8 +269,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0100000007",
-          "name": "æ‰¹é‡è½¬é˜Ÿåˆ—",
-          "nameFallback": "æ‰¹é‡è½¬é˜Ÿåˆ—",
+          "name": "ÅúÁ¿×ª¶ÓÁĞ",
+          "nameFallback": "ÅúÁ¿×ª¶ÓÁĞ",
           "url": "/default/case-manager/task-queue-transfer",
           "icon": "swap",
           "soft": null,
@@ -278,8 +278,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0100000008",
-          "name": "ä»»åŠ¡é‡åˆ†é…",
-          "nameFallback": "ä»»åŠ¡é‡åˆ†é…",
+          "name": "ÈÎÎñÖØ·ÖÅä",
+          "nameFallback": "ÈÎÎñÖØ·ÖÅä",
           "url": "/default/case-manager/task-reassign",
           "icon": "share-alt",
           "soft": null,
@@ -287,8 +287,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "2000004012",
-          "name": "æ¡ˆä»¶ä»£ç®¡",
-          "nameFallback": "æ¡ˆä»¶ä»£ç®¡",
+          "name": "°¸¼ş´ú¹Ü",
+          "nameFallback": "°¸¼ş´ú¹Ü",
           "url": "/default/case-manager/case-entrustment-setting",
           "icon": "setting",
           "soft": null,
@@ -296,8 +296,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "2000004013",
-          "name": "ä»£ç®¡æ¡ˆä»¶å¤„ç†",
-          "nameFallback": "ä»£ç®¡æ¡ˆä»¶å¤„ç†",
+          "name": "´ú¹Ü°¸¼ş´¦Àí",
+          "nameFallback": "´ú¹Ü°¸¼ş´¦Àí",
           "url": "/default/case-manager/case-entrustment-handling",
           "icon": "solution",
           "soft": null,
@@ -307,16 +307,16 @@ const homeData_OUT1000000 = {
     },
     "20000030": {
       "id": "20000030",
-      "name": "ä¸šåŠ¡å‚æ•°ç®¡ç†",
-      "nameFallback": "ä¸šåŠ¡å‚æ•°ç®¡ç†",
+      "name": "ÒµÎñ²ÎÊı¹ÜÀí",
+      "nameFallback": "ÒµÎñ²ÎÊı¹ÜÀí",
       "url": null,
       "icon": "fa-qrcode",
       "soft": null,
       "subMenus": [
         {
           "id": "0000000111",
-          "name": "ä»£ç è¡¨ç®¡ç†",
-          "nameFallback": "ä»£ç è¡¨ç®¡ç†",
+          "name": "´úÂë±í¹ÜÀí",
+          "nameFallback": "´úÂë±í¹ÜÀí",
           "url": "/default/biz-parameters/system-entity-manage",
           "icon": "code",
           "soft": null,
@@ -325,7 +325,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000115",
           "name": "FieldCity",
-          "nameFallback": "å®åœ°å·¥ä½œåŒºåŸŸç®¡ç†",
+          "nameFallback": "ÊµµØ¹¤×÷ÇøÓò¹ÜÀí",
           "url": "/default/system/field-city",
           "icon": "environment",
           "soft": null,
@@ -333,8 +333,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0000000117",
-          "name": "å¾ä¿¡å‘˜å·¥ä½œåŒºåŸŸç®¡ç†",
-          "nameFallback": "å¾ä¿¡å‘˜å·¥ä½œåŒºåŸŸç®¡ç†",
+          "name": "Õ÷ĞÅÔ±¹¤×÷ÇøÓò¹ÜÀí",
+          "nameFallback": "Õ÷ĞÅÔ±¹¤×÷ÇøÓò¹ÜÀí",
           "url": "/default/system/controller-city",
           "icon": "environment",
           "soft": null,
@@ -343,7 +343,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000118",
           "name": "CollectionCode",
-          "nameFallback": "å‚¬æ”¶ä»£ç ç®¡ç†",
+          "nameFallback": "´ßÊÕ´úÂë¹ÜÀí",
           "url": "/default/biz-parameters/collection-code",
           "icon": "thunderbolt",
           "soft": null,
@@ -352,7 +352,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000301",
           "name": "AgentPhone",
-          "nameFallback": "å¤–å‘¼å·ç é…ç½®",
+          "nameFallback": "ÍâºôºÅÂëÅäÖÃ",
           "url": "/default/biz-parameters/outbound-phone",
           "icon": "phone",
           "soft": null,
@@ -361,7 +361,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000302",
           "name": "AccountEventCode",
-          "nameFallback": "ä¼šè®¡äº‹ä»¶é…ç½®",
+          "nameFallback": "»á¼ÆÊÂ¼şÅäÖÃ",
           "url": "/default/biz-parameters/account-event-code",
           "icon": "calculator",
           "soft": null,
@@ -370,7 +370,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0100000002",
           "name": "CityInfo",
-          "nameFallback": "åŸå¸‚åŒºåŸŸæ˜ å°„ç®¡ç†",
+          "nameFallback": "³ÇÊĞÇøÓòÓ³Éä¹ÜÀí",
           "url": "/default/biz-parameters/city-region",
           "icon": "aim",
           "soft": null,
@@ -379,7 +379,7 @@ const homeData_OUT1000000 = {
         {
           "id": "1220000003",
           "name": "Waive-off",
-          "nameFallback": "è´¹ç”¨å‡å…å®¡æ‰¹é…ç½®",
+          "nameFallback": "·ÑÓÃ¼õÃâÉóÅúÅäÖÃ",
           "url": "/default/biz-parameters/waive-off-approval",
           "icon": "interaction",
           "soft": null,
@@ -388,7 +388,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000030002",
           "name": "PortfolioRate",
-          "nameFallback": "Portfolioé¢‘ç‡è®¾ç½®",
+          "nameFallback": "PortfolioÆµÂÊÉèÖÃ",
           "url": "/default/biz-parameters/portfolio-rate",
           "icon": "clock-circle",
           "soft": null,
@@ -397,9 +397,18 @@ const homeData_OUT1000000 = {
         {
           "id": "5000000100",
           "name": "CsUserArea",
-          "nameFallback": "ä¸“å‘˜åŒºåŸŸç®¡ç†",
+          "nameFallback": "×¨Ô±ÇøÓò¹ÜÀí",
           "url": "/default/biz-parameters/cs-user-area",
           "icon": "environment",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "2012010617",
+          "name": "AgentRate",
+          "nameFallback": "Íâ°ü¹«Ë¾·ÑÂÊ¹ÜÀí",
+          "url": "/default/biz-parameters/agent-rate",
+          "icon": "percentage",
           "soft": null,
           "subMenus": []
         }
@@ -407,16 +416,16 @@ const homeData_OUT1000000 = {
     },
     "20000045": {
       "id": "20000045",
-      "name": "æ¸ é“ç®¡ç†",
-      "nameFallback": "æ¸ é“ç®¡ç†",
+      "name": "ÇşµÀ¹ÜÀí",
+      "nameFallback": "ÇşµÀ¹ÜÀí",
       "url": null,
       "icon": "fa-th",
       "soft": null,
       "subMenus": [
         {
           "id": "0000000208",
-          "name": "æ¸ é“æ¨¡æ¿æƒé™ç®¡ç†",
-          "nameFallback": "æ¸ é“æ¨¡æ¿æƒé™ç®¡ç†",
+          "name": "ÇşµÀÄ£°åÈ¨ÏŞ¹ÜÀí",
+          "nameFallback": "ÇşµÀÄ£°åÈ¨ÏŞ¹ÜÀí",
           "url": "/default/template/template-auth",
           "icon": "lock",
           "soft": null,
@@ -426,16 +435,16 @@ const homeData_OUT1000000 = {
     },
     "20000055": {
       "id": "20000055",
-      "name": "ä½œä¸šç›‘æ§",
-      "nameFallback": "ä½œä¸šç›‘æ§",
+      "name": "×÷Òµ¼à¿Ø",
+      "nameFallback": "×÷Òµ¼à¿Ø",
       "url": null,
       "icon": "fa-filter",
       "soft": null,
       "subMenus": [
         {
           "id": "4000000100",
-          "name": "ä»»åŠ¡åˆ†å¸ƒç›‘æ§",
-          "nameFallback": "ä»»åŠ¡åˆ†å¸ƒç›‘æ§",
+          "name": "ÈÎÎñ·Ö²¼¼à¿Ø",
+          "nameFallback": "ÈÎÎñ·Ö²¼¼à¿Ø",
           "url": "/default/collection-monitor/task-dispatching",
           "icon": "pie-chart",
           "soft": null,
@@ -443,8 +452,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "4000000200",
-          "name": "ä¸»ç®¡ä»»åŠ¡ç›‘æ§",
-          "nameFallback": "ä¸»ç®¡ä»»åŠ¡ç›‘æ§",
+          "name": "Ö÷¹ÜÈÎÎñ¼à¿Ø",
+          "nameFallback": "Ö÷¹ÜÈÎÎñ¼à¿Ø",
           "url": "/default/collection-monitor/task-statistics",
           "icon": "bar-chart",
           "soft": null,
@@ -453,7 +462,7 @@ const homeData_OUT1000000 = {
         {
           "id": "4000000201",
           "name": "Monitor",
-          "nameFallback": "ä¸»ç®¡ç›‘æ§",
+          "nameFallback": "Ö÷¹Ü¼à¿Ø",
           "url": "/default/collection-monitor/progress-trend",
           "icon": "line-chart",
           "soft": null,
@@ -461,8 +470,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "4000000202",
-          "name": "ä»»åŠ¡å®æ—¶ç›‘æ§",
-          "nameFallback": "ä»»åŠ¡å®æ—¶ç›‘æ§",
+          "name": "ÈÎÎñÊµÊ±¼à¿Ø",
+          "nameFallback": "ÈÎÎñÊµÊ±¼à¿Ø",
           "url": "/default/collection-monitor/user-task-monitor",
           "icon": "eye",
           "soft": null,
@@ -472,16 +481,16 @@ const homeData_OUT1000000 = {
     },
     "20000060": {
       "id": "20000060",
-      "name": "å‚¬æ”¶æŸ¥è¯¢",
-      "nameFallback": "å‚¬æ”¶æŸ¥è¯¢",
+      "name": "´ßÊÕ²éÑ¯",
+      "nameFallback": "´ßÊÕ²éÑ¯",
       "url": null,
       "icon": "fa-qrcode",
       "soft": null,
       "subMenus": [
         {
           "id": "0000000820",
-          "name": "åˆåŒæŸ¥è¯¢",
-          "nameFallback": "åˆåŒæŸ¥è¯¢",
+          "name": "ºÏÍ¬²éÑ¯",
+          "nameFallback": "ºÏÍ¬²éÑ¯",
           "url": "/default/collection-query/account-query",
           "icon": "account-book",
           "soft": null,
@@ -489,8 +498,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0100000004",
-          "name": "å‚¬æ”¶ä»»åŠ¡æŸ¥è¯¢",
-          "nameFallback": "å‚¬æ”¶ä»»åŠ¡æŸ¥è¯¢",
+          "name": "´ßÊÕÈÎÎñ²éÑ¯",
+          "nameFallback": "´ßÊÕÈÎÎñ²éÑ¯",
           "url": "/default/collection-query/task-query",
           "icon": "ordered-list",
           "soft": null,
@@ -499,7 +508,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0100000005",
           "name": "TeleCaseQuery",
-          "nameFallback": "å‚¬æ”¶æ¡ˆä»¶æŸ¥è¯¢",
+          "nameFallback": "´ßÊÕ°¸¼ş²éÑ¯",
           "url": "/default/collection-query/case-query",
           "icon": "database",
           "soft": null,
@@ -509,8 +518,8 @@ const homeData_OUT1000000 = {
     },
     "20000092": {
       "id": "20000092",
-      "name": "æŠ¥è¡¨ç®¡ç†",
-      "nameFallback": "æŠ¥è¡¨ç®¡ç†",
+      "name": "±¨±í¹ÜÀí",
+      "nameFallback": "±¨±í¹ÜÀí",
       "url": null,
       "icon": "fa-bookmark-o",
       "soft": null,
@@ -518,7 +527,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000503",
           "name": "ReportType",
-          "nameFallback": "æŠ¥è¡¨ç±»å‹æŸ¥çœ‹",
+          "nameFallback": "±¨±íÀàĞÍ²é¿´",
           "url": "/default/reports/report-type",
           "icon": "tags",
           "soft": null,
@@ -527,7 +536,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000504",
           "name": "ReportCategory",
-          "nameFallback": "æŠ¥è¡¨å¤§ç±»æŸ¥çœ‹",
+          "nameFallback": "±¨±í´óÀà²é¿´",
           "url": "/default/reports/report-category",
           "icon": "folder",
           "soft": null,
@@ -536,7 +545,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000505",
           "name": "RoleReport",
-          "nameFallback": "æŠ¥è¡¨æƒé™æŸ¥çœ‹",
+          "nameFallback": "±¨±íÈ¨ÏŞ²é¿´",
           "url": "/default/reports/report-access-control",
           "icon": "safety-certificate",
           "soft": null,
@@ -546,8 +555,8 @@ const homeData_OUT1000000 = {
     },
     "20000094": {
       "id": "20000094",
-      "name": "æ‰¹å¤„ç†ç®¡ç†",
-      "nameFallback": "æ‰¹å¤„ç†ç®¡ç†",
+      "name": "Åú´¦Àí¹ÜÀí",
+      "nameFallback": "Åú´¦Àí¹ÜÀí",
       "url": null,
       "icon": "fa-file-text",
       "soft": null,
@@ -555,7 +564,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000000601",
           "name": "JobManage",
-          "nameFallback": "æ‰¹å¤„ç†ä»»åŠ¡ç›‘æ§",
+          "nameFallback": "Åú´¦ÀíÈÎÎñ¼à¿Ø",
           "url": "/default/batch/batch-monitor",
           "icon": "monitor",
           "soft": null,
@@ -565,16 +574,16 @@ const homeData_OUT1000000 = {
     },
     "20000096": {
       "id": "20000096",
-      "name": "è§„åˆ™ç®¡ç†",
-      "nameFallback": "è§„åˆ™ç®¡ç†",
+      "name": "¹æÔò¹ÜÀí",
+      "nameFallback": "¹æÔò¹ÜÀí",
       "url": null,
       "icon": "fa-table",
       "soft": null,
       "subMenus": [
         {
           "id": "0000000701",
-          "name": "è§„åˆ™æŸ¥è¯¢",
-          "nameFallback": "è§„åˆ™æŸ¥è¯¢",
+          "name": "¹æÔò²éÑ¯",
+          "nameFallback": "¹æÔò²éÑ¯",
           "url": "/default/rule-manager/rule-query",
           "icon": "file-search",
           "soft": null,
@@ -582,8 +591,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0000000702",
-          "name": "è§„åˆ™ç»´æŠ¤",
-          "nameFallback": "è§„åˆ™ç»´æŠ¤",
+          "name": "¹æÔòÎ¬»¤",
+          "nameFallback": "¹æÔòÎ¬»¤",
           "url": "/default/rule-manager/rule-edit",
           "icon": "tool",
           "soft": null,
@@ -591,8 +600,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0000000703",
-          "name": "è§„åˆ™å®¡æ‰¹ä¸å‘å¸ƒ",
-          "nameFallback": "è§„åˆ™å®¡æ‰¹ä¸å‘å¸ƒ",
+          "name": "¹æÔòÉóÅúÓë·¢²¼",
+          "nameFallback": "¹æÔòÉóÅúÓë·¢²¼",
           "url": "/default/rule-manager/rule-approve",
           "icon": "check-circle",
           "soft": null,
@@ -600,8 +609,8 @@ const homeData_OUT1000000 = {
         },
         {
           "id": "0000000705",
-          "name": "ä¿¡å‡½è§„åˆ™",
-          "nameFallback": "ä¿¡å‡½è§„åˆ™",
+          "name": "ĞÅº¯¹æÔò",
+          "nameFallback": "ĞÅº¯¹æÔò",
           "url": "/default/rule-manager/sms-rule",
           "icon": "message",
           "soft": null,
@@ -611,8 +620,8 @@ const homeData_OUT1000000 = {
     },
     "20000105": {
       "id": "20000105",
-      "name": "æ¶ˆæ¯å…¬å‘Šç®¡ç†",
-      "nameFallback": "æ¶ˆæ¯å…¬å‘Šç®¡ç†",
+      "name": "ÏûÏ¢¹«¸æ¹ÜÀí",
+      "nameFallback": "ÏûÏ¢¹«¸æ¹ÜÀí",
       "url": null,
       "icon": "fa-bookmark-o",
       "soft": null,
@@ -620,7 +629,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000001102",
           "name": "Message",
-          "nameFallback": "æ¶ˆæ¯ç®¡ç†",
+          "nameFallback": "ÏûÏ¢¹ÜÀí",
           "url": "/default/message/message-management",
           "icon": "mail",
           "soft": null,
@@ -629,7 +638,7 @@ const homeData_OUT1000000 = {
         {
           "id": "0000001104",
           "name": "Notice",
-          "nameFallback": "å…¬å‘Šç®¡ç†",
+          "nameFallback": "¹«¸æ¹ÜÀí",
           "url": "/default/message/notice-management",
           "icon": "sound",
           "soft": null,
@@ -639,8 +648,8 @@ const homeData_OUT1000000 = {
     },
     "20000500": {
       "id": "20000500",
-      "name": "å‚¬æ”¶ä»»åŠ¡é…ç½®",
-      "nameFallback": "å‚¬æ”¶ä»»åŠ¡é…ç½®",
+      "name": "´ßÊÕÈÎÎñÅäÖÃ",
+      "nameFallback": "´ßÊÕÈÎÎñÅäÖÃ",
       "url": null,
       "icon": "fa-th-large",
       "soft": null,
@@ -648,7 +657,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000050001",
           "name": "TaskCaseType",
-          "nameFallback": "æ¡ˆä»¶ç±»å‹é…ç½®",
+          "nameFallback": "°¸¼şÀàĞÍÅäÖÃ",
           "url": "/default/biz-parameters/case-type",
           "icon": "profile",
           "soft": null,
@@ -657,7 +666,7 @@ const homeData_OUT1000000 = {
         {
           "id": "2000050002",
           "name": "TaskCategory",
-          "nameFallback": "ä»»åŠ¡ç±»å‹é…ç½®",
+          "nameFallback": "ÈÎÎñÀàĞÍÅäÖÃ",
           "url": "/default/biz-parameters/collection-que-define",
           "icon": "unordered-list",
           "soft": null,

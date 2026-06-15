@@ -22,6 +22,11 @@ export default [
     loadChildren: () => import('./cs-user-area/cs-user-area-routing')
   },
   {
+    path: 'agent-rate',
+    title: '外包公司费率管理',
+    loadChildren: () => import('./agent-rate/agent-rate-routing')
+  },
+  {
     path: 'outbound-phone',
     title: '外呼号码配置',
     loadChildren: () => import('./outbound-phone/outbound-phone-routing')

@@ -52,6 +52,8 @@ public class HomeService {
     private static final String ACCOUNT_EVENT_CODE_ROUTE = "/default/biz-parameters/account-event-code";
     private static final String CS_USER_AREA_JSP = "base/csuserarea/csarealist.jsp?objectName=CsUserArea&objectEvent=ListCsUser";
     private static final String CS_USER_AREA_ROUTE = "/default/biz-parameters/cs-user-area";
+    private static final String AGENT_RATE_JSP = "base/agentrate/agentratelist.jsp?objectName=AgentRate&objectEvent=Query";
+    private static final String AGENT_RATE_ROUTE = "/default/biz-parameters/agent-rate";
     private static final String MAINTAIN_HISTORY_JSP = "base/log/maintainHistory.jsp?objectName=MaintainHistory&objectEvent=ViewList";
     private static final String MAINTAIN_HISTORY_ROUTE = "/default/system-admin/maintain-history";
 
@@ -213,6 +215,9 @@ public class HomeService {
         }
         if (normalized.contains(CS_USER_AREA_JSP)) {
             return CS_USER_AREA_ROUTE;
+        }
+        if (normalized.contains(AGENT_RATE_JSP)) {
+            return AGENT_RATE_ROUTE;
         }
         if (normalized.contains(MAINTAIN_HISTORY_JSP)) {
             return MAINTAIN_HISTORY_ROUTE;

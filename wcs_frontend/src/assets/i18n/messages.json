@@ -7714,5 +7714,53 @@
   "逾期天数结束值": {
     "zh-CN": "逾期天数结束值",
     "en-US": "Overdue Days End"
+  },
+  "外包公司费率管理": {
+    "zh-CN": "外包公司费率管理",
+    "en-US": "Agent Rate Management"
+  },
+  "新增外包公司费率": {
+    "zh-CN": "新增外包公司费率",
+    "en-US": "Add Agent Rate"
+  },
+  "编辑外包公司费率": {
+    "zh-CN": "编辑外包公司费率",
+    "en-US": "Edit Agent Rate"
+  },
+  "查看外包公司费率": {
+    "zh-CN": "查看外包公司费率",
+    "en-US": "View Agent Rate"
+  },
+  "一手费率": {
+    "zh-CN": "一手费率",
+    "en-US": "First Hand Rate"
+  },
+  "二手费率": {
+    "zh-CN": "二手费率",
+    "en-US": "Second Hand Rate"
+  },
+  "三手费率": {
+    "zh-CN": "三手费率",
+    "en-US": "Third Hand Rate"
+  },
+  "四手费率": {
+    "zh-CN": "四手费率",
+    "en-US": "Fourth Hand Rate"
+  },
+  "五手费率": {
+    "zh-CN": "五手费率",
+    "en-US": "Fifth Hand Rate"
+  },
+  "六手费率": {
+    "zh-CN": "六手费率",
+    "en-US": "Sixth Hand Rate"
+  },
+  "七手费率": {
+    "zh-CN": "七手费率",
+    "en-US": "Seventh Hand Rate"
+  },
+  "八手费率": {
+    "zh-CN": "八手费率",
+    "en-US": "Eighth Hand Rate"
   }
 }

@@ -1,0 +1,23 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'外包公司费率管理' | translate"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data)">{{ '编辑' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="remove(data)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <div class="toolbar">
+    <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+  </div>
+</ng-template>
