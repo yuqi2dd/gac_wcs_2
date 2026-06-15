@@ -31,6 +31,9 @@ export class DataListComponent {
   /** 是否使用卡片包装器，默认为 true。设置为 false 则只渲染表格。 */
   readonly useWrapper = input<boolean>(true);
 
+  /** 是否抑制表格初始化时首次 queryParams 事件，默认抑制。 */
+  readonly suppressInitialQueryParams = input<boolean>(true);
+
   /** 已选中的数据数组 */
   readonly checkedArray = input<NzSafeAny[]>([]);
 

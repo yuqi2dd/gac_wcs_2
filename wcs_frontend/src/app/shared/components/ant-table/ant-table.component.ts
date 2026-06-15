@@ -70,6 +70,7 @@ export class AntTableComponent implements OnChanges {
   readonly checkedCashArrayFromComment = input<NzSafeAny[]>([]);
 
   tableData = input<NzSafeAny[]>([]);
+  readonly suppressInitialQueryParams = input<boolean>(true);
   _dataList = computed(() => {
     if (this.tableConfig().showCheckbox) {
       return this.tableData().map(item => {
@@ -101,6 +102,7 @@ export class AntTableComponent implements OnChanges {
   readonly sortFn = output<SortFile>();
   indeterminate = false;
   allChecked = false;
+  private hasSkippedInitialQueryParams = false;
   private cdr = inject(ChangeDetectorRef);
 
   setScrollConfig(value: AntTableConfig): { x: string; y: string } | {} {
@@ -149,6 +151,10 @@ export class AntTableComponent implements OnChanges {
 
   // 分页页码改变
   onQueryParamsChange(tableQueryParams: NzTableQueryParams): void {
+    if (this.suppressInitialQueryParams() && !this.hasSkippedInitialQueryParams) {
+      this.hasSkippedInitialQueryParams = true;
+      return;
+    }
     this.changePageIndex.emit(tableQueryParams);
   }
 

@@ -38,6 +38,7 @@ export abstract class AntTreeTableComponentToken {
 })
 export class TreeTableComponent implements OnChanges {
   private cdr = inject(ChangeDetectorRef);
+  private hasSkippedInitialQueryParams = false;
 
   // _dataList!: TreeNodeInterface[];
   allChecked = false;
@@ -50,6 +51,7 @@ export class TreeTableComponent implements OnChanges {
   readonly changePageSize = output<number>();
   mapOfExpandedData: Record<string, TreeNodeInterface[]> = {};
   readonly tableConfig = input.required<AntTableConfig>();
+  readonly suppressInitialQueryParams = input<boolean>(true);
   readonly selectedChange = output<NzSafeAny[]>();
   cashExpandIdArray: Array<number | string> = []; // 缓存已经展开的节点的id
 
@@ -120,6 +122,10 @@ export class TreeTableComponent implements OnChanges {
 
   // 分页页码改变
   onQueryParamsChange(tableQueryParams: NzTableQueryParams): void {
+    if (this.suppressInitialQueryParams() && !this.hasSkippedInitialQueryParams) {
+      this.hasSkippedInitialQueryParams = true;
+      return;
+    }
     this.changePageIndex.emit(tableQueryParams);
   }
 

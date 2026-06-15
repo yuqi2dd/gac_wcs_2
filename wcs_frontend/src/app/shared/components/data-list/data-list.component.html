@@ -1,6 +1,7 @@
 <app-card-table-wrap *ngIf="useWrapper()" [btnTpl]="btnTemplate()" [isNormalTable]="tableConfig().isNormalTable ?? true" [tableTitle]="tableTitle()" (reload)="handleReload()">
   <app-ant-table
     [checkedCashArrayFromComment]="checkedArray()"
+    [suppressInitialQueryParams]="suppressInitialQueryParams()"
     [tableConfig]="tableConfig()"
     [tableData]="tableData()"
     (changePageIndex)="handlePageIndexChange($event)"
@@ -16,6 +17,7 @@
 <ng-container *ngIf="!useWrapper()">
   <app-ant-table
     [checkedCashArrayFromComment]="checkedArray()"
+    [suppressInitialQueryParams]="suppressInitialQueryParams()"
     [tableConfig]="tableConfig()"
     [tableData]="tableData()"
     (changePageIndex)="handlePageIndexChange($event)"
