@@ -1,0 +1,29 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'催收代码管理' | translate"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #ptpAmountTpl let-data="$$dataItem">
+      {{ flagLabel(data.isPtpAmount) }}
+    </ng-template>
+
+    <ng-template #caseTypeTpl let-data="$$dataItem">
+      <span [title]="caseTypeLabels(data)">{{ caseTypeLabels(data) }}</span>
+    </ng-template>
+
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzSize="small" nzType="link" (click)="view(data.collectionCodeId)">{{ '查看' | translate }}</button>
+      <button nz-button nzSize="small" nzType="link" (click)="edit(data.collectionCodeId)">{{ '编辑' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.collectionCodeId)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '新增' | translate }}</button>
+</ng-template>

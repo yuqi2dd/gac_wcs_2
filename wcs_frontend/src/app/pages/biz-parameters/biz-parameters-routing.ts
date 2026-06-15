@@ -2,7 +2,23 @@ import { Route } from '@angular/router';
 
 export default [
   {
+    path: 'city-region',
+    title: '城市区域映射管理',
+    loadComponent: () => import('./system-entity-manage/city-region/city-region.component').then(m => m.CityRegionComponent)
+  },
+  {
+    path: 'account-event-code',
+    title: '会计事件配置',
+    loadChildren: () => import('./account-event-code/account-event-code-routing')
+  },
+  {
+    path: 'outbound-phone',
+    title: '外呼号码配置',
+    loadChildren: () => import('./outbound-phone/outbound-phone-routing')
+  },
+  {
     path: 'operation-link',
+    title: '功能按钮配置',
     loadChildren: () => import('./operation-link/operation-link-routing')
   },
   {
@@ -19,6 +35,11 @@ export default [
     path: 'system-entity-manage',
     title: '代码表管理',
     loadChildren: () => import('./system-entity-manage/system-entity-manage-routing')
+  },
+  {
+    path: 'collection-code',
+    title: '催收代码管理',
+    loadChildren: () => import('./collection-code/collection-code-routing')
   },
   {
     path: 'collection-que-define',

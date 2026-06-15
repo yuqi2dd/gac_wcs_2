@@ -1,0 +1,18 @@
+<div class="normal-table-wrap">
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="dataList"
+    [tableTitle]="'\u5916\u547c\u53f7\u7801\u961f\u5217\u6620\u5c04'"
+    (reload)="reloadTable()"
+  >
+    <ng-template #operationTpl let-data="$$dataItem">
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.id)">{{ '\u5220\u9664' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #tableBtns>
+  <button nz-button nzType="primary" (click)="add()">{{ '\u65b0\u589e' | translate }}</button>
+  <button nz-button (click)="close()">{{ '\u5173\u95ed' | translate }}</button>
+</ng-template>

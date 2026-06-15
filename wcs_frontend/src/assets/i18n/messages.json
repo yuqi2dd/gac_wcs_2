@@ -2471,10 +2471,6 @@
     "zh-CN": "外包",
     "en-US": "OutSource"
   },
-  "诉讼": {
-    "zh-CN": "诉讼",
-    "en-US": "Litigation"
-  },
   "请选择转催收阶段": {
     "zh-CN": "请选择转催收阶段",
     "en-US": "Please select transfer stage"
@@ -6207,10 +6203,6 @@
     "zh-CN": "是否可联系",
     "en-US": "Contactable"
   },
-  "是否具有承诺金额属性": {
-    "zh-CN": "是否具有承诺金额属性",
-    "en-US": "PTP Action Marker"
-  },
   "是否统计工作量": {
     "zh-CN": "是否统计工作量",
     "en-US": "Statistics Flag"
@@ -6298,6 +6290,10 @@
   "区域管理": {
     "zh-CN": "区域管理",
     "en-US": "City Region Management"
+  },
+  "城市区域映射管理": {
+    "zh-CN": "城市区域映射管理",
+    "en-US": "City-Region Mapping"
   },
   "区域代码": {
     "zh-CN": "区域代码",
@@ -7522,5 +7518,165 @@
   "非主管": {
     "zh-CN": "非主管",
     "en-US": "Non-leader"
+  },
+  "实地工作区域映射": {
+    "zh-CN": "实地工作区域映射",
+    "en-US": "Field-City Mapping"
+  },
+  "实地工作区域列表": {
+    "zh-CN": "实地工作区域列表",
+    "en-US": "Field-City List"
+  },
+  "征信员工作区域映射": {
+    "zh-CN": "征信员工作区域映射",
+    "en-US": "Controller-City Mapping"
+  },
+  "征信员工作区域列表": {
+    "zh-CN": "征信员工作区域列表",
+    "en-US": "Controller-City List"
+  },
+  "所有区域": {
+    "zh-CN": "所有区域",
+    "en-US": "All City"
+  },
+  "此岗位已经在征信员岗位与城市映射功能里分配": {
+    "zh-CN": "此岗位已经在征信员岗位与城市映射功能里分配",
+    "en-US": "This controller position has been set the mapping relation with the city"
+  },
+  "此岗位已经在实地岗位与城市映射功能里分配": {
+    "zh-CN": "此岗位已经在实地岗位与城市映射功能里分配",
+    "en-US": "This field position has been set the mapping relation with the city"
+  },
+  "实地工作区域管理": {
+    "zh-CN": "实地工作区域管理",
+    "en-US": "Field Region Management"
+  },
+  "征信员工作区域管理": {
+    "zh-CN": "征信员工作区域管理",
+    "en-US": "Controller Region Management"
+  },
+  "新增工作区域映射": {
+    "zh-CN": "新增工作区域映射",
+    "en-US": "Add Region Mapping"
+  },
+  "编辑工作区域映射": {
+    "zh-CN": "编辑工作区域映射",
+    "en-US": "Edit Region Mapping"
+  },
+  "城市编码": {
+    "zh-CN": "城市编码",
+    "en-US": "City Code"
+  },
+  "当前城市：": {
+    "zh-CN": "当前城市：",
+    "en-US": "Current City:"
+  },
+  "请先选择城市": {
+    "zh-CN": "请先选择城市",
+    "en-US": "Please select a city first"
+  },
+  "确认删除城市 {cityCode} 下岗位 {positionId} 的工作区域映射吗？": {
+    "zh-CN": "确认删除城市 {cityCode} 下岗位 {positionId} 的工作区域映射吗？",
+    "en-US": "Confirm deleting the region mapping for position {positionId} under city {cityCode}?"
+  },
+  "催收代码管理": {
+    "zh-CN": "催收代码管理",
+    "en-US": "Collection Code Management"
+  },
+  "催收代码详情": {
+    "zh-CN": "催收代码详情",
+    "en-US": "Collection Code Detail"
+  },
+  "催收代码": {
+    "zh-CN": "催收代码",
+    "en-US": "Collection Code"
+  },
+  "催收代码名称": {
+    "zh-CN": "催收代码名称",
+    "en-US": "Collection Code Name"
+  },
+  "新增催收代码": {
+    "zh-CN": "新增催收代码",
+    "en-US": "Add Collection Code"
+  },
+  "催收代码备注": {
+    "zh-CN": "催收代码备注",
+    "en-US": "Collection Code Remark"
+  },
+  "所属案件类型": {
+    "zh-CN": "所属案件类型",
+    "en-US": "Case Type"
+  },
+  "是否具有承诺金额属性": {
+    "zh-CN": "是否具有承诺金额属性",
+    "en-US": "Has PTP Amount Attribute"
+  },
+  "实地催收": {
+    "zh-CN": "实地催收",
+    "en-US": "Field Collection"
+  },
+  "车辆处置": {
+    "zh-CN": "车辆处置",
+    "en-US": "Car Repossess"
+  },
+  "诉讼": {
+    "zh-CN": "诉讼",
+    "en-US": "Litigation"
+  },
+  "确认删除催收代码 {id}？": {
+    "zh-CN": "确认删除催收代码 {id}？",
+    "en-US": "Confirm delete collection code {id}?"
+  },
+  "AccountEventCode": {
+    "zh-CN": "会计事件配置",
+    "en-US": "Accounting Event Configuration"
+  },
+  "主键": {
+    "zh-CN": "主键",
+    "en-US": "Event Key"
+  },
+  "主事件编号": {
+    "zh-CN": "主事件编号",
+    "en-US": "Main Event Type"
+  },
+  "主事件描述": {
+    "zh-CN": "主事件描述",
+    "en-US": "Main Event Description"
+  },
+  "子事件编号": {
+    "zh-CN": "子事件编号",
+    "en-US": "Sub Event Type"
+  },
+  "子事件描述": {
+    "zh-CN": "子事件描述",
+    "en-US": "Sub Event Description"
+  },
+  "Amount编号": {
+    "zh-CN": "Amount编号",
+    "en-US": "Amount Code"
+  },
+  "Amount编号描述": {
+    "zh-CN": "Amount编号描述",
+    "en-US": "Amount Code Description"
+  },
+  "新增会计事件配置": {
+    "zh-CN": "新增会计事件配置",
+    "en-US": "Add Accounting Event Configuration"
+  },
+  "编辑会计事件配置": {
+    "zh-CN": "编辑会计事件配置",
+    "en-US": "Edit Accounting Event Configuration"
+  },
+  "查看会计事件配置": {
+    "zh-CN": "查看会计事件配置",
+    "en-US": "View Accounting Event Configuration"
+  },
+  "确认删除会计事件配置 {eventKey}？": {
+    "zh-CN": "确认删除会计事件配置 {eventKey}？",
+    "en-US": "Confirm delete accounting event configuration {eventKey}?"
+  },
+  "accountEventCode.deleteConfirm": {
+    "zh-CN": "确认删除会计事件配置 {eventKey}？",
+    "en-US": "Confirm delete accounting event configuration {eventKey}?"
   }
 }

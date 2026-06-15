@@ -11,7 +11,7 @@
     <ng-template #operationTpl let-data="$$dataItem">
       <button nz-button nzSize="small" nzType="link" (click)="view(data.regionCode)">{{ '查看' | translate }}</button>
       <button nz-button nzSize="small" nzType="link" (click)="edit(data.regionCode)">{{ '编辑' | translate }}</button>
-      <button nz-button nzSize="small" nzType="link" (click)="delete(data.regionCode)">{{ '删除' | translate }}</button>
+      <button nz-button nzDanger nzSize="small" nzType="link" (click)="delete(data.regionCode)">{{ '删除' | translate }}</button>
     </ng-template>
   </app-data-list>
 </div>

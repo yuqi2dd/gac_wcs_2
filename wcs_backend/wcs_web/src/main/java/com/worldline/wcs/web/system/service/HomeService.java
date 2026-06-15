@@ -38,12 +38,18 @@ public class HomeService {
     private static final String POSITION_USER_MANAGEMENT_ROUTE = "/default/system/position-user";
     private static final String POSITION_ROLE_MANAGEMENT_JSP = "base/general/position/positionrole_mgr.jsp";
     private static final String POSITION_ROLE_MANAGEMENT_ROUTE = "/default/system/position-role";
+    private static final String FIELD_CITY_JSP = "base/fieldcity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity";
+    private static final String FIELD_CITY_ROUTE = "/default/system/field-city";
+    private static final String CONTROLLER_CITY_JSP = "base/controllercity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity";
+    private static final String CONTROLLER_CITY_ROUTE = "/default/system/controller-city";
     private static final String ROLE_MANAGEMENT_JSP = "base/role/rolelist.jsp?objectName=Role&objectEvent=Query";
     private static final String ROLE_MANAGEMENT_ROUTE = "/default/system/role-manager";
     private static final String CASE_TYPE_JSP = "base/casetype/casetypelist.jsp?objectName=TaskCaseType&objectEvent=Query";
     private static final String CASE_TYPE_ROUTE = "/default/biz-parameters/case-type";
     private static final String TASK_CATEGORY_JSP = "base/taskcategory/taskcategorylist.jsp?objectName=TaskCategory&objectEvent=Query";
     private static final String TASK_CATEGORY_ROUTE = "/default/biz-parameters/collection-que-define";
+    private static final String ACCOUNT_EVENT_CODE_JSP = "base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList";
+    private static final String ACCOUNT_EVENT_CODE_ROUTE = "/default/biz-parameters/account-event-code";
     private static final String MAINTAIN_HISTORY_JSP = "base/log/maintainHistory.jsp?objectName=MaintainHistory&objectEvent=ViewList";
     private static final String MAINTAIN_HISTORY_ROUTE = "/default/system-admin/maintain-history";
 
@@ -185,6 +191,12 @@ public class HomeService {
         if (normalized.contains(POSITION_ROLE_MANAGEMENT_JSP) && normalized.contains(POSITION_MANAGEMENT_EVENT)) {
             return POSITION_ROLE_MANAGEMENT_ROUTE;
         }
+        if (normalized.contains(FIELD_CITY_JSP)) {
+            return FIELD_CITY_ROUTE;
+        }
+        if (normalized.contains(CONTROLLER_CITY_JSP)) {
+            return CONTROLLER_CITY_ROUTE;
+        }
         if (normalized.contains(ROLE_MANAGEMENT_JSP)) {
             return ROLE_MANAGEMENT_ROUTE;
         }
@@ -193,6 +205,9 @@ public class HomeService {
         }
         if (normalized.contains(TASK_CATEGORY_JSP)) {
             return TASK_CATEGORY_ROUTE;
+        }
+        if (normalized.contains(ACCOUNT_EVENT_CODE_JSP)) {
+            return ACCOUNT_EVENT_CODE_ROUTE;
         }
         if (normalized.contains(MAINTAIN_HISTORY_JSP)) {
             return MAINTAIN_HISTORY_ROUTE;

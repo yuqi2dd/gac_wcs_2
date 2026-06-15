@@ -6,7 +6,6 @@ EXCEPTION
             RAISE;
         END IF;
 END;
-/
 
 CREATE TABLE GAC_WCS.SM_MODEL_NEW (
     MODEL_ID CHAR(10),
@@ -55,6 +54,8 @@ JOIN (
     SELECT '0000000102' MODEL_ID, '岗位管理' MODEL_NAME, '/default/system/position' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL
     SELECT '0000000103' MODEL_ID, '用户管理' MODEL_NAME, '/default/system/user' MODEL_URL, 'user' ICON FROM DUAL UNION ALL
     SELECT '0000000104' MODEL_ID, '岗位用户分配' MODEL_NAME, '/default/system/position-user' MODEL_URL, 'user-add' ICON FROM DUAL UNION ALL
+    SELECT '0000000115' MODEL_ID, '实地工作区域管理' MODEL_NAME, '/default/system/field-city' MODEL_URL, 'environment' ICON FROM DUAL UNION ALL
+    SELECT '0000000117' MODEL_ID, '征信员工作区域管理' MODEL_NAME, '/default/system/controller-city' MODEL_URL, 'environment' ICON FROM DUAL UNION ALL
     SELECT '0000000108' MODEL_ID, '角色管理' MODEL_NAME, '/default/system/role-manager' MODEL_URL, 'idcard' ICON FROM DUAL UNION ALL
     SELECT '0000000121' MODEL_ID, '岗位角色分配' MODEL_NAME, '/default/system/position-role' MODEL_URL, 'deployment-unit' ICON FROM DUAL UNION ALL
     SELECT '0000000205' MODEL_ID, '队列岗位权重' MODEL_NAME, '/default/system/category-position' MODEL_URL, 'rise' ICON FROM DUAL UNION ALL
@@ -72,8 +73,10 @@ JOIN (
     SELECT '2000000504' MODEL_ID, '敏感操作管理' MODEL_NAME, '/default/system-admin/sensitive-operation' MODEL_URL, 'alert' ICON FROM DUAL UNION ALL
     SELECT '4000000208' MODEL_ID, '参数维护日志' MODEL_NAME, '/default/system-admin/maintain-history' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000111' MODEL_ID, '代码表管理' MODEL_NAME, '/default/biz-parameters/system-entity-manage' MODEL_URL, 'code' ICON FROM DUAL UNION ALL
-    SELECT '0000000118' MODEL_ID, '行动代码管理' MODEL_NAME, '/default/biz-parameters/action-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
+    SELECT '0100000002' MODEL_ID, '城市区域映射管理' MODEL_NAME, '/default/biz-parameters/city-region' MODEL_URL, 'aim' ICON FROM DUAL UNION ALL
+    SELECT '0000000118' MODEL_ID, '催收代码管理' MODEL_NAME, '/default/biz-parameters/collection-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
     SELECT '0000000301' MODEL_ID, '外呼号码配置' MODEL_NAME, '/default/biz-parameters/outbound-phone' MODEL_URL, 'phone' ICON FROM DUAL UNION ALL
+    SELECT '0000000302' MODEL_ID, '会计事件配置' MODEL_NAME, '/default/biz-parameters/account-event-code' MODEL_URL, 'calculator' ICON FROM DUAL UNION ALL
     SELECT '1220000003' MODEL_ID, '费用减免审批配置' MODEL_NAME, '/default/biz-parameters/waive-off-approval' MODEL_URL, 'interaction' ICON FROM DUAL UNION ALL
     SELECT '2000000517' MODEL_ID, '功能按钮配置' MODEL_NAME, '/default/biz-parameters/operation-link' MODEL_URL, 'api' ICON FROM DUAL UNION ALL
     SELECT '2000000518' MODEL_ID, '案件Tab页配置' MODEL_NAME, '/default/biz-parameters/tab-page-link' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL

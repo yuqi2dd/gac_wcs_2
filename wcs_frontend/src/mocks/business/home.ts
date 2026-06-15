@@ -442,8 +442,8 @@ const homeData_OUT1000000 = {
             // },
             {
               id: '0000000118',
-              name: '行动代码管理',
-              url: '/default/biz-parameters/action-code',
+              name: '催收代码管理',
+              url: '/default/biz-parameters/collection-code',
               icon: 'thunderbolt',
               soft: null,
               subMenus: null
@@ -693,3 +693,4 @@ const homeHandler = http.get(`${localUrl}/home`, ({ request }) => {
 });
 
 export const home = [homeHandler];
+

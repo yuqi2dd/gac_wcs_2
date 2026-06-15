@@ -1,0 +1,64 @@
+<div class="normal-table-wrap">
+  <app-query-form [config]="queryFormConfig" [queryParams]="searchParam" (queryParamsChange)="handleParamsChange($event)" (reset)="handleReset()" (search)="handleSearch($event)" />
+
+  <app-data-list
+    [btnTemplate]="tableBtns"
+    [tableConfig]="tableConfig"
+    [tableData]="tableData"
+    [tableTitle]="tableTitle"
+    (pageIndexChange)="getDataList($event)"
+    (pageSizeChange)="changePageSize($event)"
+    (reload)="reloadTable()"
+  >
+    <ng-template #tableBtns>
+      <button nz-button nzType="primary" (click)="openAddDialog()">{{ '新增' | translate }}</button>
+    </ng-template>
+
+    <ng-template #operationTpl let-dataItem="$$dataItem">
+      <button nz-button nzType="link" (click)="edit(dataItem)">{{ '编辑' | translate }}</button>
+      <button nz-button nzType="link" nzDanger (click)="remove(dataItem)">{{ '删除' | translate }}</button>
+    </ng-template>
+  </app-data-list>
+</div>
+
+<ng-template #queryStateTpl let-value="value" let-onChange="onChange">
+  <nz-select style="width: 100%" [ngModel]="value" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate" (ngModelChange)="onQueryStateChange(onChange, $event)">
+    <nz-option *ngFor="let item of stateOptions" [nzValue]="item.stateCode" [nzLabel]="item.stateName" />
+  </nz-select>
+</ng-template>
+
+<ng-template #queryCityTpl let-value="value" let-field="field" let-onChange="onChange">
+  <nz-select style="width: 100%" [ngModel]="value" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate" (ngModelChange)="onChange(field.field, $event)">
+    <nz-option *ngFor="let item of queryCityOptions" [nzValue]="item.cityCode" [nzLabel]="item.cityName" />
+  </nz-select>
+</ng-template>
+
+<ng-template #addModalTpl>
+  <div class="modal-form">
+    <div class="form-row">
+      <label>{{ '省份' | translate }}</label>
+      <nz-select style="width: 100%" [(ngModel)]="addStateCode" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate" (ngModelChange)="onAddStateChange($event)">
+        <nz-option *ngFor="let item of stateOptions" [nzValue]="item.stateCode" [nzLabel]="item.stateName" />
+      </nz-select>
+    </div>
+
+    <div class="form-row">
+      <label>{{ '城市' | translate }}</label>
+      <nz-select style="width: 100%" [(ngModel)]="addCityCode" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate" (ngModelChange)="onAddCityChange($event)">
+        <nz-option *ngFor="let item of addCityOptions" [nzValue]="item.cityCode" [nzLabel]="item.cityName" />
+      </nz-select>
+    </div>
+
+    <div class="form-row">
+      <label>{{ '岗位' | translate }}</label>
+      <nz-select style="width: 100%" [(ngModel)]="addPositionId" [nzAllowClear]="true" [nzPlaceHolder]="'请选择' | translate">
+        <nz-option *ngFor="let item of addPositionOptions" [nzValue]="item.positionId" [nzLabel]="item.positionName" />
+      </nz-select>
+    </div>
+
+    <div class="form-row">
+      <label>{{ '权重' | translate }}</label>
+      <nz-input-number style="width: 100%" [(ngModel)]="addPower" [nzMin]="0" [nzMax]="999" [nzStep]="1" />
+    </div>
+  </div>
+</ng-template>
