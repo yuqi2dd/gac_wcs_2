@@ -1,11 +1,5 @@
 import { http, passthrough } from 'msw';
 
-import { department } from './business/department';
-import { login, ExternalLogin, ExternalLogout} from './business/login';
-import { menu } from './business/menu';
-import { other } from './business/other';
-import { role } from './business/role';
-import { user } from './business/user';
 import { home } from './business/home';
 import { caseQuery } from './collection-query/case-query';
 import { accountQuery } from './collection-query/account-query';
@@ -87,12 +81,6 @@ import { processDefinition } from './system-admin/process-definition';
 import { batchJobMonitor } from './batch/batch-job-monitor';
 
 export const handlers = [
-  //login, // 登陆
-  //...menu, // 菜单
-  //...role, // 角色列表
-  //...user, // 用户列表
-  // ...department, // 部门
-  // ...other, // 其他
   //...home,
   //...batchJobMonitor,
   //...accountQuery, // 账户查询

@@ -17,6 +17,11 @@ export default [
     loadChildren: () => import('./portfolio-rate/portfolio-rate-routing')
   },
   {
+    path: 'cs-user-area',
+    title: '专员区域管理',
+    loadChildren: () => import('./cs-user-area/cs-user-area-routing')
+  },
+  {
     path: 'outbound-phone',
     title: '外呼号码配置',
     loadChildren: () => import('./outbound-phone/outbound-phone-routing')

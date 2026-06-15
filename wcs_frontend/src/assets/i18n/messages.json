@@ -7686,5 +7686,33 @@
   "频率（天数）": {
     "zh-CN": "频率（天数）",
     "en-US": "Frequency (Days)"
+  },
+  "专员区域管理": {
+    "zh-CN": "专员区域管理",
+    "en-US": "CS User Area Management"
+  },
+  "新增专员区域映射": {
+    "zh-CN": "新增专员区域映射",
+    "en-US": "Add CS User Area Mapping"
+  },
+  "编辑专员区域映射": {
+    "zh-CN": "编辑专员区域映射",
+    "en-US": "Edit CS User Area Mapping"
+  },
+  "专员类型": {
+    "zh-CN": "专员类型",
+    "en-US": "CS User Type"
+  },
+  "外包诉讼标识": {
+    "zh-CN": "外包诉讼标识",
+    "en-US": "Outsource Litigation Flag"
+  },
+  "逾期天数起始值": {
+    "zh-CN": "逾期天数起始值",
+    "en-US": "Overdue Days Start"
+  },
+  "逾期天数结束值": {
+    "zh-CN": "逾期天数结束值",
+    "en-US": "Overdue Days End"
   }
 }

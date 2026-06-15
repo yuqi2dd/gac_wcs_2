@@ -2,684 +2,671 @@ import { http, HttpResponse } from 'msw';
 import { localUrl } from '@env/environment';
 
 const homeData_OUT1000000 = {
-      position: {
-        positionId: 'OUT1000000',
-        org: null,
-        parentPosition: null,
-        positionName: 'CBSG collection manager-1',
-        positionNameEn: 'CBSG collection manager-1',
-        positionDesc: 'CBSG collection manager-1',
-        positionDescEn: 'Agent A BD',
-        phase: null,
-        region: null,
-        isOutsource: 'N',
-        assignPattern: null,
-        lmDelegOrgName: null,
-        lmDelegOrgPhone: null,
-        lmDelegOrgContact: null,
-        positionNameI18N: 'CBSG collection manager-1',
-        positionDescI18N: 'CBSG collection manager-1'
-      },
-      positions: [
+  "position": {
+    "positionId": "GAC01A0000",
+    "org": "GAC01CD000",
+    "parentPosition": "GAC0000000",
+    "positionName": "è¶…çº§ç®¡ç†å‘˜å²—",
+    "positionNameEn": "test",
+    "positionDesc": "å…¨éƒ¨ç®¡ç†æƒé™",
+    "positionDescEn": null,
+    "phase": null,
+    "region": null,
+    "isOutsource": "N",
+    "assignPattern": "SYSTEM",
+    "lmDelegOrgName": null,
+    "lmDelegOrgPhone": null,
+    "lmDelegOrgContact": null,
+    "positionNameI18N": "è¶…çº§ç®¡ç†å‘˜å²—",
+    "positionDescI18N": "å…¨éƒ¨ç®¡ç†æƒé™"
+  },
+  "positions": [
+    {
+      "positionId": "GAC01A0000",
+      "org": "GAC01CD000",
+      "parentPosition": "GAC0000000",
+      "positionName": "è¶…çº§ç®¡ç†å‘˜å²—",
+      "positionNameEn": "test",
+      "positionDesc": "å…¨éƒ¨ç®¡ç†æƒé™",
+      "positionDescEn": null,
+      "phase": null,
+      "region": null,
+      "isOutsource": "N",
+      "assignPattern": "SYSTEM",
+      "lmDelegOrgName": null,
+      "lmDelegOrgPhone": null,
+      "lmDelegOrgContact": null,
+      "positionNameI18N": "è¶…çº§ç®¡ç†å‘˜å²—",
+      "positionDescI18N": "å…¨éƒ¨ç®¡ç†æƒé™"
+    },
+    {
+      "positionId": "GAC1040005",
+      "org": null,
+      "parentPosition": "GAC0000000",
+      "positionName": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
+      "positionNameEn": "Sensitive Information Approval Specialist",
+      "positionDesc": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
+      "positionDescEn": null,
+      "phase": null,
+      "region": null,
+      "isOutsource": "N",
+      "assignPattern": null,
+      "lmDelegOrgName": null,
+      "lmDelegOrgPhone": null,
+      "lmDelegOrgContact": null,
+      "positionNameI18N": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜",
+      "positionDescI18N": "æ•æ„Ÿä¿¡æ¯å®¡æ‰¹ä¸“å‘˜"
+    },
+    {
+      "positionId": "GAC1050004",
+      "org": null,
+      "parentPosition": "GAC1000000",
+      "positionName": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
+      "positionNameEn": "Litigation Outsourcing Specialist",
+      "positionDesc": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
+      "positionDescEn": null,
+      "phase": null,
+      "region": null,
+      "isOutsource": "Y",
+      "assignPattern": null,
+      "lmDelegOrgName": null,
+      "lmDelegOrgPhone": null,
+      "lmDelegOrgContact": null,
+      "positionNameI18N": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜",
+      "positionDescI18N": "è¯‰è®¼å¤–åŒ…ä¸“å‘˜"
+    }
+  ],
+  "menuMap": {
+    "20000007": {
+      "id": "20000007",
+      "name": "ç»„ç»‡æœºæž„ç®¡ç†",
+      "nameFallback": "ç»„ç»‡æœºæž„ç®¡ç†",
+      "url": null,
+      "icon": "fa-user",
+      "soft": null,
+      "subMenus": [
         {
-          positionId: 'DIS0000000',
-          org: null,
-          parentPosition: null,
-          positionName: 'CBSG Collection Manager-4',
-          positionNameEn: 'CBSG Collection Manager-4',
-          positionDesc: ' CBSG Collection Manager-4',
-          positionDescEn: null,
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'CBSG Collection Manager-4',
-          positionDescI18N: ' CBSG Collection Manager-4'
+          "id": "0000000102",
+          "name": "Org",
+          "nameFallback": "å²—ä½ç®¡ç†",
+          "url": "/default/system/position",
+          "icon": "cluster",
+          "soft": null,
+          "subMenus": []
         },
         {
-          positionId: 'OUT1000000',
-          org: null,
-          parentPosition: null,
-          positionName: 'CBSG collection manager-1',
-          positionNameEn: 'CBSG collection manager-1',
-          positionDesc: 'CBSG collection manager-1',
-          positionDescEn: 'Agent A BD',
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'CBSG collection manager-1',
-          positionDescI18N: 'CBSG collection manager-1'
+          "id": "0000000103",
+          "name": "User",
+          "nameFallback": "ç”¨æˆ·ç®¡ç†",
+          "url": "/default/system/user",
+          "icon": "user",
+          "soft": null,
+          "subMenus": []
         },
         {
-          positionId: 'OUT1010101',
-          org: null,
-          parentPosition: null,
-          positionName: 'WriteOff Collection Team',
-          positionNameEn: 'WriteOff Collection Team',
-          positionDesc: 'WriteOff Collection Team',
-          positionDescEn: 'Collector One',
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'WriteOff Collection Team',
-          positionDescI18N: 'WriteOff Collection Team'
+          "id": "0000000104",
+          "name": "Org",
+          "nameFallback": "å²—ä½ç”¨æˆ·åˆ†é…",
+          "url": "/default/system/position-user",
+          "icon": "user-add",
+          "soft": null,
+          "subMenus": []
         },
         {
-          positionId: 'OUT9000992',
-          org: null,
-          parentPosition: null,
-          positionName: 'CBSG collector-3',
-          positionNameEn: 'CBSG collector-3',
-          positionDesc: 'CBSG collector-3',
-          positionDescEn: null,
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'CBSG collector-3',
-          positionDescI18N: 'CBSG collector-3'
+          "id": "0000000108",
+          "name": "Role",
+          "nameFallback": "è§’è‰²ç®¡ç†",
+          "url": "/default/system/role-manager",
+          "icon": "idcard",
+          "soft": null,
+          "subMenus": []
         },
         {
-          positionId: 'OUT9000999',
-          org: null,
-          parentPosition: null,
-          positionName: 'CBSG Admin',
-          positionNameEn: 'CBSG Admin',
-          positionDesc: 'CBSG Admin',
-          positionDescEn: null,
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'CBSG Admin',
-          positionDescI18N: 'CBSG Admin'
+          "id": "0000000121",
+          "name": "Org",
+          "nameFallback": "å²—ä½è§’è‰²åˆ†é…",
+          "url": "/default/system/position-role",
+          "icon": "deployment-unit",
+          "soft": null,
+          "subMenus": []
         },
         {
-          positionId: 'VIVOCONALL',
-          org: null,
-          parentPosition: null,
-          positionName: 'XXX PNB General',
-          positionNameEn: 'XXX PNB General',
-          positionDesc: 'XXX PNB General',
-          positionDescEn: 'XXX financial Institute',
-          phase: null,
-          region: null,
-          isOutsource: 'N',
-          assignPattern: null,
-          lmDelegOrgName: null,
-          lmDelegOrgPhone: null,
-          lmDelegOrgContact: null,
-          positionNameI18N: 'XXX PNB General',
-          positionDescI18N: 'XXX PNB General'
+          "id": "0000000205",
+          "name": "CategoryPosition",
+          "nameFallback": "é˜Ÿåˆ—å²—ä½æƒé‡ç»´æŠ¤",
+          "url": "/default/system/category-position",
+          "icon": "rise",
+          "soft": null,
+          "subMenus": []
         }
-      ],
-      menuMap: {
-        '20000055': {
-          id: '20000055',
-          name: '×÷Òµ¼à¿Ø',
-          url: null,
-          icon: 'dashboard',
-          soft: null,
-          subMenus: [
-            {
-              id: '4000000100',
-              name: '´ßÊÕÈÎÎñ·Ö²¼',
-              url: '/default/collection-monitor/task-dispatching',
-              icon: 'pie-chart',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '4000000200',
-              name: '´ßÊÕÈÎÎñÍ³¼Æ',
-              url: '/default/collection-monitor/task-statistics',
-              icon: 'bar-chart',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '4000000201',
-              name: 'ÊµÊ±´ßÊÕÇ÷ÊÆ',
-              url: '/default/collection-monitor/progress-trend',
-              icon: 'line-chart',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '4000000202',
-              name: 'ÊµÊ±´ß¿î²é¿´',
-              url: '/default/collection-monitor/user-task-monitor',
-              icon: 'eye',
-              soft: null,
-              subMenus: null
-            }
-          ]
+      ]
+    },
+    "20000005": {
+      "id": "20000005",
+      "name": "ç³»ç»Ÿç®¡ç†",
+      "nameFallback": "ç³»ç»Ÿç®¡ç†",
+      "url": null,
+      "icon": "fa-cogs",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000105",
+          "name": "ModelType",
+          "nameFallback": "æ¨¡å—ç±»åž‹ç®¡ç†",
+          "url": "/default/system-admin/model-type",
+          "icon": "appstore",
+          "soft": null,
+          "subMenus": []
         },
-        '20000060': {
-          id: '20000060',
-          name: '´ßÊÕ²éÑ¯',
-          url: null,
-          icon: 'search',
-          soft: null,
-          subMenus: [
-            {
-              id: '0100000004',
-              name: '´ßÊÕÈÎÎñ²éÑ¯',
-              url: '/default/collection-query/task-query',
-              icon: 'ordered-list',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0100000005',
-              name: 'È«Á¿°¸¼þ²éÑ¯',
-              url: '/default/collection-query/case-query',
-              icon: 'database',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000820',
-              name: 'ÕË»§²éÑ¯',
-              url: '/default/collection-query/account-query',
-              icon: 'account-book',
-              soft: null,
-              subMenus: null
-            },
-          ]
+        {
+          "id": "0000000106",
+          "name": "Model",
+          "nameFallback": "æ¨¡å—ç®¡ç†",
+          "url": "/default/system-admin/model",
+          "icon": "build",
+          "soft": null,
+          "subMenus": []
         },
-        '20000040': {
-          id: '20000040',
-          name: '´ßÊÕ¹ÜÀí',
-          url: null,
-          icon: 'folder-open',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000201',
-              name: 'ÈÎÎñ´¦Àí',
-              url: '/default/case-manager/my-collection-tasks',
-              icon: 'check-circle',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000212',
-              name: 'ÉóÅú¼þ´¦Àí',
-              url: '/default/case-manager/case-approve',
-              icon: 'audit',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0100000007',
-              name: 'ÅúÁ¿×ª¶ÓÁÐ',
-              url: '/default/case-manager/task-queue-transfer',
-              icon: 'swap',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0100000008',
-              name: 'ÈÎÎñÖØ·ÖÅä',
-              url: '/default/case-manager/task-reassign',
-              icon: 'share-alt',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '2000004012',
-              name: '´ú¹Ü°¸¼þÉèÖÃ',
-              url: '/default/case-manager/case-entrustment-setting',
-              icon: 'setting',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '2000004013',
-              name: '´ú¹Ü°¸¼þ´¦Àí',
-              url: '/default/case-manager/case-entrustment-handling',
-              icon: 'solution',
-              soft: null,
-              subMenus: null
-            },
-          ]
+        {
+          "id": "0000000109",
+          "name": "SystemParam",
+          "nameFallback": "ç³»ç»Ÿå‚æ•°ç®¡ç†",
+          "url": "/default/system-admin/system-param",
+          "icon": "control",
+          "soft": null,
+          "subMenus": []
         },
-        '20000010': {
-          id: '20000010',
-          name: 'ÏµÍ³È¨ÏÞ',
-          url: null,
-          icon: 'safety',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000102',
-              name: '¸ÚÎ»¹ÜÀí',
-              url: '/default/system/position',
-              icon: 'cluster',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000103',
-              name: 'ÓÃ»§¹ÜÀí',
-              url: '/default/system/user',
-              icon: 'user',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000104',
-              name: '¸ÚÎ»ÓÃ»§·ÖÅä',
-              url: '/default/system/position-user',
-              icon: 'user-add',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000108',
-              name: '½ÇÉ«¹ÜÀí',
-              url: '/default/system/role-manager',
-              icon: 'idcard',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000121',
-              name: '¸ÚÎ»½ÇÉ«·ÖÅä',
-              url: '/default/system/position-role',
-              icon: 'deployment-unit',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000205',
-              name: '¶ÓÁÐ¸ÚÎ»È¨ÖØ',
-              url: '/default/system/category-position',
-              icon: 'rise',
-              soft: null,
-              subMenus: null
-            },
-          ]
+        {
+          "id": "2000000502",
+          "name": "ProcessDef",
+          "nameFallback": "å®¡æ‰¹æµç¨‹ç®¡ç†",
+          "url": "/default/system-admin/process-definition",
+          "icon": "node-index",
+          "soft": null,
+          "subMenus": []
         },
-        '20000096': {
-          id: '20000096',
-          name: '¹æÔò¹ÜÀí',
-          url: null,
-          icon: 'branches',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000701',
-              name: '¹æÔò²éÑ¯',
-              url: '/default/rule-manager/rule-query',
-              icon: 'file-search',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000702',
-              name: '¹æÔòÎ¬»¤',
-              url: '/default/rule-manager/rule-edit',
-              icon: 'tool',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000703',
-              name: '¹æÔòÉóÅúÓë·¢²¼',
-              url: '/default/rule-manager/rule-approve',
-              icon: 'check-circle',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000705',
-              name: '¶ÌÐÅ¹æÔò',
-              url: '/default/rule-manager/sms-rule',
-              icon: 'message',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000706',
-              name: 'ÐÅº¯¹æÔò',
-              url: '/default/rule-manager/letter-rule',
-              icon: 'mail',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000707',
-              name: 'ÍÆËÍ¹æÔò',
-              url: '/default/rule-manager/push-rule',
-              icon: 'notification',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "2000000503",
+          "name": "Terminal User",
+          "nameFallback": "ç»ˆç«¯ç”¨æˆ·ç®¡ç†",
+          "url": "/default/system-admin/terminal-user",
+          "icon": "desktop",
+          "soft": null,
+          "subMenus": []
         },
-        '20000005': {
-          id: '20000005',
-          name: 'ÏµÍ³¹ÜÀí',
-          url: null,
-          icon: 'setting',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000105',
-              name: 'Ä£¿éÀàÐÍ',
-              url: '/default/system-admin/model-type',
-              icon: 'appstore',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000106',
-              name: 'Ä£¿é¹ÜÀí',
-              url: '/default/system-admin/model',
-              icon: 'build',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000109',
-              name: 'ÏµÍ³²ÎÊý',
-              url: '/default/system-admin/system-param',
-              icon: 'control',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '2000000502',
-              name: 'ÉóÅúÁ÷³Ì¶¨Òå',
-              url: '/default/system-admin/process-definition',
-              icon: 'node-index',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "2000000504",
+          "name": "æ•æ„Ÿæ“ä½œç®¡ç†",
+          "nameFallback": "æ•æ„Ÿæ“ä½œç®¡ç†",
+          "url": "/default/system-admin/sensitive-operation",
+          "icon": "alert",
+          "soft": null,
+          "subMenus": []
         },
-        '20000030': {
-          id: '20000030',
-          name: 'ÒµÎñ²ÎÊý',
-          url: null,
-          icon: 'control',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000111',
-              name: '´úÂë±í¹ÜÀí',
-              url: '/default/biz-parameters/system-entity-manage',
-              icon: 'code',
-              soft: null,
-              subMenus: null
-            },
-            // {
-            //   id: '0000000116',
-            //   name: 'Ãô¸ÐÊý¾Ý±í¹ÜÀí£¨ÆúÓÃ£©',
-            //   url: 'base/tablelog/tableloglist.jsp?objectName=TableLog&objectEvent=Query ',
-            //   icon: 'stop',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            {
-              id: '0000000118',
-              name: '´ßÊÕ´úÂë¹ÜÀí',
-              url: '/default/biz-parameters/collection-code',
-              icon: 'thunderbolt',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000301',
-              name: 'ÍâºôºÅÂëÅäÖÃ',
-              url: '/default/biz-parameters/outbound-phone',
-              icon: 'phone',
-              soft: null,
-              subMenus: null
-            },
-            // {
-            //   id: '0000000302',
-            //   name: '»á¼ÆÊÂ¼þÅäÖÃ',
-            //   url: 'base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList',
-            //   icon: 'calculator',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            // {
-            //   id: '0100000002',
-            //   name: '³ÇÊÐÇøÓòÓ³Éä¹ÜÀí',
-            //   url: 'base/cityinfo/cityinfolist.jsp?objectName=CityInfo&objectEvent=Query',
-            //   icon: 'aim',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            // {
-            //   id: '0100000003',
-            //   name: '´ßÊÕÔ±×øÏ¯Ó³Éä¹ÜÀí',
-            //   url: 'base/useragent/useragentlist.jsp?objectName=UserAgent&objectEvent=Query',
-            //   icon: 'user-switch',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            {
-              id: '1220000003',
-              name: '·ÑÓÃ¼õÃâÉóÅúÅäÖÃ',
-              url: '/default/biz-parameters/waive-off-approval',
-              icon: 'interaction',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '2000000517',
-              name: '¹¦ÄÜ°´Å¥ÅäÖÃ',
-              url: '/default/biz-parameters/operation-link',
-              icon: 'api',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '2000000518',
-              name: '°¸¼þTabÒ³ÅäÖÃ',
-              url: '/default/biz-parameters/tab-page-link',
-              icon: 'appstore',
-              soft: null,
-              subMenus: null
-            },
-            // {
-            //   id: '2000050001',
-            //   name: '´ßÊÕ·½Ê½ÅäÖÃ',
-            //   url: 'base/casetype/casetypelist.jsp?objectName=TaskCaseType&objectEvent=Query',
-            //   icon: 'build',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            {
-              id: '2000050002',
-              name: '´ßÊÕ¶ÓÁÐÅäÖÃ',
-              url: '/default/biz-parameters/collection-que-define',
-              icon: 'unordered-list',
-              soft: null,
-              subMenus: null
-            },
-            // {
-            //   id: '2000050003',
-            //   name: 'ÈÎÎñÌáÐÑÇþµÀÅäÖÃ',
-            //   url: 'collection/remind/roleChannelList.jsp?objectName=PositionChannel&objectEvent=Query',
-            //   icon: 'message',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            {
-              id: '6000000100',
-              name: 'ÓÊÏä¹ÜÀí',
-              url: '/default/biz-parameters/email-setting',
-              icon: 'mail',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000126',
-              name: 'Ã¶¾ÙÖµ¹ÜÀí',
-              url: '/default/biz-parameters/enum-setting',
-              icon: 'ordered-list',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "2000000505",
+          "name": "ç”¨æˆ·ç™»å½•æ—¥å¿—",
+          "nameFallback": "ç”¨æˆ·ç™»å½•æ—¥å¿—",
+          "url": "/default/system/logon-his",
+          "icon": "history",
+          "soft": null,
+          "subMenus": []
         },
-        '20000092': {
-          id: '20000092',
-          name: '±¨±í¹ÜÀí',
-          url: null,
-          icon: 'fund',
-          soft: null,
-          subMenus: [
-            // {
-            //   id: '0000000502',
-            //   name: '±¨±íÊµÌåÎ¬»¤',
-            //   url: '/default/reports/report-entity',
-            //   icon: 'edit',
-            //   soft: null,
-            //   subMenus: null
-            // },
-            {
-              id: '0000000503',
-              name: '±¨±íÀàÐÍ²é¿´',
-              url: '/default/reports/report-type',
-              icon: 'tags',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000504',
-              name: '±¨±í´óÀà²é¿´',
-              url: '/default/reports/report-category',
-              icon: 'folder',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000505',
-              name: '±¨±íÈ¨ÏÞ²é¿´',
-              url: '/default/reports/report-access-control',
-              icon: 'safety-certificate',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000506',
-              name: '±¨±íÊý¾Ý²é¿´',
-              url: '/default/reports/report-view',
-              icon: 'radar-chart',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000000507',
-              name: '±¨±íÊµÌå¶¨Òå',
-              url: '/default/reports/report-define',
-              icon: 'form',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "2000000517",
+          "name": "OperateLink",
+          "nameFallback": "åŠŸèƒ½æŒ‰é’®é…ç½®",
+          "url": "/default/biz-parameters/operation-link",
+          "icon": "api",
+          "soft": null,
+          "subMenus": []
         },
-        '20000098': {
-          id: '20000098',
-          name: 'Ä£°å¹ÜÀí',
-          url: null,
-          icon: 'layout',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000208',
-              name: 'Ä£°åÈ¨ÏÞ',
-              url: '/default/template/template-auth',
-              icon: 'lock',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '4000000103',
-              name: 'ÎÄµµÄ£°å',
-              url: '/default/template/file-template',
-              icon: 'file-word',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '4000000102',
-              name: 'ÎÄ±¾Ä£°å',
-              url: '/default/template/text-template',
-              icon: 'file-text',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "2000000518",
+          "name": "TabPageLink",
+          "nameFallback": "æ¡ˆä»¶Tabé¡µé…ç½®",
+          "url": "/default/biz-parameters/tab-page-link",
+          "icon": "appstore",
+          "soft": null,
+          "subMenus": []
         },
-        '20000105': {
-          id: '20000105',
-          name: 'ÏûÏ¢¹«¸æ',
-          url: null,
-          icon: 'notification',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000001102',
-              name: 'ÏûÏ¢¹ÜÀí',
-              url: '/default/message/message-management',
-              icon: 'mail',
-              soft: null,
-              subMenus: null
-            },
-            {
-              id: '0000001104',
-              name: '¹«¸æ¹ÜÀí',
-              url: '/default/message/notice-management',
-              icon: 'sound',
-              soft: null,
-              subMenus: null
-            }
-          ]
+        {
+          "id": "4000000208",
+          "name": "å‚æ•°ç»´æŠ¤æ—¥å¿—",
+          "nameFallback": "å‚æ•°ç»´æŠ¤æ—¥å¿—",
+          "url": "/default/system-admin/maintain-history",
+          "icon": "file-search",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000040": {
+      "id": "20000040",
+      "name": "å‚¬æ”¶ç®¡ç†",
+      "nameFallback": "å‚¬æ”¶ç®¡ç†",
+      "url": null,
+      "icon": "fa-sitemap",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000201",
+          "name": "TaskManager",
+          "nameFallback": "ä»»åŠ¡å¤„ç†",
+          "url": "/default/case-manager/my-collection-tasks",
+          "icon": "check-circle",
+          "soft": null,
+          "subMenus": []
         },
-        '20000094': {
-          id: '20000094',
-          name: 'Åú´Î´¦Àí',
-          url: null,
-          icon: 'schedule',
-          soft: null,
-          subMenus: [
-            {
-              id: '0000000601',
-              name: 'Åú´¦Àí¼à¿Ø',
-              url: '/default/batch/batch-monitor',
-              icon: 'monitor',
-              soft: null,
-              subMenus: null
-            },
-          ]
+        {
+          "id": "0000000212",
+          "name": "ProcessInst",
+          "nameFallback": "å®¡æ‰¹ä»¶å¤„ç†",
+          "url": "/default/case-manager/case-approve",
+          "icon": "audit",
+          "soft": null,
+          "subMenus": []
         },
-      },
-  businessDate: '2021-09-01'
+        {
+          "id": "0100000007",
+          "name": "æ‰¹é‡è½¬é˜Ÿåˆ—",
+          "nameFallback": "æ‰¹é‡è½¬é˜Ÿåˆ—",
+          "url": "/default/case-manager/task-queue-transfer",
+          "icon": "swap",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0100000008",
+          "name": "ä»»åŠ¡é‡åˆ†é…",
+          "nameFallback": "ä»»åŠ¡é‡åˆ†é…",
+          "url": "/default/case-manager/task-reassign",
+          "icon": "share-alt",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "2000004012",
+          "name": "æ¡ˆä»¶ä»£ç®¡",
+          "nameFallback": "æ¡ˆä»¶ä»£ç®¡",
+          "url": "/default/case-manager/case-entrustment-setting",
+          "icon": "setting",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "2000004013",
+          "name": "ä»£ç®¡æ¡ˆä»¶å¤„ç†",
+          "nameFallback": "ä»£ç®¡æ¡ˆä»¶å¤„ç†",
+          "url": "/default/case-manager/case-entrustment-handling",
+          "icon": "solution",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000030": {
+      "id": "20000030",
+      "name": "ä¸šåŠ¡å‚æ•°ç®¡ç†",
+      "nameFallback": "ä¸šåŠ¡å‚æ•°ç®¡ç†",
+      "url": null,
+      "icon": "fa-qrcode",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000111",
+          "name": "ä»£ç è¡¨ç®¡ç†",
+          "nameFallback": "ä»£ç è¡¨ç®¡ç†",
+          "url": "/default/biz-parameters/system-entity-manage",
+          "icon": "code",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000115",
+          "name": "FieldCity",
+          "nameFallback": "å®žåœ°å·¥ä½œåŒºåŸŸç®¡ç†",
+          "url": "/default/system/field-city",
+          "icon": "environment",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000117",
+          "name": "å¾ä¿¡å‘˜å·¥ä½œåŒºåŸŸç®¡ç†",
+          "nameFallback": "å¾ä¿¡å‘˜å·¥ä½œåŒºåŸŸç®¡ç†",
+          "url": "/default/system/controller-city",
+          "icon": "environment",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000118",
+          "name": "CollectionCode",
+          "nameFallback": "å‚¬æ”¶ä»£ç ç®¡ç†",
+          "url": "/default/biz-parameters/collection-code",
+          "icon": "thunderbolt",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000301",
+          "name": "AgentPhone",
+          "nameFallback": "å¤–å‘¼å·ç é…ç½®",
+          "url": "/default/biz-parameters/outbound-phone",
+          "icon": "phone",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000302",
+          "name": "AccountEventCode",
+          "nameFallback": "ä¼šè®¡äº‹ä»¶é…ç½®",
+          "url": "/default/biz-parameters/account-event-code",
+          "icon": "calculator",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0100000002",
+          "name": "CityInfo",
+          "nameFallback": "åŸŽå¸‚åŒºåŸŸæ˜ å°„ç®¡ç†",
+          "url": "/default/biz-parameters/city-region",
+          "icon": "aim",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "1220000003",
+          "name": "Waive-off",
+          "nameFallback": "è´¹ç”¨å‡å…å®¡æ‰¹é…ç½®",
+          "url": "/default/biz-parameters/waive-off-approval",
+          "icon": "interaction",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "2000030002",
+          "name": "PortfolioRate",
+          "nameFallback": "Portfolioé¢‘çŽ‡è®¾ç½®",
+          "url": "/default/biz-parameters/portfolio-rate",
+          "icon": "clock-circle",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "5000000100",
+          "name": "CsUserArea",
+          "nameFallback": "ä¸“å‘˜åŒºåŸŸç®¡ç†",
+          "url": "/default/biz-parameters/cs-user-area",
+          "icon": "environment",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000045": {
+      "id": "20000045",
+      "name": "æ¸ é“ç®¡ç†",
+      "nameFallback": "æ¸ é“ç®¡ç†",
+      "url": null,
+      "icon": "fa-th",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000208",
+          "name": "æ¸ é“æ¨¡æ¿æƒé™ç®¡ç†",
+          "nameFallback": "æ¸ é“æ¨¡æ¿æƒé™ç®¡ç†",
+          "url": "/default/template/template-auth",
+          "icon": "lock",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000055": {
+      "id": "20000055",
+      "name": "ä½œä¸šç›‘æŽ§",
+      "nameFallback": "ä½œä¸šç›‘æŽ§",
+      "url": null,
+      "icon": "fa-filter",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "4000000100",
+          "name": "ä»»åŠ¡åˆ†å¸ƒç›‘æŽ§",
+          "nameFallback": "ä»»åŠ¡åˆ†å¸ƒç›‘æŽ§",
+          "url": "/default/collection-monitor/task-dispatching",
+          "icon": "pie-chart",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "4000000200",
+          "name": "ä¸»ç®¡ä»»åŠ¡ç›‘æŽ§",
+          "nameFallback": "ä¸»ç®¡ä»»åŠ¡ç›‘æŽ§",
+          "url": "/default/collection-monitor/task-statistics",
+          "icon": "bar-chart",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "4000000201",
+          "name": "Monitor",
+          "nameFallback": "ä¸»ç®¡ç›‘æŽ§",
+          "url": "/default/collection-monitor/progress-trend",
+          "icon": "line-chart",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "4000000202",
+          "name": "ä»»åŠ¡å®žæ—¶ç›‘æŽ§",
+          "nameFallback": "ä»»åŠ¡å®žæ—¶ç›‘æŽ§",
+          "url": "/default/collection-monitor/user-task-monitor",
+          "icon": "eye",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000060": {
+      "id": "20000060",
+      "name": "å‚¬æ”¶æŸ¥è¯¢",
+      "nameFallback": "å‚¬æ”¶æŸ¥è¯¢",
+      "url": null,
+      "icon": "fa-qrcode",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000820",
+          "name": "åˆåŒæŸ¥è¯¢",
+          "nameFallback": "åˆåŒæŸ¥è¯¢",
+          "url": "/default/collection-query/account-query",
+          "icon": "account-book",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0100000004",
+          "name": "å‚¬æ”¶ä»»åŠ¡æŸ¥è¯¢",
+          "nameFallback": "å‚¬æ”¶ä»»åŠ¡æŸ¥è¯¢",
+          "url": "/default/collection-query/task-query",
+          "icon": "ordered-list",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0100000005",
+          "name": "TeleCaseQuery",
+          "nameFallback": "å‚¬æ”¶æ¡ˆä»¶æŸ¥è¯¢",
+          "url": "/default/collection-query/case-query",
+          "icon": "database",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000092": {
+      "id": "20000092",
+      "name": "æŠ¥è¡¨ç®¡ç†",
+      "nameFallback": "æŠ¥è¡¨ç®¡ç†",
+      "url": null,
+      "icon": "fa-bookmark-o",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000503",
+          "name": "ReportType",
+          "nameFallback": "æŠ¥è¡¨ç±»åž‹æŸ¥çœ‹",
+          "url": "/default/reports/report-type",
+          "icon": "tags",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000504",
+          "name": "ReportCategory",
+          "nameFallback": "æŠ¥è¡¨å¤§ç±»æŸ¥çœ‹",
+          "url": "/default/reports/report-category",
+          "icon": "folder",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000505",
+          "name": "RoleReport",
+          "nameFallback": "æŠ¥è¡¨æƒé™æŸ¥çœ‹",
+          "url": "/default/reports/report-access-control",
+          "icon": "safety-certificate",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000094": {
+      "id": "20000094",
+      "name": "æ‰¹å¤„ç†ç®¡ç†",
+      "nameFallback": "æ‰¹å¤„ç†ç®¡ç†",
+      "url": null,
+      "icon": "fa-file-text",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000601",
+          "name": "JobManage",
+          "nameFallback": "æ‰¹å¤„ç†ä»»åŠ¡ç›‘æŽ§",
+          "url": "/default/batch/batch-monitor",
+          "icon": "monitor",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000096": {
+      "id": "20000096",
+      "name": "è§„åˆ™ç®¡ç†",
+      "nameFallback": "è§„åˆ™ç®¡ç†",
+      "url": null,
+      "icon": "fa-table",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000000701",
+          "name": "è§„åˆ™æŸ¥è¯¢",
+          "nameFallback": "è§„åˆ™æŸ¥è¯¢",
+          "url": "/default/rule-manager/rule-query",
+          "icon": "file-search",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000702",
+          "name": "è§„åˆ™ç»´æŠ¤",
+          "nameFallback": "è§„åˆ™ç»´æŠ¤",
+          "url": "/default/rule-manager/rule-edit",
+          "icon": "tool",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000703",
+          "name": "è§„åˆ™å®¡æ‰¹ä¸Žå‘å¸ƒ",
+          "nameFallback": "è§„åˆ™å®¡æ‰¹ä¸Žå‘å¸ƒ",
+          "url": "/default/rule-manager/rule-approve",
+          "icon": "check-circle",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000000705",
+          "name": "ä¿¡å‡½è§„åˆ™",
+          "nameFallback": "ä¿¡å‡½è§„åˆ™",
+          "url": "/default/rule-manager/sms-rule",
+          "icon": "message",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000105": {
+      "id": "20000105",
+      "name": "æ¶ˆæ¯å…¬å‘Šç®¡ç†",
+      "nameFallback": "æ¶ˆæ¯å…¬å‘Šç®¡ç†",
+      "url": null,
+      "icon": "fa-bookmark-o",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "0000001102",
+          "name": "Message",
+          "nameFallback": "æ¶ˆæ¯ç®¡ç†",
+          "url": "/default/message/message-management",
+          "icon": "mail",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "0000001104",
+          "name": "Notice",
+          "nameFallback": "å…¬å‘Šç®¡ç†",
+          "url": "/default/message/notice-management",
+          "icon": "sound",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    },
+    "20000500": {
+      "id": "20000500",
+      "name": "å‚¬æ”¶ä»»åŠ¡é…ç½®",
+      "nameFallback": "å‚¬æ”¶ä»»åŠ¡é…ç½®",
+      "url": null,
+      "icon": "fa-th-large",
+      "soft": null,
+      "subMenus": [
+        {
+          "id": "2000050001",
+          "name": "TaskCaseType",
+          "nameFallback": "æ¡ˆä»¶ç±»åž‹é…ç½®",
+          "url": "/default/biz-parameters/case-type",
+          "icon": "profile",
+          "soft": null,
+          "subMenus": []
+        },
+        {
+          "id": "2000050002",
+          "name": "TaskCategory",
+          "nameFallback": "ä»»åŠ¡ç±»åž‹é…ç½®",
+          "url": "/default/biz-parameters/collection-que-define",
+          "icon": "unordered-list",
+          "soft": null,
+          "subMenus": []
+        }
+      ]
+    }
+  },
+  "businessDate": "2026-06-15"
 };
 
 const homeHandler = http.get(`${localUrl}/home`, ({ request }) => {
