@@ -7675,8 +7675,16 @@
     "zh-CN": "确认删除会计事件配置 {eventKey}？",
     "en-US": "Confirm delete accounting event configuration {eventKey}?"
   },
-  "accountEventCode.deleteConfirm": {
-    "zh-CN": "确认删除会计事件配置 {eventKey}？",
-    "en-US": "Confirm delete accounting event configuration {eventKey}?"
+  "Portfolio频率设置": {
+    "zh-CN": "Portfolio频率设置",
+    "en-US": "Portfolio Frequency Setting"
+  },
+  "编辑Portfolio频率设置": {
+    "zh-CN": "编辑Portfolio频率设置",
+    "en-US": "Edit Portfolio Frequency Setting"
+  },
+  "频率（天数）": {
+    "zh-CN": "频率（天数）",
+    "en-US": "Frequency (Days)"
   }
 }

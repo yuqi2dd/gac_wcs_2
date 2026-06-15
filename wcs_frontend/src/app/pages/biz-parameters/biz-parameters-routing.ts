@@ -12,6 +12,11 @@ export default [
     loadChildren: () => import('./account-event-code/account-event-code-routing')
   },
   {
+    path: 'portfolio-rate',
+    title: 'Portfolio频率设置',
+    loadChildren: () => import('./portfolio-rate/portfolio-rate-routing')
+  },
+  {
     path: 'outbound-phone',
     title: '外呼号码配置',
     loadChildren: () => import('./outbound-phone/outbound-phone-routing')

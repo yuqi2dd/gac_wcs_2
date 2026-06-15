@@ -77,6 +77,7 @@ JOIN (
     SELECT '0000000118' MODEL_ID, '催收代码管理' MODEL_NAME, '/default/biz-parameters/collection-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
     SELECT '0000000301' MODEL_ID, '外呼号码配置' MODEL_NAME, '/default/biz-parameters/outbound-phone' MODEL_URL, 'phone' ICON FROM DUAL UNION ALL
     SELECT '0000000302' MODEL_ID, '会计事件配置' MODEL_NAME, '/default/biz-parameters/account-event-code' MODEL_URL, 'calculator' ICON FROM DUAL UNION ALL
+    SELECT '2000030002' MODEL_ID, 'Portfolio频率设置' MODEL_NAME, '/default/biz-parameters/portfolio-rate' MODEL_URL, 'clock-circle' ICON FROM DUAL UNION ALL
     SELECT '1220000003' MODEL_ID, '费用减免审批配置' MODEL_NAME, '/default/biz-parameters/waive-off-approval' MODEL_URL, 'interaction' ICON FROM DUAL UNION ALL
     SELECT '2000000517' MODEL_ID, '功能按钮配置' MODEL_NAME, '/default/biz-parameters/operation-link' MODEL_URL, 'api' ICON FROM DUAL UNION ALL
     SELECT '2000000518' MODEL_ID, '案件Tab页配置' MODEL_NAME, '/default/biz-parameters/tab-page-link' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL
