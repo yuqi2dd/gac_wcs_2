@@ -28,10 +28,6 @@ export default [
         loadChildren: () => import('../../pages/collection-monitor/collection-monitor-routing')
       },
       {
-        path: 'reports',
-        loadChildren: () => import('../../pages/reports/reports-routing')
-      },
-      {
         path: 'message',
         loadChildren: () => import('../../pages/message/message-routing')
       },
@@ -58,10 +54,6 @@ export default [
       {
         path: 'biz-parameters',
         loadChildren: () => import('../../pages/biz-parameters/biz-parameters-routing')
-      },
-      {
-        path: 'batch',
-        loadChildren: () => import('../../pages/batch/batch-routing')
       },
       // 此路由用于tab刷新时占位组件
       {

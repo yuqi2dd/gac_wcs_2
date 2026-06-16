@@ -50,10 +50,6 @@ export default [
     loadChildren: () => import('./letter-rule/letter-rule-routing')
   },
   {
-    path: 'push-rule',
-    loadChildren: () => import('./push-rule/push-rule-routing')
-  },
-  {
     path: 'rule-detail-view',
     loadChildren: () => import('./rule-query/rule-detail-view/rule-detail-view-routing')
   },

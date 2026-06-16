@@ -85,19 +85,14 @@ JOIN (
     SELECT '2000000518' MODEL_ID, '案件Tab页配置' MODEL_NAME, '/default/biz-parameters/tab-page-link' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL
     SELECT '2000050001' MODEL_ID, '案件类型配置' MODEL_NAME, '/default/biz-parameters/case-type' MODEL_URL, 'profile' ICON FROM DUAL UNION ALL
     SELECT '2000050002' MODEL_ID, '任务类型配置' MODEL_NAME, '/default/biz-parameters/collection-que-define' MODEL_URL, 'unordered-list' ICON FROM DUAL UNION ALL
-    SELECT '6000000100' MODEL_ID, '邮箱管理' MODEL_NAME, '/default/biz-parameters/email-setting' MODEL_URL, 'mail' ICON FROM DUAL UNION ALL
     SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/default/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL UNION ALL
     SELECT '0000000503' MODEL_ID, '报表类型查看' MODEL_NAME, '/default/reports/report-type' MODEL_URL, 'tags' ICON FROM DUAL UNION ALL
     SELECT '0000000504' MODEL_ID, '报表大类查看' MODEL_NAME, '/default/reports/report-category' MODEL_URL, 'folder' ICON FROM DUAL UNION ALL
     SELECT '0000000505' MODEL_ID, '报表权限查看' MODEL_NAME, '/default/reports/report-access-control' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0000000506' MODEL_ID, '报表数据查看' MODEL_NAME, '/default/reports/report-view' MODEL_URL, 'radar-chart' ICON FROM DUAL UNION ALL
     SELECT '0000000507' MODEL_ID, '报表实体定义' MODEL_NAME, '/default/reports/report-define' MODEL_URL, 'form' ICON FROM DUAL UNION ALL
-    SELECT '0000000208' MODEL_ID, '模板权限' MODEL_NAME, '/default/template/template-auth' MODEL_URL, 'lock' ICON FROM DUAL UNION ALL
-    SELECT '4000000103' MODEL_ID, '文档模板' MODEL_NAME, '/default/template/file-template' MODEL_URL, 'file-word' ICON FROM DUAL UNION ALL
-    SELECT '4000000102' MODEL_ID, '文本模板' MODEL_NAME, '/default/template/text-template' MODEL_URL, 'file-text' ICON FROM DUAL UNION ALL
     SELECT '0000001102' MODEL_ID, '消息管理' MODEL_NAME, '/default/message/message-management' MODEL_URL, 'mail' ICON FROM DUAL UNION ALL
-    SELECT '0000001104' MODEL_ID, '公告管理' MODEL_NAME, '/default/message/notice-management' MODEL_URL, 'sound' ICON FROM DUAL UNION ALL
-    SELECT '0000000601' MODEL_ID, '批处理监控' MODEL_NAME, '/default/batch/batch-monitor' MODEL_URL, 'monitor' ICON FROM DUAL
+    SELECT '0000001104' MODEL_ID, '公告管理' MODEL_NAME, '/default/message/notice-management' MODEL_URL, 'sound' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 
 COMMIT;
