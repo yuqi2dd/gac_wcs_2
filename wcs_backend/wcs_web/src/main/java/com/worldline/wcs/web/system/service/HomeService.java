@@ -29,34 +29,6 @@ import org.springframework.util.StringUtils;
 @Service
 public class HomeService {
 
-    private static final String USER_MANAGEMENT_JSP = "base/general/user/userlists.jsp?objectName=User&objectEvent=ViewList";
-    private static final String USER_MANAGEMENT_ROUTE = "/default/system/user";
-    private static final String POSITION_MANAGEMENT_JSP = "base/general/position/uptreebeanfromlist.jsp";
-    private static final String POSITION_MANAGEMENT_EVENT = "objectEvent=OrgPositonTree";
-    private static final String POSITION_MANAGEMENT_ROUTE = "/default/system/position";
-    private static final String POSITION_USER_MANAGEMENT_JSP = "base/general/position/positionuser_mgr.jsp";
-    private static final String POSITION_USER_MANAGEMENT_ROUTE = "/default/system/position-user";
-    private static final String POSITION_ROLE_MANAGEMENT_JSP = "base/general/position/positionrole_mgr.jsp";
-    private static final String POSITION_ROLE_MANAGEMENT_ROUTE = "/default/system/position-role";
-    private static final String FIELD_CITY_JSP = "base/fieldcity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity";
-    private static final String FIELD_CITY_ROUTE = "/default/system/field-city";
-    private static final String CONTROLLER_CITY_JSP = "base/controllercity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity";
-    private static final String CONTROLLER_CITY_ROUTE = "/default/system/controller-city";
-    private static final String ROLE_MANAGEMENT_JSP = "base/role/rolelist.jsp?objectName=Role&objectEvent=Query";
-    private static final String ROLE_MANAGEMENT_ROUTE = "/default/system/role-manager";
-    private static final String CASE_TYPE_JSP = "base/casetype/casetypelist.jsp?objectName=TaskCaseType&objectEvent=Query";
-    private static final String CASE_TYPE_ROUTE = "/default/biz-parameters/case-type";
-    private static final String TASK_CATEGORY_JSP = "base/taskcategory/taskcategorylist.jsp?objectName=TaskCategory&objectEvent=Query";
-    private static final String TASK_CATEGORY_ROUTE = "/default/biz-parameters/collection-que-define";
-    private static final String ACCOUNT_EVENT_CODE_JSP = "base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList";
-    private static final String ACCOUNT_EVENT_CODE_ROUTE = "/default/biz-parameters/account-event-code";
-    private static final String CS_USER_AREA_JSP = "base/csuserarea/csarealist.jsp?objectName=CsUserArea&objectEvent=ListCsUser";
-    private static final String CS_USER_AREA_ROUTE = "/default/biz-parameters/cs-user-area";
-    private static final String AGENT_RATE_JSP = "base/agentrate/agentratelist.jsp?objectName=AgentRate&objectEvent=Query";
-    private static final String AGENT_RATE_ROUTE = "/default/biz-parameters/agent-rate";
-    private static final String MAINTAIN_HISTORY_JSP = "base/log/maintainHistory.jsp?objectName=MaintainHistory&objectEvent=ViewList";
-    private static final String MAINTAIN_HISTORY_ROUTE = "/default/system-admin/maintain-history";
-
     private final PositionRepository positionRepository;
     private final RolePositionRepository rolePositionRepository;
     private final RoleModelRepository roleModelRepository;
@@ -136,7 +108,7 @@ public class HomeService {
             child.setName(firstNonBlank(row.getModelKey(), row.getModelName(), row.getModelId()));
             child.setNameFallback(firstNonBlank(row.getModelName(), row.getModelNameEng(), row.getModelId()));
             child.setIcon(row.getIcon());
-            child.setUrl(mapMenuUrl(row.getModelUrl()));
+            child.setUrl(row.getModelUrl());
             category.getSubMenus().add(child);
         }
         return menuMap;
@@ -173,59 +145,6 @@ public class HomeService {
 
     private Integer sortValue(ModelType modelType) {
         return modelType == null ? null : modelType.getSort();
-    }
-
-    private String mapMenuUrl(String oldUrl) {
-        if (!StringUtils.hasText(oldUrl)) {
-            return "";
-        }
-        String normalized = oldUrl.trim();
-        /*
-         * 菜单来源 URL 存在多种历史形态，这里只做当前前端可识别路由的归一化映射。
-         */
-        if (normalized.contains(USER_MANAGEMENT_JSP)) {
-            return USER_MANAGEMENT_ROUTE;
-        }
-        if (normalized.contains(POSITION_MANAGEMENT_JSP) && normalized.contains(POSITION_MANAGEMENT_EVENT)) {
-            return POSITION_MANAGEMENT_ROUTE;
-        }
-        if (normalized.contains(POSITION_USER_MANAGEMENT_JSP) && normalized.contains(POSITION_MANAGEMENT_EVENT)) {
-            return POSITION_USER_MANAGEMENT_ROUTE;
-        }
-        if (normalized.contains(POSITION_ROLE_MANAGEMENT_JSP) && normalized.contains(POSITION_MANAGEMENT_EVENT)) {
-            return POSITION_ROLE_MANAGEMENT_ROUTE;
-        }
-        if (normalized.contains(FIELD_CITY_JSP)) {
-            return FIELD_CITY_ROUTE;
-        }
-        if (normalized.contains(CONTROLLER_CITY_JSP)) {
-            return CONTROLLER_CITY_ROUTE;
-        }
-        if (normalized.contains(ROLE_MANAGEMENT_JSP)) {
-            return ROLE_MANAGEMENT_ROUTE;
-        }
-        if (normalized.contains(CASE_TYPE_JSP)) {
-            return CASE_TYPE_ROUTE;
-        }
-        if (normalized.contains(TASK_CATEGORY_JSP)) {
-            return TASK_CATEGORY_ROUTE;
-        }
-        if (normalized.contains(ACCOUNT_EVENT_CODE_JSP)) {
-            return ACCOUNT_EVENT_CODE_ROUTE;
-        }
-        if (normalized.contains(CS_USER_AREA_JSP)) {
-            return CS_USER_AREA_ROUTE;
-        }
-        if (normalized.contains(AGENT_RATE_JSP)) {
-            return AGENT_RATE_ROUTE;
-        }
-        if (normalized.contains(MAINTAIN_HISTORY_JSP)) {
-            return MAINTAIN_HISTORY_ROUTE;
-        }
-        if (normalized.startsWith("/default/")) {
-            return normalized;
-        }
-        return normalized;
     }
 
     private String firstNonBlank(String... values) {

@@ -1,0 +1,80 @@
+import { request } from '@umijs/max';
+
+export type ApiResponse<T> = {
+  success: boolean;
+  code: number;
+  message: string;
+  data: T;
+  traceId?: string;
+};
+
+export type PageInfo<T> = {
+  pageIndex: number;
+  pageSize: number;
+  total: number;
+  list: T[];
+};
+
+export type SearchPayload<TFilters> = {
+  pageIndex: number;
+  pageSize: number;
+  filters: TFilters;
+  sort?: unknown[];
+  filter?: unknown[];
+};
+
+export const unwrapApiResponse = <T>(response: ApiResponse<T>) => {
+  if (!response.success || response.code !== 200) {
+    throw new Error(response.message || '请求失败');
+  }
+
+  return response.data;
+};
+
+export const getApi = async <T>(
+  url: string,
+  options?: Record<string, unknown>,
+) =>
+  unwrapApiResponse(
+    await request<ApiResponse<T>>(url, {
+      method: 'GET',
+      ...(options ?? {}),
+    }),
+  );
+
+export const postApi = async <T>(
+  url: string,
+  data?: unknown,
+  options?: Record<string, unknown>,
+) =>
+  unwrapApiResponse(
+    await request<ApiResponse<T>>(url, {
+      method: 'POST',
+      data,
+      ...(options ?? {}),
+    }),
+  );
+
+export const putApi = async <T>(
+  url: string,
+  data?: unknown,
+  options?: Record<string, unknown>,
+) =>
+  unwrapApiResponse(
+    await request<ApiResponse<T>>(url, {
+      method: 'PUT',
+      data,
+      ...(options ?? {}),
+    }),
+  );
+
+export const deleteApi = async <T>(
+  url: string,
+  options?: Record<string, unknown>,
+) =>
+  unwrapApiResponse(
+    await request<ApiResponse<T>>(url, {
+      method: 'DELETE',
+      ...(options ?? {}),
+    }),
+  );

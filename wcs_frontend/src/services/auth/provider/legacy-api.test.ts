@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { derivePermissions } from './legacy-api';
+
+describe('derivePermissions', () => {
+  it('should map legacy urls for system entity manage and field city pages', () => {
+    const permissions = derivePermissions({
+      collectionCode: {
+        url: 'base/collectioncode/collectioncodelist.jsp?objectName=CollectionCode&objectEvent=Query',
+      },
+      portfolioRate: {
+        url: 'base/portfolioReview/portfolioRate.jsp?objectName=portfolio&objectEvent=UpdatePortfolioRate',
+      },
+      agentRate: {
+        url: 'base/agentrate/agentratelist.jsp?objectName=AgentRate&objectEvent=Query',
+      },
+      etChargeRule: {
+        url: 'base/etconfig/etconfiglist.jsp?objectName=EtConfig&objectEvent=Query',
+      },
+      csUserArea: {
+        url: 'base/csuserarea/csarealist.jsp?objectName=CsUserArea&objectEvent=ListCsUser',
+      },
+      outboundPhone: {
+        url: '/default/biz-parameters/outbound-phone',
+      },
+      accountEventCode: {
+        url: 'base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList',
+      },
+      systemEntity: {
+        url: 'base/systemcode/syatem_entity_manage.jsp',
+      },
+      fieldCity: {
+        url: 'base/fieldcity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity',
+      },
+      controllerCity: {
+        url: '/default/system/controller-city',
+      },
+    });
+
+    expect(permissions).toContain('biz-parameters.portfolio-rate.view');
+    expect(permissions).toContain('biz-parameters.portfolio-rate.manage');
+    expect(permissions).toContain('biz-parameters.agent-rate.view');
+    expect(permissions).toContain('biz-parameters.agent-rate.manage');
+    expect(permissions).toContain(
+      'biz-parameters.prepayment-charge-percentage-rule.view',
+    );
+    expect(permissions).toContain(
+      'biz-parameters.prepayment-charge-percentage-rule.manage',
+    );
+    expect(permissions).toContain('biz-parameters.cs-user-area.view');
+    expect(permissions).toContain('biz-parameters.cs-user-area.manage');
+    expect(permissions).toContain('biz-parameters.collection-code.view');
+    expect(permissions).toContain('biz-parameters.collection-code.manage');
+    expect(permissions).toContain('biz-parameters.outbound-phone.view');
+    expect(permissions).toContain('biz-parameters.outbound-phone.manage');
+    expect(permissions).toContain('biz-parameters.account-event-code.view');
+    expect(permissions).toContain('biz-parameters.account-event-code.manage');
+    expect(permissions).toContain('biz-parameters.system-entity-manage.view');
+    expect(permissions).toContain('biz-parameters.system-entity-manage.manage');
+    expect(permissions).toContain('system.field-city.view');
+    expect(permissions).toContain('system.field-city.manage');
+    expect(permissions).toContain('system.controller-city.view');
+    expect(permissions).toContain('system.controller-city.manage');
+  });
+});
