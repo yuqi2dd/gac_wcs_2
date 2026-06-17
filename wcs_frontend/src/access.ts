@@ -12,6 +12,9 @@ export default function access(
   return {
     canAdmin: roles.includes('admin'),
     canViewTaskQuery: permissions.includes('collection-query.task-query.view'),
+    canHandleCollectionTasks: permissions.includes(
+      'case-manager.collection-tasks.execute',
+    ),
     canReassignTasks: permissions.includes(
       'case-manager.task-reassign.execute',
     ),

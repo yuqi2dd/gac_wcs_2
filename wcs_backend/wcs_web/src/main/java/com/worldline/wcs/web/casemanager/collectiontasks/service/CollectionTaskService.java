@@ -1,0 +1,1124 @@
+package com.worldline.wcs.web.casemanager.collectiontasks.service;
+
+import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.web.bizparameters.operationlink.entity.OperationDefinition;
+import com.worldline.wcs.web.bizparameters.operationlink.entity.OperationLink;
+import com.worldline.wcs.web.bizparameters.operationlink.entity.TaskCategoryPosition;
+import com.worldline.wcs.web.bizparameters.operationlink.repository.OperationDefinitionRepository;
+import com.worldline.wcs.web.bizparameters.operationlink.repository.OperationLinkRepository;
+import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageDto;
+import com.worldline.wcs.web.bizparameters.tabpagelink.service.TabPageResolveService;
+import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCategory;
+import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCategoryRepository;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCloseRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskDetailDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskListItem;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskNavigationContextDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskNextTaskResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskOperationDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQueryRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQueryResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTabPageDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionsResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
+import com.worldline.wcs.web.system.categoryposition.repository.CategoryPositionRepository;
+import com.worldline.wcs.web.system.entity.Position;
+import com.worldline.wcs.web.system.entity.User;
+import com.worldline.wcs.web.system.entity.UserPosition;
+import com.worldline.wcs.web.system.repository.PositionRepository;
+import com.worldline.wcs.web.system.repository.RolePositionRepository;
+import com.worldline.wcs.web.system.repository.UserPositionRepository;
+import com.worldline.wcs.web.system.repository.UserRepository;
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.data.domain.Sort;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+@Service
+public class CollectionTaskService {
+
+    private static final Set<String> CLOSE_CLOSING_CATEGORIES = Set.of(
+            "OUTSRC_CLS",
+            "SKIP_TRACE",
+            "PRE_OUTINF",
+            "INF_STOCK");
+
+    private static final Map<String, String> ORDER_FIELD_MAP = Map.ofEntries(
+            Map.entry("cc.region_cde", "cc.REGION_CDE"),
+            Map.entry("cc.state_cde", "cc.STATE_CDE"),
+            Map.entry("cc.city_cde", "cc.CITY_CDE"),
+            Map.entry("cc.ptp_result", "cc.PTP_RESULT"),
+            Map.entry("contract.EXTERNAL_CONTRACT_NBR", "contract.EXTERNAL_CONTRACT_NBR"),
+            Map.entry("cc.WRITE_OFF_FLAG", "cc.WRITE_OFF_FLAG"),
+            Map.entry("cc.RESIDE_DUE_PRINCIPAL_AMT", "cc.RESIDE_DUE_PRINCIPAL_AMT"),
+            Map.entry("cc.risk_level", "cc.RISK_LEVEL"),
+            Map.entry("task.create_time", "task.CREATE_TIME"),
+            Map.entry("task.appoint_date", "task.APPOINT_DATE"),
+            Map.entry("cc.last_collection_code", "cc.LAST_COLLECTION_CODE"),
+            Map.entry("cc.last_collection_time", "cc.LAST_COLLECTION_TIME"),
+            Map.entry("cc.overdue_dd", "cc.OVERDUE_DD"),
+            Map.entry("cc.total_Od_Amt", "cc.TOTAL_OD_AMT"),
+            Map.entry("cc.curr_Rental_Id", "cc.CURR_RENTAL_ID"));
+
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+    private final TaskCategoryRepository taskCategoryRepository;
+    private final PositionRepository positionRepository;
+    private final UserRepository userRepository;
+    private final UserPositionRepository userPositionRepository;
+    private final RolePositionRepository rolePositionRepository;
+    private final CategoryPositionRepository categoryPositionRepository;
+    private final OperationLinkRepository operationLinkRepository;
+    private final OperationDefinitionRepository operationDefinitionRepository;
+    private final TabPageResolveService tabPageResolveService;
+
+    public CollectionTaskService(
+            NamedParameterJdbcTemplate jdbcTemplate,
+            TaskCategoryRepository taskCategoryRepository,
+            PositionRepository positionRepository,
+            UserRepository userRepository,
+            UserPositionRepository userPositionRepository,
+            RolePositionRepository rolePositionRepository,
+            CategoryPositionRepository categoryPositionRepository,
+            OperationLinkRepository operationLinkRepository,
+            OperationDefinitionRepository operationDefinitionRepository,
+            TabPageResolveService tabPageResolveService) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.taskCategoryRepository = taskCategoryRepository;
+        this.positionRepository = positionRepository;
+        this.userRepository = userRepository;
+        this.userPositionRepository = userPositionRepository;
+        this.rolePositionRepository = rolePositionRepository;
+        this.categoryPositionRepository = categoryPositionRepository;
+        this.operationLinkRepository = operationLinkRepository;
+        this.operationDefinitionRepository = operationDefinitionRepository;
+        this.tabPageResolveService = tabPageResolveService;
+    }
+
+    @Transactional(readOnly = true)
+    public List<CollectionTaskCategoryDto> categories(String userId, String positionId) {
+        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
+        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+        return queryCategories(normalizedUserId, normalizedPositionId);
+    }
+
+    @Transactional(readOnly = true)
+    public CollectionTaskQueryResponse query(String userId, String positionId, CollectionTaskQueryRequest request) {
+        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
+        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+        CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
+        List<CollectionTaskCategoryDto> categories = queryCategories(normalizedUserId, normalizedPositionId);
+        if (categories.isEmpty()) {
+            return new CollectionTaskQueryResponse(List.of(), null, null, List.of(), 0, 1, 10);
+        }
+
+        String taskCategoryId = blankToNull(payload.getTaskCategoryId());
+        String type = blankToNull(payload.getType());
+        if (taskCategoryId == null || type == null) {
+            CollectionTaskCategoryDto fallback = categories.get(0);
+            taskCategoryId = fallback.taskCategoryId();
+            type = fallback.type();
+        }
+
+        payload.setTaskCategoryId(taskCategoryId);
+        payload.setType(type);
+
+        int page = payload.getPage() == null || payload.getPage() < 1 ? 1 : payload.getPage();
+        int size = payload.getSize() == null || payload.getSize() < 1 ? 10 : payload.getSize();
+
+        QueryParts queryParts = buildTaskListQuery(normalizedUserId, normalizedPositionId, payload, false);
+        long total = queryCount(queryParts.baseSql(), queryParts.params());
+        List<CollectionTaskListItem> list = queryTaskPage(queryParts.baseSql(), queryParts.orderBy(), queryParts.params(), page, size);
+
+        return new CollectionTaskQueryResponse(categories, taskCategoryId, type, list, total, page, size);
+    }
+
+    @Transactional(readOnly = true)
+    public CollectionTaskDetailDto detail(String userId, String positionId, String taskId, String taskCategoryId, String type) {
+        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+        TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
+        String resolvedType = StringUtils.hasText(type) ? type.trim().toUpperCase(Locale.ROOT) : (task.userId() == null ? "GROUP" : "USER");
+        List<CollectionTaskOperationDto> operations = resolveOperations(
+                task.caseTypeId(),
+                task.taskCategoryId(),
+                normalizedPositionId,
+                task.smeFlag());
+        List<CollectionTaskTabPageDto> tabs = resolveTabs(
+                task.caseTypeId(),
+                task.taskCategoryId(),
+                normalizedPositionId,
+                task.smeFlag());
+        Position currentPosition = positionRepository.findById(normalizedPositionId).orElse(null);
+        User currentUser = task.userId() == null ? null : userRepository.findById(task.userId()).orElse(null);
+        return new CollectionTaskDetailDto(
+                task.taskId(),
+                task.taskCategoryId(),
+                task.taskCategoryName(),
+                task.caseTypeId(),
+                task.caseId(),
+                task.contractNo(),
+                task.contractId(),
+                task.bpName(),
+                normalizedPositionId,
+                currentPosition == null ? null : blankToNull(currentPosition.getPositionName()),
+                task.userId(),
+                currentUser == null ? null : firstNonBlank(currentUser.getUserNameCn(), currentUser.getUserNameEn(), currentUser.getUserId()),
+                task.provinceName(),
+                task.cityName(),
+                task.regionName(),
+                task.dealerName(),
+                task.occupation(),
+                task.product(),
+                task.carStyle(),
+                task.appointTime(),
+                task.createTime(),
+                task.lastActionName(),
+                task.lastActionTime(),
+                task.riskLevel(),
+                task.scoreCard(),
+                task.m2RiskLevel(),
+                task.m2ScoreCard(),
+                task.totalOdDays(),
+                task.totalOdAmt(),
+                task.writeoffStatus(),
+                task.repossStatus(),
+                task.jlFlag(),
+                task.absFlag(),
+                task.lawstep(),
+                task.repairStatus(),
+                task.parallelFlag(),
+                true,
+                true,
+                CLOSE_CLOSING_CATEGORIES.contains(task.taskCategoryId()),
+                operations,
+                tabs,
+                new CollectionTaskNavigationContextDto(
+                        blankToNull(taskCategoryId) == null ? task.taskCategoryId() : blankToNull(taskCategoryId),
+                        resolvedType,
+                        task.taskId()));
+    }
+
+    @Transactional(readOnly = true)
+    public CollectionTaskNextTaskResponse nextTask(String userId, String positionId, String currentTaskId, CollectionTaskQueryRequest request) {
+        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
+        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+        CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
+        QueryParts queryParts = buildTaskListQuery(normalizedUserId, normalizedPositionId, payload, true);
+        List<String> taskIds = queryTaskIds(queryParts.baseSql(), queryParts.orderBy(), queryParts.params());
+        if (taskIds.isEmpty()) {
+            throw new WcsException("COLLECTION_TASK_NONE", "当前筛选条件下没有可处理任务");
+        }
+        int currentIndex = taskIds.indexOf(requireText(currentTaskId, "currentTaskId 不能为空"));
+        String nextTaskId = currentIndex < 0 ? taskIds.get(0) : taskIds.get((currentIndex + 1) % taskIds.size());
+        if (Objects.equals(nextTaskId, currentTaskId) && taskIds.size() == 1) {
+            return new CollectionTaskNextTaskResponse(nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
+        }
+        return new CollectionTaskNextTaskResponse(nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
+    }
+
+    @Transactional(readOnly = true)
+    public CollectionTaskTransferOptionsResponse transferOptions(
+            String userId,
+            String positionId,
+            String taskId,
+            String targetTaskCategoryId,
+            String targetPositionId) {
+        requireText(userId, "X-User-Id 不能为空");
+        requireText(positionId, "X-Position-Id 不能为空");
+        TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
+        String selectedTaskCategoryId = blankToNull(targetTaskCategoryId);
+        if (selectedTaskCategoryId == null) {
+            selectedTaskCategoryId = task.taskCategoryId();
+        }
+        List<CollectionTaskTransferOptionDto> categoryOptions = taskCategoryRepository.findAll(Sort.by("taskCategoryId")).stream()
+                .filter(item -> Objects.equals(blankToNull(item.getCaseTypeId()), task.caseTypeId()))
+                .map(item -> new CollectionTaskTransferOptionDto(
+                        blankToNull(item.getTaskCategoryId()),
+                        blankToNull(item.getTaskCategoryNameCn()),
+                        blankToNull(item.getTaskCategoryNameEn())))
+                .toList();
+        List<CollectionTaskTransferOptionDto> positionOptions = loadPositionsByTaskCategory(selectedTaskCategoryId);
+        String selectedPosition = blankToNull(targetPositionId);
+        if (selectedPosition == null && !positionOptions.isEmpty()) {
+            selectedPosition = positionOptions.get(0).value();
+        }
+        List<CollectionTaskTransferOptionDto> userOptions = loadUsersByPosition(selectedPosition);
+        return new CollectionTaskTransferOptionsResponse(
+                taskId,
+                task.taskCategoryId(),
+                selectedTaskCategoryId,
+                selectedPosition,
+                categoryOptions,
+                positionOptions,
+                userOptions);
+    }
+
+    @Transactional
+    public void transfer(String userId, String positionId, CollectionTaskTransferRequest request) {
+        String operator = requireText(userId, "X-User-Id 不能为空");
+        requireText(positionId, "X-Position-Id 不能为空");
+        String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
+        String targetTaskCategoryId = requireText(request == null ? null : request.getTargetTaskCategoryId(), "目标任务队列不能为空");
+        String targetPositionId = requireText(request == null ? null : request.getTargetPositionId(), "目标岗位不能为空");
+        String targetUserId = blankToNull(request == null ? null : request.getTargetUserId());
+
+        TaskCategory targetCategory = taskCategoryRepository.findById(targetTaskCategoryId)
+                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "目标任务队列不存在"));
+        if ("GROUP".equalsIgnoreCase(blankToNull(targetCategory.getAssignMethod()))) {
+            targetUserId = null;
+        }
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("taskId", taskId)
+                .addValue("taskCategoryId", targetTaskCategoryId)
+                .addValue("positionId", targetPositionId)
+                .addValue("userId", targetUserId)
+                .addValue("operator", operator)
+                .addValue("updateTime", Timestamp.valueOf(LocalDateTime.now()));
+        int updated = jdbcTemplate.update("""
+                update TH_RU_TASK
+                   set TASK_CATEGORY_ID = :taskCategoryId,
+                       POSITION_ID = :positionId,
+                       USER_ID = :userId,
+                       LAST_UPDATE_TIME = :updateTime,
+                       UPDATE_BY = :operator
+                 where TASK_ID = :taskId
+                   and CLOSED_TIME is null
+                """, params);
+        if (updated == 0) {
+            throw new WcsException("COLLECTION_TASK_NOT_FOUND", "任务不存在或已关闭");
+        }
+    }
+
+    @Transactional
+    public void closeManual(String userId, String positionId, CollectionTaskCloseRequest request) {
+        String operator = requireText(userId, "X-User-Id 不能为空");
+        requireText(positionId, "X-Position-Id 不能为空");
+        int updated = jdbcTemplate.update("""
+                update TH_RU_TASK
+                   set CLOSED_TIME = :closedTime,
+                       CLOSE_BY = :closeBy
+                 where TASK_ID = :taskId
+                   and CLOSED_TIME is null
+                """, new MapSqlParameterSource()
+                .addValue("closedTime", Timestamp.valueOf(LocalDateTime.now()))
+                .addValue("closeBy", operator)
+                .addValue("taskId", requireText(request == null ? null : request.getTaskId(), "taskId 不能为空")));
+        if (updated == 0) {
+            throw new WcsException("COLLECTION_TASK_NOT_FOUND", "任务不存在或已关闭");
+        }
+    }
+
+    @Transactional
+    public void closeClosing(String userId, String positionId, CollectionTaskCloseRequest request) {
+        String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
+        String operator = requireText(userId, "X-User-Id 不能为空");
+        requireText(positionId, "X-Position-Id 不能为空");
+        TaskSnapshot snapshot = loadTaskSnapshot(taskId);
+        if (!CLOSE_CLOSING_CATEGORIES.contains(snapshot.taskCategoryId())) {
+            throw new WcsException("COLLECTION_TASK_CLOSE_FORBIDDEN", "当前任务队列不支持关闭关闭队列任务");
+        }
+        int updated = jdbcTemplate.update("""
+                update TH_RU_TASK
+                   set CLOSED_TIME = :closedTime,
+                       CLOSE_BY = :closeBy
+                 where TASK_ID = :taskId
+                   and CLOSED_TIME is null
+                """, new MapSqlParameterSource()
+                .addValue("closedTime", Timestamp.valueOf(LocalDateTime.now()))
+                .addValue("closeBy", operator)
+                .addValue("taskId", taskId));
+        if (updated == 0) {
+            throw new WcsException("COLLECTION_TASK_NOT_FOUND", "任务不存在或已关闭");
+        }
+    }
+
+    @Transactional
+    public CollectionTaskBatchDesensitizationResponse batchDesensitization(
+            String userId,
+            String positionId,
+            CollectionTaskBatchDesensitizationRequest request) {
+        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
+        requireText(positionId, "X-Position-Id 不能为空");
+        List<String> contractNos = request == null || request.getContractNos() == null
+                ? List.of()
+                : request.getContractNos().stream()
+                        .map(this::blankToNull)
+                        .filter(Objects::nonNull)
+                        .distinct()
+                        .toList();
+        if (contractNos.isEmpty()) {
+            throw new WcsException("COLLECTION_TASK_INVALID_REQUEST", "合同号列表不能为空");
+        }
+
+        User user = userRepository.findById(normalizedUserId).orElse(null);
+        String userName = user == null ? normalizedUserId : firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId());
+        int successCount = 0;
+        int failCount = 0;
+        List<String> failMessages = new ArrayList<>();
+        for (String contractNo : contractNos) {
+            try {
+                if (existsTodayApproval(normalizedUserId, contractNo)) {
+                    failCount++;
+                    failMessages.add(contractNo + ": 已存在当日申请");
+                    continue;
+                }
+                String customerName = findCustomerName(contractNo);
+                MapSqlParameterSource params = new MapSqlParameterSource()
+                        .addValue("id", UUID.randomUUID().toString().replace("-", ""))
+                        .addValue("userId", normalizedUserId)
+                        .addValue("userName", userName)
+                        .addValue("contractNo", contractNo)
+                        .addValue("customerName", customerName)
+                        .addValue("approvalStatus", "PENDING")
+                        .addValue("applyTime", Timestamp.valueOf(LocalDateTime.now()))
+                        .addValue("createTime", Timestamp.valueOf(LocalDateTime.now()))
+                        .addValue("updateTime", Timestamp.valueOf(LocalDateTime.now()));
+                jdbcTemplate.update("""
+                        insert into SM_DESENSITIZATION_APPROVAL
+                        (ID, USER_ID, USER_NAME, CONTRACT_NO, CUSTOMER_NAME, APPROVAL_STATUS, APPLY_TIME, CREATE_TIME, UPDATE_TIME)
+                        values
+                        (:id, :userId, :userName, :contractNo, :customerName, :approvalStatus, :applyTime, :createTime, :updateTime)
+                        """, params);
+                successCount++;
+            } catch (Exception ex) {
+                failCount++;
+                failMessages.add(contractNo + ": " + ex.getMessage());
+            }
+        }
+        return new CollectionTaskBatchDesensitizationResponse(successCount, failCount, failMessages);
+    }
+
+    private List<CollectionTaskCategoryDto> queryCategories(String userId, String positionId) {
+        boolean csUser = isCsUser(positionId);
+        String sql;
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("positionId", positionId)
+                .addValue("userId", userId);
+        if (csUser) {
+            sql = """
+                    select cat.task_category_id as taskCategoryId,
+                           cat.task_category_name_cn as taskCategoryNameCn,
+                           cat.task_category_name_en as taskCategoryNameEn,
+                           task.taskcount as taskCount,
+                           task.newtask as newTaskCount,
+                           task.handled as handledCount,
+                           task.type as type
+                      from TH_TASK_CATEGORY cat,
+                           (
+                             select rt.task_category_id,
+                                    count(1) as taskcount,
+                                    sum(case when rt.status in ('0300','0420') then 1 else 0 end) as newtask,
+                                    sum(case when rt.status = '0410' then 1 else 0 end) as handled,
+                                    'USER' as type
+                               from TH_RU_TASK rt
+                               left join BD_CASE_ENTRUSTMENT ce on rt.TASK_ID = ce.TASK_ID
+                              where rt.position_id = :positionId
+                                and ((rt.USER_ID = :userId and rt.IS_ENTRUSTMENT = 'N') or (ce.NEWUSER_ID = :userId and ce.VALID = 'Y'))
+                                and rt.CLOSED_TIME is null
+                              group by rt.task_category_id
+                             union
+                             select trt.task_category_id,
+                                    count(trt.task_id) as taskcount,
+                                    sum(case when trt.status in ('0300','0420') then 1 else 0 end) as newtask,
+                                    sum(case when trt.status = '0410' then 1 else 0 end) as handled,
+                                    'GROUP' as type
+                               from TH_RU_TASK trt,
+                                    CM_CASE_SUM ccs,
+                                    CT_REGION cr,
+                                    TH_CASE_TYPE tct,
+                                    TH_TASK_CATEGORY ttc
+                              where trt.USER_ID is null
+                                and trt.CLOSED_TIME is null
+                                and trt.TASK_CATEGORY_ID not in ('OUTSOC_THR','OUTSOC_TWO','OUTSOC_ONE','OUTSOC_FOR','OUTSOC_FIV','OUT_LAWYER')
+                                and trt.POSITION_ID = :positionId
+                                and ccs.case_id = trt.case_id
+                                and cr.REGION_CODE = ccs.REGION_CDE
+                    """ + buildRegionCondition("ccs", "trt", "tct", "ttc") + """
+                              group by trt.task_category_id
+                           ) task
+                     where cat.task_category_id = task.task_category_id
+                     order by decode(task.task_category_id,'PRE_OUTSOC',1,'PRE_LITIGA',2,3)
+                    """;
+        } else {
+            sql = """
+                    select cat.task_category_id as taskCategoryId,
+                           cat.task_category_name_cn as taskCategoryNameCn,
+                           cat.task_category_name_en as taskCategoryNameEn,
+                           task.taskcount as taskCount,
+                           task.newtask as newTaskCount,
+                           task.handled as handledCount,
+                           task.type as type
+                      from TH_TASK_CATEGORY cat,
+                           (
+                             select rt.task_category_id,
+                                    count(1) as taskcount,
+                                    sum(case when rt.status in ('0300','0420') then 1 else 0 end) as newtask,
+                                    sum(case when rt.status = '0410' then 1 else 0 end) as handled,
+                                    'USER' as type
+                               from TH_RU_TASK rt
+                               left join BD_CASE_ENTRUSTMENT ce on rt.TASK_ID = ce.TASK_ID
+                              where rt.position_id = :positionId
+                                and ((rt.USER_ID = :userId and rt.IS_ENTRUSTMENT = 'N') or (ce.NEWUSER_ID = :userId and ce.VALID = 'Y'))
+                                and rt.CLOSED_TIME is null
+                              group by rt.task_category_id
+                             union
+                             select trt.task_category_id,
+                                    count(trt.task_id) as taskcount,
+                                    sum(case when trt.status in ('0300','0420') then 1 else 0 end) as newtask,
+                                    sum(case when trt.status = '0410' then 1 else 0 end) as handled,
+                                    'GROUP' as type
+                               from TH_RU_TASK trt
+                              where trt.position_id = :positionId
+                                and trt.USER_ID is null
+                                and trt.CLOSED_TIME is null
+                              group by trt.task_category_id
+                           ) task
+                     where cat.task_category_id = task.task_category_id
+                     order by cat.task_category_id
+                    """;
+        }
+        return jdbcTemplate.queryForList(sql, params).stream()
+                .map(row -> new CollectionTaskCategoryDto(
+                        asString(row.get("TASKCATEGORYID")),
+                        asString(row.get("TASKCATEGORYNAMECN")),
+                        asString(row.get("TASKCATEGORYNAMEEN")),
+                        asLong(row.get("TASKCOUNT")),
+                        asLong(row.get("NEWTASKCOUNT")),
+                        asLong(row.get("HANDLEDCOUNT")),
+                        asString(row.get("TYPE"))))
+                .toList();
+    }
+
+    private QueryParts buildTaskListQuery(String userId, String positionId, CollectionTaskQueryRequest request, boolean idOnly) {
+        String taskCategoryId = requireText(request.getTaskCategoryId(), "taskCategoryId 不能为空");
+        String type = requireText(request.getType(), "type 不能为空").toUpperCase(Locale.ROOT);
+        boolean csUser = isCsUser(positionId);
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("userId", userId)
+                .addValue("positionId", positionId)
+                .addValue("taskCategoryId", taskCategoryId);
+        String base = baseSelectSql(type, csUser, idOnly) + buildConditionClause(request, params) + buildOrderBy(request);
+        return new QueryParts(base, "", params);
+    }
+
+    private String baseSelectSql(String type, boolean csUser, boolean idOnly) {
+        String selectColumns = idOnly
+                ? " task.TASK_ID as taskId "
+                : """
+                    task.TASK_ID as taskId,
+                    task.TASK_CATEGORY_ID as taskCategoryId,
+                    cc.CASE_ID as caseId,
+                    contract.EXTERNAL_CONTRACT_NBR as contractNo,
+                    to_char(cc.CONTRACT_ID) as contractId,
+                    bp.BUSINESS_PARTNER_NME as bpName,
+                    cc.STATE_NME as provinceName,
+                    cc.CITY_NME as cityName,
+                    cr.REGION_NAME as regionName,
+                    cc.DEALER_NME as dealerName,
+                    cc.OCCUPATION_DSC as occupation,
+                    cc.FINANCIAL_PRODUCT_NME as product,
+                    cc.ASSET_MODEL_DSC as carStyle,
+                    to_char(task.APPOINT_DATE, 'YYYY-MM-DD HH24:MI:SS') as appointTime,
+                    to_char(task.CREATE_TIME, 'YYYY-MM-DD HH24:MI:SS') as createTime,
+                    cc.LAST_COLLECTION_CODE as lastActionName,
+                    to_char(cc.LAST_COLLECTION_TIME, 'YYYY-MM-DD HH24:MI:SS') as lastActionTime,
+                    cc.RISK_LEVEL as riskLevel,
+                    to_char(cc.SCORE_CARD) as scoreCard,
+                    cc.M2_RISK_LEVEL as m2RiskLevel,
+                    to_char(cc.M2_SCORE_CARD) as m2ScoreCard,
+                    to_char(cc.OVERDUE_DD) as totalOdDays,
+                    to_char(cc.TOTAL_OD_AMT) as totalOdAmt,
+                    decode(cc.WRITE_OFF_FLAG,'Y','已核销','W','核销中','B','待核销审批','未核销') as writeoffStatus,
+                    decode(cc.REPOSS_STATUS,'Y','已拖车','P','已放车','N','未拖车','未拖车') as repossStatus,
+                    cc.JL_FLAG as jlFlag,
+                    contract.ABS_PROJECT as absFlag,
+                    litiga.LAW_STEP as lawstep,
+                    decode(cc.REPAIR_STATUS,'A','一次修改成功','B','一次修改失败','C','二次修改成功','D','二次修改失败','E','待修改','') as repairStatus,
+                    case when exists (
+                        select 1 from TH_RU_TASK parallel_task
+                         where parallel_task.CASE_ID = task.CASE_ID
+                           and parallel_task.CLOSED_TIME is null
+                         group by parallel_task.CASE_ID
+                        having count(parallel_task.CASE_ID) > 1
+                    ) then 'Y' else 'N' end as parallelFlag,
+                    (select case when sum(case when poc.status = 'A' then 1 else 0 end) > 0 then 'A' else 'N' end
+                       from PM_OUTSOURCE_CASE poc
+                      where poc.CASE_ID = cc.CASE_ID) as outsourceFlag,
+                    task.USER_ID as userId,
+                    case
+                      when :taskCategoryId in ('CFV_FIELD','SME_CFV_FI') then
+                        case
+                          when nvl((
+                            select round(sysdate - max(bcc.create_datetime), 0)
+                              from BD_CUST_COLLECTION bcc
+                             where bcc.TASK_ID = task.TASK_ID
+                               and bcc.COLLECTION_CODE_NAME in ('FVBC','FVCC','FVGC')
+                          ), round(sysdate - task.CREATE_TIME, 0)) > 3
+                           and nvl((
+                            select round(sysdate - max(bcc2.create_datetime), 0)
+                              from BD_CUST_COLLECTION bcc2
+                             where bcc2.TASK_ID = task.TASK_ID
+                               and bcc2.COLLECTION_CODE_NAME in ('FVCH-NA','FVCW-Y','FVGH-NA','FVGH-N','FVGW-NA','FVO-NA','FVO-N','FVBH-Y','FVBH-N','FVBW-NA','FVBW-N','FVGW-Y','FVGW-N','FVCH-Y','FVCW-NA','FVO-Y','FVBH-NA','FVBW-Y','FVCH-N','FVCW-N','FVGH-Y')
+                          ), round(sysdate - task.CREATE_TIME, 0)) > 10 then 'R'
+                          when nvl((
+                            select round(sysdate - max(bcc.create_datetime), 0)
+                              from BD_CUST_COLLECTION bcc
+                             where bcc.TASK_ID = task.TASK_ID
+                               and bcc.COLLECTION_CODE_NAME in ('FVBC','FVCC','FVGC')
+                          ), round(sysdate - task.CREATE_TIME, 0)) > 3 then 'Y'
+                          when nvl((
+                            select round(sysdate - max(bcc2.create_datetime), 0)
+                              from BD_CUST_COLLECTION bcc2
+                             where bcc2.TASK_ID = task.TASK_ID
+                               and bcc2.COLLECTION_CODE_NAME in ('FVCH-NA','FVCW-Y','FVGH-NA','FVGH-N','FVGW-NA','FVO-NA','FVO-N','FVBH-Y','FVBH-N','FVBW-NA','FVBW-N','FVGW-Y','FVGW-N','FVCH-Y','FVCW-NA','FVO-Y','FVBH-NA','FVBW-Y','FVCH-N','FVCW-N','FVGH-Y')
+                          ), round(sysdate - task.CREATE_TIME, 0)) > 10 then 'R'
+                          else 'N'
+                        end
+                      else 'N'
+                    end as rowColor,
+                    case when task.USER_ID is null then 'GROUP' else 'USER' end as assignType
+                """;
+        StringBuilder sql = new StringBuilder("""
+                select """).append(selectColumns).append("""
+                  from TH_RU_TASK task
+                  join CM_CASE_SUM cc on cc.CASE_ID = task.CASE_ID
+                  join CONTRACT contract on contract.CONTRACT_ID = cc.CONTRACT_ID
+                  join BP_MAIN bp on bp.BUSINESS_PARTNER_ID = cc.BUSINESS_PARTNER_ID
+                  join CT_REGION cr on cr.REGION_CODE = cc.REGION_CDE
+                  left join PM_LITIGA_DETAIL litiga on litiga.CASE_ID = cc.CASE_ID
+                  left join SM_CUTOVER cutover on cutover.CASE_TYPE_ID = '0001'
+                """);
+        if ("USER".equals(type)) {
+            sql.append("""
+                     where task.USER_ID = :userId
+                       and task.POSITION_ID = :positionId
+                       and task.TASK_CATEGORY_ID = :taskCategoryId
+                       and task.CLOSED_TIME is null
+                       and (task.IS_ENTRUSTMENT is null or task.IS_ENTRUSTMENT = 'N')
+                    """);
+        } else {
+            sql.append("""
+                     where task.USER_ID is null
+                       and task.TASK_CATEGORY_ID = :taskCategoryId
+                       and task.CLOSED_TIME is null
+                       and (task.IS_ENTRUSTMENT is null or task.IS_ENTRUSTMENT = 'N')
+                    """);
+            if (csUser) {
+                sql.append(" and task.POSITION_ID = :positionId ");
+                sql.append(" and exists (select 1 from TH_CASE_TYPE tct, TH_TASK_CATEGORY ttc where ");
+                sql.append(buildRegionCondition("cc", "task", "tct", "ttc").replaceFirst("^\\s+and\\s+", ""));
+                sql.append(") ");
+            } else {
+                sql.append(" and task.POSITION_ID = :positionId ");
+            }
+        }
+        return sql.toString();
+    }
+
+    private String buildConditionClause(CollectionTaskQueryRequest request, MapSqlParameterSource params) {
+        StringBuilder sql = new StringBuilder();
+        addLike(sql, params, "cc.BUSINESS_PARTNER_NME", "bpName", request.getBpName());
+        addLike(sql, params, "contract.EXTERNAL_CONTRACT_NBR", "contractNo", request.getContractNo());
+        addEqual(sql, params, "to_char(task.CREATE_TIME, 'YYYY-MM-DD')", "createTime", request.getCreateTime());
+        addLike(sql, params, "cc.STATE_NME", "province", request.getProvince());
+        addLike(sql, params, "cc.CITY_NME", "city", request.getCity());
+        addLike(sql, params, "cc.LAST_COLLECTION_CODE", "actionCode", request.getActionCode());
+        addBetweenNumber(sql, params, "cc.OVERDUE_DD", "overdueDD1", request.getOverdueDD1(), "overdueDD2", request.getOverdueDD2(), "0", "999999");
+        addBetweenNumber(sql, params, "cc.TOTAL_OD_AMT", "outstandingAmt1", request.getOutstandingAmt1(), "outstandingAmt2", request.getOutstandingAmt2(), "0", "999999999");
+        addBetweenNumber(sql, params, "nvl(cc.SCORE_CARD, 0)", "scoreCard1", request.getScoreCard1(), "scoreCard2", request.getScoreCard2(), "0", "1000");
+        addEqual(sql, params, "cc.REPOSS_STATUS", "repossStatus", request.getRepossStatus());
+        addEqual(sql, params, "cc.JL_FLAG", "jlFlag", request.getJlFlag());
+        addEqual(sql, params, "litiga.LAW_STEP", "lawstep", request.getLawstep());
+        String m2RiskLevel = blankToNull(request.getM2RiskLevel());
+        if ("Y".equalsIgnoreCase(m2RiskLevel)) {
+            sql.append(" and (cc.M2_RISK_LEVEL is not null and trim(cc.M2_RISK_LEVEL) <> '') ");
+        } else if ("N".equalsIgnoreCase(m2RiskLevel)) {
+            sql.append(" and (cc.M2_RISK_LEVEL is null or trim(cc.M2_RISK_LEVEL) = '') ");
+        }
+        return sql.toString();
+    }
+
+    private String buildOrderBy(CollectionTaskQueryRequest request) {
+        List<String> orders = new ArrayList<>();
+        addOrder(orders, request == null ? null : request.getFirstOrderField(), request == null ? null : request.getFirstSort());
+        addOrder(orders, request == null ? null : request.getSecondOrderField(), request == null ? null : request.getSecondSort());
+        if (orders.isEmpty()) {
+            String taskCategoryId = request == null ? null : blankToNull(request.getTaskCategoryId());
+            if ("CFV_FIELD".equals(taskCategoryId) || "SME_CFV_FI".equals(taskCategoryId)) {
+                orders.add("task.CREATE_TIME asc");
+            } else {
+                orders.add("task.CREATE_TIME desc");
+            }
+        }
+        return " order by " + String.join(", ", orders);
+    }
+
+    private void addOrder(List<String> orders, String field, String direction) {
+        String normalizedField = blankToNull(field);
+        if (normalizedField == null) {
+            return;
+        }
+        String mappedField = ORDER_FIELD_MAP.get(normalizedField);
+        if (mappedField == null) {
+            return;
+        }
+        String sort = "ASC".equalsIgnoreCase(blankToNull(direction)) ? "asc" : "desc";
+        orders.add(mappedField + " " + sort);
+    }
+
+    private long queryCount(String baseSql, MapSqlParameterSource params) {
+        Long total = jdbcTemplate.queryForObject("select count(1) from (" + baseSql + ")", params, Long.class);
+        return total == null ? 0 : total;
+    }
+
+    private List<CollectionTaskListItem> queryTaskPage(String baseSql, String ignoredOrderBy, MapSqlParameterSource params, int page, int size) {
+        int startRow = (page - 1) * size;
+        int endRow = startRow + size;
+        MapSqlParameterSource pageParams = new MapSqlParameterSource(params.getValues())
+                .addValue("startRow", startRow)
+                .addValue("endRow", endRow);
+        String sql = """
+                select * from (
+                    select inner_query.*, rownum as rn
+                      from (
+                """ + baseSql + """
+                      ) inner_query
+                     where rownum <= :endRow
+                )
+                where rn > :startRow
+                """;
+        return jdbcTemplate.queryForList(sql, pageParams).stream()
+                .map(this::toListItem)
+                .toList();
+    }
+
+    private List<String> queryTaskIds(String baseSql, String ignoredOrderBy, MapSqlParameterSource params) {
+        return jdbcTemplate.queryForList(baseSql, params).stream()
+                .map(row -> asString(row.get("TASKID")))
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    private CollectionTaskListItem toListItem(Map<String, Object> row) {
+        return new CollectionTaskListItem(
+                asString(row.get("TASKID")),
+                asString(row.get("TASKCATEGORYID")),
+                asString(row.get("CASEID")),
+                asString(row.get("CONTRACTNO")),
+                asString(row.get("CONTRACTID")),
+                asString(row.get("BPNAME")),
+                asString(row.get("PROVINCENAME")),
+                asString(row.get("CITYNAME")),
+                asString(row.get("REGIONNAME")),
+                asString(row.get("DEALERNAME")),
+                asString(row.get("OCCUPATION")),
+                asString(row.get("PRODUCT")),
+                asString(row.get("CARSTYLE")),
+                asString(row.get("APPOINTTIME")),
+                asString(row.get("CREATETIME")),
+                asString(row.get("LASTACTIONNAME")),
+                asString(row.get("LASTACTIONTIME")),
+                asString(row.get("RISKLEVEL")),
+                asString(row.get("SCORECARD")),
+                asString(row.get("M2RISKLEVEL")),
+                asString(row.get("M2SCORECARD")),
+                asString(row.get("TOTALODDAYS")),
+                asString(row.get("TOTALODAMT")),
+                asString(row.get("WRITEOFFSTATUS")),
+                asString(row.get("REPOSSSTATUS")),
+                asString(row.get("JLFLAG")),
+                asString(row.get("ABSFLAG")),
+                asString(row.get("LAWSTEP")),
+                asString(row.get("OUTSOURCEFLAG")),
+                asString(row.get("REPAIRSTATUS")),
+                asString(row.get("PARALLELFLAG")),
+                asString(row.get("USERID")),
+                asString(row.get("ROWCOLOR")),
+                asString(row.get("ASSIGNTYPE")));
+    }
+
+    private TaskSnapshot loadTaskSnapshot(String taskId) {
+        MapSqlParameterSource params = new MapSqlParameterSource().addValue("taskId", taskId);
+        try {
+            Map<String, Object> row = jdbcTemplate.queryForMap("""
+                    select task.TASK_ID as taskId,
+                           task.TASK_CATEGORY_ID as taskCategoryId,
+                           category.TASK_CATEGORY_NAME_CN as taskCategoryName,
+                           category.CASE_TYPE_ID as caseTypeId,
+                           cc.CASE_ID as caseId,
+                           contract.EXTERNAL_CONTRACT_NBR as contractNo,
+                           to_char(cc.CONTRACT_ID) as contractId,
+                           bp.BUSINESS_PARTNER_NME as bpName,
+                           task.USER_ID as userId,
+                           cc.STATE_NME as provinceName,
+                           cc.CITY_NME as cityName,
+                           cr.REGION_NAME as regionName,
+                           cc.DEALER_NME as dealerName,
+                           cc.OCCUPATION_DSC as occupation,
+                           cc.FINANCIAL_PRODUCT_NME as product,
+                           cc.ASSET_MODEL_DSC as carStyle,
+                           to_char(task.APPOINT_DATE, 'YYYY-MM-DD HH24:MI:SS') as appointTime,
+                           to_char(task.CREATE_TIME, 'YYYY-MM-DD HH24:MI:SS') as createTime,
+                           cc.LAST_COLLECTION_CODE as lastActionName,
+                           to_char(cc.LAST_COLLECTION_TIME, 'YYYY-MM-DD HH24:MI:SS') as lastActionTime,
+                           cc.RISK_LEVEL as riskLevel,
+                           to_char(cc.SCORE_CARD) as scoreCard,
+                           cc.M2_RISK_LEVEL as m2RiskLevel,
+                           to_char(cc.M2_SCORE_CARD) as m2ScoreCard,
+                           to_char(cc.OVERDUE_DD) as totalOdDays,
+                           to_char(cc.TOTAL_OD_AMT) as totalOdAmt,
+                           decode(cc.WRITE_OFF_FLAG,'Y','已核销','W','核销中','B','待核销审批','未核销') as writeoffStatus,
+                           decode(cc.REPOSS_STATUS,'Y','已拖车','P','已放车','N','未拖车','未拖车') as repossStatus,
+                           cc.JL_FLAG as jlFlag,
+                           contract.ABS_PROJECT as absFlag,
+                           litiga.LAW_STEP as lawstep,
+                           decode(cc.REPAIR_STATUS,'A','一次修改成功','B','一次修改失败','C','二次修改成功','D','二次修改失败','E','待修改','') as repairStatus,
+                           case when exists (
+                               select 1 from TH_RU_TASK parallel_task
+                                where parallel_task.CASE_ID = task.CASE_ID
+                                  and parallel_task.CLOSED_TIME is null
+                                group by parallel_task.CASE_ID
+                               having count(parallel_task.CASE_ID) > 1
+                           ) then 'Y' else 'N' end as parallelFlag,
+                           nvl(cc.SME_FLAG, '0') as smeFlag
+                      from TH_RU_TASK task
+                      join TH_TASK_CATEGORY category on category.TASK_CATEGORY_ID = task.TASK_CATEGORY_ID
+                      join CM_CASE_SUM cc on cc.CASE_ID = task.CASE_ID
+                      join CONTRACT contract on contract.CONTRACT_ID = cc.CONTRACT_ID
+                      join BP_MAIN bp on bp.BUSINESS_PARTNER_ID = cc.BUSINESS_PARTNER_ID
+                      join CT_REGION cr on cr.REGION_CODE = cc.REGION_CDE
+                      left join PM_LITIGA_DETAIL litiga on litiga.CASE_ID = cc.CASE_ID
+                     where task.TASK_ID = :taskId
+                    """, params);
+            return new TaskSnapshot(
+                    asString(row.get("TASKID")),
+                    asString(row.get("TASKCATEGORYID")),
+                    asString(row.get("TASKCATEGORYNAME")),
+                    asString(row.get("CASETYPEID")),
+                    asString(row.get("CASEID")),
+                    asString(row.get("CONTRACTNO")),
+                    asString(row.get("CONTRACTID")),
+                    asString(row.get("BPNAME")),
+                    asString(row.get("USERID")),
+                    asString(row.get("PROVINCENAME")),
+                    asString(row.get("CITYNAME")),
+                    asString(row.get("REGIONNAME")),
+                    asString(row.get("DEALERNAME")),
+                    asString(row.get("OCCUPATION")),
+                    asString(row.get("PRODUCT")),
+                    asString(row.get("CARSTYLE")),
+                    asString(row.get("APPOINTTIME")),
+                    asString(row.get("CREATETIME")),
+                    asString(row.get("LASTACTIONNAME")),
+                    asString(row.get("LASTACTIONTIME")),
+                    asString(row.get("RISKLEVEL")),
+                    asString(row.get("SCORECARD")),
+                    asString(row.get("M2RISKLEVEL")),
+                    asString(row.get("M2SCORECARD")),
+                    asString(row.get("TOTALODDAYS")),
+                    asString(row.get("TOTALODAMT")),
+                    asString(row.get("WRITEOFFSTATUS")),
+                    asString(row.get("REPOSSSTATUS")),
+                    asString(row.get("JLFLAG")),
+                    asString(row.get("ABSFLAG")),
+                    asString(row.get("LAWSTEP")),
+                    asString(row.get("REPAIRSTATUS")),
+                    asString(row.get("PARALLELFLAG")),
+                    asString(row.get("SMEFLAG")));
+        } catch (EmptyResultDataAccessException ex) {
+            throw new WcsException("COLLECTION_TASK_NOT_FOUND", "任务不存在");
+        }
+    }
+
+    private List<CollectionTaskOperationDto> resolveOperations(String caseTypeId, String taskCategoryId, String positionId, String smeFlag) {
+        List<OperationLink> links = operationLinkRepository.findAll(Sort.by(Sort.Direction.ASC, "buttonOrder", "id"));
+        Map<String, OperationDefinition> definitions = operationDefinitionRepository.findAll().stream()
+                .collect(Collectors.toMap(OperationDefinition::getOperateCode, Function.identity(), (left, right) -> left));
+        String normalizedSme = normalizeSmeFlag(smeFlag);
+        LinkedHashMap<String, OperationLink> selected = new LinkedHashMap<>();
+        for (OperationLink link : links) {
+            if (!"T".equalsIgnoreCase(blankToNull(link.getType()))) {
+                continue;
+            }
+            if (!Objects.equals(normalizeSmeFlag(link.getIsSme()), normalizedSme)) {
+                continue;
+            }
+            if (!matchesHierarchy(caseTypeId, taskCategoryId, positionId, link.getCaseTypeId(), link.getTaskCategoryId(), link.getPosition())) {
+                continue;
+            }
+            selected.put(blankToNull(link.getOperateCode()), link);
+        }
+        return selected.values().stream()
+                .map(link -> {
+                    OperationDefinition definition = definitions.get(blankToNull(link.getOperateCode()));
+                    return new CollectionTaskOperationDto(
+                            blankToNull(link.getOperateCode()),
+                            definition == null ? blankToNull(link.getOperateCode()) : blankToNull(definition.getOperateName()),
+                            definition == null ? blankToNull(link.getOperateCode()) : blankToNull(definition.getOperateNameEn()),
+                            link.getButtonOrder());
+                })
+                .toList();
+    }
+
+    private List<CollectionTaskTabPageDto> resolveTabs(String caseTypeId, String taskCategoryId, String positionId, String smeFlag) {
+        List<TabPageDto> tabs = tabPageResolveService.resolveTaskTabs(caseTypeId, taskCategoryId, positionId, normalizeSmeFlag(smeFlag));
+        return tabs.stream()
+                .map(tab -> new CollectionTaskTabPageDto(
+                        blankToNull(tab.tabPageCode()),
+                        blankToNull(tab.tabPageName()),
+                        blankToNull(tab.tabPageNameEn()),
+                        blankToNull(tab.tabPageScript()),
+                        blankToNull(tab.tabPageUrl()),
+                        tab.tabPageOrder()))
+                .toList();
+    }
+
+    private boolean matchesHierarchy(
+            String caseTypeId,
+            String taskCategoryId,
+            String positionId,
+            String configuredCaseTypeId,
+            String configuredTaskCategoryId,
+            String configuredPositionId) {
+        String caseType = blankToNull(configuredCaseTypeId);
+        String taskCategory = blankToNull(configuredTaskCategoryId);
+        String position = blankToNull(configuredPositionId);
+        if (caseType == null && taskCategory == null && position == null) {
+            return true;
+        }
+        if (caseType != null && !Objects.equals(caseType, blankToNull(caseTypeId))) {
+            return false;
+        }
+        if (taskCategory != null && !Objects.equals(taskCategory, blankToNull(taskCategoryId))) {
+            return false;
+        }
+        return position == null || Objects.equals(position, blankToNull(positionId));
+    }
+
+    private List<CollectionTaskTransferOptionDto> loadPositionsByTaskCategory(String taskCategoryId) {
+        if (!StringUtils.hasText(taskCategoryId)) {
+            return List.of();
+        }
+        List<TaskCategoryPosition> mappings = categoryPositionRepository.findByTaskCategoryIdOrderByPositionId(taskCategoryId);
+        Map<String, Position> positions = positionRepository.findAllById(mappings.stream().map(TaskCategoryPosition::getPositionId).toList()).stream()
+                .collect(Collectors.toMap(Position::getPositionId, Function.identity(), (left, right) -> left));
+        return mappings.stream()
+                .map(mapping -> positions.get(mapping.getPositionId()))
+                .filter(Objects::nonNull)
+                .sorted(Comparator.comparing(position -> blankToNull(position.getPositionId())))
+                .map(position -> new CollectionTaskTransferOptionDto(
+                        blankToNull(position.getPositionId()),
+                        blankToNull(position.getPositionName()),
+                        blankToNull(position.getPositionNameEn())))
+                .toList();
+    }
+
+    private List<CollectionTaskTransferOptionDto> loadUsersByPosition(String positionId) {
+        if (!StringUtils.hasText(positionId)) {
+            return List.of();
+        }
+        List<UserPosition> userPositions = userPositionRepository.findByPositionIdOrderByUserId(positionId);
+        Map<String, User> users = userRepository.findAllById(userPositions.stream().map(UserPosition::getUserId).toList()).stream()
+                .collect(Collectors.toMap(User::getUserId, Function.identity(), (left, right) -> left));
+        return userPositions.stream()
+                .map(item -> users.get(item.getUserId()))
+                .filter(Objects::nonNull)
+                .map(user -> new CollectionTaskTransferOptionDto(
+                        blankToNull(user.getUserId()),
+                        firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
+                        blankToNull(user.getUserNameEn())))
+                .toList();
+    }
+
+    private boolean existsTodayApproval(String userId, String contractNo) {
+        Long count = jdbcTemplate.queryForObject("""
+                select count(1)
+                  from SM_DESENSITIZATION_APPROVAL
+                 where USER_ID = :userId
+                   and CONTRACT_NO = :contractNo
+                   and APPLY_TIME >= trunc(sysdate)
+                   and APPLY_TIME < trunc(sysdate) + 1
+                """, new MapSqlParameterSource()
+                .addValue("userId", userId)
+                .addValue("contractNo", contractNo), Long.class);
+        return count != null && count > 0;
+    }
+
+    private String findCustomerName(String contractNo) {
+        try {
+            return jdbcTemplate.queryForObject("""
+                    select bp.BUSINESS_PARTNER_NME
+                      from CONTRACT c
+                      join BP_MAIN bp on bp.BUSINESS_PARTNER_ID = c.BUSINESS_PARTNER_ID
+                     where c.EXTERNAL_CONTRACT_NBR = :contractNo
+                    """, new MapSqlParameterSource().addValue("contractNo", contractNo), String.class);
+        } catch (EmptyResultDataAccessException ex) {
+            return null;
+        }
+    }
+
+    private boolean isCsUser(String positionId) {
+        Long count = jdbcTemplate.queryForObject("""
+                select count(1)
+                  from SM_SYSTEM_PARAM ssp
+                  join SM_ROLE_POSITION srp on ssp.PARAM_VALUE = srp.ROLE_ID
+                 where ssp.PARAM_NAME in (
+                    'CS_OUTSOURCE_ROLE','CS_LITIGA_ROLE','REPOSS_ROLE','CS_INFOREPAIR_ROLE','CS_OUTINFO_ROLE',
+                    'SME_OUTSOURCE_ROLE','SME_LITIGA_ROLE','SME_REPOSS_ROLE','SME_INFOREPAIR_ROLE','SME_OUTINFO_ROLE'
+                 )
+                   and srp.POSITION_ID = :positionId
+                """, new MapSqlParameterSource().addValue("positionId", positionId), Long.class);
+        return count != null && count > 0;
+    }
+
+    private String buildRegionCondition(String caseAlias, String taskAlias, String caseTypeAlias, String taskCategoryAlias) {
+        return " and " + taskAlias + ".FOLLOW_UP_PS is null "
+                + " and " + caseAlias + ".REGION_CDE in ("
+                + " select area.AREA_CODE"
+                + "   from CT_CSUSER_AREA area"
+                + "  where area.USER_ID = :userId"
+                + "    and area.POSITION_ID = :positionId"
+                + "    and " + caseAlias + ".OVERDUE_DD >= area.OD_DAYS_START"
+                + "    and " + caseAlias + ".OVERDUE_DD <= area.OD_DAYS_END"
+                + "    and " + caseTypeAlias + ".CASE_TYPE_ID = " + taskCategoryAlias + ".CASE_TYPE_ID"
+                + "    and " + taskCategoryAlias + ".CASE_TYPE_ID = (case when area.TASK_CATEGORY = 'INF_REPAIR_OUT' then 'INF_REPAIR' else area.TASK_CATEGORY end)"
+                + "    and " + taskCategoryAlias + ".TASK_CATEGORY_ID = " + taskAlias + ".TASK_CATEGORY_ID"
+                + "    and (area.OUTSOURCE_LITIGA_FLAG = 'A' or area.OUTSOURCE_LITIGA_FLAG = " + caseAlias + ".OUTSOURCE_LITIGA_FLAG)"
+                + " ) ";
+    }
+
+    private void addLike(StringBuilder sql, MapSqlParameterSource params, String column, String paramName, String value) {
+        String normalized = blankToNull(value);
+        if (normalized == null) {
+            return;
+        }
+        sql.append(" and ").append(column).append(" like :").append(paramName).append(" ");
+        params.addValue(paramName, "%" + normalized + "%");
+    }
+
+    private void addEqual(StringBuilder sql, MapSqlParameterSource params, String column, String paramName, String value) {
+        String normalized = blankToNull(value);
+        if (normalized == null) {
+            return;
+        }
+        sql.append(" and ").append(column).append(" = :").append(paramName).append(" ");
+        params.addValue(paramName, normalized);
+    }
+
+    private void addBetweenNumber(
+            StringBuilder sql,
+            MapSqlParameterSource params,
+            String column,
+            String startParam,
+            String startValue,
+            String endParam,
+            String endValue,
+            String defaultStart,
+            String defaultEnd) {
+        String start = StringUtils.hasText(startValue) ? startValue.trim() : defaultStart;
+        String end = StringUtils.hasText(endValue) ? endValue.trim() : defaultEnd;
+        sql.append(" and ").append(column).append(" between :").append(startParam).append(" and :").append(endParam).append(" ");
+        params.addValue(startParam, new BigDecimal(start));
+        params.addValue(endParam, new BigDecimal(end));
+    }
+
+    private String requireText(String value, String message) {
+        if (!StringUtils.hasText(value)) {
+            throw new WcsException("COLLECTION_TASK_INVALID_REQUEST", message);
+        }
+        return value.trim();
+    }
+
+    private String blankToNull(String value) {
+        return StringUtils.hasText(value) ? value.trim() : null;
+    }
+
+    private String firstNonBlank(String... values) {
+        for (String value : values) {
+            if (StringUtils.hasText(value)) {
+                return value.trim();
+            }
+        }
+        return null;
+    }
+
+    private String normalizeSmeFlag(String value) {
+        return "1".equals(blankToNull(value)) || "Y".equalsIgnoreCase(blankToNull(value)) ? "1" : "0";
+    }
+
+    private String asString(Object value) {
+        return value == null ? null : String.valueOf(value);
+    }
+
+    private long asLong(Object value) {
+        if (value == null) {
+            return 0;
+        }
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        return Long.parseLong(String.valueOf(value));
+    }
+
+    private record QueryParts(String baseSql, String orderBy, MapSqlParameterSource params) {
+    }
+
+    private record TaskSnapshot(
+            String taskId,
+            String taskCategoryId,
+            String taskCategoryName,
+            String caseTypeId,
+            String caseId,
+            String contractNo,
+            String contractId,
+            String bpName,
+            String userId,
+            String provinceName,
+            String cityName,
+            String regionName,
+            String dealerName,
+            String occupation,
+            String product,
+            String carStyle,
+            String appointTime,
+            String createTime,
+            String lastActionName,
+            String lastActionTime,
+            String riskLevel,
+            String scoreCard,
+            String m2RiskLevel,
+            String m2ScoreCard,
+            String totalOdDays,
+            String totalOdAmt,
+            String writeoffStatus,
+            String repossStatus,
+            String jlFlag,
+            String absFlag,
+            String lawstep,
+            String repairStatus,
+            String parallelFlag,
+            String smeFlag) {
+    }
+}

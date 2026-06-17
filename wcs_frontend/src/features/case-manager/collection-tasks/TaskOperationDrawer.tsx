@@ -1,0 +1,49 @@
+import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
+import { MenuUnfoldOutlined } from '@ant-design/icons';
+import { Alert, App, Button, Drawer, Space } from 'antd';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+type TaskOperationDrawerProps = {
+  open: boolean;
+  operations: CollectionTaskOperation[];
+  onClose: () => void;
+};
+
+const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
+  open,
+  operations,
+  onClose,
+}) => {
+  const { t } = useTranslation();
+  const { message } = App.useApp();
+
+  return (
+    <Drawer
+      title={t('功能操作')}
+      width={320}
+      open={open}
+      onClose={onClose}
+      destroyOnClose
+    >
+      <Space direction="vertical" style={{ width: '100%' }}>
+        {operations.length > 0 ? (
+          operations.map((item) => (
+            <Button
+              block
+              key={item.operateCode}
+              icon={<MenuUnfoldOutlined />}
+              onClick={() => message.info(t('该功能按钮已识别，暂未迁移到新系统。'))}
+            >
+              {item.operateName || item.operateNameEn || item.operateCode}
+            </Button>
+          ))
+        ) : (
+          <Alert showIcon type="info" message={t('当前任务没有可用功能操作。')} />
+        )}
+      </Space>
+    </Drawer>
+  );
+};
+
+export default TaskOperationDrawer;

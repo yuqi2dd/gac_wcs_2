@@ -6,12 +6,13 @@ import {
 } from '@ant-design/pro-components';
 import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
 import { history, Link } from '@umijs/max';
-import { App as AntdApp, ConfigProvider } from 'antd';
+import { App as AntdApp, ConfigProvider, Watermark } from 'antd';
 import enUS from 'antd/locale/en_US';
 import zhCN from 'antd/locale/zh_CN';
 import React from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import {
+  AppTabsLayout,
   AvatarDropdown,
   ErrorBoundary,
   Footer,
@@ -69,6 +70,14 @@ const translateMenuData = (menuData: any[]): any[] =>
     name: item.name ? i18n.t(String(item.name)) : item.name,
     children: item.children ? translateMenuData(item.children) : item.children,
   }));
+
+const buildWatermarkContent = (state?: AppInitialState) => {
+  const userName = state?.currentUser?.name || state?.currentUser?.username;
+  const positionName = state?.currentPosition?.positionName;
+  const businessDate = state?.businessDate;
+
+  return [userName, positionName, businessDate].filter(Boolean).join(' / ');
+};
 
 export async function getInitialState(): Promise<AppInitialState> {
   const fetchUserInfo = async () => getCurrentSession()?.currentUser;
@@ -145,31 +154,59 @@ export const layout: RunTimeLayoutConfig = ({
   links: [],
   ErrorBoundary,
   menuHeaderRender: undefined,
-  childrenRender: (children) => (
-    <>
-      {children}
-      <SettingDrawer
-        disableUrlParams
-        enableDarkTheme
-        collapse={initialState?.settingDrawerOpen}
-        onCollapseChange={(open) => {
-          setInitialState((state) => ({
-            ...state,
-            settingDrawerOpen: open,
-          }));
+  childrenRender: (children) => {
+    const { pathname } = history.location;
+    const watermarkContent = buildWatermarkContent(initialState);
+    const shouldShowWatermark =
+      Boolean(initialState?.currentUser) &&
+      Boolean(watermarkContent) &&
+      !pathname.startsWith('/user') &&
+      !pathname.startsWith('/exception');
+
+    const content = (
+      <>
+        <AppTabsLayout>{children}</AppTabsLayout>
+        <SettingDrawer
+          disableUrlParams
+          enableDarkTheme
+          collapse={initialState?.settingDrawerOpen}
+          onCollapseChange={(open) => {
+            setInitialState((state) => ({
+              ...state,
+              settingDrawerOpen: open,
+            }));
+          }}
+          settings={initialState?.settings}
+          onSettingChange={(settings) => {
+            const locale = initialState?.locale ?? 'zh-CN';
+            savePreferences(fromLayoutSettings(settings, locale));
+            setInitialState((state) => ({
+              ...state,
+              settings,
+            }));
+          }}
+        />
+      </>
+    );
+
+    if (!shouldShowWatermark) {
+      return content;
+    }
+
+    return (
+      <Watermark
+        content={watermarkContent}
+        gap={[160, 160]}
+        offset={[24, 24]}
+        font={{
+          color: 'rgba(0, 0, 0, 0.12)',
+          fontSize: 15,
         }}
-        settings={initialState?.settings}
-        onSettingChange={(settings) => {
-          const locale = initialState?.locale ?? 'zh-CN';
-          savePreferences(fromLayoutSettings(settings, locale));
-          setInitialState((state) => ({
-            ...state,
-            settings,
-          }));
-        }}
-      />
-    </>
-  ),
+      >
+        {content}
+      </Watermark>
+    );
+  },
   ...initialState?.settings,
 });
 

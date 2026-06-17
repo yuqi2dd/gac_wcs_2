@@ -124,6 +124,18 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('case-manager.task-reassign.execute');
   }
 
+  if (
+    hasUrl(
+      '/case-manager/collection-tasks',
+      '/default/case-manager/collection-tasks',
+      '/case-manager/my-collection-tasks',
+      '/default/case-manager/my-collection-tasks',
+      'base/task/tasklist.jsp',
+    )
+  ) {
+    permissions.add('case-manager.collection-tasks.execute');
+  }
+
   if (hasUrl('/system/user', '/default/system/user')) {
     permissions.add('system.user.view');
     permissions.add('system.user.manage');

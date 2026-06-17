@@ -1,0 +1,191 @@
+export type CollectionTaskCategory = {
+  taskCategoryId: string;
+  taskCategoryNameCn?: string | null;
+  taskCategoryNameEn?: string | null;
+  taskCount: number;
+  newTaskCount: number;
+  handledCount: number;
+  type: string;
+};
+
+export type CollectionTaskQueryRequest = {
+  page?: number;
+  size?: number;
+  taskCategoryId?: string;
+  type?: string;
+  bpName?: string;
+  contractNo?: string;
+  createTime?: string;
+  province?: string;
+  city?: string;
+  actionCode?: string;
+  overdueDD1?: string;
+  overdueDD2?: string;
+  outstandingAmt1?: string;
+  outstandingAmt2?: string;
+  scoreCard1?: string;
+  scoreCard2?: string;
+  m2RiskLevel?: string;
+  repossStatus?: string;
+  jlFlag?: string;
+  lawstep?: string;
+  firstOrderField?: string;
+  firstSort?: string;
+  secondOrderField?: string;
+  secondSort?: string;
+};
+
+export type CollectionTaskListItem = {
+  taskId: string;
+  taskCategoryId: string;
+  caseId: string;
+  contractNo?: string | null;
+  contractId?: string | null;
+  bpName?: string | null;
+  provinceName?: string | null;
+  cityName?: string | null;
+  regionName?: string | null;
+  dealerName?: string | null;
+  occupation?: string | null;
+  product?: string | null;
+  carStyle?: string | null;
+  appointTime?: string | null;
+  createTime?: string | null;
+  lastActionName?: string | null;
+  lastActionTime?: string | null;
+  riskLevel?: string | null;
+  scoreCard?: string | null;
+  m2RiskLevel?: string | null;
+  m2ScoreCard?: string | null;
+  totalOdDays?: string | null;
+  totalOdAmt?: string | null;
+  loanAmount?: string | null;
+  unpaidPrincipal?: string | null;
+  ptpFlag?: string | null;
+  writeoffStatus?: string | null;
+  repossStatus?: string | null;
+  jlFlag?: string | null;
+  absFlag?: string | null;
+  lawstep?: string | null;
+  outsourceFlag?: string | null;
+  repairStatus?: string | null;
+  parallelFlag?: string | null;
+  userId?: string | null;
+  rowColor?: string | null;
+  assignType?: string | null;
+};
+
+export type CollectionTaskOperation = {
+  operateCode: string;
+  operateName?: string | null;
+  operateNameEn?: string | null;
+  buttonOrder?: number | null;
+};
+
+export type CollectionTaskTabPage = {
+  tabPageCode: string;
+  tabPageName?: string | null;
+  tabPageNameEn?: string | null;
+  tabPageScript?: string | null;
+  tabPageUrl?: string | null;
+  pageOrder?: number | null;
+};
+
+export type CollectionTaskNavigationContext = {
+  taskCategoryId?: string | null;
+  type?: string | null;
+  currentTaskId?: string | null;
+};
+
+export type CollectionTaskDetailDto = {
+  taskId: string;
+  taskCategoryId: string;
+  taskCategoryName?: string | null;
+  caseTypeId?: string | null;
+  caseId?: string | null;
+  contractNo?: string | null;
+  contractId?: string | null;
+  bpName?: string | null;
+  positionId?: string | null;
+  positionName?: string | null;
+  userId?: string | null;
+  userName?: string | null;
+  provinceName?: string | null;
+  cityName?: string | null;
+  regionName?: string | null;
+  dealerName?: string | null;
+  occupation?: string | null;
+  product?: string | null;
+  carStyle?: string | null;
+  appointTime?: string | null;
+  createTime?: string | null;
+  lastActionName?: string | null;
+  lastActionTime?: string | null;
+  riskLevel?: string | null;
+  scoreCard?: string | null;
+  m2RiskLevel?: string | null;
+  m2ScoreCard?: string | null;
+  totalOdDays?: string | null;
+  totalOdAmt?: string | null;
+  loanAmount?: string | null;
+  unpaidPrincipal?: string | null;
+  ptpFlag?: string | null;
+  writeoffStatus?: string | null;
+  repossStatus?: string | null;
+  jlFlag?: string | null;
+  absFlag?: string | null;
+  lawstep?: string | null;
+  repairStatus?: string | null;
+  parallelFlag?: string | null;
+  canTransfer: boolean;
+  canCloseManual: boolean;
+  canCloseClosing: boolean;
+  operations: CollectionTaskOperation[];
+  tabPages: CollectionTaskTabPage[];
+  navigationContext: CollectionTaskNavigationContext;
+};
+
+export type CollectionTaskQueryResponse = {
+  categories: CollectionTaskCategory[];
+  selectedTaskCategoryId?: string | null;
+  selectedType?: string | null;
+  list: CollectionTaskListItem[];
+  total: number;
+  page: number;
+  size: number;
+};
+
+export type CollectionTaskNextTaskResponse = {
+  taskId: string;
+  taskCategoryId?: string | null;
+  type?: string | null;
+};
+
+export type CollectionTaskTransferOption = {
+  value: string;
+  label?: string | null;
+  labelEn?: string | null;
+};
+
+export type CollectionTaskTransferOptionsResponse = {
+  taskId: string;
+  currentTaskCategoryId?: string | null;
+  selectedTaskCategoryId?: string | null;
+  selectedPositionId?: string | null;
+  taskCategories: CollectionTaskTransferOption[];
+  positions: CollectionTaskTransferOption[];
+  users: CollectionTaskTransferOption[];
+};
+
+export type CollectionTaskTransferRequest = {
+  taskId: string;
+  targetTaskCategoryId: string;
+  targetPositionId: string;
+  targetUserId?: string;
+};
+
+export type CollectionTaskBatchDesensitizationResponse = {
+  successCount: number;
+  failCount: number;
+  failMessages?: string[] | null;
+};

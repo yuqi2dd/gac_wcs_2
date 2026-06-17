@@ -4,6 +4,7 @@ import { AvatarDropdown } from './RightContent/AvatarDropdown';
 import { PositionDropdown } from './RightContent/PositionDropdown';
 
 export { default as ArticleListContent } from './ArticleListContent';
+export { AppTabsLayout } from './AppTabsLayout';
 export { default as AvatarList } from './AvatarList';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export { default as OfflineBanner } from './OfflineBanner';

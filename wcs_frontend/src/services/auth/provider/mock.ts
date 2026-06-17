@@ -27,6 +27,7 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
       roles: ['admin'],
       permissions: [
         'collection-query.task-query.view',
+        'case-manager.collection-tasks.execute',
         'case-manager.task-reassign.execute',
       ],
     },
@@ -97,6 +98,7 @@ const getPermissionSet = (username: string) =>
   username === 'admin'
     ? [
         'collection-query.task-query.view',
+        'case-manager.collection-tasks.execute',
         'case-manager.task-reassign.execute',
         'system.user.view',
         'system.user.manage',

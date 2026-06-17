@@ -193,7 +193,27 @@ export default [
     routes: [
       {
         path: '/case-manager',
-        redirect: '/case-manager/task-reassign',
+        redirect: '/case-manager/collection-tasks',
+      },
+      {
+        name: '任务处理',
+        icon: 'checkCircle',
+        path: '/case-manager/collection-tasks',
+        access: 'canHandleCollectionTasks',
+        component: './case-manager/collection-tasks',
+      },
+      {
+        path: '/case-manager/my-collection-tasks',
+        redirect: '/case-manager/collection-tasks',
+        access: 'canHandleCollectionTasks',
+        hideInMenu: true,
+      },
+      {
+        name: '任务详情',
+        path: '/case-manager/collection-tasks/detail/:taskId',
+        access: 'canHandleCollectionTasks',
+        hideInMenu: true,
+        component: './case-manager/collection-tasks/detail',
       },
       {
         name: '任务重分配',
