@@ -99,9 +99,9 @@ class MaintainHistoryServiceTest {
         CriteriaBuilder cb = org.mockito.Mockito.mock(CriteriaBuilder.class);
         Predicate predicate = org.mockito.Mockito.mock(Predicate.class);
 
-        when(root.get("modleType")).thenReturn(modelTypePath);
-        when(root.get("operateType")).thenReturn(operateTypePath);
-        when(root.get("operator")).thenReturn(operatorPath);
+        when(root.<String>get("modleType")).thenReturn(modelTypePath);
+        when(root.<String>get("operateType")).thenReturn(operateTypePath);
+        when(root.<String>get("operator")).thenReturn(operatorPath);
         when(cb.conjunction()).thenReturn(predicate);
         when(cb.like(modelTypePath, "%用户%")).thenReturn(predicate);
         when(cb.like(operateTypePath, "%新增%")).thenReturn(predicate);

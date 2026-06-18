@@ -7,6 +7,8 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentType;
+import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentTypeRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.util.List;
 import org.junit.jupiter.api.Test;

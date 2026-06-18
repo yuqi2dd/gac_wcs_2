@@ -105,10 +105,10 @@ class SensitiveOperationServiceTest {
         CriteriaBuilder cb = org.mockito.Mockito.mock(CriteriaBuilder.class);
         Predicate predicate = org.mockito.Mockito.mock(Predicate.class);
 
-        when(root.get("modelType")).thenReturn(modelTypePath);
-        when(root.get("operateType")).thenReturn(operateTypePath);
-        when(root.get("operator")).thenReturn(operatorPath);
-        when(root.get("operateTime")).thenReturn(operateTimePath);
+        when(root.<String>get("modelType")).thenReturn(modelTypePath);
+        when(root.<String>get("operateType")).thenReturn(operateTypePath);
+        when(root.<String>get("operator")).thenReturn(operatorPath);
+        when(root.<Date>get("operateTime")).thenReturn(operateTimePath);
         when(cb.conjunction()).thenReturn(predicate);
         when(cb.equal(modelTypePath, "CASE")).thenReturn(predicate);
         when(cb.equal(operateTypePath, "UPDATE")).thenReturn(predicate);

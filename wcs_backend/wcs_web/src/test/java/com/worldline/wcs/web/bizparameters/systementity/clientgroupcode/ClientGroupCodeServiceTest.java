@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.systementity.clientgroupcode.ClientGroupCode;
+import com.worldline.wcs.base.jpa.systementity.clientgroupcode.ClientGroupCodeRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;

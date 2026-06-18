@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.systementity.fraudflag.FraudFlag;
+import com.worldline.wcs.base.jpa.systementity.fraudflag.FraudFlagRepository;
 import com.worldline.wcs.base.model.WcsException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

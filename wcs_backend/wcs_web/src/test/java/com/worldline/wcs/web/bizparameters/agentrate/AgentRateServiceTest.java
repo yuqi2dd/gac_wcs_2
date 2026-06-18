@@ -5,6 +5,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.agentrate.AgentInfo;
+import com.worldline.wcs.base.jpa.agentrate.AgentInfoRepository;
+import com.worldline.wcs.base.jpa.agentrate.AgentRate;
+import com.worldline.wcs.base.jpa.agentrate.AgentRateRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.math.BigDecimal;
 import java.util.List;

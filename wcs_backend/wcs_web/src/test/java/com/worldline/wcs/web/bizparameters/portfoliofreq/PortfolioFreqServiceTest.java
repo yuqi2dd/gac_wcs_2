@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.portfoliofreq.PortfolioFreq;
+import com.worldline.wcs.base.jpa.portfoliofreq.PortfolioFreqRepository;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCaseType;
 import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCaseTypeRepository;

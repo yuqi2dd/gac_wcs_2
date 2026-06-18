@@ -7,6 +7,8 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegion;
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegionRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;

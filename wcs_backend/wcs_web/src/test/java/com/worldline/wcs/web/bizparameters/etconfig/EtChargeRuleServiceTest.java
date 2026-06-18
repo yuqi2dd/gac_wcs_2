@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.etconfig.EtChargeRule;
+import com.worldline.wcs.base.jpa.etconfig.EtChargeRuleRepository;
 import com.worldline.wcs.base.model.WcsException;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;

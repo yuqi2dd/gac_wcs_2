@@ -5,6 +5,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.worldline.wcs.base.jpa.csuserarea.CsUserArea;
+import com.worldline.wcs.base.jpa.csuserarea.CsUserAreaRepository;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegionRepository;
 import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
