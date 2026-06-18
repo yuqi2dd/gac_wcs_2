@@ -1,8 +1,8 @@
 package com.worldline.wcs.web.system.sensitiveoperation.controller;
 
 import com.worldline.wcs.base.model.ApiResponse;
-import com.worldline.wcs.web.system.dto.PageInfo;
-import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.base.dto.PageInfo;
+import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.sensitiveoperation.dto.SensitiveOperationDto;
 import com.worldline.wcs.web.system.sensitiveoperation.dto.SensitiveOperationFilterDto;
 import com.worldline.wcs.web.system.sensitiveoperation.service.SensitiveOperationService;

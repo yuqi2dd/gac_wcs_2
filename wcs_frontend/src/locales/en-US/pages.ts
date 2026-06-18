@@ -124,6 +124,17 @@ export default {
   '用户登录日志': 'User Login History',
   '用户登录日志仅支持查询、重置和分页浏览。':
     'User login history supports query, reset, and pagination only.',
+  '并行操作记录': 'Parallel Operation Records',
+  '并行操作记录仅支持合同号查询、分页浏览和跳转任务详情。':
+    'Parallel operation records support contract number query, pagination, and task detail navigation only.',
+  '原任务所在阶段': 'Original Task Stage',
+  '并行目标阶段': 'Parallel Target Stage',
+  '目标任务队列': 'Target Task Queue',
+  '目标岗位': 'Target Position',
+  '目标用户': 'Target User',
+  '并行发起人': 'Parallel Initiator',
+  '并行发起时间': 'Parallel Start Time',
+  '未找到可查看的当前任务': 'No current task is available for viewing',
   '客户端IP': 'Client IP',
   '登录时间': 'Login Time',
   '退出时间': 'Logout Time',

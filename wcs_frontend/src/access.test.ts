@@ -10,6 +10,12 @@ describe('access', () => {
         name: '管理员',
         roles: ['admin'],
         permissions: [
+          'case-manager.agent-outsource-cases.execute',
+          'case-manager.task-reminder.execute',
+          'case-manager.parallel-records.view',
+          'case-manager.mandatory-coll.create.execute',
+          'case-manager.mandatory-coll.manage.view',
+          'case-manager.mandatory-coll.manage.execute',
           'biz-parameters.portfolio-rate.view',
           'biz-parameters.portfolio-rate.manage',
           'biz-parameters.agent-rate.view',
@@ -35,6 +41,12 @@ describe('access', () => {
     });
 
     expect(result.canAdmin).toBe(true);
+    expect(result.canHandleAgentOutsourceCases).toBe(true);
+    expect(result.canHandleTaskReminder).toBe(true);
+    expect(result.canViewParallelRecords).toBe(true);
+    expect(result.canCreateMandatoryColl).toBe(true);
+    expect(result.canViewMandatoryCollManage).toBe(true);
+    expect(result.canManageMandatoryColl).toBe(true);
     expect(result.canViewPortfolioRates).toBe(true);
     expect(result.canManagePortfolioRates).toBe(true);
     expect(result.canViewAgentRates).toBe(true);

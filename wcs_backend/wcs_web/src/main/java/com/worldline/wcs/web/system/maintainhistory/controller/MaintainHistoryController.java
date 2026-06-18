@@ -1,8 +1,8 @@
 package com.worldline.wcs.web.system.maintainhistory.controller;
 
 import com.worldline.wcs.base.model.ApiResponse;
-import com.worldline.wcs.web.system.dto.PageInfo;
-import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.base.dto.PageInfo;
+import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.maintainhistory.dto.MaintainHistoryDto;
 import com.worldline.wcs.web.system.maintainhistory.dto.MaintainHistoryFilterDto;
 import com.worldline.wcs.web.system.maintainhistory.service.MaintainHistoryService;

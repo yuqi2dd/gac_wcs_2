@@ -7,8 +7,8 @@ import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.web.bizparameters.accounteventcode.dto.AccountEventCodeSaveRequest;
-import com.worldline.wcs.web.bizparameters.accounteventcode.entity.AccountEventCode;
-import com.worldline.wcs.web.bizparameters.accounteventcode.repository.AccountEventCodeRepository;
+import com.worldline.wcs.base.jpa.accounteventcode.entity.AccountEventCode;
+import com.worldline.wcs.base.jpa.accounteventcode.repository.AccountEventCodeRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

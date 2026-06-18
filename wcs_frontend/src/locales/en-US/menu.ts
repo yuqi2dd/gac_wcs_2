@@ -54,4 +54,7 @@ export default {
   '功能按钮配置': 'Operation Button Configuration',
   '案件Tab页配置': 'Case Tab Page Configuration',
   '参数维护日志': 'Parameter Maintenance Log',
+  '并行操作记录': 'Parallel Operation Records',
+  '新增强制入催': 'Create Mandatory Collection',
+  '强制入催管理': 'Mandatory Collection Management',
 };

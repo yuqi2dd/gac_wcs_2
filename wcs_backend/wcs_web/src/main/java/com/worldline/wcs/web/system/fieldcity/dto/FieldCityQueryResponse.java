@@ -1,6 +1,6 @@
 package com.worldline.wcs.web.system.fieldcity.dto;
 
-import com.worldline.wcs.web.system.dto.PageInfo;
+import com.worldline.wcs.web.system.base.dto.PageInfo;
 import java.util.List;
 
 public record FieldCityQueryResponse(

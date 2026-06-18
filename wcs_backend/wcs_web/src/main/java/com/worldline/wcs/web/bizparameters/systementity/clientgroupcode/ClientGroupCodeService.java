@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.systementity.clientgroupcode;
 
+import com.worldline.wcs.base.jpa.systementity.clientgroupcode.ClientGroupCode;
+import com.worldline.wcs.base.jpa.systementity.clientgroupcode.ClientGroupCodeRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;

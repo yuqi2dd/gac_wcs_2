@@ -1,14 +1,17 @@
 package com.worldline.wcs.web.bizparameters.csuserarea;
 
+import com.worldline.wcs.base.jpa.csuserarea.CsUserArea;
+import com.worldline.wcs.base.jpa.csuserarea.CsUserAreaId;
+import com.worldline.wcs.base.jpa.csuserarea.CsUserAreaRepository;
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.bizparameters.systementity.cityregion.CityRegion;
-import com.worldline.wcs.web.bizparameters.systementity.cityregion.CityRegionRepository;
-import com.worldline.wcs.web.system.entity.Position;
-import com.worldline.wcs.web.system.entity.User;
-import com.worldline.wcs.web.system.entity.UserPosition;
-import com.worldline.wcs.web.system.repository.PositionRepository;
-import com.worldline.wcs.web.system.repository.UserPositionRepository;
-import com.worldline.wcs.web.system.repository.UserRepository;
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegion;
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegionRepository;
+import com.worldline.wcs.base.jpa.system.entity.Position;
+import com.worldline.wcs.base.jpa.system.entity.User;
+import com.worldline.wcs.base.jpa.system.entity.UserPosition;
+import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.UserPositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.UserRepository;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;

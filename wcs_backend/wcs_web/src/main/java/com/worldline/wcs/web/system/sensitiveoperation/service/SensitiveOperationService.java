@@ -1,11 +1,11 @@
 package com.worldline.wcs.web.system.sensitiveoperation.service;
 
-import com.worldline.wcs.web.system.dto.PageInfo;
-import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.base.dto.PageInfo;
+import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.sensitiveoperation.dto.SensitiveOperationDto;
 import com.worldline.wcs.web.system.sensitiveoperation.dto.SensitiveOperationFilterDto;
-import com.worldline.wcs.web.system.sensitiveoperation.entity.AppSensitiveHis;
-import com.worldline.wcs.web.system.sensitiveoperation.repository.AppSensitiveHisRepository;
+import com.worldline.wcs.base.jpa.system.entity.AppSensitiveHis;
+import com.worldline.wcs.base.jpa.system.repository.AppSensitiveHisRepository;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;

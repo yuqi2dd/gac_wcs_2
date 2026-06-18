@@ -15,6 +15,24 @@ export default function access(
     canHandleCollectionTasks: permissions.includes(
       'case-manager.collection-tasks.execute',
     ),
+    canHandleAgentOutsourceCases: permissions.includes(
+      'case-manager.agent-outsource-cases.execute',
+    ),
+    canHandleTaskReminder: permissions.includes(
+      'case-manager.task-reminder.execute',
+    ),
+    canViewParallelRecords: permissions.includes(
+      'case-manager.parallel-records.view',
+    ),
+    canCreateMandatoryColl: permissions.includes(
+      'case-manager.mandatory-coll.create.execute',
+    ),
+    canViewMandatoryCollManage:
+      permissions.includes('case-manager.mandatory-coll.manage.view') ||
+      permissions.includes('case-manager.mandatory-coll.manage.execute'),
+    canManageMandatoryColl: permissions.includes(
+      'case-manager.mandatory-coll.manage.execute',
+    ),
     canReassignTasks: permissions.includes(
       'case-manager.task-reassign.execute',
     ),

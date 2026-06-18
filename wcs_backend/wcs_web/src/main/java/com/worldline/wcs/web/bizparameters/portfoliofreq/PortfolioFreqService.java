@@ -1,11 +1,13 @@
 package com.worldline.wcs.web.bizparameters.portfoliofreq;
 
+import com.worldline.wcs.base.jpa.portfoliofreq.PortfolioFreq;
+import com.worldline.wcs.base.jpa.portfoliofreq.PortfolioFreqRepository;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.security.UserContext;
-import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCaseType;
-import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCaseTypeRepository;
-import com.worldline.wcs.web.system.entity.User;
-import com.worldline.wcs.web.system.repository.UserRepository;
+import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCaseType;
+import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCaseTypeRepository;
+import com.worldline.wcs.base.jpa.system.entity.User;
+import com.worldline.wcs.base.jpa.system.repository.UserRepository;
 import jakarta.persistence.EntityManager;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;

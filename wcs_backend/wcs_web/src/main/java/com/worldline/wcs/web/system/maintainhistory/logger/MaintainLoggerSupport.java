@@ -1,7 +1,7 @@
 package com.worldline.wcs.web.system.maintainhistory.logger;
 
-import com.worldline.wcs.web.system.maintainhistory.entity.MaintainHistory;
-import com.worldline.wcs.web.system.maintainhistory.repository.MaintainHistoryRepository;
+import com.worldline.wcs.base.jpa.maintainhistory.entity.MaintainHistory;
+import com.worldline.wcs.base.jpa.maintainhistory.repository.MaintainHistoryRepository;
 import java.util.Date;
 import org.springframework.stereotype.Component;
 

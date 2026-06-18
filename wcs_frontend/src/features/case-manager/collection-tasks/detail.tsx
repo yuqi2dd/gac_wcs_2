@@ -1,26 +1,27 @@
 import {
   getCollectionTaskDetail,
+  getNextCollectionTask,
 } from '@/features/case-manager/collection-tasks/api';
+import {
+  getAgentOutsourceCaseDetail,
+  getNextAgentOutsourceCase,
+} from '@/features/case-manager/agent-outsource-cases/api';
 import CollectionActionDrawer from '@/features/case-manager/collection-tasks/CollectionActionDrawer';
 import TaskOperationDrawer from '@/features/case-manager/collection-tasks/TaskOperationDrawer';
 import type {
   CollectionTaskDetailDto,
   CollectionTaskQueryRequest,
 } from '@/features/case-manager/collection-tasks/types';
+import { getTaskDetailTabComponent } from '@/features/tab-page/registry';
 import {
   FormOutlined,
   MenuUnfoldOutlined,
 } from '@ant-design/icons';
-import { PageContainer, ProCard, ProDescriptions } from '@ant-design/pro-components';
+import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
 import { useLocation, useNavigate, useParams } from '@umijs/max';
-import {
-  Alert,
-  Button,
-  Space,
-  Tabs,
-} from 'antd';
+import { Alert, Button, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type TaskTabItem = {
@@ -30,15 +31,14 @@ type TaskTabItem = {
   disabled?: boolean;
 };
 
+type FloatingActionKey = 'operation' | 'action';
+
 const useStyles = createStyles(({ token, css }) => ({
-  floatingActions: css`
+  floatingAction: css`
     position: fixed;
     inset-inline-end: 0;
-    top: 248px;
     z-index: 20;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    user-select: none;
   `,
   floatingButton: css`
     width: 42px;
@@ -49,6 +49,7 @@ const useStyles = createStyles(({ token, css }) => ({
     border-end-end-radius: 0;
     writing-mode: vertical-rl;
     box-shadow: ${token.boxShadowSecondary};
+    cursor: ns-resize;
   `,
 }));
 
@@ -58,16 +59,6 @@ const buildTitle = (detail?: CollectionTaskDetailDto) => {
   }
   const borrowerContract = [detail.bpName, detail.contractNo].filter(Boolean).join('-');
   return `任务详情-${borrowerContract || detail.contractNo || detail.taskId}`;
-};
-
-const isSupportedTab = (name?: string | null, url?: string | null) => {
-  const lowerName = (name ?? '').toLowerCase();
-  const lowerUrl = (url ?? '').toLowerCase();
-  return (
-    lowerUrl.includes('viewcollectioninfo') ||
-    lowerUrl.includes('caseinfo') ||
-    lowerName.includes('collection')
-  );
 };
 
 const CollectionTaskDetailPage: React.FC = () => {
@@ -80,18 +71,54 @@ const CollectionTaskDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [operationOpen, setOperationOpen] = useState(false);
   const [actionOpen, setActionOpen] = useState(false);
+  const [tabRefreshVersion, setTabRefreshVersion] = useState<Record<string, number>>({});
+  const [floatingTop, setFloatingTop] = useState<Record<FloatingActionKey, number>>({
+    operation: 248,
+    action: 384,
+  });
+  const dragStateRef = useRef<{
+    key: FloatingActionKey;
+    startY: number;
+    startTop: number;
+    moved: boolean;
+  } | null>(null);
 
   const query = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const taskId = params.taskId;
   const taskCategoryId = query.get('taskCategoryId') ?? undefined;
   const type = query.get('type') ?? undefined;
+  const source = query.get('source') ?? undefined;
+  const backPath = query.get('backPath') ?? '/case-manager/collection-tasks';
 
   const queryParams = useMemo<CollectionTaskQueryRequest>(
     () => ({
       taskCategoryId,
       type,
+      bpName: query.get('bpName') ?? undefined,
+      contractNo: query.get('contractNo') ?? undefined,
+      createTime: query.get('createTime') ?? undefined,
+      province: query.get('province') ?? undefined,
+      city: query.get('city') ?? undefined,
+      actionCode: query.get('actionCode') ?? undefined,
+      overdueDD1: query.get('overdueDD1') ?? undefined,
+      overdueDD2: query.get('overdueDD2') ?? undefined,
+      outstandingAmt1: query.get('outstandingAmt1') ?? undefined,
+      outstandingAmt2: query.get('outstandingAmt2') ?? undefined,
+      scoreCard1: query.get('scoreCard1') ?? undefined,
+      scoreCard2: query.get('scoreCard2') ?? undefined,
+      m2RiskLevel: query.get('m2RiskLevel') ?? undefined,
+      writeoffStatus: query.get('writeoffStatus') ?? undefined,
+      repossStatus: query.get('repossStatus') ?? undefined,
+      agentId: query.get('agentId') ?? undefined,
+      jlFlag: query.get('jlFlag') ?? undefined,
+      absFlag: query.get('absFlag') ?? undefined,
+      lawstep: query.get('lawstep') ?? undefined,
+      firstOrderField: query.get('firstOrderField') ?? undefined,
+      firstSort: query.get('firstSort') ?? undefined,
+      secondOrderField: query.get('secondOrderField') ?? undefined,
+      secondSort: query.get('secondSort') ?? undefined,
     }),
-    [taskCategoryId, type],
+    [query, taskCategoryId, type],
   );
 
   const loadDetail = async (
@@ -104,7 +131,9 @@ const CollectionTaskDetailPage: React.FC = () => {
     }
     setLoading(true);
     try {
-      const response = await getCollectionTaskDetail(nextTaskId, nextTaskCategoryId, nextType);
+      const response = source === 'agent-outsource-cases'
+        ? await getAgentOutsourceCaseDetail(nextTaskId, nextTaskCategoryId)
+        : await getCollectionTaskDetail(nextTaskId, nextTaskCategoryId, nextType);
       setDetail(response);
     } finally {
       setLoading(false);
@@ -113,7 +142,46 @@ const CollectionTaskDetailPage: React.FC = () => {
 
   useEffect(() => {
     void loadDetail();
-  }, [taskId, taskCategoryId, type]);
+  }, [source, taskId, taskCategoryId, type]);
+
+  useEffect(() => {
+    const handlePointerMove = (event: PointerEvent) => {
+      const dragState = dragStateRef.current;
+      if (!dragState) {
+        return;
+      }
+
+      const offsetY = event.clientY - dragState.startY;
+      if (Math.abs(offsetY) > 4) {
+        dragState.moved = true;
+      }
+
+      const minTop = 140;
+      const maxTop = Math.max(minTop, window.innerHeight - 140);
+      const nextTop = Math.min(Math.max(dragState.startTop + offsetY, minTop), maxTop);
+
+      setFloatingTop((current) => ({
+        ...current,
+        [dragState.key]: nextTop,
+      }));
+    };
+
+    const clearDragState = () => {
+      window.setTimeout(() => {
+        dragStateRef.current = null;
+      }, 0);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', clearDragState);
+    window.addEventListener('pointercancel', clearDragState);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', clearDragState);
+      window.removeEventListener('pointercancel', clearDragState);
+    };
+  }, []);
 
   const overviewColumns = useMemo(
     () => [
@@ -141,28 +209,59 @@ const CollectionTaskDetailPage: React.FC = () => {
     [detail, t],
   );
 
+  const handleTabRefresh = async (tabKey: string) => {
+    await loadDetail();
+    setTabRefreshVersion((current) => ({
+      ...current,
+      [tabKey]: (current[tabKey] ?? 0) + 1,
+    }));
+  };
+
+  const renderRefreshableTabLabel = (tabKey: string, label: React.ReactNode) => (
+    <span
+      onContextMenu={(event) => {
+        event.preventDefault();
+        void handleTabRefresh(tabKey);
+      }}
+    >
+      {label}
+    </span>
+  );
+
   const taskTabs = useMemo(() => {
     const items: TaskTabItem[] = [
       {
         key: 'overview',
-        label: t('任务概览'),
+        label: renderRefreshableTabLabel('overview', t('任务概览')),
         children: (
-          <ProDescriptions column={2} bordered columns={overviewColumns} dataSource={detail} />
+          <ProDescriptions
+            key={`overview-${tabRefreshVersion.overview ?? 0}`}
+            column={2}
+            bordered
+            columns={overviewColumns}
+            dataSource={detail}
+          />
         ),
       },
     ];
 
-    for (const tab of detail?.tabPages ?? []) {
+    if (!detail) {
+      return items;
+    }
+
+    for (const tab of detail.tabPages ?? []) {
       const name = tab.tabPageName ?? tab.tabPageNameEn ?? tab.tabPageCode;
-      const supported = isSupportedTab(name, tab.tabPageUrl);
+      const TabComponent = getTaskDetailTabComponent(tab.tabPageCode);
+      const refreshVersion = tabRefreshVersion[tab.tabPageCode] ?? 0;
       items.push({
         key: tab.tabPageCode,
-        label: name ?? tab.tabPageCode,
-        disabled: !supported,
-        children: supported ? (
-          <ProDescriptions column={2} bordered columns={overviewColumns} dataSource={detail} />
+        label: renderRefreshableTabLabel(tab.tabPageCode, name ?? tab.tabPageCode),
+        disabled: !TabComponent,
+        children: TabComponent ? (
+          <TabComponent key={`${tab.tabPageCode}-${refreshVersion}`} detail={detail} />
         ) : (
           <Alert
+            key={`${tab.tabPageCode}-${refreshVersion}`}
             type="info"
             showIcon
             message={t('该旧系统页签已识别，但新系统承载页暂未迁移。')}
@@ -172,18 +271,55 @@ const CollectionTaskDetailPage: React.FC = () => {
       });
     }
     return items;
-  }, [detail, overviewColumns, t]);
+  }, [detail, overviewColumns, renderRefreshableTabLabel, t, tabRefreshVersion]);
 
-  const handleNext = async (
-    nextTaskId: string,
-    nextTaskCategoryId?: string | null,
-    nextType?: string | null,
-  ) => {
+  const handleNext = async () => {
+    if (!detail) {
+      return;
+    }
+    const next = source === 'agent-outsource-cases'
+      ? await getNextAgentOutsourceCase(detail.taskId, queryParams)
+      : await getNextCollectionTask(detail.taskId, queryParams);
+    const nextTaskId = next.taskId;
+    const nextTaskCategoryId = next.taskCategoryId;
+    const nextType = next.type;
     await loadDetail(nextTaskId, nextTaskCategoryId ?? undefined, nextType ?? undefined);
     const nextQuery = new URLSearchParams();
     if (nextTaskCategoryId) nextQuery.set('taskCategoryId', nextTaskCategoryId);
     if (nextType) nextQuery.set('type', nextType);
-    navigate(`/case-manager/collection-tasks/detail/${encodeURIComponent(nextTaskId)}?${nextQuery.toString()}`);
+    if (source) nextQuery.set('source', source);
+    if (backPath) nextQuery.set('backPath', backPath);
+    for (const [key, value] of Object.entries(queryParams)) {
+      if (!value || ['taskCategoryId', 'type'].includes(key)) {
+        continue;
+      }
+      nextQuery.set(key, String(value));
+    }
+    const detailPath = source === 'agent-outsource-cases'
+      ? `/case-manager/agent-outsource-cases/detail/${encodeURIComponent(nextTaskId)}`
+      : `/case-manager/collection-tasks/detail/${encodeURIComponent(nextTaskId)}`;
+    navigate(`${detailPath}?${nextQuery.toString()}`);
+  };
+
+  const startDragging = (key: FloatingActionKey, event: React.PointerEvent<HTMLElement>) => {
+    dragStateRef.current = {
+      key,
+      startY: event.clientY,
+      startTop: floatingTop[key],
+      moved: false,
+    };
+  };
+
+  const stopClickAfterDrag = (event: React.MouseEvent<HTMLElement>) => {
+    if (dragStateRef.current?.moved) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+
+  const handleTransferred = async () => {
+    setOperationOpen(false);
+    await loadDetail();
   };
 
   return (
@@ -191,31 +327,37 @@ const CollectionTaskDetailPage: React.FC = () => {
       title={buildTitle(detail)}
       loading={loading}
       extra={
-        <Button onClick={() => navigate('/case-manager/collection-tasks')}>
+        <Button onClick={() => navigate(backPath)}>
           {t('返回列表')}
         </Button>
       }
     >
       {detail ? (
-          <Tabs items={taskTabs} />
+        <Tabs items={taskTabs} />
       ) : (
         <Alert showIcon type="info" message={t('正在加载任务详情。')} />
       )}
 
       {detail ? (
         <>
-          <div className={styles.floatingActions}>
+          <div className={styles.floatingAction} style={{ top: floatingTop.operation }}>
             <Button
               className={styles.floatingButton}
               icon={<MenuUnfoldOutlined />}
+              onPointerDown={(event) => startDragging('operation', event)}
+              onMouseUp={stopClickAfterDrag}
               onClick={() => setOperationOpen(true)}
             >
               {t('功能操作')}
             </Button>
+          </div>
+          <div className={styles.floatingAction} style={{ top: floatingTop.action }}>
             <Button
               className={styles.floatingButton}
               icon={<FormOutlined />}
               type="primary"
+              onPointerDown={(event) => startDragging('action', event)}
+              onMouseUp={stopClickAfterDrag}
               onClick={() => setActionOpen(true)}
             >
               {t('催收行动')}
@@ -223,16 +365,17 @@ const CollectionTaskDetailPage: React.FC = () => {
           </div>
           <TaskOperationDrawer
             open={operationOpen}
+            taskId={detail.taskId}
             operations={detail.operations ?? []}
             onClose={() => setOperationOpen(false)}
+            onTransferred={handleTransferred}
           />
           <CollectionActionDrawer
             detail={detail}
             open={actionOpen}
-            queryParams={queryParams}
             onClose={() => setActionOpen(false)}
             onNext={handleNext}
-            onClosed={() => navigate('/case-manager/collection-tasks')}
+            onClosed={() => navigate(backPath)}
           />
         </>
       ) : null}

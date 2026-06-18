@@ -46,6 +46,11 @@ JOIN (
     SELECT '0100000005' MODEL_ID, '全量案件查询' MODEL_NAME, '/collection-query/case-query' MODEL_URL, 'database' ICON FROM DUAL UNION ALL
     SELECT '0000000820' MODEL_ID, '账户查询' MODEL_NAME, '/collection-query/account-query' MODEL_URL, 'account-book' ICON FROM DUAL UNION ALL
     SELECT '0000000201' MODEL_ID, '任务处理' MODEL_NAME, '/case-manager/collection-tasks' MODEL_URL, 'check-circle' ICON FROM DUAL UNION ALL
+    SELECT '0000000819' MODEL_ID, '专员外包案件处理' MODEL_NAME, '/case-manager/agent-outsource-cases' MODEL_URL, 'profile' ICON FROM DUAL UNION ALL
+    SELECT '2000004020' MODEL_ID, '新增强制入催' MODEL_NAME, '/case-manager/mandatory-coll/create' MODEL_URL, 'plus-circle' ICON FROM DUAL UNION ALL
+    SELECT '2000004021' MODEL_ID, '强制入催管理' MODEL_NAME, '/case-manager/mandatory-coll/manage' MODEL_URL, 'setting' ICON FROM DUAL UNION ALL
+    SELECT '2000004022' MODEL_ID, '并行操作记录' MODEL_NAME, '/case-manager/parallel-records' MODEL_URL, 'history' ICON FROM DUAL UNION ALL
+    SELECT '0100000009' MODEL_ID, '任务提醒' MODEL_NAME, '/case-manager/task-reminder' MODEL_URL, 'bell' ICON FROM DUAL UNION ALL
     SELECT '0000000212' MODEL_ID, '审批件处理' MODEL_NAME, '/case-manager/case-approve' MODEL_URL, 'audit' ICON FROM DUAL UNION ALL
     SELECT '0100000007' MODEL_ID, '批量转队列' MODEL_NAME, '/case-manager/task-queue-transfer' MODEL_URL, 'swap' ICON FROM DUAL UNION ALL
     SELECT '0100000008' MODEL_ID, '任务重分配' MODEL_NAME, '/case-manager/task-reassign' MODEL_URL, 'share-alt' ICON FROM DUAL UNION ALL

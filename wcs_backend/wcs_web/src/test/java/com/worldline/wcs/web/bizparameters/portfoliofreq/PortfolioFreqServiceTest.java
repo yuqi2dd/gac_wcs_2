@@ -6,10 +6,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCaseType;
-import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCaseTypeRepository;
-import com.worldline.wcs.web.system.entity.User;
-import com.worldline.wcs.web.system.repository.UserRepository;
+import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCaseType;
+import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCaseTypeRepository;
+import com.worldline.wcs.base.jpa.system.entity.User;
+import com.worldline.wcs.base.jpa.system.repository.UserRepository;
 import java.sql.Timestamp;
 import java.util.List;
 import java.util.Locale;

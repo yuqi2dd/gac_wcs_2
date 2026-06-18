@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.systementity.attachmenttype;
 
+import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentType;
+import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentTypeRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.util.List;
 import java.util.Locale;

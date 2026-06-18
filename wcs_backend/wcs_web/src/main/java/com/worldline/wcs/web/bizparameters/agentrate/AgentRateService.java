@@ -1,5 +1,9 @@
 package com.worldline.wcs.web.bizparameters.agentrate;
 
+import com.worldline.wcs.base.jpa.agentrate.AgentInfo;
+import com.worldline.wcs.base.jpa.agentrate.AgentInfoRepository;
+import com.worldline.wcs.base.jpa.agentrate.AgentRate;
+import com.worldline.wcs.base.jpa.agentrate.AgentRateRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;

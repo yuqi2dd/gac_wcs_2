@@ -2,12 +2,14 @@ package com.worldline.wcs.web.system.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.worldline.wcs.web.system.repository.ModelRepository;
-import com.worldline.wcs.web.system.repository.ModelTypeRepository;
-import com.worldline.wcs.web.system.repository.PositionRepository;
-import com.worldline.wcs.web.system.repository.RoleModelRepository;
-import com.worldline.wcs.web.system.repository.RolePositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.ModelRepository;
+import com.worldline.wcs.base.jpa.system.repository.ModelTypeRepository;
+import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.RoleModelRepository;
+import com.worldline.wcs.base.jpa.system.repository.RolePositionRepository;
 import java.lang.reflect.Method;
+
+import com.worldline.wcs.web.system.base.service.HomeService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 

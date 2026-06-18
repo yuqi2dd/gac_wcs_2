@@ -126,6 +126,16 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
 
   if (
     hasUrl(
+      '/case-manager/agent-outsource-cases',
+      '/default/case-manager/agent-outsource-cases',
+      'collection/agent/cs/caselist.jsp',
+    )
+  ) {
+    permissions.add('case-manager.agent-outsource-cases.execute');
+  }
+
+  if (
+    hasUrl(
       '/case-manager/collection-tasks',
       '/default/case-manager/collection-tasks',
       '/case-manager/my-collection-tasks',
@@ -134,6 +144,47 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     )
   ) {
     permissions.add('case-manager.collection-tasks.execute');
+  }
+
+  if (
+    hasUrl(
+      '/case-manager/task-reminder',
+      '/default/case-manager/task-reminder',
+      'collection/remind/remindInfoList.jsp',
+    )
+  ) {
+    permissions.add('case-manager.task-reminder.execute');
+  }
+
+  if (
+    hasUrl(
+      '/case-manager/parallel-records',
+      '/default/case-manager/parallel-records',
+      'base/task/parallelRecords.jsp',
+    )
+  ) {
+    permissions.add('case-manager.parallel-records.view');
+  }
+
+  if (
+    hasUrl(
+      '/case-manager/mandatory-coll/create',
+      '/default/case-manager/mandatory-coll/create',
+      'base/mandatoryColl/contractquery.jsp',
+    )
+  ) {
+    permissions.add('case-manager.mandatory-coll.create.execute');
+  }
+
+  if (
+    hasUrl(
+      '/case-manager/mandatory-coll/manage',
+      '/default/case-manager/mandatory-coll/manage',
+      'base/mandatoryColl/mandatoryContractList.jsp',
+    )
+  ) {
+    permissions.add('case-manager.mandatory-coll.manage.view');
+    permissions.add('case-manager.mandatory-coll.manage.execute');
   }
 
   if (hasUrl('/system/user', '/default/system/user')) {

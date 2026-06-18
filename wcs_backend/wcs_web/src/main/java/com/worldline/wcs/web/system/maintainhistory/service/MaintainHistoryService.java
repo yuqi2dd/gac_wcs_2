@@ -1,12 +1,12 @@
 package com.worldline.wcs.web.system.maintainhistory.service;
 
-import com.worldline.wcs.web.system.dto.PageInfo;
-import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.base.dto.PageInfo;
+import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.maintainhistory.dto.MaintainHistoryDto;
 import com.worldline.wcs.web.system.maintainhistory.dto.MaintainHistoryFilterDto;
-import com.worldline.wcs.web.system.maintainhistory.entity.MaintainHistory;
-import com.worldline.wcs.web.system.maintainhistory.repository.MaintainHistoryRepository;
-import java.time.LocalDateTime;
+import com.worldline.wcs.base.jpa.maintainhistory.entity.MaintainHistory;
+import com.worldline.wcs.base.jpa.maintainhistory.repository.MaintainHistoryRepository;
+
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;

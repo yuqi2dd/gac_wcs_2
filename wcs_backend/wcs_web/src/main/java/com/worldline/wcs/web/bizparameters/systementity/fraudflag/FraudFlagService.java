@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.systementity.fraudflag;
 
+import com.worldline.wcs.base.jpa.systementity.fraudflag.FraudFlag;
+import com.worldline.wcs.base.jpa.systementity.fraudflag.FraudFlagRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;

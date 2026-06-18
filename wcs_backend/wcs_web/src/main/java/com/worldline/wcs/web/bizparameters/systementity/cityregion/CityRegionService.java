@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.systementity.cityregion;
 
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegion;
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegionRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.util.List;
 import java.util.Locale;

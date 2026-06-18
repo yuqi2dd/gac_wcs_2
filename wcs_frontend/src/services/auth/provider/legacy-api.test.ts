@@ -22,6 +22,21 @@ describe('derivePermissions', () => {
       outboundPhone: {
         url: '/default/biz-parameters/outbound-phone',
       },
+      taskReminder: {
+        url: '/default/case-manager/task-reminder',
+      },
+      agentOutsourceCases: {
+        url: 'collection/agent/cs/caselist.jsp?objectName=AgentCaseManager&objectEvent=Query',
+      },
+      parallelRecords: {
+        url: 'base/task/parallelRecords.jsp?objectName=TaskManager&objectEvent=ParallelRecords',
+      },
+      mandatoryCreate: {
+        url: 'base/mandatoryColl/contractquery.jsp?objectName=ContractQueryMC&objectEvent=View&queryType=McContract',
+      },
+      mandatoryManage: {
+        url: 'base/mandatoryColl/mandatoryContractList.jsp?objectName=MandatoryCollMana&objectEvent=Query',
+      },
       accountEventCode: {
         url: 'base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList',
       },
@@ -56,6 +71,12 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('biz-parameters.account-event-code.manage');
     expect(permissions).toContain('biz-parameters.system-entity-manage.view');
     expect(permissions).toContain('biz-parameters.system-entity-manage.manage');
+    expect(permissions).toContain('case-manager.agent-outsource-cases.execute');
+    expect(permissions).toContain('case-manager.task-reminder.execute');
+    expect(permissions).toContain('case-manager.parallel-records.view');
+    expect(permissions).toContain('case-manager.mandatory-coll.create.execute');
+    expect(permissions).toContain('case-manager.mandatory-coll.manage.view');
+    expect(permissions).toContain('case-manager.mandatory-coll.manage.execute');
     expect(permissions).toContain('system.field-city.view');
     expect(permissions).toContain('system.field-city.manage');
     expect(permissions).toContain('system.controller-city.view');

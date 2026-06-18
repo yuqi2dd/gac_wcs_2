@@ -5,10 +5,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.worldline.wcs.web.system.dto.SearchCommonVO;
+import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.maintainhistory.dto.MaintainHistoryFilterDto;
-import com.worldline.wcs.web.system.maintainhistory.entity.MaintainHistory;
-import com.worldline.wcs.web.system.maintainhistory.repository.MaintainHistoryRepository;
+import com.worldline.wcs.base.jpa.maintainhistory.entity.MaintainHistory;
+import com.worldline.wcs.base.jpa.maintainhistory.repository.MaintainHistoryRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;

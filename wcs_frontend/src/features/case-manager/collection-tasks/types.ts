@@ -26,8 +26,11 @@ export type CollectionTaskQueryRequest = {
   scoreCard1?: string;
   scoreCard2?: string;
   m2RiskLevel?: string;
+  writeoffStatus?: string;
   repossStatus?: string;
+  agentId?: string;
   jlFlag?: string;
+  absFlag?: string;
   lawstep?: string;
   firstOrderField?: string;
   firstSort?: string;

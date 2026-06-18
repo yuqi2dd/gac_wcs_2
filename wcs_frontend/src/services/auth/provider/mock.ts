@@ -28,6 +28,11 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
       permissions: [
         'collection-query.task-query.view',
         'case-manager.collection-tasks.execute',
+        'case-manager.agent-outsource-cases.execute',
+        'case-manager.parallel-records.view',
+        'case-manager.mandatory-coll.create.execute',
+        'case-manager.mandatory-coll.manage.view',
+        'case-manager.mandatory-coll.manage.execute',
         'case-manager.task-reassign.execute',
       ],
     },
@@ -99,6 +104,11 @@ const getPermissionSet = (username: string) =>
     ? [
         'collection-query.task-query.view',
         'case-manager.collection-tasks.execute',
+        'case-manager.agent-outsource-cases.execute',
+        'case-manager.parallel-records.view',
+        'case-manager.mandatory-coll.create.execute',
+        'case-manager.mandatory-coll.manage.view',
+        'case-manager.mandatory-coll.manage.execute',
         'case-manager.task-reassign.execute',
         'system.user.view',
         'system.user.manage',

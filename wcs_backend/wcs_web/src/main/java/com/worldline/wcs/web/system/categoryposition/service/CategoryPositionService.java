@@ -1,9 +1,9 @@
 package com.worldline.wcs.web.system.categoryposition.service;
 
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.bizparameters.operationlink.entity.TaskCategoryPosition;
-import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCategory;
-import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCategoryRepository;
+import com.worldline.wcs.base.jpa.categoryposition.entity.TaskCategoryPosition;
+import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCategory;
+import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCategoryRepository;
 import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionCandidateDto;
 import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionCreateRequest;
 import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionDetailDto;
@@ -11,9 +11,9 @@ import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionItemDto
 import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionPreAddResponse;
 import com.worldline.wcs.web.system.categoryposition.dto.CategoryPositionUpdateRequest;
 import com.worldline.wcs.web.system.categoryposition.dto.TaskCategoryOptionDto;
-import com.worldline.wcs.web.system.categoryposition.repository.CategoryPositionRepository;
-import com.worldline.wcs.web.system.entity.Position;
-import com.worldline.wcs.web.system.repository.PositionRepository;
+import com.worldline.wcs.base.jpa.categoryposition.repository.CategoryPositionRepository;
+import com.worldline.wcs.base.jpa.system.entity.Position;
+import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;

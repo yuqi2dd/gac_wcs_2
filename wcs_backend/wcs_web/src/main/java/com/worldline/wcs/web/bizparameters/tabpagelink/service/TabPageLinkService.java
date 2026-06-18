@@ -1,7 +1,7 @@
 package com.worldline.wcs.web.bizparameters.tabpagelink.service;
 
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.bizparameters.operationlink.entity.TaskCategoryPosition;
+import com.worldline.wcs.base.jpa.categoryposition.entity.TaskCategoryPosition;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageDto;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkAddRequest;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkCheckAddResponse;
@@ -11,16 +11,16 @@ import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkQueryRespo
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkRow;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkSelectOption;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageLinkUpdateRequest;
-import com.worldline.wcs.web.bizparameters.tabpagelink.entity.TabPage;
-import com.worldline.wcs.web.bizparameters.tabpagelink.entity.TabPageLink;
-import com.worldline.wcs.web.bizparameters.tabpagelink.repository.TabPageLinkRepository;
-import com.worldline.wcs.web.bizparameters.tabpagelink.repository.TabPageRepository;
-import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCaseType;
-import com.worldline.wcs.web.bizparameters.taskcategory.entity.TaskCategory;
-import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCaseTypeRepository;
-import com.worldline.wcs.web.bizparameters.taskcategory.repository.TaskCategoryRepository;
-import com.worldline.wcs.web.system.entity.Position;
-import com.worldline.wcs.web.system.repository.PositionRepository;
+import com.worldline.wcs.base.jpa.tabpagelink.entity.TabPage;
+import com.worldline.wcs.base.jpa.tabpagelink.entity.TabPageLink;
+import com.worldline.wcs.base.jpa.tabpagelink.repository.TabPageLinkRepository;
+import com.worldline.wcs.base.jpa.tabpagelink.repository.TabPageRepository;
+import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCaseType;
+import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCategory;
+import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCaseTypeRepository;
+import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCategoryRepository;
+import com.worldline.wcs.base.jpa.system.entity.Position;
+import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;

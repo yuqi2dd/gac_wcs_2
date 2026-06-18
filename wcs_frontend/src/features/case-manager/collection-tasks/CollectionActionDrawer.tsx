@@ -1,11 +1,9 @@
 import {
   closeClosingCollectionTask,
   closeManualCollectionTask,
-  getNextCollectionTask,
 } from '@/features/case-manager/collection-tasks/api';
 import type {
   CollectionTaskDetailDto,
-  CollectionTaskQueryRequest,
 } from '@/features/case-manager/collection-tasks/types';
 import {
   CheckOutlined,
@@ -19,16 +17,14 @@ import { useTranslation } from 'react-i18next';
 type CollectionActionDrawerProps = {
   detail: CollectionTaskDetailDto;
   open: boolean;
-  queryParams: CollectionTaskQueryRequest;
   onClose: () => void;
-  onNext: (taskId: string, taskCategoryId?: string | null, type?: string | null) => Promise<void>;
+  onNext: () => Promise<void>;
   onClosed: () => void;
 };
 
 const CollectionActionDrawer: React.FC<CollectionActionDrawerProps> = ({
   detail,
   open,
-  queryParams,
   onClose,
   onNext,
   onClosed,
@@ -38,8 +34,7 @@ const CollectionActionDrawer: React.FC<CollectionActionDrawerProps> = ({
   const [form] = Form.useForm();
 
   const goNext = async () => {
-    const next = await getNextCollectionTask(detail.taskId, queryParams);
-    await onNext(next.taskId, next.taskCategoryId, next.type);
+    await onNext();
   };
 
   return (

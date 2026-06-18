@@ -3,7 +3,7 @@ package com.worldline.wcs.web.bizparameters.outboundphone.controller;
 import com.worldline.wcs.base.model.ApiResponse;
 import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhoneCategoryMappingAddRequest;
 import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhoneCategoryMappingPreAddResponse;
-import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhoneCategoryMappingRow;
+import com.worldline.wcs.base.jpa.outboundphone.dto.OutboundPhoneCategoryMappingRow;
 import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhoneCheckResponse;
 import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhoneDetail;
 import com.worldline.wcs.web.bizparameters.outboundphone.dto.OutboundPhonePreAddResponse;

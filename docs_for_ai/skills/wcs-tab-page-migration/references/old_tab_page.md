@@ -1,0 +1,22 @@
+TAB_PAGE_CODE	TAB_PAGE_NAME	TAB_PAGE_NAME_EN	TAB_PAGE_SCRIPT	TAB_PAGE_URL
+tab_litigaInfo	诉讼信息	litigaInfo	诉讼信息TAB页	collection/lawsuit/lawcase.jsp?objectName=LitigaDetail&objectEvent=ViewCase
+tab_caseInfo	案件信息	caseInfo	案件信息TAB页	base/caseinfo/ViewCollectionInfo.jsp?objectName=Case&objectEvent=ViewCaseInfo
+tab_contractInfo	合同信息	contractInfo	合同信息TAB页	base/caseinfo/contractInfo.jsp?objectName=ContractDetail&objectEvent=ViewDetail
+tab_collectionHistory	催收历史	collectionHistory	催收历史TAB页	base/caseinfo/viewcollectHS.jsp?objectName=Case&objectEvent=ViewCollectHS
+tab_feeWaiveoff	费用减免	feeWaiveoff	费用减免TAB页	base/waiveOff/feeList.jsp?objectName=FeeWaiveoff&objectEvent=WaiveOffList
+tab_WriteOffRepmentInfo	核销后还款	WriteOffRepmentInfo	核销后还款TAB页	base/writeoff/viewWriteoffInfoWithRepay.jsp?objectName=Case&objectEvent=ViewWriteoffinfo
+tab_viewLitigaInfo	查看诉讼信息	viewlitigaInfo	查看诉讼信息TAB页	collection/lawsuit/viewcase.jsp?objectName=LitigaDetail&objectEvent=ViewCase
+tab_outsourcingInfo	外包信息	outsourcingInfo	外包信息TAB页	collection/outsorc/outsourcingInfo.jsp?objectName=OutsourcingInfo&objectEvent=ViewInfo
+tab_approveInquery	审批进度	approveInquery	审批进度TAB页	collection/approveInquery/viewApproveInfo.jsp?objectName=ApproveInfoWebAction&objectEvent=ViewApproveInfo
+tab_customerInfo	客户信息	customerInfo	客户信息TAB页	collection/customer/viewcustomer.jsp?objectName=CustomerView&objectEvent=Query
+tab_repaymentPlan	还款计划	repaymentPlan	还款计划TAB页	base/caseinfo/repaymentplan.jsp?objectName=RepaymentPlan&objectEvent=ViewPlan
+tab_Ddpayment	还款信息	DDpayment	还款信息TAB页	base/caseinfo/viewDDpayment.jsp?objectName=Case&objectEvent=ViewDDpayment
+tab_CMSHistory	CMS历史	CMSHistory	CMS历史TAB页	base/cmshistory/cmshistory.jsp?objectName=CMSHisQuery&objectEvent=ViewCMSHis
+tab_CaseFlag	案件标识	CaseFlag	案件标识TAB页	base/caseinfo/viewCaseFlag.jsp?objectName=FlagMaintain&objectEvent=ViewFlag
+tab_cfvInfo	实地信息	cfvInfo	实地信息TAB页	collection/field/CFVInfo.jsp?objectName=cfvInfo&objectEvent=ViewCfvInfo
+tab_RepossHandleInfo	车辆处置	RepossHandleInfo	车辆处置TAB页	base/repossession/CCarTaskHandle.jsp?objectName=Reposs&objectEvent=TaskHandle
+tab_carInfo	车辆信息	carInfo	车辆信息TAB页	base/carInfo/CarInfoTaskHandle.jsp?objectName=CarInfo&objectEvent=ViewCarInfoList
+tab_infoRepair	信息修复	infoRepair	信息修复TAB页	base/infoRepair/infoRepairProcess.jsp?objectName=InfoRepairPro&objectEvent=Query
+tab_cfvPortfolioReview	实地 Portfolio Review	CFV Portfolio Review	 cfv Portfolio Review TAB页	base/portfolioReview/cfvPortfolioReview.jsp?objectName=portfolio&objectEvent=PortfolioReview
+tab_outPortfolioReview	外包 Portfolio Review	Outsrc Portfolio Review	 outsrc Portfolio Review TAB页	base/portfolioReview/outsrcPortfolioReview.jsp?objectName=portfolio&objectEvent=PortfolioReview
+tab_litigaPortfolioReview	诉讼 Portfolio Review	Litig Portfolio Review	litig Portfolio Review TAB页	base/portfolioReview/litigPortfolioReview.jsp?objectName=portfolio&objectEvent=PortfolioReview

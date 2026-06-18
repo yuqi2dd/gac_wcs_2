@@ -6,10 +6,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.bizparameters.systementity.cityregion.CityRegionRepository;
-import com.worldline.wcs.web.system.repository.PositionRepository;
-import com.worldline.wcs.web.system.repository.UserPositionRepository;
-import com.worldline.wcs.web.system.repository.UserRepository;
+import com.worldline.wcs.base.jpa.systementity.cityregion.CityRegionRepository;
+import com.worldline.wcs.base.jpa.system.repository.PositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.UserPositionRepository;
+import com.worldline.wcs.base.jpa.system.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

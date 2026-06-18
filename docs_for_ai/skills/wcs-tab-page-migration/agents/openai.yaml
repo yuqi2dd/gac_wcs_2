@@ -1,0 +1,4 @@
+interface:
+  display_name: "WCS Tab Page Migration"
+  short_description: "Migrate legacy WCS dynamic tab pages"
+  default_prompt: "Use $wcs-tab-page-migration to migrate one legacy WCS CT_TAB_PAGE tab into the new system."

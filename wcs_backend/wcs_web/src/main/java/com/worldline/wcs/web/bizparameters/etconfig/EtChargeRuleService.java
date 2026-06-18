@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.etconfig;
 
+import com.worldline.wcs.base.jpa.etconfig.EtChargeRule;
+import com.worldline.wcs.base.jpa.etconfig.EtChargeRuleRepository;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.security.UserContext;
 import jakarta.persistence.EntityManager;

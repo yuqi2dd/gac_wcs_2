@@ -1,5 +1,7 @@
 package com.worldline.wcs.web.bizparameters.collectioncode;
 
+import com.worldline.wcs.base.jpa.collectioncode.CollectionCode;
+import com.worldline.wcs.base.jpa.collectioncode.CollectionCodeRepository;
 import com.worldline.wcs.base.model.WcsException;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;

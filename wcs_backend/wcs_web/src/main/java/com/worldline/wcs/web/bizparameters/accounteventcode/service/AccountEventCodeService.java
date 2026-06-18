@@ -7,8 +7,8 @@ import com.worldline.wcs.web.bizparameters.accounteventcode.dto.AccountEventCode
 import com.worldline.wcs.web.bizparameters.accounteventcode.dto.AccountEventCodeQueryFilter;
 import com.worldline.wcs.web.bizparameters.accounteventcode.dto.AccountEventCodeQueryResponse;
 import com.worldline.wcs.web.bizparameters.accounteventcode.dto.AccountEventCodeSaveRequest;
-import com.worldline.wcs.web.bizparameters.accounteventcode.entity.AccountEventCode;
-import com.worldline.wcs.web.bizparameters.accounteventcode.repository.AccountEventCodeRepository;
+import com.worldline.wcs.base.jpa.accounteventcode.entity.AccountEventCode;
+import com.worldline.wcs.base.jpa.accounteventcode.repository.AccountEventCodeRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Path;
