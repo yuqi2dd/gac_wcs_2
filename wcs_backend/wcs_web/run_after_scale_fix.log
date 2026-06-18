@@ -1,0 +1,379 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.worldline.wcs:wcs_web >----------------------
+[INFO] Building wcs_web 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot-maven-plugin:3.4.6:run (default-cli) > test-compile @ wcs_web >>>
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ wcs_web ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ wcs_web ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 260 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ����������������������
+  ��ע�����δ�����а�� javac ���ܻ������ע�����
+  �������ٰ�����ָ����һ��������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע�����
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ wcs_web ---
+[INFO] skip non existing resourceDirectory D:\IdeaProjects\worldline\wcs_codex\wcs_backend\wcs_web\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ wcs_web ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ����������������������
+  ��ע�����δ�����а�� javac ���ܻ������ע�����
+  �������ٰ�����ָ����һ��������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע�����
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/WcsWebApplicationTests.java:[9,38] �����com.worldline.wcs.web.security������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/WcsWebApplicationTests.java:[36,13] �Ҳ�������
+  ����:   �� JwtAuthenticationFilter
+  λ��: �� com.worldline.wcs.web.WcsWebApplicationTests
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/accounteventcode/service/AccountEventCodeServiceTest.java:[9,64] �����com.worldline.wcs.web.bizparameters.accounteventcode.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/accounteventcode/service/AccountEventCodeServiceTest.java:[27,13] �Ҳ�������
+  ����:   �� AccountEventCodeService
+  λ��: �� com.worldline.wcs.web.bizparameters.accounteventcode.service.AccountEventCodeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateControllerTest.java:[31,13] �Ҳ�������
+  ����:   �� AgentRateService
+  λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateServiceTest.java:[35,13] �Ҳ�������
+  ����:   �� AgentRateService
+  λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateServiceTest.java:[121,13] �Ҳ�������
+  ����:   �� AgentRateSaveRequest
+  λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/csuserarea/CsUserAreaServiceTest.java:[40,13] �Ҳ�������
+  ����:   �� CsUserAreaService
+  λ��: �� com.worldline.wcs.web.bizparameters.csuserarea.CsUserAreaServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleControllerTest.java:[32,13] �Ҳ�������
+  ����:   �� EtChargeRuleService
+  λ��: �� com.worldline.wcs.web.bizparameters.etconfig.EtChargeRuleControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleServiceTest.java:[32,13] �Ҳ�������
+  ����:   �� EtChargeRuleService
+  λ��: �� com.worldline.wcs.web.bizparameters.etconfig.EtChargeRuleServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[9,61] �����com.worldline.wcs.web.bizparameters.outboundphone.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[10,61] �����com.worldline.wcs.web.bizparameters.outboundphone.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[16,65] �����com.worldline.wcs.web.bizparameters.outboundphone.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[39,13] �Ҳ�������
+  ����:   �� OutboundPhoneService
+  λ��: �� com.worldline.wcs.web.bizparameters.outboundphone.OutboundPhoneServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqControllerTest.java:[30,13] �Ҳ�������
+  ����:   �� PortfolioFreqService
+  λ��: �� com.worldline.wcs.web.bizparameters.portfoliofreq.PortfolioFreqControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqServiceTest.java:[44,13] �Ҳ�������
+  ����:   �� PortfolioFreqService
+  λ��: �� com.worldline.wcs.web.bizparameters.portfoliofreq.PortfolioFreqServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/attachmenttype/AttachmentTypeServiceTest.java:[29,13] �Ҳ�������
+  ����:   �� AttachmentTypeService
+  λ��: �� com.worldline.wcs.web.bizparameters.systementity.attachmenttype.AttachmentTypeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/cityregion/CityRegionServiceTest.java:[29,13] �Ҳ�������
+  ����:   �� CityRegionService
+  λ��: �� com.worldline.wcs.web.bizparameters.systementity.cityregion.CityRegionServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/clientgroupcode/ClientGroupCodeServiceTest.java:[26,13] �Ҳ�������
+  ����:   �� ClientGroupCodeService
+  λ��: �� com.worldline.wcs.web.bizparameters.systementity.clientgroupcode.ClientGroupCodeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/fraudflag/FraudFlagServiceTest.java:[25,13] �Ҳ�������
+  ����:   �� FraudFlagService
+  λ��: �� com.worldline.wcs.web.bizparameters.systementity.fraudflag.FraudFlagServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[12,66] �����com.worldline.wcs.web.casemanager.mandatorycoll.controller������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[13,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[14,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[15,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[16,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[17,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[18,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[19,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[20,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[21,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[22,63] �����com.worldline.wcs.web.casemanager.mandatorycoll.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[23,38] �����com.worldline.wcs.web.security������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[24,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[25,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[46,13] �Ҳ�������
+  ����:   �� MandatoryCollService
+  λ��: �� com.worldline.wcs.web.casemanager.mandatorycoll.MandatoryCollControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[49,13] �Ҳ�������
+  ����:   �� JwtService
+  λ��: �� com.worldline.wcs.web.casemanager.mandatorycoll.MandatoryCollControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[10,61] �����com.worldline.wcs.web.casemanager.parallelrecords.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[11,61] �����com.worldline.wcs.web.casemanager.parallelrecords.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[12,65] �����com.worldline.wcs.web.casemanager.parallelrecords.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[13,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[14,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[32,13] �Ҳ�������
+  ����:   �� ParallelRecordService
+  λ��: �� com.worldline.wcs.web.casemanager.parallelrecords.ParallelRecordServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[12,65] �����com.worldline.wcs.web.casemanager.taskreminder.controller������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[13,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[14,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[15,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[16,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[17,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[18,62] �����com.worldline.wcs.web.casemanager.taskreminder.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[39,13] �Ҳ�������
+  ����:   �� TaskReminderService
+  λ��: �� com.worldline.wcs.web.casemanager.taskreminder.TaskReminderControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[12,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[13,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[16,62] �����com.worldline.wcs.web.casemanager.taskreminder.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[37,13] �Ҳ�������
+  ����:   �� TaskReminderService
+  λ��: �� com.worldline.wcs.web.casemanager.taskreminder.TaskReminderServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/config/GlobalExceptionHandlerTest.java:[24,19] �Ҳ�������
+  ����:   �� GlobalExceptionHandler
+  λ��: �� com.worldline.wcs.web.config.GlobalExceptionHandlerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[14,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[15,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[16,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[42,13] �Ҳ�������
+  ����:   �� CategoryPositionService
+  λ��: �� com.worldline.wcs.web.system.categoryposition.service.CategoryPositionServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[12,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[13,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[14,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[15,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[48,13] �Ҳ�������
+  ����:   �� FieldCityService
+  λ��: �� com.worldline.wcs.web.system.fieldcity.service.FieldCityServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[8,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[9,56] �����com.worldline.wcs.web.system.maintainhistory.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[38,13] �Ҳ�������
+  ����:   �� MaintainHistoryService
+  λ��: �� com.worldline.wcs.web.system.maintainhistory.service.MaintainHistoryServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[8,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[9,59] �����com.worldline.wcs.web.system.sensitiveoperation.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[38,13] �Ҳ�������
+  ����:   �� SensitiveOperationService
+  λ��: �� com.worldline.wcs.web.system.sensitiveoperation.service.SensitiveOperationServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceAccountEventCodeMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceAgentRateMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceCsUserAreaMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceEtChargeRuleMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceFieldCityMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceMandatoryCollMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[9,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[10,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[11,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[12,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[13,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[34,13] �Ҳ�������
+  ����:   �� LogonHisService
+  λ��: �� com.worldline.wcs.web.system.service.LogonHisServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[8,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[9,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[12,59] �����com.worldline.wcs.web.system.maintainhistory.logger������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[39,13] �Ҳ�������
+  ����:   �� MaintainLoggerSupport
+  λ��: �� com.worldline.wcs.web.system.service.PositionServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[42,13] �Ҳ�������
+  ����:   �� PositionService
+  λ��: �� com.worldline.wcs.web.system.service.PositionServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[8,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[9,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[13,59] �����com.worldline.wcs.web.system.maintainhistory.logger������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[40,13] �Ҳ�������
+  ����:   �� MaintainLoggerSupport
+  λ��: �� com.worldline.wcs.web.system.service.UserServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[43,13] �Ҳ�������
+  ����:   �� UserService
+  λ��: �� com.worldline.wcs.web.system.service.UserServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateControllerTest.java:[20,13] �Ҳ�������
+  ����: �� AgentRateController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleControllerTest.java:[21,13] �Ҳ�������
+  ����: �� EtChargeRuleController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqControllerTest.java:[19,13] �Ҳ�������
+  ����: �� PortfolioFreqController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[35,13] �Ҳ�������
+  ����: �� MandatoryCollController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[28,13] �Ҳ�������
+  ����: �� TaskReminderController
+[INFO] 97 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.786 s
+[INFO] Finished at: 2026-06-18T22:52:22+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project wcs_web: Compilation failure: Compilation failure: 
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/WcsWebApplicationTests.java:[9,38] �����com.worldline.wcs.web.security������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/WcsWebApplicationTests.java:[36,13] �Ҳ�������
+[ERROR]   ����:   �� JwtAuthenticationFilter
+[ERROR]   λ��: �� com.worldline.wcs.web.WcsWebApplicationTests
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/accounteventcode/service/AccountEventCodeServiceTest.java:[9,64] �����com.worldline.wcs.web.bizparameters.accounteventcode.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/accounteventcode/service/AccountEventCodeServiceTest.java:[27,13] �Ҳ�������
+[ERROR]   ����:   �� AccountEventCodeService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.accounteventcode.service.AccountEventCodeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateControllerTest.java:[31,13] �Ҳ�������
+[ERROR]   ����:   �� AgentRateService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateServiceTest.java:[35,13] �Ҳ�������
+[ERROR]   ����:   �� AgentRateService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateServiceTest.java:[121,13] �Ҳ�������
+[ERROR]   ����:   �� AgentRateSaveRequest
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.agentrate.AgentRateServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/csuserarea/CsUserAreaServiceTest.java:[40,13] �Ҳ�������
+[ERROR]   ����:   �� CsUserAreaService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.csuserarea.CsUserAreaServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleControllerTest.java:[32,13] �Ҳ�������
+[ERROR]   ����:   �� EtChargeRuleService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.etconfig.EtChargeRuleControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleServiceTest.java:[32,13] �Ҳ�������
+[ERROR]   ����:   �� EtChargeRuleService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.etconfig.EtChargeRuleServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[9,61] �����com.worldline.wcs.web.bizparameters.outboundphone.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[10,61] �����com.worldline.wcs.web.bizparameters.outboundphone.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[16,65] �����com.worldline.wcs.web.bizparameters.outboundphone.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/outboundphone/OutboundPhoneServiceTest.java:[39,13] �Ҳ�������
+[ERROR]   ����:   �� OutboundPhoneService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.outboundphone.OutboundPhoneServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqControllerTest.java:[30,13] �Ҳ�������
+[ERROR]   ����:   �� PortfolioFreqService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.portfoliofreq.PortfolioFreqControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqServiceTest.java:[44,13] �Ҳ�������
+[ERROR]   ����:   �� PortfolioFreqService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.portfoliofreq.PortfolioFreqServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/attachmenttype/AttachmentTypeServiceTest.java:[29,13] �Ҳ�������
+[ERROR]   ����:   �� AttachmentTypeService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.systementity.attachmenttype.AttachmentTypeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/cityregion/CityRegionServiceTest.java:[29,13] �Ҳ�������
+[ERROR]   ����:   �� CityRegionService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.systementity.cityregion.CityRegionServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/clientgroupcode/ClientGroupCodeServiceTest.java:[26,13] �Ҳ�������
+[ERROR]   ����:   �� ClientGroupCodeService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.systementity.clientgroupcode.ClientGroupCodeServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/systementity/fraudflag/FraudFlagServiceTest.java:[25,13] �Ҳ�������
+[ERROR]   ����:   �� FraudFlagService
+[ERROR]   λ��: �� com.worldline.wcs.web.bizparameters.systementity.fraudflag.FraudFlagServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[12,66] �����com.worldline.wcs.web.casemanager.mandatorycoll.controller������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[13,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[14,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[15,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[16,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[17,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[18,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[19,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[20,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[21,59] �����com.worldline.wcs.web.casemanager.mandatorycoll.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[22,63] �����com.worldline.wcs.web.casemanager.mandatorycoll.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[23,38] �����com.worldline.wcs.web.security������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[24,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[25,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[46,13] �Ҳ�������
+[ERROR]   ����:   �� MandatoryCollService
+[ERROR]   λ��: �� com.worldline.wcs.web.casemanager.mandatorycoll.MandatoryCollControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[49,13] �Ҳ�������
+[ERROR]   ����:   �� JwtService
+[ERROR]   λ��: �� com.worldline.wcs.web.casemanager.mandatorycoll.MandatoryCollControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[10,61] �����com.worldline.wcs.web.casemanager.parallelrecords.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[11,61] �����com.worldline.wcs.web.casemanager.parallelrecords.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[12,65] �����com.worldline.wcs.web.casemanager.parallelrecords.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[13,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[14,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/parallelrecords/ParallelRecordServiceTest.java:[32,13] �Ҳ�������
+[ERROR]   ����:   �� ParallelRecordService
+[ERROR]   λ��: �� com.worldline.wcs.web.casemanager.parallelrecords.ParallelRecordServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[12,65] �����com.worldline.wcs.web.casemanager.taskreminder.controller������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[13,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[14,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[15,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[16,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[17,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[18,62] �����com.worldline.wcs.web.casemanager.taskreminder.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[39,13] �Ҳ�������
+[ERROR]   ����:   �� TaskReminderService
+[ERROR]   λ��: �� com.worldline.wcs.web.casemanager.taskreminder.TaskReminderControllerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[12,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[13,58] �����com.worldline.wcs.web.casemanager.taskreminder.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[16,62] �����com.worldline.wcs.web.casemanager.taskreminder.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderServiceTest.java:[37,13] �Ҳ�������
+[ERROR]   ����:   �� TaskReminderService
+[ERROR]   λ��: �� com.worldline.wcs.web.casemanager.taskreminder.TaskReminderServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/config/GlobalExceptionHandlerTest.java:[24,19] �Ҳ�������
+[ERROR]   ����:   �� GlobalExceptionHandler
+[ERROR]   λ��: �� com.worldline.wcs.web.config.GlobalExceptionHandlerTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[14,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[15,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[16,57] �����com.worldline.wcs.web.system.categoryposition.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/categoryposition/service/CategoryPositionServiceTest.java:[42,13] �Ҳ�������
+[ERROR]   ����:   �� CategoryPositionService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.categoryposition.service.CategoryPositionServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[12,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[13,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[14,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[15,50] �����com.worldline.wcs.web.system.fieldcity.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/fieldcity/service/FieldCityServiceTest.java:[48,13] �Ҳ�������
+[ERROR]   ����:   �� FieldCityService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.fieldcity.service.FieldCityServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[8,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[9,56] �����com.worldline.wcs.web.system.maintainhistory.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/maintainhistory/service/MaintainHistoryServiceTest.java:[38,13] �Ҳ�������
+[ERROR]   ����:   �� MaintainHistoryService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.maintainhistory.service.MaintainHistoryServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[8,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[9,59] �����com.worldline.wcs.web.system.sensitiveoperation.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/sensitiveoperation/service/SensitiveOperationServiceTest.java:[38,13] �Ҳ�������
+[ERROR]   ����:   �� SensitiveOperationService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.sensitiveoperation.service.SensitiveOperationServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceAccountEventCodeMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceAgentRateMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceCsUserAreaMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceEtChargeRuleMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceFieldCityMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/HomeServiceMandatoryCollMenuTest.java:[12,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[9,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[10,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[11,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[12,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[13,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/LogonHisServiceTest.java:[34,13] �Ҳ�������
+[ERROR]   ����:   �� LogonHisService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.service.LogonHisServiceTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[8,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[9,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[12,59] �����com.worldline.wcs.web.system.maintainhistory.logger������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[39,13] �Ҳ�������
+[ERROR]   ����:   �� MaintainLoggerSupport
+[ERROR]   λ��: �� com.worldline.wcs.web.system.service.PositionServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/PositionServiceMaintainHistoryTest.java:[42,13] �Ҳ�������
+[ERROR]   ����:   �� PositionService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.service.PositionServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[8,49] �����com.worldline.wcs.web.system.base.service������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[9,45] �����com.worldline.wcs.web.system.base.dto������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[13,59] �����com.worldline.wcs.web.system.maintainhistory.logger������
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[40,13] �Ҳ�������
+[ERROR]   ����:   �� MaintainLoggerSupport
+[ERROR]   λ��: �� com.worldline.wcs.web.system.service.UserServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/system/service/UserServiceMaintainHistoryTest.java:[43,13] �Ҳ�������
+[ERROR]   ����:   �� UserService
+[ERROR]   λ��: �� com.worldline.wcs.web.system.service.UserServiceMaintainHistoryTest
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/agentrate/AgentRateControllerTest.java:[20,13] �Ҳ�������
+[ERROR]   ����: �� AgentRateController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/etconfig/EtChargeRuleControllerTest.java:[21,13] �Ҳ�������
+[ERROR]   ����: �� EtChargeRuleController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/bizparameters/portfoliofreq/PortfolioFreqControllerTest.java:[19,13] �Ҳ�������
+[ERROR]   ����: �� PortfolioFreqController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/mandatorycoll/MandatoryCollControllerTest.java:[35,13] �Ҳ�������
+[ERROR]   ����: �� MandatoryCollController
+[ERROR] /D:/IdeaProjects/worldline/wcs_codex/wcs_backend/wcs_web/src/test/java/com/worldline/wcs/web/casemanager/taskreminder/TaskReminderControllerTest.java:[28,13] �Ҳ�������
+[ERROR]   ����: �� TaskReminderController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,9 +1,9 @@
 package com.worldline.wcs.web.bizparameters.tabpagelink.service;
 
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageDto;
-import com.worldline.wcs.base.jpa.tabpagelink.entity.TabPage;
-import com.worldline.wcs.base.jpa.tabpagelink.repository.TabPageLinkRepository;
-import com.worldline.wcs.base.jpa.tabpagelink.repository.TabPageRepository;
+import com.worldline.wcs.base.jpa.tabpagelink.TabPage;
+import com.worldline.wcs.base.jpa.tabpagelink.TabPageLinkRepository;
+import com.worldline.wcs.base.jpa.tabpagelink.TabPageRepository;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;

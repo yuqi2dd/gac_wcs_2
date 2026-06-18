@@ -9,10 +9,10 @@ import com.worldline.wcs.web.bizparameters.taskcategory.dto.TaskCategoryPreUpdat
 import com.worldline.wcs.web.bizparameters.taskcategory.dto.TaskCategoryQueryFilter;
 import com.worldline.wcs.web.bizparameters.taskcategory.dto.TaskCategoryQueryResponse;
 import com.worldline.wcs.web.bizparameters.taskcategory.dto.TaskCategorySaveRequest;
-import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCaseType;
-import com.worldline.wcs.base.jpa.taskcategory.entity.TaskCategory;
-import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCaseTypeRepository;
-import com.worldline.wcs.base.jpa.taskcategory.repository.TaskCategoryRepository;
+import com.worldline.wcs.base.jpa.taskcategory.TaskCaseType;
+import com.worldline.wcs.base.jpa.taskcategory.TaskCategory;
+import com.worldline.wcs.base.jpa.taskcategory.TaskCaseTypeRepository;
+import com.worldline.wcs.base.jpa.taskcategory.TaskCategoryRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;

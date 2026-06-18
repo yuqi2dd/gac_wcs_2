@@ -28,11 +28,12 @@
 8. 盘点国际化字段：JSP 中的 `fmt:message key`、`showNameKey`、JS 内嵌国际化和 metadata 显示 key 必须查 `WCS/config/workbench_strings_zh.properties`、`WCS/config/workbench_strings_en.properties`。
 9. 阅读目标前端页面目录、routing、service、config 和公共组件，确认是否已有页面骨架、mock、i18n 和交互模式。
 10. 阅读目标后端 Controller、Service、DTO、Repository、Entity，确认接口边界和可复用能力。
-11. 按后端数据访问规范选择 JPA、Repository native query 或 `JdbcTemplate`，并评估列函数、索引、分页和数据量风险。
-12. 实现或调整后端接口，统一返回 `{ code, message, data, traceId }` 或项目当前 `ApiResponse` 标准结构。
-13. 实现或调整前端页面，优先复用现有页面结构、公共组件、i18n 和 service 模式。
-14. 联调菜单点击、页面初始化、查询、分页、详情、新增、编辑、删除、导入导出、弹窗、AJAX 替代接口和所有旧 JSP 功能。
-15. 更新菜单迁移日志，记录旧系统入口、JSP 功能清单、国际化字段、接口、表、问题和验证清单。
+11. 若菜单使用旧 `ListEnum.xml` 枚举，先判断它属于固定枚举还是动态字典，并记录旧枚举名、分类结论和新系统承接方式。
+12. 按后端数据访问规范选择 JPA、Repository native query 或 `JdbcTemplate`，并评估列函数、索引、分页和数据量风险。
+13. 实现或调整后端接口，统一返回 `{ code, message, data, traceId }` 或项目当前 `ApiResponse` 标准结构。
+14. 实现或调整前端页面，优先复用现有页面结构、公共组件、i18n 和 service 模式。
+15. 联调菜单点击、页面初始化、查询、分页、详情、新增、编辑、删除、导入导出、弹窗、AJAX 替代接口和所有旧 JSP 功能。
+16. 更新菜单迁移日志，记录旧系统入口、JSP 功能清单、国际化字段、接口、表、问题、枚举承接方式和验证清单。
 
 ## 旧 JSP 盘点规则
 
@@ -58,6 +59,63 @@
 - 新前端已有 i18n 时写入对应 i18n 资源；页面配置内已有中英结构时按现有模式落地。
 - key 缺失、中英文不一致、旧 JSP 写死乱码文本时，记录到菜单迁移日志的问题记录。
 
+说明：
+
+- 上述“保留中英含义”适用于页面字段、按钮文案、表头和前端展示文案。
+- 旧 `ListEnum.xml` 中 `ResourceManual` 类型的固定枚举，默认按“固定枚举迁移规则”直接落中文 `label`，不在普通迁移中恢复旧资源 key 解析；如后续确需多语言，再显式扩展。
+
+## 枚举与字典迁移规则
+
+旧 `ListEnum.xml` 不是简单常量表，它同时混合了固定枚举和数据库驱动字典。迁移到新系统时必须先分类，再决定实现方式，禁止把旧装载机制整体平移。
+
+### 旧枚举分类
+
+- `manual`
+  - 固定枚举。
+  - 迁移为 `wcs_backend/wcs_base/src/main/java/com/worldline/wcs/base/enums/` 下的 Java `enum`。
+- `ResourceManual`
+  - 固定枚举。
+  - 同样迁移为 `wcs_backend/wcs_base/src/main/java/com/worldline/wcs/base/enums/` 下的 Java `enum`。
+  - 本轮默认直接保存中文 `label`，不恢复旧资源 key 解析。
+- `sql`
+  - 动态字典，不属于 Java 固定枚举。
+  - 改走 Repository / Service / DTO 的显式查询服务。
+
+### 固定枚举实现要求
+
+- 每个固定枚举都应使用独立 Java `enum` 类型，不再依赖 XML 配置。
+- 枚举至少包含：
+  - `code`
+  - `label`
+  - `fromCode(String)`
+  - `resolveLabel(String)`
+  - `toOptions()`
+- 前端下拉返回继续使用 `{ value, label }`，其中 `value = code`，`label = label`。
+- 若多个菜单复用同一固定枚举，应沉淀为后端共用枚举，不在各菜单重复定义。
+
+### 动态字典实现要求
+
+- `sql` 类型不得迁移为 Java `enum`。
+- 动态字典必须提供显式 Repository / Service / DTO 或等价查询接口。
+- 不再提供旧系统那种“按枚举名动态取值”的通用后端模型；需要什么字典就显式实现什么接口。
+
+### 禁止事项
+
+- 禁止在新系统继续使用 XML 驱动的枚举配置文件。
+- 禁止新增 `EnumLoader`、`EnumMeta` 一类的通用动态装载器替代旧实现。
+- 禁止按字符串枚举名在运行时动态解析固定枚举。
+- 禁止把数据库实时数据伪装成 Java `enum`。
+
+### 迁移日志记录要求
+
+菜单迁移如果涉及旧 `ListEnum.xml`，必须在对应迁移日志中记录：
+
+- 旧枚举名。
+- 旧类型：`manual` / `ResourceManual` / `sql`。
+- 新系统承接方式：Java `enum` 或动态字典。
+- 对应代码位置。
+- 是否直接保留中文 `label`。
+
 ## 范围控制
 
 - 不在一个菜单任务里顺带迁移无关页面。
@@ -75,6 +133,7 @@
 - 旧系统入口：入口 JSP、直接关联 JSP、`objectName`、`objectEvent`、WebAction 和 `actXxx` 方法。
 - JSP 功能清单：字段、列表列、按钮、链接、弹窗、AJAX、导入导出、分页、校验、条件显示。
 - 国际化字段：`fmt:message`、`showNameKey` 等 key 的中文和英文取值，缺失项单独记录。
+- 枚举迁移：旧枚举名、旧类型、新系统承接方式、对应代码位置、是否保留中文 `label`。
 - 前端入口：页面目录、routing、service、config、关键组件和 i18n 文件。
 - 后端入口：Controller、Service、DTO、Repository、接口列表。
 - 数据库依赖：核心表、字段、关系、Hbm/Entity、存储过程和配置项。

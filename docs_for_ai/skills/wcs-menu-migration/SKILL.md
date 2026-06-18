@@ -66,8 +66,7 @@ Look for:
 
 Resolve keys from:
 
-- `WCS/config/workbench_strings_zh.properties`
-- `WCS/config/workbench_strings_en.properties`
+- `references/workbench_strings_zh.properties`
 
 Record each field as `key -> zh -> en`. Preserve both Chinese and English in the new frontend i18n/config. If a key is missing or inconsistent, record it in the menu migration log.
 

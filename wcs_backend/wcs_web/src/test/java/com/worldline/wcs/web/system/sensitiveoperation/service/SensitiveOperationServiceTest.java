@@ -7,8 +7,8 @@ import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.web.system.base.dto.SearchCommonVO;
 import com.worldline.wcs.web.system.sensitiveoperation.dto.SensitiveOperationFilterDto;
-import com.worldline.wcs.base.jpa.system.entity.AppSensitiveHis;
-import com.worldline.wcs.base.jpa.system.repository.AppSensitiveHisRepository;
+import com.worldline.wcs.base.jpa.system.AppSensitiveHis;
+import com.worldline.wcs.base.jpa.system.AppSensitiveHisRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;
