@@ -616,7 +616,7 @@ public class CaseInfoTabService {
     }
 
     private String loadSystemParam(String paramId) {
-        return loadScalar("select PARAM_VALUE from SM_SYSTEM_PARAM where PARAM_ID = :value", paramId);
+        return loadScalar("select PARAM_VALUE from SM_SYSTEM_PARAM where PARAM_NAME = :value", paramId);
     }
 
     private String loadVpsShow(CaseSumNew caseSum) {

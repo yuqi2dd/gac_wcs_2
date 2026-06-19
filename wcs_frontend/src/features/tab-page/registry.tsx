@@ -1,6 +1,8 @@
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import CollectionHistoryTab from '@/features/tab-page/collectionHistory';
 import CaseInfoTab from '@/features/tab-page/caseInfo';
+import DdPaymentTab from '@/features/tab-page/ddPayment';
+import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
 import React from 'react';
 
 export type TaskDetailTabComponent = React.ComponentType<{
@@ -10,6 +12,8 @@ export type TaskDetailTabComponent = React.ComponentType<{
 export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_caseInfo: CaseInfoTab,
   tab_collectionHistory: CollectionHistoryTab,
+  tab_Ddpayment: DdPaymentTab,
+  tab_repaymentPlan: RepaymentPlanTab,
 };
 
 export const getTaskDetailTabComponent = (tabPageCode?: string | null) => {

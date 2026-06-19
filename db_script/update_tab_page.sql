@@ -3,5 +3,13 @@ UPDATE CT_TAB_PAGE_NEW
  WHERE TAB_PAGE_CODE = 'tab_caseInfo';
 
 UPDATE CT_TAB_PAGE_NEW
-   SET TAB_PAGE_URL = '/tab-page/collection-history'
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/collection-history'
  WHERE TAB_PAGE_CODE = 'tab_collectionHistory';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/repayment-plan'
+ WHERE TAB_PAGE_CODE = 'tab_repaymentPlan';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/dd-payment'
+ WHERE TAB_PAGE_CODE = 'tab_Ddpayment';

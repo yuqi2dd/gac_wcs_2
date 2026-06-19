@@ -7,12 +7,13 @@
 1. `docs_for_ai/README.md`
 2. `wcs_backend/AGENT.md`
 3. `wcs_backend/docs_for_ai/standards/backend-layering.md`
-4. `wcs_backend/docs_for_ai/standards/rest-api.md`
-5. `wcs_backend/docs_for_ai/standards/persistence-oracle.md`
-6. `wcs_backend/docs_for_ai/standards/security-logging-exception.md`
-7. `wcs_backend/docs_for_ai/standards/commenting.md`
-8. `wcs_backend/docs_for_ai/standards/testing.md`
-9. 目标菜单迁移日志和目标代码目录。
+4. `wcs_backend/docs_for_ai/standards/tool-migration.md`
+5. `wcs_backend/docs_for_ai/standards/rest-api.md`
+6. `wcs_backend/docs_for_ai/standards/persistence-oracle.md`
+7. `wcs_backend/docs_for_ai/standards/security-logging-exception.md`
+8. `wcs_backend/docs_for_ai/standards/commenting.md`
+9. `wcs_backend/docs_for_ai/standards/testing.md`
+10. 目标菜单迁移日志和目标代码目录。
 
 ## 工程边界
 

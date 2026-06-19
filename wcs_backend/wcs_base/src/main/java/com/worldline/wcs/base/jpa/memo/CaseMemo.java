@@ -4,27 +4,24 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "BD_CASE_MEMO")
 public class CaseMemo {
 
     @Id
-    @Column(name = "MEMO_ID", length = 32)
+    @Column(name = "MEMO_ID")
     private String memoId;
 
-    @Column(name = "CASE_ID", length = 20)
+    @Column(name = "CASE_ID")
     private String caseId;
 
-    @Column(name = "MEMO_CONTENT", length = 800)
+    @Column(name = "MEMO_CONTENT")
     private String memoContent;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CREATE_TIME")
-    private Date createTime;
+    private LocalDateTime createTime;
 
     @Column(name = "USER_ID")
     private String userId;
@@ -53,11 +50,11 @@ public class CaseMemo {
         this.memoContent = memoContent;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 
