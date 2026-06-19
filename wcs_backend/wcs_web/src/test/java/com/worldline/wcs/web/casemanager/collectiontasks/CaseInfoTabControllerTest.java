@@ -10,22 +10,26 @@ import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseinfo.CaseInfoT
 import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseinfo.CaseInfoTabDto;
 import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseinfo.CaseInfoTabService;
 import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
-@WebMvcTest(CaseInfoTabController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@ExtendWith(MockitoExtension.class)
 class CaseInfoTabControllerTest {
 
-    @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @Mock
     private CaseInfoTabService caseInfoTabService;
+
+    @BeforeEach
+    void setUp() {
+        mockMvc = MockMvcBuilders.standaloneSetup(new CaseInfoTabController(caseInfoTabService)).build();
+    }
 
     @Test
     void detailReturnsApiResponse() throws Exception {

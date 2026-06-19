@@ -83,11 +83,17 @@
 - JPA:
   - `CaseSumNewRepository.findById`
   - `GacContractRepository.findById`
+  - `ContractSumRepository.findFirstByContractId`
   - `StrawBuyerRepository.findFirstByCaseId`
   - `RepossEntryRepository.findFirstByCaseId`
 - Native/JdbcTemplate:
   - 联系电话/地址保留旧 `BD_CMS_CUSTOMER_*` 与 `BD_WCS_CUSTOMER_*` 的 `UNION ALL`、验证状态过滤和排序
   - 客户基本信息保留旧多表关联与 CBIS 证件类型映射
+  - 逾期金额按旧 `CaseWebAction.actViewCaseInfo` / `TaskHelper` 口径：
+    `ODChargeAmt` 展示 `odCollFeeAmt`，`unallocatedAmt` 取 `RECEIVABLE_PAID` 状态过滤聚合，
+    `preInterest` 取 `RENTAL_AMORTIZATION_SCHEDULE` 并按 `SM_CUTOVER.CURR_DATE` 与付款日切换期数，
+    `ETAmt = eTCharge + preInterest + totalOdAmt + unduePrincipalAmt - unallocatedAmt`，
+    诉讼费聚合 `PM_LITIGA_FEE` 的 `F1/F2/F10/F13`。
   - 并行任务保留 `TH_RU_TASK` 排除当前 `taskId` 的逻辑
   - 银行账号、话术模板、VPS、外包标识、欺诈名称等为只读投影查询
 - 原因: 上述查询跨旧表、视图和 Oracle 函数，直接用集中参数化 SQL 更接近旧 JSP 结果，避免为了 JPA 化改变业务口径。
@@ -97,12 +103,13 @@
 - 后端:
   - `CaseInfoTabServiceTest`
   - `CaseInfoTabControllerTest`
-  - `mvn -pl wcs_web -DskipTests compile`
+  - `/Users/yuqi/software/apache-maven-3.9.16/bin/mvn -pl wcs_web -am -Dtest=CaseInfoTabServiceTest,CaseInfoTabControllerTest -Dsurefire.failIfNoSpecifiedTests=false test`
 - 前端:
   - `npm run tsc`
+  - `npm run build`
   - 任务详情页加载 `tab_caseInfo`，字段区块按旧 JSP 顺序展示
 
 ## 残余风险
 
-- 旧系统 `TaskHelper.getPreInterest/getEtCharge/getEtAmt/getUnallocatedAmt` 的内部完整算法未整体搬迁；当前接口用旧表费用投影和原 JSP 可见字段保持展示口径，后续若迁移还款/ET 专项功能需继续补齐算法服务。
+- 本次仅迁移案件信息 Tab 的只读展示；ET/还款等专项业务动作仍需在对应功能迁移时继续抽成可复用服务。
 - 外部弹窗和呼叫中心能力未迁移，已作为禁用动作显式展示。

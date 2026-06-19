@@ -2,6 +2,8 @@ package com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseinfo;
 
 import com.worldline.wcs.base.jpa.cases.CaseSumNew;
 import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
+import com.worldline.wcs.base.jpa.cases.ContractSum;
+import com.worldline.wcs.base.jpa.cases.ContractSumRepository;
 import com.worldline.wcs.base.jpa.cms.GacContract;
 import com.worldline.wcs.base.jpa.cms.GacContractRepository;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntry;
@@ -13,6 +15,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -31,6 +34,7 @@ public class CaseInfoTabService {
     private static final String DATE_FORMAT = "yyyy-MM-dd";
 
     private final CaseSumNewRepository caseSumNewRepository;
+    private final ContractSumRepository contractSumRepository;
     private final GacContractRepository gacContractRepository;
     private final StrawBuyerRepository strawBuyerRepository;
     private final RepossEntryRepository repossEntryRepository;
@@ -38,11 +42,13 @@ public class CaseInfoTabService {
 
     public CaseInfoTabService(
             CaseSumNewRepository caseSumNewRepository,
+            ContractSumRepository contractSumRepository,
             GacContractRepository gacContractRepository,
             StrawBuyerRepository strawBuyerRepository,
             RepossEntryRepository repossEntryRepository,
             NamedParameterJdbcTemplate jdbcTemplate) {
         this.caseSumNewRepository = caseSumNewRepository;
+        this.contractSumRepository = contractSumRepository;
         this.gacContractRepository = gacContractRepository;
         this.strawBuyerRepository = strawBuyerRepository;
         this.repossEntryRepository = repossEntryRepository;
@@ -65,7 +71,7 @@ public class CaseInfoTabService {
                 loadContactGroups(normalizedCaseId, caseSum.getContractId()),
                 loadCustomers(normalizedCaseId, isCbisVisible(positionId)),
                 loadOtherPhones(caseSum.getBusinessPartnerId()),
-                buildOverdueInfo(caseSum, repossEntry),
+                buildOverdueInfo(caseSum),
                 buildStrawBuyerInfo(strawBuyer),
                 buildContractInfo(caseSum, contract),
                 buildAssetInfo(caseSum, repossEntry),
@@ -299,34 +305,166 @@ public class CaseInfoTabService {
                 .toList();
     }
 
-    private List<CaseInfoTabDto.LabelValue> buildOverdueInfo(CaseSumNew caseSum, RepossEntry repossEntry) {
+    private List<CaseInfoTabDto.LabelValue> buildOverdueInfo(CaseSumNew caseSum) {
+        // 逾期金额口径对应旧 CaseWebAction.actViewCaseInfo 与 TaskHelper：简单 CM_CASE_SUM 字段直接取值，
+        // ET 结清、预收利息、待分配金额、诉讼费按旧 SQL/公式集中计算，避免改变展示结果。
+        ContractSum contractSum = caseSum.getContractId() == null
+                ? null
+                : contractSumRepository.findFirstByContractId(caseSum.getContractId()).orElse(null);
+        BigDecimal preInterest = loadPreInterest(caseSum);
+        BigDecimal etCharge = contractSum == null || contractSum.getEtCharge() == null
+                ? BigDecimal.ZERO
+                : contractSum.getEtCharge();
+        BigDecimal etChargeReference = contractSum == null ? null : contractSum.getEtChargeRefer();
+        BigDecimal unallocatedAmt = loadUnallocatedAmt(caseSum.getContractId());
         BigDecimal otherFee = nullToZero(caseSum.getOdChargeAmt())
                 .subtract(nullToZero(caseSum.getRespossFeeAmt()))
                 .subtract(nullToZero(caseSum.getOdCollFeeAmt()))
                 .setScale(2, RoundingMode.HALF_UP);
-        BigDecimal repossParkingFee = repossEntry == null || repossEntry.getParkingFee() == null
-                ? BigDecimal.ZERO
-                : BigDecimal.valueOf(repossEntry.getParkingFee());
+        BigDecimal etAmt = etCharge
+                .add(nullToZero(preInterest))
+                .add(nullToZero(caseSum.getTotalOdAmt()))
+                .add(nullToZero(caseSum.getUnduePrincipalAmt()))
+                .subtract(nullToZero(unallocatedAmt));
         return List.of(
-                item("逾期日期", format(caseSum.getFirstUnpaidDate())),
-                item("本次逾期天数", caseSum.getOverdueDD()),
+                item("逾期日期", displayFlagAware(caseSum, loadOverdueDate(caseSum.getContractId()), "")),
+                item("本次逾期天数", displayFlagAware(caseSum, stringValue(caseSum.getOverdueDD()), "0")),
+                item("本期逾期天数", displayFlagAware(caseSum, stringValue(loadCurrentTermOverdueDays(caseSum)), "0")),
                 item("逾期本金总计", writeOffAware(caseSum, caseSum.getOdPricipalAmt())),
                 item("到期利息总计", writeOffAware(caseSum, caseSum.getOdInterestAmt())),
                 item("逾期罚息总计", writeOffAware(caseSum, caseSum.getOdPenaltyAmt())),
-                item("未偿催收工本费", writeOffAware(caseSum, caseSum.getOdChargeAmt())),
+                item("未偿催收工本费", writeOffAware(caseSum, caseSum.getOdCollFeeAmt())),
                 item("逾期应收款总计", writeOffAware(caseSum, caseSum.getTotalOdAmt())),
                 item("最近一次还款日期", format(caseSum.getLastPaidDate())),
                 item("最近一次还款金额", caseSum.getLastPaidAmt()),
+                item("月还款额", loadCurrentRentalAmount(caseSum)),
                 item("逾期月还款总额", writeOffAware(caseSum, caseSum.getRentalTotalOdAmt())),
                 item("未到期本金", writeOffAware(caseSum, caseSum.getUnduePrincipalAmt())),
                 item("剩余本金总额", writeOffAware(caseSum, caseSum.getResiduePrincipalAmt())),
-                item("收车费", writeOffAware(caseSum, caseSum.getRespossFeeAmt())),
-                item("诉讼费", writeOffAware(caseSum, caseSum.getLegalFeeAmt())),
-                item("待分配金额", writeOffAware(caseSum, loadAmount("select sum(UNALLOCATED_AMT) from BD_REPAY_ENTRY where CASE_ID = :caseId", caseSum.getCaseId()))),
+                item("预收贷方应收利息", writeOffAware(caseSum, preInterest)),
+                item("收车费", writeOffSuffix(caseSum, caseSum.getRespossFeeAmt())),
+                item("诉讼费", writeOffSuffix(caseSum, loadLitigationFee(caseSum.getCaseId()))),
+                item("待分配金额", writeOffAware(caseSum, unallocatedAmt)),
                 item("其它应收费用", writeOffAware(caseSum, otherFee)),
-                item("当天E.T结清金额", writeOffAware(caseSum, loadAmount("select sum(CHARGE_AMT) from CTR_CHARGE_RECEIVABLE where CONTRACT_ID = :contractId and CHARGE_CDE = '00016'", caseSum.getContractId()))),
-                item("提前结清补偿金", writeOffAware(caseSum, loadAmount("select sum(CHARGE_AMT) from CTR_CHARGE_RECEIVABLE where CONTRACT_ID = :contractId and CHARGE_CDE = '00016'", caseSum.getContractId()))),
-                item("补偿金参考", writeOffAware(caseSum, repossParkingFee)));
+                item("当天E.T结清金额", writeOffAware(caseSum, etAmt)),
+                item("提前结清补偿金", writeOffAware(caseSum, etCharge)),
+                item("补偿金参考", writeOffAware(caseSum, etChargeReference)),
+                item("提前结清补偿金", contractSum == null ? null : contractSum.getEtChargeRate()),
+                item("补偿金参考", contractSum == null ? null : contractSum.getEtChargeReferRate()));
+    }
+
+    private String loadOverdueDate(Long contractId) {
+        if (contractId == null) {
+            return "";
+        }
+        return firstNonBlank(loadScalar("""
+                select min(to_char(due_dte, 'yyyy-MM-dd')) as overdueDate
+                  from REPAYMENT_PLAN t
+                 where t.CONTRACT_ID = :contractId
+                   and (t.SETTLE_AMT < t.RENTAL_AMT or (t.SETTLE_AMT is null and t.RENTAL_AMT > 0))
+                """, contractId), "");
+    }
+
+    private BigDecimal loadCurrentRentalAmount(CaseSumNew caseSum) {
+        if (caseSum.getContractId() == null || caseSum.getCurrRentalId() == null) {
+            return null;
+        }
+        return loadAmount("""
+                select RENTAL_AMT
+                  from REPAYMENT_PLAN
+                 where CONTRACT_ID = :contractId
+                   and RENTAL_ID = :rentalId
+                """, params()
+                .addValue("contractId", caseSum.getContractId())
+                .addValue("rentalId", caseSum.getCurrRentalId()));
+    }
+
+    private int loadCurrentTermOverdueDays(CaseSumNew caseSum) {
+        if (caseSum.getContractId() == null || caseSum.getCurrRentalId() == null) {
+            return 0;
+        }
+        Map<String, Object> row = queryFirst("""
+                select SETTLE_AMT as settleAmt,
+                       DUE_DTE as dueDate
+                  from REPAYMENT_PLAN
+                 where CONTRACT_ID = :contractId
+                   and RENTAL_ID = :rentalId
+                """, params()
+                .addValue("contractId", caseSum.getContractId())
+                .addValue("rentalId", caseSum.getCurrRentalId() - 1));
+        if (row.isEmpty() || StringUtils.hasText(get(row, "SETTLEAMT"))) {
+            return 0;
+        }
+        Date dueDate = dateValue(rawValue(row, "dueDate"));
+        Date businessDate = loadBusinessDate();
+        if (dueDate == null || businessDate == null) {
+            return 0;
+        }
+        long diff = (businessDate.getTime() - dueDate.getTime()) / (24L * 60L * 60L * 1000L);
+        return (int) Math.max(diff, 0);
+    }
+
+    private BigDecimal loadPreInterest(CaseSumNew caseSum) {
+        if (caseSum.getContractId() == null || caseSum.getCurrRentalId() == null) {
+            return BigDecimal.ZERO;
+        }
+        Integer rentalId = caseSum.getCurrRentalId();
+        String businessDay = loadBusinessDay();
+        if (StringUtils.hasText(caseSum.getPaymentDD())
+                && StringUtils.hasText(businessDay)
+                && intValue(businessDay) == intValue(caseSum.getPaymentDD())) {
+            rentalId = rentalId + 1;
+        }
+        BigDecimal amount = loadAmount("""
+                select INTEREST_AMT
+                  from RENTAL_AMORTIZATION_SCHEDULE
+                 where CONTRACT_ID = :contractId
+                   and RENTAL_ID = :rentalId
+                """, params()
+                .addValue("contractId", caseSum.getContractId())
+                .addValue("rentalId", rentalId));
+        return amount == null ? BigDecimal.ZERO : amount;
+    }
+
+    private BigDecimal loadUnallocatedAmt(Long contractId) {
+        if (contractId == null) {
+            return BigDecimal.ZERO;
+        }
+        BigDecimal amount = loadAmount("""
+                select sum(rp.UNALLOCATED_AMT) as unallocatedAmt
+                  from RECEIVABLE_PAID rp, CM_CASE_SUM c
+                 where NVL(rp.RECEIPT_STS, 'XXXXX') <> upper('C')
+                   and NVL(rp.RECEIPT_TYP, 'XXXXX') not in ('7')
+                   and ((rp.RECEIPT_TYP in ('R','E') and rp.CONTRACT_REFERENCE_ID = c.CONTRACT_ID)
+                        or (rp.RECEIPT_TYP not in ('R','E') and rp.CONTRACT_ID = c.CONTRACT_ID))
+                   and c.CONTRACT_ID = :contractId
+                """, contractId);
+        return amount == null ? BigDecimal.ZERO : amount.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal loadLitigationFee(String caseId) {
+        if (!StringUtils.hasText(caseId)) {
+            return BigDecimal.ZERO;
+        }
+        BigDecimal amount = loadAmount("""
+                select sum(plf.FEE_AMOUNT) as fee
+                  from PM_LITIGA_FEE plf
+                 where plf.CASE_ID = :caseId
+                   and plf.FEE_TYPE in ('F1','F2','F10','F13')
+                """, params().addValue("caseId", caseId));
+        return amount == null ? BigDecimal.ZERO : amount;
+    }
+
+    private Date loadBusinessDate() {
+        Object value = queryScalar("select CURR_DATE from SM_CUTOVER where CASE_TYPE_ID = '0001'", null);
+        Date date = dateValue(value);
+        return date == null ? new Date() : date;
+    }
+
+    private String loadBusinessDay() {
+        return firstNonBlank(
+                loadScalar("select to_char(CURR_DATE, 'DD') from SM_CUTOVER where CASE_TYPE_ID = '0001'", null),
+                new SimpleDateFormat("dd").format(new Date()));
     }
 
     private List<CaseInfoTabDto.LabelValue> buildStrawBuyerInfo(StrawBuyer strawBuyer) {
@@ -531,6 +669,15 @@ public class CaseInfoTabService {
 
     private BigDecimal loadAmount(String sql, Object value) {
         Object result = queryScalar(sql, value);
+        return amountValue(result);
+    }
+
+    private BigDecimal loadAmount(String sql, MapSqlParameterSource params) {
+        Object result = queryScalar(sql, params);
+        return amountValue(result);
+    }
+
+    private BigDecimal amountValue(Object result) {
         if (result instanceof BigDecimal decimal) {
             return decimal;
         }
@@ -549,9 +696,13 @@ public class CaseInfoTabService {
     }
 
     private Object queryScalar(String sql, Object value) {
+        String paramName = sql.contains(":contractId") ? "contractId" : sql.contains(":caseId") ? "caseId" : "value";
+        return queryScalar(sql, params().addValue(paramName, value));
+    }
+
+    private Object queryScalar(String sql, MapSqlParameterSource params) {
         try {
-            String paramName = sql.contains(":contractId") ? "contractId" : sql.contains(":caseId") ? "caseId" : "value";
-            return jdbcTemplate.queryForObject(sql, params().addValue(paramName, value), Object.class);
+            return jdbcTemplate.queryForObject(sql, params, Object.class);
         } catch (EmptyResultDataAccessException ignored) {
             return null;
         }
@@ -578,6 +729,17 @@ public class CaseInfoTabService {
             return "0";
         }
         return stringValue(value);
+    }
+
+    private String writeOffSuffix(CaseSumNew caseSum, Object value) {
+        if ("Y".equals(caseSum.getWriteOffFlag())) {
+            return stringValue(value) == null ? null : stringValue(value) + "（已核销）";
+        }
+        return stringValue(value);
+    }
+
+    private String displayFlagAware(CaseSumNew caseSum, String value, String hiddenValue) {
+        return "Y".equals(caseSum.getDisplayFlag()) ? value : hiddenValue;
     }
 
     private String resolveWriteOff(String flag) {
@@ -610,6 +772,14 @@ public class CaseInfoTabService {
         return value == null ? BigDecimal.ZERO : value;
     }
 
+    private int intValue(String value) {
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException ignored) {
+            return -1;
+        }
+    }
+
     private String contactKey(String roleCode, String name) {
         return (blank(roleCode) + blank(name)).toLowerCase(Locale.ROOT);
     }
@@ -630,6 +800,10 @@ public class CaseInfoTabService {
     }
 
     private String get(Map<String, Object> row, String key) {
+        return stringValue(rawValue(row, key));
+    }
+
+    private Object rawValue(Map<String, Object> row, String key) {
         if (row == null || key == null) {
             return null;
         }
@@ -640,7 +814,7 @@ public class CaseInfoTabService {
         if (value == null) {
             value = row.get(key.toLowerCase(Locale.ROOT));
         }
-        return stringValue(value);
+        return value;
     }
 
     private String firstNonBlank(String... values) {
@@ -654,6 +828,10 @@ public class CaseInfoTabService {
 
     private String format(java.util.Date date) {
         return date == null ? null : new SimpleDateFormat(DATE_FORMAT).format(date);
+    }
+
+    private Date dateValue(Object value) {
+        return value instanceof Date date ? date : null;
     }
 
     private String stringValue(Object value) {

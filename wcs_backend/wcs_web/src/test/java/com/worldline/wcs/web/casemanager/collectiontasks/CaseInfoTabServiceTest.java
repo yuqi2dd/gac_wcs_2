@@ -9,6 +9,8 @@ import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.base.jpa.cases.CaseSumNew;
 import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
+import com.worldline.wcs.base.jpa.cases.ContractSum;
+import com.worldline.wcs.base.jpa.cases.ContractSumRepository;
 import com.worldline.wcs.base.jpa.cms.GacContract;
 import com.worldline.wcs.base.jpa.cms.GacContractRepository;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
@@ -33,6 +35,8 @@ class CaseInfoTabServiceTest {
     @Mock
     private CaseSumNewRepository caseSumNewRepository;
     @Mock
+    private ContractSumRepository contractSumRepository;
+    @Mock
     private GacContractRepository gacContractRepository;
     @Mock
     private StrawBuyerRepository strawBuyerRepository;
@@ -47,11 +51,13 @@ class CaseInfoTabServiceTest {
     void setUp() {
         service = new CaseInfoTabService(
                 caseSumNewRepository,
+                contractSumRepository,
                 gacContractRepository,
                 strawBuyerRepository,
                 repossEntryRepository,
                 jdbcTemplate);
         when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
+        when(contractSumRepository.findFirstByContractId(any())).thenReturn(Optional.empty());
     }
 
     @Test
@@ -76,12 +82,17 @@ class CaseInfoTabServiceTest {
     @Test
     void detailKeepsWriteOffDisplayAndOtherFeeFormula() {
         CaseSumNew caseSum = baseCase();
+        ContractSum contractSum = new ContractSum();
+        contractSum.setEtCharge(new BigDecimal("7"));
+        contractSum.setEtChargeRefer(new BigDecimal("8"));
         caseSum.setWriteOffFlag("Y");
         caseSum.setOdChargeAmt(new BigDecimal("10"));
         caseSum.setRespossFeeAmt(new BigDecimal("2"));
         caseSum.setOdCollFeeAmt(new BigDecimal("3"));
         caseSum.setTotalOdAmt(new BigDecimal("100"));
+        caseSum.setUnduePrincipalAmt(new BigDecimal("50"));
         when(caseSumNewRepository.findById("CASE-1")).thenReturn(Optional.of(caseSum));
+        when(contractSumRepository.findFirstByContractId(100L)).thenReturn(Optional.of(contractSum));
         when(gacContractRepository.findById(100L)).thenReturn(Optional.empty());
         when(strawBuyerRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
         when(repossEntryRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
@@ -96,6 +107,16 @@ class CaseInfoTabServiceTest {
         assertThat(dto.overdueInfo()).anySatisfy(item -> {
             if ("其它应收费用".equals(item.label())) {
                 assertThat(item.value()).isEqualTo("5（已核销）");
+            }
+        });
+        assertThat(dto.overdueInfo()).anySatisfy(item -> {
+            if ("未偿催收工本费".equals(item.label())) {
+                assertThat(item.value()).isEqualTo("3（已核销）");
+            }
+        });
+        assertThat(dto.overdueInfo()).anySatisfy(item -> {
+            if ("当天E.T结清金额".equals(item.label())) {
+                assertThat(item.value()).isEqualTo("157（已核销）");
             }
         });
         verify(jdbcTemplate).queryForList(contains("task.TASK_ID <> :taskId"), any(MapSqlParameterSource.class));
