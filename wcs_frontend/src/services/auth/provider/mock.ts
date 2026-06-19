@@ -148,6 +148,8 @@ const getPermissionSet = (username: string) =>
         'biz-parameters.operation-link.manage',
         'biz-parameters.tab-page-link.view',
         'biz-parameters.tab-page-link.manage',
+        'template-management.channel-template-auth.view',
+        'template-management.channel-template-auth.manage',
         'system.field-city.view',
         'system.field-city.manage',
         'system.controller-city.view',

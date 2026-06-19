@@ -187,6 +187,25 @@ export default [
     ],
   },
   {
+    path: '/template-management',
+    icon: 'safetyCertificate',
+    name: '模板管理',
+    access: 'canViewTemplateManagement',
+    routes: [
+      {
+        path: '/template-management',
+        redirect: '/template-management/channel-template-auth',
+      },
+      {
+        name: '渠道模板权限管理',
+        icon: 'safetyCertificate',
+        path: '/template-management/channel-template-auth',
+        access: 'canViewChannelTemplateAuth',
+        component: './template-management/channel-template-auth',
+      },
+    ],
+  },
+  {
     path: '/case-manager',
     icon: 'deploymentUnit',
     name: '案件管理',

@@ -104,6 +104,12 @@ export default function access(
     canManageTaskCategories: permissions.includes(
       'biz-parameters.task-category.manage',
     ),
+    canViewChannelTemplateAuth: permissions.includes(
+      'template-management.channel-template-auth.view',
+    ),
+    canManageChannelTemplateAuth: permissions.includes(
+      'template-management.channel-template-auth.manage',
+    ),
     canViewBizParameters:
       permissions.includes('biz-parameters.portfolio-rate.view') ||
       permissions.includes('biz-parameters.agent-rate.view') ||
@@ -117,6 +123,9 @@ export default function access(
       permissions.includes('biz-parameters.task-category.view') ||
       permissions.includes('biz-parameters.operation-link.view') ||
       permissions.includes('biz-parameters.tab-page-link.view'),
+    canViewTemplateManagement: permissions.includes(
+      'template-management.channel-template-auth.view',
+    ),
     canViewOperationLinks: permissions.includes(
       'biz-parameters.operation-link.view',
     ),

@@ -362,6 +362,17 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
 
   if (
     hasUrl(
+      '/template-management/channel-template-auth',
+      '/default/template-management/channel-template-auth',
+      'base/channel/tmptasktypeauthlist.jsp',
+    )
+  ) {
+    permissions.add('template-management.channel-template-auth.view');
+    permissions.add('template-management.channel-template-auth.manage');
+  }
+
+  if (
+    hasUrl(
       '/system-admin/maintain-history',
       '/default/system-admin/maintain-history',
       'base/log/maintainHistory.jsp',
