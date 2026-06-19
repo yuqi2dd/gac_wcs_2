@@ -36,7 +36,7 @@ describe('outbound-phone api', () => {
     });
 
     expect(getApi).toHaveBeenCalledWith(
-      '/wcs/bizparameters/outbound-phone/query',
+      '/bizparameters/outbound-phone/query',
       {
         params: {
           page: 1,
@@ -55,7 +55,7 @@ describe('outbound-phone api', () => {
     await checkOutboundPhoneNo('123456', 'SAP001');
 
     expect(getApi).toHaveBeenCalledWith(
-      '/wcs/bizparameters/outbound-phone/check-phone-no',
+      '/bizparameters/outbound-phone/check-phone-no',
       {
         params: {
           phoneNo: '123456',
@@ -71,7 +71,7 @@ describe('outbound-phone api', () => {
     await deleteOutboundPhone('SAP001');
 
     expect(deleteApi).toHaveBeenCalledWith(
-      '/wcs/bizparameters/outbound-phone/remove/SAP001',
+      '/bizparameters/outbound-phone/remove/SAP001',
     );
   });
 });

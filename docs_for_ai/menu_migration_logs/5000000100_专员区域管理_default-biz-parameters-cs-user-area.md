@@ -25,22 +25,22 @@
 - 旧 WebAction: `WCS/src/net/atos/wcs/csuserarea/web/CsUserAreaWebAction.java`
 
 ## JSP 功能盘点与迁移映射
-- 列表查询: 按用户筛选映射记录 -> 新接口 `GET /wcs/csuserarea/query?userId=...`
+- 列表查询: 按用户筛选映射记录 -> 新接口 `GET /csuserarea/query?userId=...`
 - 新增:
   - 选择专员类型、岗位、用户、区域、类型、外包诉讼标识、逾期区间
   - 岗位变化触发用户联动
   - 逾期区间校验 `odDaysStart < odDaysEnd`
-  - 新接口 `POST /wcs/csuserarea/add`
+  - 新接口 `POST /csuserarea/add`
 - 编辑:
   - 旧系统仅允许修改逾期区间
   - 新实现保持一致，仅开放 `odDaysStart` 和 `odDaysEnd`
-  - 新接口 `GET /wcs/csuserarea/preupdate` + `POST /wcs/csuserarea/update`
+  - 新接口 `GET /csuserarea/preupdate` + `POST /csuserarea/update`
 - 删除:
   - 列表行删除指定映射
-  - 新接口 `POST /wcs/csuserarea/remove`
+  - 新接口 `POST /csuserarea/remove`
 - 岗位用户联动:
   - 旧 Ajax `objectEvent=QueryUser`
-  - 新接口 `GET /wcs/csuserarea/users-by-position`
+  - 新接口 `GET /csuserarea/users-by-position`
 
 ## 新实现入口
 

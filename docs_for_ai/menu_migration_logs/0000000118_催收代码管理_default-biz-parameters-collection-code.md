@@ -53,13 +53,13 @@
   - Repository: `.../CollectionCodeRepository.java`
   - DTO/Request/Response: `.../CollectionCodeDtos.java`
 - API
-  - `GET /wcs/collectioncode/query`
-  - `GET /wcs/collectioncode/preadd`
-  - `GET /wcs/collectioncode/detail`
-  - `GET /wcs/collectioncode/preupdate`
-  - `POST /wcs/collectioncode/add`
-  - `POST /wcs/collectioncode/update`
-  - `POST /wcs/collectioncode/remove`
+  - `GET /collectioncode/query`
+  - `GET /collectioncode/preadd`
+  - `GET /collectioncode/detail`
+  - `GET /collectioncode/preupdate`
+  - `POST /collectioncode/add`
+  - `POST /collectioncode/update`
+  - `POST /collectioncode/remove`
 
 ## 数据与校验
 - 表: `CT_COLLECTION_CODE`

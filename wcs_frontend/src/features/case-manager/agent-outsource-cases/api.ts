@@ -7,14 +7,14 @@ import type {
 } from './types';
 
 export const getAgentOutsourceCaseInit = () =>
-  getApi<AgentOutsourceCaseInitResponse>('/wcs/case-manager/agent-outsource-cases/init');
+  getApi<AgentOutsourceCaseInitResponse>('/case-manager/agent-outsource-cases/init');
 
 export const queryAgentOutsourceCases = (payload: AgentOutsourceCaseQueryRequest) =>
-  postApi<AgentOutsourceCaseQueryResponse>('/wcs/case-manager/agent-outsource-cases/query', payload);
+  postApi<AgentOutsourceCaseQueryResponse>('/case-manager/agent-outsource-cases/query', payload);
 
 export const getAgentOutsourceCaseDetail = (taskId: string, taskCategoryId?: string) =>
   getApi<CollectionTaskDetailDto>(
-    `/wcs/case-manager/agent-outsource-cases/detail/${encodeURIComponent(taskId)}`,
+    `/case-manager/agent-outsource-cases/detail/${encodeURIComponent(taskId)}`,
     {
       params: {
         ...(taskCategoryId ? { taskCategoryId } : {}),
@@ -27,7 +27,7 @@ export const getNextAgentOutsourceCase = (
   payload: AgentOutsourceCaseQueryRequest,
 ) =>
   getApi<CollectionTaskNextTaskResponse>(
-    '/wcs/case-manager/agent-outsource-cases/next-task',
+    '/case-manager/agent-outsource-cases/next-task',
     {
       params: {
         currentTaskId,

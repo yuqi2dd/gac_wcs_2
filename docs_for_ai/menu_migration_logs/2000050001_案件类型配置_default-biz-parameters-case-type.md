@@ -16,19 +16,19 @@
 - 页面复用 `app-data-list` 展示案件类型列表。
 - 查询表单支持案件类型ID、案件类型名称、案件类型名称（英）。
 - 新增、编辑、查看弹窗复用 `FormModalService`。
-- 接口服务为 `case-type.service.ts`，路径为 `/wcs/task/casetype/*`。
+- 接口服务为 `case-type.service.ts`，路径为 `/task/casetype/*`。
 
 ## 后端接口
 
 统一响应结构为 `{ code, message, data, traceId }`，成功 `code = 200`。
 
-- `GET /wcs/task/casetype/query`: 分页查询案件类型。
-- `GET /wcs/task/casetype/preadd`: 新增前置接口。
-- `POST /wcs/task/casetype/add`: 新增案件类型。
-- `GET /wcs/task/casetype/preupdate`: 获取编辑表单数据。
-- `POST /wcs/task/casetype/update`: 更新案件类型。
-- `GET /wcs/task/casetype/viewdetail`: 查询案件类型详情。
-- `DELETE /wcs/task/casetype/remove/{caseTypeId}`: 删除案件类型。
+- `GET /task/casetype/query`: 分页查询案件类型。
+- `GET /task/casetype/preadd`: 新增前置接口。
+- `POST /task/casetype/add`: 新增案件类型。
+- `GET /task/casetype/preupdate`: 获取编辑表单数据。
+- `POST /task/casetype/update`: 更新案件类型。
+- `GET /task/casetype/viewdetail`: 查询案件类型详情。
+- `DELETE /task/casetype/remove/{caseTypeId}`: 删除案件类型。
 
 ## 数据库依赖
 

@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/case-manager/collection-tasks")
+@RequestMapping("/case-manager/collection-tasks")
 public class CollectionTaskController {
 
     private final CollectionTaskService collectionTaskService;

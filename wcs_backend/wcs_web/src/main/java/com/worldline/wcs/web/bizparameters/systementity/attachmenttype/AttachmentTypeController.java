@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/systementity/attachmenttype")
+@RequestMapping("/systementity/attachmenttype")
 public class AttachmentTypeController {
 
     private final AttachmentTypeService attachmentTypeService;

@@ -48,7 +48,7 @@ class RepaymentPlanTabControllerTest {
                                 "2026-01-20",
                                 "3"))));
 
-        mockMvc.perform(get("/wcs/case-manager/collection-tasks/tabs/repayment-plan")
+        mockMvc.perform(get("/case-manager/collection-tasks/tabs/repayment-plan")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("taskId", "TASK-1")

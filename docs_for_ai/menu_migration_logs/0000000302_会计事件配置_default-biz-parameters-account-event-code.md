@@ -53,13 +53,13 @@
   - 查询字段覆盖旧 metadata 中主要可查询项，折叠区承载次要字段。
   - 新增和编辑表单在提交前统一 `trim`，并把 `eventKey` 转为大写。
 - 后端:
-  - `GET /wcs/account/event/code/query`
-  - `GET /wcs/account/event/code/viewdetail`
-  - `GET /wcs/account/event/code/preadd`
-  - `POST /wcs/account/event/code/add`
-  - `GET /wcs/account/event/code/preupdate`
-  - `POST /wcs/account/event/code/update`
-  - `DELETE /wcs/account/event/code/remove/{eventKey}`
+  - `GET /account/event/code/query`
+  - `GET /account/event/code/viewdetail`
+  - `GET /account/event/code/preadd`
+  - `POST /account/event/code/add`
+  - `GET /account/event/code/preupdate`
+  - `POST /account/event/code/update`
+  - `DELETE /account/event/code/remove/{eventKey}`
 
 ## 数据库与访问方式
 

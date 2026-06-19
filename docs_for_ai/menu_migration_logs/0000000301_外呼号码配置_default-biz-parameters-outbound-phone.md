@@ -42,18 +42,18 @@
   - 映射模态框支持列表、新增、删除
   - 创建/编辑时前端先调用唯一性校验接口，再提交保存
 - 后端:
-  - `GET /wcs/bizparameters/outbound-phone/query`
-  - `GET /wcs/bizparameters/outbound-phone/preadd`
-  - `POST /wcs/bizparameters/outbound-phone/add`
-  - `GET /wcs/bizparameters/outbound-phone/preupdate`
-  - `POST /wcs/bizparameters/outbound-phone/update`
-  - `GET /wcs/bizparameters/outbound-phone/viewdetail`
-  - `DELETE /wcs/bizparameters/outbound-phone/remove/{sapId}`
-  - `GET /wcs/bizparameters/outbound-phone/check-phone-no`
-  - `GET /wcs/bizparameters/outbound-phone/category-mapping/query`
-  - `GET /wcs/bizparameters/outbound-phone/category-mapping/preadd`
-  - `POST /wcs/bizparameters/outbound-phone/category-mapping/add`
-  - `DELETE /wcs/bizparameters/outbound-phone/category-mapping/remove/{id}`
+  - `GET /bizparameters/outbound-phone/query`
+  - `GET /bizparameters/outbound-phone/preadd`
+  - `POST /bizparameters/outbound-phone/add`
+  - `GET /bizparameters/outbound-phone/preupdate`
+  - `POST /bizparameters/outbound-phone/update`
+  - `GET /bizparameters/outbound-phone/viewdetail`
+  - `DELETE /bizparameters/outbound-phone/remove/{sapId}`
+  - `GET /bizparameters/outbound-phone/check-phone-no`
+  - `GET /bizparameters/outbound-phone/category-mapping/query`
+  - `GET /bizparameters/outbound-phone/category-mapping/preadd`
+  - `POST /bizparameters/outbound-phone/category-mapping/add`
+  - `DELETE /bizparameters/outbound-phone/category-mapping/remove/{id}`
 
 ## 数据库依赖
 

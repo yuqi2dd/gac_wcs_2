@@ -10,32 +10,32 @@ import type {
 } from './types';
 
 export const queryMandatoryCollStages = () =>
-  getApi<MandatoryCollStageOption[]>('/wcs/case-manager/mandatory-coll/stages');
+  getApi<MandatoryCollStageOption[]>('/case-manager/mandatory-coll/stages');
 
 export const queryMandatoryCollCreatePage = (payload: MandatoryCollCreateQueryPayload) =>
-  postApi<MandatoryCollCreatePage>('/wcs/case-manager/mandatory-coll/create/query', payload);
+  postApi<MandatoryCollCreatePage>('/case-manager/mandatory-coll/create/query', payload);
 
 export const submitMandatoryCollCreate = (contractNos: string[], stageTag: string) =>
-  postApi<MandatoryCollBatchActionResult>('/wcs/case-manager/mandatory-coll/create/submit', {
+  postApi<MandatoryCollBatchActionResult>('/case-manager/mandatory-coll/create/submit', {
     contractNos,
     stageTag,
   });
 
 export const queryMandatoryCollManagePage = (payload: MandatoryCollManageQueryPayload) =>
-  postApi<MandatoryCollManagePage>('/wcs/case-manager/mandatory-coll/manage/query', payload);
+  postApi<MandatoryCollManagePage>('/case-manager/mandatory-coll/manage/query', payload);
 
 export const cancelMandatoryColl = (contractNos: string[]) =>
-  postApi<MandatoryCollBatchActionResult>('/wcs/case-manager/mandatory-coll/manage/cancel', {
+  postApi<MandatoryCollBatchActionResult>('/case-manager/mandatory-coll/manage/cancel', {
     contractNos,
   });
 
 export const updateMandatoryCollStage = (contractNos: string[], stageTag: string) =>
-  postApi<MandatoryCollBatchActionResult>('/wcs/case-manager/mandatory-coll/manage/update-stage', {
+  postApi<MandatoryCollBatchActionResult>('/case-manager/mandatory-coll/manage/update-stage', {
     contractNos,
     stageTag,
   });
 
 export const queryMandatoryCollHistory = (contractNo: string) =>
   getApi<MandatoryCollHistoryRow[]>(
-    `/wcs/case-manager/mandatory-coll/manage/history/${encodeURIComponent(contractNo)}`,
+    `/case-manager/mandatory-coll/manage/history/${encodeURIComponent(contractNo)}`,
   );

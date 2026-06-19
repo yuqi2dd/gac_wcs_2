@@ -24,7 +24,7 @@ describe('collection-code api', () => {
 
     await queryCollectionCodes({ page: 2, size: 20 });
 
-    expect(getApi).toHaveBeenCalledWith('/wcs/collectioncode/query', {
+    expect(getApi).toHaveBeenCalledWith('/collectioncode/query', {
       params: {
         page: 2,
         size: 20,
@@ -37,7 +37,7 @@ describe('collection-code api', () => {
 
     await deleteCollectionCode('COLL0001');
 
-    expect(postApi).toHaveBeenCalledWith('/wcs/collectioncode/remove', {
+    expect(postApi).toHaveBeenCalledWith('/collectioncode/remove', {
       collectionCodeId: ['COLL0001'],
     });
   });

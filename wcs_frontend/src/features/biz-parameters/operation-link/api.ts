@@ -11,7 +11,7 @@ export const queryOperationLinks = (payload: {
   size: number;
   filters?: OperationLinkFilters;
 }) =>
-  getApi<OperationLinkQueryResponse>('/wcs/operatetab/operatelink/query', {
+  getApi<OperationLinkQueryResponse>('/operatetab/operatelink/query', {
     params: {
       page: payload.page,
       size: payload.size,
@@ -20,11 +20,11 @@ export const queryOperationLinks = (payload: {
   });
 
 export const getOperationLinkPreAdd = () =>
-  getApi<OperationLinkPreAddResponse>('/wcs/operatetab/operatelink/preadd');
+  getApi<OperationLinkPreAddResponse>('/operatetab/operatelink/preadd');
 
 export const createOperationLink = (payload: OperationLinkCreatePayload) =>
-  postApi<void>('/wcs/operatetab/operatelink/add', payload);
+  postApi<void>('/operatetab/operatelink/add', payload);
 
 export const deleteOperationLink = (id: string) =>
-  postApi<void>('/wcs/operatetab/operatelink/delete', { id });
+  postApi<void>('/operatetab/operatelink/delete', { id });
 

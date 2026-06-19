@@ -17,7 +17,7 @@ export const queryOutboundPhones = (payload: {
   size: number;
   filters?: OutboundPhoneQueryFilters;
 }) =>
-  getApi<OutboundPhoneQueryResponse>('/wcs/bizparameters/outbound-phone/query', {
+  getApi<OutboundPhoneQueryResponse>('/bizparameters/outbound-phone/query', {
     params: {
       page: payload.page,
       size: payload.size,
@@ -26,30 +26,30 @@ export const queryOutboundPhones = (payload: {
   });
 
 export const getOutboundPhonePreAdd = () =>
-  getApi<OutboundPhonePreAddResponse>('/wcs/bizparameters/outbound-phone/preadd');
+  getApi<OutboundPhonePreAddResponse>('/bizparameters/outbound-phone/preadd');
 
 export const createOutboundPhone = (payload: OutboundPhoneSaveRequest) =>
-  postApi<void>('/wcs/bizparameters/outbound-phone/add', payload);
+  postApi<void>('/bizparameters/outbound-phone/add', payload);
 
 export const getOutboundPhonePreUpdate = (sapId: string) =>
   getApi<OutboundPhonePreUpdateResponse>(
-    '/wcs/bizparameters/outbound-phone/preupdate',
+    '/bizparameters/outbound-phone/preupdate',
     {
       params: { sapId },
     },
   );
 
 export const updateOutboundPhone = (payload: OutboundPhoneSaveRequest) =>
-  postApi<void>('/wcs/bizparameters/outbound-phone/update', payload);
+  postApi<void>('/bizparameters/outbound-phone/update', payload);
 
 export const getOutboundPhoneDetail = (sapId: string) =>
-  getApi<OutboundPhoneRecord>('/wcs/bizparameters/outbound-phone/viewdetail', {
+  getApi<OutboundPhoneRecord>('/bizparameters/outbound-phone/viewdetail', {
     params: { sapId },
   });
 
 export const deleteOutboundPhone = (sapId: string) =>
   deleteApi<void>(
-    `/wcs/bizparameters/outbound-phone/remove/${encodeURIComponent(sapId)}`,
+    `/bizparameters/outbound-phone/remove/${encodeURIComponent(sapId)}`,
   );
 
 export const checkOutboundPhoneNo = (
@@ -57,7 +57,7 @@ export const checkOutboundPhoneNo = (
   excludeSapId?: string,
 ) =>
   getApi<OutboundPhoneCheckResponse>(
-    '/wcs/bizparameters/outbound-phone/check-phone-no',
+    '/bizparameters/outbound-phone/check-phone-no',
     {
       params: {
         phoneNo,
@@ -68,24 +68,24 @@ export const checkOutboundPhoneNo = (
 
 export const queryOutboundPhoneMappings = () =>
   getApi<OutboundPhoneCategoryMappingRow[]>(
-    '/wcs/bizparameters/outbound-phone/category-mapping/query',
+    '/bizparameters/outbound-phone/category-mapping/query',
   );
 
 export const getOutboundPhoneMappingPreAdd = () =>
   getApi<OutboundPhoneCategoryMappingPreAddResponse>(
-    '/wcs/bizparameters/outbound-phone/category-mapping/preadd',
+    '/bizparameters/outbound-phone/category-mapping/preadd',
   );
 
 export const addOutboundPhoneMapping = (
   payload: OutboundPhoneCategoryMappingAddRequest,
 ) =>
   postApi<void>(
-    '/wcs/bizparameters/outbound-phone/category-mapping/add',
+    '/bizparameters/outbound-phone/category-mapping/add',
     payload,
   );
 
 export const deleteOutboundPhoneMapping = (id: string) =>
   deleteApi<void>(
-    `/wcs/bizparameters/outbound-phone/category-mapping/remove/${encodeURIComponent(id)}`,
+    `/bizparameters/outbound-phone/category-mapping/remove/${encodeURIComponent(id)}`,
   );
 

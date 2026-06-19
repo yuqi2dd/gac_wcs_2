@@ -50,7 +50,7 @@ class EtChargeRuleControllerTest {
                         new BigDecimal("12.34"),
                         "备注")));
 
-        mockMvc.perform(post("/wcs/bizparameters/et-charge-rule/query"))
+        mockMvc.perform(post("/bizparameters/et-charge-rule/query"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data[0].id").value("RULE-1"))
@@ -74,7 +74,7 @@ class EtChargeRuleControllerTest {
                 new BigDecimal("5.50"),
                 "备注");
 
-        mockMvc.perform(put("/wcs/bizparameters/et-charge-rule/update/RULE-1")
+        mockMvc.perform(put("/bizparameters/et-charge-rule/update/RULE-1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -83,7 +83,7 @@ class EtChargeRuleControllerTest {
 
     @Test
     void deleteEndpointReturnsOk() throws Exception {
-        mockMvc.perform(delete("/wcs/bizparameters/et-charge-rule/delete/RULE-1"))
+        mockMvc.perform(delete("/bizparameters/et-charge-rule/delete/RULE-1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
     }

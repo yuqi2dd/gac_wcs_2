@@ -56,7 +56,7 @@ describe('account-event-code api', () => {
       amountDec: ' amount ',
     });
 
-    expect(postApi).toHaveBeenCalledWith('/wcs/account/event/code/add', {
+    expect(postApi).toHaveBeenCalledWith('/account/event/code/add', {
       eventKey: 'EVT_KEY',
       mainEventType: '1001',
       mainEventDec: 'main',

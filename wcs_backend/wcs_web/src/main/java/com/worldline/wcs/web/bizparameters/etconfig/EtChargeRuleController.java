@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/bizparameters/et-charge-rule")
+@RequestMapping("/bizparameters/et-charge-rule")
 public class EtChargeRuleController {
 
     private final EtChargeRuleService etChargeRuleService;

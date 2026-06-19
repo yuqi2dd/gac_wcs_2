@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/systementity/clientgroupcode")
+@RequestMapping("/systementity/clientgroupcode")
 public class ClientGroupCodeController {
 
     private static final String USER_ID_HEADER = "X-User-Id";

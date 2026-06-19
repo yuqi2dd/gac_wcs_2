@@ -41,7 +41,7 @@ class PortfolioFreqControllerTest {
                         true,
                         true));
 
-        mockMvc.perform(get("/wcs/portfolio/freq/query").param("page", "1").param("size", "10"))
+        mockMvc.perform(get("/portfolio/freq/query").param("page", "1").param("size", "10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data.total").value(1));
@@ -49,7 +49,7 @@ class PortfolioFreqControllerTest {
 
     @Test
     void updateEndpointAcceptsPayload() throws Exception {
-        mockMvc.perform(post("/wcs/portfolio/freq/update")
+        mockMvc.perform(post("/portfolio/freq/update")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(new PortfolioFreqUpdateRequest("FIELD_COLL", 7))))
                 .andExpect(status().isOk())

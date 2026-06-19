@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/case-manager/collection-tasks/tabs/collection-history")
+@RequestMapping("/case-manager/collection-tasks/tabs/collection-history")
 public class CollectionHistoryTabController {
 
     private final CollectionHistoryTabService collectionHistoryTabService;

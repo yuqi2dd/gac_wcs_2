@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 功能按钮配置接口，提供列表查询、下拉数据、新增和删除能力。
  */
 @RestController
-@RequestMapping("/wcs/operatetab/operatelink")
+@RequestMapping("/operatetab/operatelink")
 public class OperationLinkController {
 
     private final OperationLinkService operationLinkService;

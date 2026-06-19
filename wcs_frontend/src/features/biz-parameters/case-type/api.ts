@@ -12,7 +12,7 @@ export const queryCaseTypes = (payload: {
   size: number;
   filters?: CaseTypeQueryFilters;
 }) =>
-  getApi<CaseTypeQueryResponse>('/wcs/task/casetype/query', {
+  getApi<CaseTypeQueryResponse>('/task/casetype/query', {
     params: {
       page: payload.page,
       size: payload.size,
@@ -21,23 +21,23 @@ export const queryCaseTypes = (payload: {
   });
 
 export const getCaseTypePreAdd = () =>
-  getApi<void>('/wcs/task/casetype/preadd');
+  getApi<void>('/task/casetype/preadd');
 
 export const createCaseType = (payload: CaseTypeSaveRequest) =>
-  postApi<void>('/wcs/task/casetype/add', payload);
+  postApi<void>('/task/casetype/add', payload);
 
 export const getCaseTypePreUpdate = (caseTypeId: string) =>
-  getApi<CaseTypePreUpdateResponse>('/wcs/task/casetype/preupdate', {
+  getApi<CaseTypePreUpdateResponse>('/task/casetype/preupdate', {
     params: { caseTypeId },
   });
 
 export const updateCaseType = (payload: CaseTypeSaveRequest) =>
-  postApi<void>('/wcs/task/casetype/update', payload);
+  postApi<void>('/task/casetype/update', payload);
 
 export const getCaseTypeDetail = (caseTypeId: string) =>
-  getApi<CaseTypeDto>('/wcs/task/casetype/viewdetail', {
+  getApi<CaseTypeDto>('/task/casetype/viewdetail', {
     params: { caseTypeId },
   });
 
 export const deleteCaseType = (caseTypeId: string) =>
-  deleteApi<void>(`/wcs/task/casetype/remove/${encodeURIComponent(caseTypeId)}`);
+  deleteApi<void>(`/task/casetype/remove/${encodeURIComponent(caseTypeId)}`);

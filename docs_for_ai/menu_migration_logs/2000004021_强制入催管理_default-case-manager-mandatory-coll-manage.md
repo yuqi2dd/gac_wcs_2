@@ -17,12 +17,12 @@
 - 入口 `objectEvent`: `Query`
 - WebAction: `WCS/src/net/atos/wcs/base/mandatoryColl/web/MandatoryCollManaWebAction.java`
 - 旧动作映射
-  - 管理查询 -> `POST /wcs/case-manager/mandatory-coll/manage/query`
-  - 批量取消入催 -> `POST /wcs/case-manager/mandatory-coll/manage/cancel`
-  - 批量修改入催阶段 -> `POST /wcs/case-manager/mandatory-coll/manage/update-stage`
-  - 操作历史 -> `GET /wcs/case-manager/mandatory-coll/manage/history/{contractNo}`
-  - 入催阶段下拉 -> `GET /wcs/case-manager/mandatory-coll/stages`
-  - 行内 `查看` -> 复用现有 `/wcs/case-manager/collection-tasks/detail/{taskId}` 详情能力
+  - 管理查询 -> `POST /case-manager/mandatory-coll/manage/query`
+  - 批量取消入催 -> `POST /case-manager/mandatory-coll/manage/cancel`
+  - 批量修改入催阶段 -> `POST /case-manager/mandatory-coll/manage/update-stage`
+  - 操作历史 -> `GET /case-manager/mandatory-coll/manage/history/{contractNo}`
+  - 入催阶段下拉 -> `GET /case-manager/mandatory-coll/stages`
+  - 行内 `查看` -> 复用现有 `/case-manager/collection-tasks/detail/{taskId}` 详情能力
 
 ## JSP 功能盘点
 
@@ -109,11 +109,11 @@
   - `MandatoryCollHistoryRow`
   - `MandatoryCollStageOption`
 - API
-  - `GET /wcs/case-manager/mandatory-coll/stages`
-  - `POST /wcs/case-manager/mandatory-coll/manage/query`
-  - `POST /wcs/case-manager/mandatory-coll/manage/cancel`
-  - `POST /wcs/case-manager/mandatory-coll/manage/update-stage`
-  - `GET /wcs/case-manager/mandatory-coll/manage/history/{contractNo}`
+  - `GET /case-manager/mandatory-coll/stages`
+  - `POST /case-manager/mandatory-coll/manage/query`
+  - `POST /case-manager/mandatory-coll/manage/cancel`
+  - `POST /case-manager/mandatory-coll/manage/update-stage`
+  - `GET /case-manager/mandatory-coll/manage/history/{contractNo}`
 
 ## 数据库依赖与访问方式
 

@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/bizparameters/outbound-phone")
+@RequestMapping("/bizparameters/outbound-phone")
 public class OutboundPhoneController {
 
     private final OutboundPhoneService outboundPhoneService;

@@ -14,14 +14,14 @@
 - 详情工作台: `WCS/war/base/task/taskview.jsp`
 - WebAction: `WCS/src/net/atos/wcs/task/web/TaskManagerWebAction.java`
 - 旧 `objectEvent` 到新接口
-  - `QueryTaskList` -> `POST /wcs/case-manager/collection-tasks/query`
-  - `QueryTask` / `TaskSearch` -> `GET /wcs/case-manager/collection-tasks/detail/{taskId}`
-  - `GetNextTask` -> `GET /wcs/case-manager/collection-tasks/next-task`
-  - `PreTransfer` -> `GET /wcs/case-manager/collection-tasks/transfer-options`
-  - `Transfer` -> `POST /wcs/case-manager/collection-tasks/transfer`
-  - `CloseManualTask` -> `POST /wcs/case-manager/collection-tasks/close-manual`
-  - `CloseClosingTask` -> `POST /wcs/case-manager/collection-tasks/close-closing`
-  - `DesensitizationAuth.BatchApply` -> `POST /wcs/case-manager/collection-tasks/batch-desensitization`
+  - `QueryTaskList` -> `POST /case-manager/collection-tasks/query`
+  - `QueryTask` / `TaskSearch` -> `GET /case-manager/collection-tasks/detail/{taskId}`
+  - `GetNextTask` -> `GET /case-manager/collection-tasks/next-task`
+  - `PreTransfer` -> `GET /case-manager/collection-tasks/transfer-options`
+  - `Transfer` -> `POST /case-manager/collection-tasks/transfer`
+  - `CloseManualTask` -> `POST /case-manager/collection-tasks/close-manual`
+  - `CloseClosingTask` -> `POST /case-manager/collection-tasks/close-closing`
+  - `DesensitizationAuth.BatchApply` -> `POST /case-manager/collection-tasks/batch-desensitization`
 
 ## JSP 功能盘点
 
@@ -84,15 +84,15 @@
   - `CollectionTaskTabPageDto`
   - `CollectionTaskTransferOptionsResponse`
 - API
-  - `GET /wcs/case-manager/collection-tasks/categories`
-  - `POST /wcs/case-manager/collection-tasks/query`
-  - `GET /wcs/case-manager/collection-tasks/detail/{taskId}`
-  - `GET /wcs/case-manager/collection-tasks/next-task`
-  - `GET /wcs/case-manager/collection-tasks/transfer-options`
-  - `POST /wcs/case-manager/collection-tasks/transfer`
-  - `POST /wcs/case-manager/collection-tasks/close-manual`
-  - `POST /wcs/case-manager/collection-tasks/close-closing`
-  - `POST /wcs/case-manager/collection-tasks/batch-desensitization`
+  - `GET /case-manager/collection-tasks/categories`
+  - `POST /case-manager/collection-tasks/query`
+  - `GET /case-manager/collection-tasks/detail/{taskId}`
+  - `GET /case-manager/collection-tasks/next-task`
+  - `GET /case-manager/collection-tasks/transfer-options`
+  - `POST /case-manager/collection-tasks/transfer`
+  - `POST /case-manager/collection-tasks/close-manual`
+  - `POST /case-manager/collection-tasks/close-closing`
+  - `POST /case-manager/collection-tasks/batch-desensitization`
 
 ## 数据库依赖与访问方式
 

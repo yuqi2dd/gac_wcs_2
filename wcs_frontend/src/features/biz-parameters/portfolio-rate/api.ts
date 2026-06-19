@@ -6,14 +6,14 @@ import type {
 } from './types';
 
 export const queryPortfolioFreqs = (payload: { page: number; size: number }) =>
-  getApi<PortfolioFreqQueryResponse>('/wcs/portfolio/freq/query', {
+  getApi<PortfolioFreqQueryResponse>('/portfolio/freq/query', {
     params: payload,
   });
 
 export const getPortfolioFreqDetail = (caseTypeId: string) =>
-  getApi<PortfolioFreqDto>('/wcs/portfolio/freq/detail', {
+  getApi<PortfolioFreqDto>('/portfolio/freq/detail', {
     params: { caseTypeId },
   });
 
 export const updatePortfolioFreq = (payload: PortfolioFreqUpdateRequest) =>
-  postApi<void>('/wcs/portfolio/freq/update', payload);
+  postApi<void>('/portfolio/freq/update', payload);

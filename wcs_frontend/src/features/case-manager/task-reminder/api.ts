@@ -7,7 +7,7 @@ import type {
 } from './types';
 
 export const queryTaskReminders = (payload: { page: number; size: number }) =>
-  getApi<TaskReminderQueryResponse>('/wcs/case-manager/task-reminder/query', {
+  getApi<TaskReminderQueryResponse>('/case-manager/task-reminder/query', {
     params: {
       page: payload.page,
       size: payload.size,
@@ -15,7 +15,7 @@ export const queryTaskReminders = (payload: { page: number; size: number }) =>
   });
 
 export const openTaskReminder = (payload: TaskReminderOpenRequest) =>
-  postApi<TaskReminderDetail>('/wcs/case-manager/task-reminder/open', payload);
+  postApi<TaskReminderDetail>('/case-manager/task-reminder/open', payload);
 
 export const deleteTaskReminders = (payload: TaskReminderDeleteRequest) =>
-  postApi<void>('/wcs/case-manager/task-reminder/delete', payload);
+  postApi<void>('/case-manager/task-reminder/delete', payload);

@@ -59,9 +59,9 @@
   - 页面组件: `portfolio-rate.component.ts`
   - 弹窗表单: `portfolio-rate-form.config.ts`
 - 后端:
-  - `GET /wcs/portfolio/freq/query`
-  - `GET /wcs/portfolio/freq/detail`
-  - `POST /wcs/portfolio/freq/update`
+  - `GET /portfolio/freq/query`
+  - `GET /portfolio/freq/detail`
+  - `POST /portfolio/freq/update`
 - 数据访问:
   - 表: `PORTFOLIO_FREQ`
   - 主键: `CASE_TYPE_ID`

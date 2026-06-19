@@ -28,20 +28,20 @@
 ## JSP 功能盘点与迁移映射
 - 列表:
   - 展示外包公司 ID/名称和一手到八手费率
-  - 新接口 `GET /wcs/agentrate/query`
+  - 新接口 `GET /agentrate/query`
 - 查看:
   - 行内查看费率明细
-  - 新接口 `GET /wcs/agentrate/view?agentId=...`
+  - 新接口 `GET /agentrate/view?agentId=...`
 - 新增:
   - 仅可选择未配置费率的外包公司
   - 维护一手到八手费率
-  - 新接口 `GET /wcs/agentrate/preadd` + `POST /wcs/agentrate/add`
+  - 新接口 `GET /agentrate/preadd` + `POST /agentrate/add`
 - 编辑:
   - 外包公司只读，允许更新一手到八手费率
-  - 新接口 `POST /wcs/agentrate/update`
+  - 新接口 `POST /agentrate/update`
 - 删除:
   - 列表行删除，保留确认提示
-  - 新接口 `POST /wcs/agentrate/delete`
+  - 新接口 `POST /agentrate/delete`
 
 ## 新实现入口
 

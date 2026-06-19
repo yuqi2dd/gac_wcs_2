@@ -15,10 +15,10 @@
 - 相关 JSP: `WCS/war/collection/agent/cs/smeCaselist.jsp`
 - WebAction: `WCS/src/net/atos/wcs/agent/cs/web/AgentCaseManagerWebAction.java`
 - 旧 `objectEvent` 到新接口
-  - `Query` -> `POST /wcs/case-manager/agent-outsource-cases/query`
-  - `QueryCase` -> `GET /wcs/case-manager/agent-outsource-cases/detail/{taskId}`
-  - 列表上下文下一条 -> `GET /wcs/case-manager/agent-outsource-cases/next-task`
-  - 详情内转派/关闭/批量脱敏 -> 复用现有 `/wcs/case-manager/collection-tasks/**`
+  - `Query` -> `POST /case-manager/agent-outsource-cases/query`
+  - `QueryCase` -> `GET /case-manager/agent-outsource-cases/detail/{taskId}`
+  - 列表上下文下一条 -> `GET /case-manager/agent-outsource-cases/next-task`
+  - 详情内转派/关闭/批量脱敏 -> 复用现有 `/case-manager/collection-tasks/**`
 
 ## JSP 功能盘点
 
@@ -92,10 +92,10 @@
 - Controller: `com.worldline.wcs.web.casemanager.agentoutsourcecases.AgentOutsourceCaseController`
 - Service: `com.worldline.wcs.web.casemanager.agentoutsourcecases.AgentOutsourceCaseService`
 - API
-  - `GET /wcs/case-manager/agent-outsource-cases/init`
-  - `POST /wcs/case-manager/agent-outsource-cases/query`
-  - `GET /wcs/case-manager/agent-outsource-cases/detail/{taskId}`
-  - `GET /wcs/case-manager/agent-outsource-cases/next-task`
+  - `GET /case-manager/agent-outsource-cases/init`
+  - `POST /case-manager/agent-outsource-cases/query`
+  - `GET /case-manager/agent-outsource-cases/detail/{taskId}`
+  - `GET /case-manager/agent-outsource-cases/next-task`
 
 ## 数据库依赖与访问方式
 

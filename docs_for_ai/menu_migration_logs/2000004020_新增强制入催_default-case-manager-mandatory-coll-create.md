@@ -19,10 +19,10 @@
 - WebAction: `WCS/src/net/atos/wcs/base/mandatoryColl/web/ContractQueryMCWebAction.java`
 - 旧动作映射
   - `View` -> 新前端创建页入口
-  - 查询 `McContract` -> `POST /wcs/case-manager/mandatory-coll/create/query`
-  - 批量强制入催 -> `POST /wcs/case-manager/mandatory-coll/create/submit`
-  - 入催阶段下拉 -> `GET /wcs/case-manager/mandatory-coll/stages`
-  - 行内 `查看` -> 复用现有 `/wcs/case-manager/collection-tasks/detail/{taskId}` 详情能力
+  - 查询 `McContract` -> `POST /case-manager/mandatory-coll/create/query`
+  - 批量强制入催 -> `POST /case-manager/mandatory-coll/create/submit`
+  - 入催阶段下拉 -> `GET /case-manager/mandatory-coll/stages`
+  - 行内 `查看` -> 复用现有 `/case-manager/collection-tasks/detail/{taskId}` 详情能力
 
 ## JSP 功能盘点
 
@@ -106,9 +106,9 @@
   - `MandatoryCollBatchActionResult`
   - `MandatoryCollStageOption`
 - API
-  - `GET /wcs/case-manager/mandatory-coll/stages`
-  - `POST /wcs/case-manager/mandatory-coll/create/query`
-  - `POST /wcs/case-manager/mandatory-coll/create/submit`
+  - `GET /case-manager/mandatory-coll/stages`
+  - `POST /case-manager/mandatory-coll/create/query`
+  - `POST /case-manager/mandatory-coll/create/submit`
 
 ## 数据库依赖与访问方式
 

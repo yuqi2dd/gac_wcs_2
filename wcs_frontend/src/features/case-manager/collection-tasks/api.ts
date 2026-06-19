@@ -10,7 +10,7 @@ import type {
 } from './types';
 
 export const queryCollectionTasks = (payload: CollectionTaskQueryRequest) =>
-  postApi<CollectionTaskQueryResponse>('/wcs/case-manager/collection-tasks/query', payload);
+  postApi<CollectionTaskQueryResponse>('/case-manager/collection-tasks/query', payload);
 
 export const getCollectionTaskDetail = (
   taskId: string,
@@ -18,7 +18,7 @@ export const getCollectionTaskDetail = (
   type?: string,
 ) =>
   getApi<CollectionTaskDetailDto>(
-    `/wcs/case-manager/collection-tasks/detail/${encodeURIComponent(taskId)}`,
+    `/case-manager/collection-tasks/detail/${encodeURIComponent(taskId)}`,
     {
       params: {
         ...(taskCategoryId ? { taskCategoryId } : {}),
@@ -32,7 +32,7 @@ export const getNextCollectionTask = (
   payload: CollectionTaskQueryRequest,
 ) =>
   getApi<CollectionTaskNextTaskResponse>(
-    '/wcs/case-manager/collection-tasks/next-task',
+    '/case-manager/collection-tasks/next-task',
     {
       params: {
         currentTaskId,
@@ -71,7 +71,7 @@ export const getCollectionTaskTransferOptions = (
   targetPositionId?: string,
 ) =>
   getApi<CollectionTaskTransferOptionsResponse>(
-    '/wcs/case-manager/collection-tasks/transfer-options',
+    '/case-manager/collection-tasks/transfer-options',
     {
       params: {
         taskId,
@@ -82,16 +82,16 @@ export const getCollectionTaskTransferOptions = (
   );
 
 export const transferCollectionTask = (payload: CollectionTaskTransferRequest) =>
-  postApi<void>('/wcs/case-manager/collection-tasks/transfer', payload);
+  postApi<void>('/case-manager/collection-tasks/transfer', payload);
 
 export const closeManualCollectionTask = (taskId: string) =>
-  postApi<void>('/wcs/case-manager/collection-tasks/close-manual', { taskId });
+  postApi<void>('/case-manager/collection-tasks/close-manual', { taskId });
 
 export const closeClosingCollectionTask = (taskId: string) =>
-  postApi<void>('/wcs/case-manager/collection-tasks/close-closing', { taskId });
+  postApi<void>('/case-manager/collection-tasks/close-closing', { taskId });
 
 export const batchApplyCollectionTaskDesensitization = (contractNos: string[]) =>
   postApi<CollectionTaskBatchDesensitizationResponse>(
-    '/wcs/case-manager/collection-tasks/batch-desensitization',
+    '/case-manager/collection-tasks/batch-desensitization',
     { contractNos },
   );

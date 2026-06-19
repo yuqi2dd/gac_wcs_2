@@ -10,7 +10,7 @@ export const getCollectionHistoryTab = (
   caseId: string,
   filters?: Partial<CollectionHistoryFilter>,
 ) =>
-  getApi<CollectionHistoryTabDto>('/wcs/case-manager/collection-tasks/tabs/collection-history', {
+  getApi<CollectionHistoryTabDto>('/case-manager/collection-tasks/tabs/collection-history', {
     params: {
       caseId,
       ...(filters?.userIdKeyword ? { userIdKeyword: filters.userIdKeyword } : {}),
@@ -23,6 +23,6 @@ export const getCollectionHistoryTab = (
 
 export const saveCollectionHistoryMemo = (payload: CollectionHistoryMemoSaveRequest) =>
   postApi<CollectionHistoryMemoDto>(
-    '/wcs/case-manager/collection-tasks/tabs/collection-history/memo',
+    '/case-manager/collection-tasks/tabs/collection-history/memo',
     payload,
   );

@@ -84,7 +84,7 @@
 
 ## 新后端实现
 
-统一新增 4 组 REST API，路径前缀均为 `/wcs/systementity/...`：
+统一新增 4 组 REST API，路径前缀均为 `/systementity/...`：
 
 - 附件类型 `/attachmenttype`
   - `GET /query`
@@ -137,7 +137,7 @@
 
 - 原前端半成品将 `代码表管理` 与额外的 `overdue-flag` 混在一起，不符合旧 JSP 范围。
 - 原前端子路由中存在重复定义。
-- 原前端 4 个子页分别调用 `/supplement/*`、`/workbench/*`、`/wcs/caseflag/*` 等不同草稿接口，无法与当前仓库后端对应。
+- 原前端 4 个子页分别调用 `/supplement/*`、`/workbench/*`、`/caseflag/*` 等不同草稿接口，无法与当前仓库后端对应。
 - 原前端文件中存在较多乱码标题和按钮文案。
 
 ## 菜单 SQL 一致性

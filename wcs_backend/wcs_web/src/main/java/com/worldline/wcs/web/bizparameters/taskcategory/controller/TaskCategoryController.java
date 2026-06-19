@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 浠诲姟绫诲瀷閰嶇疆鎺ュ彛锛屾彁渚涘垪琛ㄦ煡璇€佽鎯呫€佹柊澧炪€佺紪杈戝拰鍒犻櫎鑳藉姏銆? */
 @RestController
-@RequestMapping("/wcs/task/taskcategory")
+@RequestMapping("/task/taskcategory")
 public class TaskCategoryController {
 
     private final TaskCategoryService taskCategoryService;

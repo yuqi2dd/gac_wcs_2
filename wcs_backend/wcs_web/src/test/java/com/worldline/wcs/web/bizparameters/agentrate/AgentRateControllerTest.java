@@ -46,7 +46,7 @@ class AgentRateControllerTest {
         when(agentRateService.query(1, 10))
                 .thenReturn(new AgentRateQueryResponse(List.of(row), 1, 1, 10, 1, true, true));
 
-        mockMvc.perform(get("/wcs/agentrate/query").param("page", "1").param("size", "10"))
+        mockMvc.perform(get("/agentrate/query").param("page", "1").param("size", "10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data.total").value(1))
@@ -66,7 +66,7 @@ class AgentRateControllerTest {
                 new BigDecimal("1.11"),
                 new BigDecimal("1.11"));
 
-        mockMvc.perform(post("/wcs/agentrate/update")
+        mockMvc.perform(post("/agentrate/update")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())

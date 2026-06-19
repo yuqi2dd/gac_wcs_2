@@ -15,8 +15,8 @@
 - `objectEvent`: `ParallelRecords`
 - WebAction: `WCS/src/net/atos/wcs/task/web/TaskManagerWebAction.java`
 - 旧动作映射
-  - `ParallelRecords` -> `POST /wcs/case-manager/parallel-records/query`
-  - 列表 `View` 链接 -> 复用现有 `/wcs/case-manager/collection-tasks/detail/{taskId}` 详情能力
+  - `ParallelRecords` -> `POST /case-manager/parallel-records/query`
+  - 列表 `View` 链接 -> 复用现有 `/case-manager/collection-tasks/detail/{taskId}` 详情能力
 
 ## JSP 功能盘点
 
@@ -74,7 +74,7 @@
   - `ParallelRecordQueryRequest`
   - `ParallelRecordRow`
 - API
-  - `POST /wcs/case-manager/parallel-records/query`
+  - `POST /case-manager/parallel-records/query`
 
 ## 数据库依赖与访问方式
 

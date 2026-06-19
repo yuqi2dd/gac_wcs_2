@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/account/event/code")
+@RequestMapping("/account/event/code")
 public class AccountEventCodeController {
 
     private final AccountEventCodeService accountEventCodeService;

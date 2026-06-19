@@ -15,18 +15,18 @@
 - 路由位于 `wcs_frontend/src/app/pages/biz-parameters/biz-parameters-routing.ts`。
 - 页面复用 `app-query-form` 和 `app-data-list` 展示功能按钮配置列表。
 - 新增弹窗复用 `FormModalService`，类型为案件类型时自动清空阶段和任务队列。
-- 接口服务为 `operation-link.service.ts`，路径为 `/wcs/operatetab/operatelink/*`。
+- 接口服务为 `operation-link.service.ts`，路径为 `/operatetab/operatelink/*`。
 - 查询条件支持类型、岗位、阶段、任务队列、功能按钮。
 
 ## 后端接口
 
 统一响应结构为 `{ code, message, data, traceId }`，成功 `code = 200`。
 
-- `GET /wcs/operatetab/operatelink/query`: 分页查询功能按钮配置。
-- `GET /wcs/operatetab/operatelink/preadd`: 获取功能按钮、案件类型、任务队列、岗位下拉。
-- `POST /wcs/operatetab/operatelink/add`: 新增功能按钮配置。
-- `POST /wcs/operatetab/operatelink/delete`: 删除功能按钮配置。
-- `GET /wcs/operatetab/operatelink/checkadd`: 检查重复配置。
+- `GET /operatetab/operatelink/query`: 分页查询功能按钮配置。
+- `GET /operatetab/operatelink/preadd`: 获取功能按钮、案件类型、任务队列、岗位下拉。
+- `POST /operatetab/operatelink/add`: 新增功能按钮配置。
+- `POST /operatetab/operatelink/delete`: 删除功能按钮配置。
+- `GET /operatetab/operatelink/checkadd`: 检查重复配置。
 
 ## 数据库依赖
 

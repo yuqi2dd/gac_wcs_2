@@ -15,20 +15,20 @@
 - 路由位于 `wcs_frontend/src/app/pages/biz-parameters/biz-parameters-routing.ts`。
 - 页面复用 `app-data-list` 展示任务类型列表。
 - 弹窗表单复用 `FormModalService`。
-- 接口服务为 `collection-que-define.service.ts`，路径保持 `/wcs/task/taskcategory/*`。
+- 接口服务为 `collection-que-define.service.ts`，路径保持 `/task/taskcategory/*`。
 - 页面标题、表格列、弹窗标题和删除确认文案统一为“任务类型配置”。
 
 ## 后端接口
 
 统一响应结构为 `{ code, message, data, traceId }`，成功 `code = 200`。
 
-- `GET /wcs/task/taskcategory/query`: 分页查询任务类型。
-- `GET /wcs/task/taskcategory/preadd`: 获取新增表单案件类型下拉。
-- `POST /wcs/task/taskcategory/add`: 新增任务类型。
-- `GET /wcs/task/taskcategory/preupdate`: 获取编辑表单数据。
-- `POST /wcs/task/taskcategory/update`: 更新任务类型。
-- `GET /wcs/task/taskcategory/viewdetail`: 查询任务类型详情。
-- `DELETE /wcs/task/taskcategory/remove/{taskCategoryId}`: 删除任务类型。
+- `GET /task/taskcategory/query`: 分页查询任务类型。
+- `GET /task/taskcategory/preadd`: 获取新增表单案件类型下拉。
+- `POST /task/taskcategory/add`: 新增任务类型。
+- `GET /task/taskcategory/preupdate`: 获取编辑表单数据。
+- `POST /task/taskcategory/update`: 更新任务类型。
+- `GET /task/taskcategory/viewdetail`: 查询任务类型详情。
+- `DELETE /task/taskcategory/remove/{taskCategoryId}`: 删除任务类型。
 
 ## 数据库依赖
 
@@ -76,5 +76,5 @@
 ## 查询条件
 
 - 前端查询表单支持：任务队列ID、任务类型、任务队列名称、任务队列名称（英）、暂挂标识、是否系统队列。
-- `/wcs/task/taskcategory/query` 支持同名 GET 参数；任务队列ID和中英文名称为模糊匹配，任务类型、暂挂标识、是否系统队列为精确匹配。
+- `/task/taskcategory/query` 支持同名 GET 参数；任务队列ID和中英文名称为模糊匹配，任务类型、暂挂标识、是否系统队列为精确匹配。
 - 接口继续保留 `sys_query_field` / `sys_query_value` 白名单查询能力，便于兼容已有调用方。

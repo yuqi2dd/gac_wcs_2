@@ -6,7 +6,7 @@ export const getRepaymentPlanTab = (
   taskId?: string,
   taskCategoryId?: string,
 ) =>
-  getApi<RepaymentPlanTabDto>('/wcs/case-manager/collection-tasks/tabs/repayment-plan', {
+  getApi<RepaymentPlanTabDto>('/case-manager/collection-tasks/tabs/repayment-plan', {
     params: {
       caseId,
       ...(taskId ? { taskId } : {}),

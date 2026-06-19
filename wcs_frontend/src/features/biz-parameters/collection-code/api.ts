@@ -7,7 +7,7 @@ import type {
 } from './types';
 
 export const queryCollectionCodes = (payload: { page: number; size: number }) =>
-  getApi<CollectionCodeQueryResponse>('/wcs/collectioncode/query', {
+  getApi<CollectionCodeQueryResponse>('/collectioncode/query', {
     params: {
       page: payload.page,
       size: payload.size,
@@ -15,26 +15,26 @@ export const queryCollectionCodes = (payload: { page: number; size: number }) =>
   });
 
 export const getCollectionCodePreAdd = () =>
-  getApi<void>('/wcs/collectioncode/preadd');
+  getApi<void>('/collectioncode/preadd');
 
 export const getCollectionCodeDetail = (collectionCodeId: string) =>
-  getApi<CollectionCodeDto>('/wcs/collectioncode/detail', {
+  getApi<CollectionCodeDto>('/collectioncode/detail', {
     params: { collectionCodeId },
   });
 
 export const getCollectionCodePreUpdate = (collectionCodeId: string) =>
-  getApi<CollectionCodePreUpdateResponse>('/wcs/collectioncode/preupdate', {
+  getApi<CollectionCodePreUpdateResponse>('/collectioncode/preupdate', {
     params: { collectionCodeId },
   });
 
 export const createCollectionCode = (payload: CollectionCodeSaveRequest) =>
-  postApi<void>('/wcs/collectioncode/add', payload);
+  postApi<void>('/collectioncode/add', payload);
 
 export const updateCollectionCode = (payload: CollectionCodeSaveRequest) =>
-  postApi<void>('/wcs/collectioncode/update', payload);
+  postApi<void>('/collectioncode/update', payload);
 
 export const deleteCollectionCode = (collectionCodeId: string) =>
-  postApi<void>('/wcs/collectioncode/remove', {
+  postApi<void>('/collectioncode/remove', {
     collectionCodeId: [collectionCodeId],
   });
 

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/systementity/cityregion")
+@RequestMapping("/systementity/cityregion")
 public class CityRegionController {
 
     private final CityRegionService cityRegionService;

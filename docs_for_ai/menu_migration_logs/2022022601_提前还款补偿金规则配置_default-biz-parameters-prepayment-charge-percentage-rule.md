@@ -67,10 +67,10 @@
   - `biz-parameters.prepayment-charge-percentage-rule.view`
   - `biz-parameters.prepayment-charge-percentage-rule.manage`
 - 接口:
-  - `POST /wcs/bizparameters/et-charge-rule/query`
-  - `POST /wcs/bizparameters/et-charge-rule/create`
-  - `PUT /wcs/bizparameters/et-charge-rule/update/{id}`
-  - `DELETE /wcs/bizparameters/et-charge-rule/delete/{id}`
+  - `POST /bizparameters/et-charge-rule/query`
+  - `POST /bizparameters/et-charge-rule/create`
+  - `PUT /bizparameters/et-charge-rule/update/{id}`
+  - `DELETE /bizparameters/et-charge-rule/delete/{id}`
 
 ## 新后端入口
 

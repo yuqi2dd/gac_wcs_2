@@ -8,23 +8,23 @@ import type {
 } from './types';
 
 export const queryAgentRates = (payload: { page: number; size: number }) =>
-  getApi<AgentRateQueryResponse>('/wcs/agentrate/query', {
+  getApi<AgentRateQueryResponse>('/agentrate/query', {
     params: payload,
   });
 
 export const getAgentRateView = (agentId: string) =>
-  getApi<AgentRateViewResponse>('/wcs/agentrate/view', {
+  getApi<AgentRateViewResponse>('/agentrate/view', {
     params: { agentId },
   });
 
 export const getAgentRatePreAdd = () =>
-  getApi<AgentRatePreAddResponse>('/wcs/agentrate/preadd');
+  getApi<AgentRatePreAddResponse>('/agentrate/preadd');
 
 export const createAgentRate = (payload: AgentRateSaveRequest) =>
-  postApi<void>('/wcs/agentrate/add', payload);
+  postApi<void>('/agentrate/add', payload);
 
 export const updateAgentRate = (payload: AgentRateSaveRequest) =>
-  postApi<void>('/wcs/agentrate/update', payload);
+  postApi<void>('/agentrate/update', payload);
 
 export const deleteAgentRate = (payload: AgentRateDeleteRequest) =>
-  postApi<void>('/wcs/agentrate/delete', payload);
+  postApi<void>('/agentrate/delete', payload);

@@ -62,13 +62,13 @@
   - Entity: `CityRegion`
   - Repository: `CityRegionRepository`
   - API:
-    - `GET /wcs/systementity/cityregion/query`
-    - `GET /wcs/systementity/cityregion/preadd`
-    - `GET /wcs/systementity/cityregion/detail`
-    - `GET /wcs/systementity/cityregion/preupdate`
-    - `POST /wcs/systementity/cityregion/add`
-    - `POST /wcs/systementity/cityregion/update`
-    - `POST /wcs/systementity/cityregion/remove`
+    - `GET /systementity/cityregion/query`
+    - `GET /systementity/cityregion/preadd`
+    - `GET /systementity/cityregion/detail`
+    - `GET /systementity/cityregion/preupdate`
+    - `POST /systementity/cityregion/add`
+    - `POST /systementity/cityregion/update`
+    - `POST /systementity/cityregion/remove`
 
 ## 字段与数据说明
 

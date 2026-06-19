@@ -5,6 +5,6 @@ export const queryParallelRecords = (
   payload: SearchPayload<ParallelRecordFilters>,
 ) =>
   postApi<PageInfo<ParallelRecordRecord>>(
-    '/wcs/case-manager/parallel-records/query',
+    '/case-manager/parallel-records/query',
     payload,
   );

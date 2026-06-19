@@ -6,7 +6,7 @@ export const getCaseInfoTab = (
   taskId?: string,
   taskCategoryId?: string,
 ) =>
-  getApi<CaseInfoTabDto>('/wcs/case-manager/collection-tasks/tabs/case-info', {
+  getApi<CaseInfoTabDto>('/case-manager/collection-tasks/tabs/case-info', {
     params: {
       caseId,
       ...(taskId ? { taskId } : {}),

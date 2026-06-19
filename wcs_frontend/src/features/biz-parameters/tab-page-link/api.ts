@@ -12,7 +12,7 @@ export const queryTabPageLinks = (payload: {
   size: number;
   filters?: TabPageLinkFilters;
 }) =>
-  getApi<TabPageLinkQueryResponse>('/wcs/operatetab/tabpagelink/query', {
+  getApi<TabPageLinkQueryResponse>('/operatetab/tabpagelink/query', {
     params: (() => {
       const { positionId, ...restFilters } = payload.filters ?? {};
       return {
@@ -25,18 +25,18 @@ export const queryTabPageLinks = (payload: {
   });
 
 export const getTabPageLinkPreAdd = () =>
-  getApi<TabPageLinkPreAddResponse>('/wcs/operatetab/tabpagelink/preadd');
+  getApi<TabPageLinkPreAddResponse>('/operatetab/tabpagelink/preadd');
 
 export const checkTabPageLinkAdd = (payload: TabPageLinkCreatePayload) =>
-  getApi<TabPageLinkCheckAddResponse>('/wcs/operatetab/tabpagelink/checkadd', {
+  getApi<TabPageLinkCheckAddResponse>('/operatetab/tabpagelink/checkadd', {
     params: payload,
   });
 
 export const createTabPageLink = (payload: TabPageLinkCreatePayload) =>
-  postApi<void>('/wcs/operatetab/tabpagelink/add', payload);
+  postApi<void>('/operatetab/tabpagelink/add', payload);
 
 export const updateTabPageLink = (payload: TabPageLinkCreatePayload) =>
-  postApi<void>('/wcs/operatetab/tabpagelink/update', payload);
+  postApi<void>('/operatetab/tabpagelink/update', payload);
 
 export const deleteTabPageLink = (id: string) =>
-  postApi<void>('/wcs/operatetab/tabpagelink/delete', { id });
+  postApi<void>('/operatetab/tabpagelink/delete', { id });

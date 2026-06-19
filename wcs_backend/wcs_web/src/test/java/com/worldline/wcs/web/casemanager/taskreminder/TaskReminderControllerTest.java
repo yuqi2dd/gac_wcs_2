@@ -48,7 +48,7 @@ class TaskReminderControllerTest {
                         1,
                         10));
 
-        mockMvc.perform(get("/wcs/case-manager/task-reminder/query")
+        mockMvc.perform(get("/case-manager/task-reminder/query")
                         .header("X-User-Id", "u1")
                         .header("X-Position-Id", "p1")
                         .param("page", "1")
@@ -64,7 +64,7 @@ class TaskReminderControllerTest {
         when(taskReminderService.open(eq("u1"), eq("p1"), any(TaskReminderOpenRequest.class)))
                 .thenReturn(new TaskReminderDetailDto("R1", "提醒内容", "Y"));
 
-        mockMvc.perform(post("/wcs/case-manager/task-reminder/open")
+        mockMvc.perform(post("/case-manager/task-reminder/open")
                         .header("X-User-Id", "u1")
                         .header("X-Position-Id", "p1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -77,7 +77,7 @@ class TaskReminderControllerTest {
 
     @Test
     void deleteAcceptsPayload() throws Exception {
-        mockMvc.perform(post("/wcs/case-manager/task-reminder/delete")
+        mockMvc.perform(post("/case-manager/task-reminder/delete")
                         .header("X-User-Id", "u1")
                         .header("X-Position-Id", "p1")
                         .contentType(MediaType.APPLICATION_JSON)

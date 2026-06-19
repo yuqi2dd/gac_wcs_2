@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/case-manager/parallel-records")
+@RequestMapping("/case-manager/parallel-records")
 public class ParallelRecordController {
 
     private final ParallelRecordService parallelRecordService;

@@ -17,9 +17,9 @@
 - WebAction
   - `WCS/src/net/atos/wcs/remind/web/RemindInfoWebAction.java`
 - `objectEvent` 到新接口
-  - `QueryRemind` -> `GET /wcs/case-manager/task-reminder/query`
-  - `ViewRemind` -> `POST /wcs/case-manager/task-reminder/open`
-  - `DeleteRemind` -> `POST /wcs/case-manager/task-reminder/delete`
+  - `QueryRemind` -> `GET /case-manager/task-reminder/query`
+  - `ViewRemind` -> `POST /case-manager/task-reminder/open`
+  - `DeleteRemind` -> `POST /case-manager/task-reminder/delete`
   - `Close` -> 旧弹窗关闭动作，新系统不需要独立业务接口
 
 ## JSP 功能盘点
@@ -69,9 +69,9 @@
 
 ## API
 
-- `GET /wcs/case-manager/task-reminder/query?page={page}&size={size}`
-- `POST /wcs/case-manager/task-reminder/open`
-- `POST /wcs/case-manager/task-reminder/delete`
+- `GET /case-manager/task-reminder/query?page={page}&size={size}`
+- `POST /case-manager/task-reminder/open`
+- `POST /case-manager/task-reminder/delete`
 
 ## 数据库依赖与访问方式
 

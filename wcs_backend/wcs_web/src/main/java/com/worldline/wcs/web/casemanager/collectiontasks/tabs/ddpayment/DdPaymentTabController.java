@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/case-manager/collection-tasks/tabs/dd-payment")
+@RequestMapping("/case-manager/collection-tasks/tabs/dd-payment")
 public class DdPaymentTabController {
 
     private final DdPaymentTabService ddPaymentTabService;

@@ -52,7 +52,7 @@ class MandatoryCollControllerTest {
     void stagesReturnsOptions() throws Exception {
         when(mandatoryCollService.stages()).thenReturn(List.of(new MandatoryCollStageOption("PC", "电催阶段")));
 
-        mockMvc.perform(get("/wcs/case-manager/mandatory-coll/stages"))
+        mockMvc.perform(get("/case-manager/mandatory-coll/stages"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data[0].value").value("PC"));
@@ -71,7 +71,7 @@ class MandatoryCollControllerTest {
         request.setPageSize(10);
         request.setFilters(new MandatoryCollCreateQueryRequest());
 
-        mockMvc.perform(post("/wcs/case-manager/mandatory-coll/create/query")
+        mockMvc.perform(post("/case-manager/mandatory-coll/create/query")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -85,7 +85,7 @@ class MandatoryCollControllerTest {
         when(mandatoryCollService.submitCreate(eq("u1"), eq("p1"), any(MandatoryCollSubmitRequest.class)))
                 .thenReturn(new MandatoryCollBatchActionResult(2, 0, List.of()));
 
-        mockMvc.perform(post("/wcs/case-manager/mandatory-coll/create/submit")
+        mockMvc.perform(post("/case-manager/mandatory-coll/create/submit")
                         .header("X-User-Id", "u1")
                         .header("X-Position-Id", "p1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -107,7 +107,7 @@ class MandatoryCollControllerTest {
         request.setPageSize(10);
         request.setFilters(new MandatoryCollManageQueryRequest());
 
-        mockMvc.perform(post("/wcs/case-manager/mandatory-coll/manage/query")
+        mockMvc.perform(post("/case-manager/mandatory-coll/manage/query")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -119,7 +119,7 @@ class MandatoryCollControllerTest {
         when(mandatoryCollService.updateStage(eq("u1"), eq("p1"), any(MandatoryCollBatchUpdateRequest.class)))
                 .thenReturn(new MandatoryCollBatchActionResult(1, 1, List.of("C002")));
 
-        mockMvc.perform(post("/wcs/case-manager/mandatory-coll/manage/update-stage")
+        mockMvc.perform(post("/case-manager/mandatory-coll/manage/update-stage")
                         .header("X-User-Id", "u1")
                         .header("X-Position-Id", "p1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -134,7 +134,7 @@ class MandatoryCollControllerTest {
         when(mandatoryCollService.history("C001"))
                 .thenReturn(List.of(new MandatoryCollHistoryRow("C001", "C", "新增", "PC", "电催阶段", "u1", "2026-06-18 10:00:00")));
 
-        mockMvc.perform(get("/wcs/case-manager/mandatory-coll/manage/history/C001"))
+        mockMvc.perform(get("/case-manager/mandatory-coll/manage/history/C001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data[0].operationType").value("C"))
                 .andExpect(jsonPath("$.data[0].operationTypeLabel").value("新增"));

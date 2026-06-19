@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/wcs/case-manager/collection-tasks/tabs/case-info")
+@RequestMapping("/case-manager/collection-tasks/tabs/case-info")
 public class CaseInfoTabController {
 
     private final CaseInfoTabService caseInfoTabService;
