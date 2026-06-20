@@ -17,3 +17,7 @@ UPDATE CT_TAB_PAGE_NEW
 UPDATE CT_TAB_PAGE_NEW
    SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/outsourcing-info'
  WHERE TAB_PAGE_CODE = 'tab_outsourcingInfo';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/approve-progress'
+ WHERE TAB_PAGE_CODE = 'tab_approveInquery';
