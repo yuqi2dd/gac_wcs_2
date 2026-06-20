@@ -13,3 +13,7 @@ UPDATE CT_TAB_PAGE_NEW
 UPDATE CT_TAB_PAGE_NEW
    SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/dd-payment'
  WHERE TAB_PAGE_CODE = 'tab_Ddpayment';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/outsourcing-info'
+ WHERE TAB_PAGE_CODE = 'tab_outsourcingInfo';

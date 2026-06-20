@@ -14,6 +14,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
  * REST 全局异常处理，统一记录带 traceId 的日志并返回一致的错误结构。
@@ -39,6 +40,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleAuthentication(AuthenticationException ex) {
         log.warn("认证异常，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getMessage());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error(HttpStatus.UNAUTHORIZED.value(), "身份验证失败"));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNoResourceFound(NoResourceFoundException ex) {
+        String message = rootCauseMessage(ex);
+        log.warn("资源未找到，traceId={}，message={}", MDC.get(TraceIds.MDC_KEY), message);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(error(HttpStatus.NOT_FOUND.value(), "请求资源不存在：" + message));
     }
 
     @ExceptionHandler({DataAccessException.class, jakarta.persistence.PersistenceException.class})

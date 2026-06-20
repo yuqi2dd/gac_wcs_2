@@ -2,6 +2,7 @@ import type { CollectionTaskDetailDto } from '@/features/case-manager/collection
 import CollectionHistoryTab from '@/features/tab-page/collectionHistory';
 import CaseInfoTab from '@/features/tab-page/caseInfo';
 import DdPaymentTab from '@/features/tab-page/ddPayment';
+import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
 import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
 import React from 'react';
 
@@ -13,6 +14,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_caseInfo: CaseInfoTab,
   tab_collectionHistory: CollectionHistoryTab,
   tab_Ddpayment: DdPaymentTab,
+  tab_outsourcingInfo: OutsourcingInfoTab,
   tab_repaymentPlan: RepaymentPlanTab,
 };
 
