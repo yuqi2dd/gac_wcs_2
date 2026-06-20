@@ -1,9 +1,0 @@
-<div>
-  <!-- 关联客户列表 -->
-  <app-data-list [tableConfig]="tableConfig" [tableData]="tableData()" [tableTitle]="'客户列表' | translate">
-    <!-- 点击caseID跳转模板 -->
-    <ng-template #caseIdLinkTpl let-data="$$dataItem">
-      <app-case-link [accountId]="data.account_id" [caseId]="data.case_id"> </app-case-link>
-    </ng-template>
-  </app-data-list>
-</div>

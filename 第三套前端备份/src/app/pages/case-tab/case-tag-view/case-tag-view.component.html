@@ -1,9 +1,0 @@
-<nz-card nzSize="small" [nzBordered]="true" [nzTitle]="'案件标识' | translate">
-  @if (loading()) {
-    <div class="case-tag-loading-wrap">
-      <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
-    </div>
-  } @else if (dataReady()) {
-    <app-form-modal [config]="formConfig()" [initialData]="caseTagData()"> </app-form-modal>
-  }
-</nz-card>
