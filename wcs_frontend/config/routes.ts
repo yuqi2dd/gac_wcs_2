@@ -191,17 +191,21 @@ export default [
     icon: 'safetyCertificate',
     name: '模板管理',
     access: 'canViewTemplateManagement',
+    component: './template-management',
     routes: [
-      {
-        path: '/template-management',
-        redirect: '/template-management/channel-template-auth',
-      },
       {
         name: '渠道模板权限管理',
         icon: 'safetyCertificate',
         path: '/template-management/channel-template-auth',
         access: 'canViewChannelTemplateAuth',
         component: './template-management/channel-template-auth',
+      },
+      {
+        name: '短信模板',
+        icon: 'message',
+        path: '/template-management/sms-template',
+        access: 'canViewSmsTemplates',
+        component: './template-management/sms-template',
       },
     ],
   },

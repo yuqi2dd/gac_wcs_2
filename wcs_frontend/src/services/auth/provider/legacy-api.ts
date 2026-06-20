@@ -373,6 +373,17 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
 
   if (
     hasUrl(
+      '/template-management/sms-template',
+      '/default/template-management/sms-template',
+      'base/templatemg/templatemglist.jsp',
+    )
+  ) {
+    permissions.add('template-management.sms-template.view');
+    permissions.add('template-management.sms-template.manage');
+  }
+
+  if (
+    hasUrl(
       '/system-admin/maintain-history',
       '/default/system-admin/maintain-history',
       'base/log/maintainHistory.jsp',

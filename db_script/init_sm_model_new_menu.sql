@@ -92,6 +92,7 @@ JOIN (
     SELECT '2000050001' MODEL_ID, '案件类型配置' MODEL_NAME, '/biz-parameters/case-type' MODEL_URL, 'profile' ICON FROM DUAL UNION ALL
     SELECT '2000050002' MODEL_ID, '任务类型配置' MODEL_NAME, '/biz-parameters/collection-que-define' MODEL_URL, 'unordered-list' ICON FROM DUAL UNION ALL
     SELECT '0000000208' MODEL_ID, '渠道模板权限管理' MODEL_NAME, '/template-management/channel-template-auth' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
+    SELECT '0000000901' MODEL_ID, '短信模板' MODEL_NAME, '/template-management/sms-template' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL UNION ALL
     SELECT '0000000503' MODEL_ID, '报表类型查看' MODEL_NAME, '/reports/report-type' MODEL_URL, 'tags' ICON FROM DUAL UNION ALL
     SELECT '0000000504' MODEL_ID, '报表大类查看' MODEL_NAME, '/reports/report-category' MODEL_URL, 'folder' ICON FROM DUAL UNION ALL

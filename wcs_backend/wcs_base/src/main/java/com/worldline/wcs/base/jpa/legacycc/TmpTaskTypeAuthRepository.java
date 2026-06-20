@@ -14,6 +14,8 @@ public interface TmpTaskTypeAuthRepository extends JpaRepository<TmpTaskTypeAuth
             String contentTemplateId,
             String id);
 
+    boolean existsByContentTemplateId(String contentTemplateId);
+
     @Query(value = "select to_char(SEQ_TASKTYPE_AUTH.nextval) from dual", nativeQuery = true)
     String nextId();
 }
