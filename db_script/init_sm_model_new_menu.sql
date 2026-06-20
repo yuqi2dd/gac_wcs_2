@@ -73,7 +73,7 @@ JOIN (
     SELECT '0000000105' MODEL_ID, '模块类型' MODEL_NAME, '/system-admin/model-type' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL
     SELECT '0000000106' MODEL_ID, '模块管理' MODEL_NAME, '/system-admin/model' MODEL_URL, 'build' ICON FROM DUAL UNION ALL
     SELECT '0000000109' MODEL_ID, '系统参数' MODEL_NAME, '/system-admin/system-param' MODEL_URL, 'control' ICON FROM DUAL UNION ALL
-    SELECT '2000000502' MODEL_ID, '审批流程定义' MODEL_NAME, '/system-admin/process-definition' MODEL_URL, 'node-index' ICON FROM DUAL UNION ALL
+    SELECT '2000000502' MODEL_ID, '审批流程管理' MODEL_NAME, '/system-admin/process-definition' MODEL_URL, 'node-index' ICON FROM DUAL UNION ALL
     SELECT '2000000503' MODEL_ID, '终端用户管理' MODEL_NAME, '/system-admin/terminal-user' MODEL_URL, 'desktop' ICON FROM DUAL UNION ALL
     SELECT '2000000504' MODEL_ID, '敏感操作管理' MODEL_NAME, '/system-admin/sensitive-operation' MODEL_URL, 'alert' ICON FROM DUAL UNION ALL
     SELECT '4000000208' MODEL_ID, '参数维护日志' MODEL_NAME, '/system-admin/maintain-history' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL

@@ -111,7 +111,7 @@ export const ManagedContentTemplatePage: React.FC<
           {
             title: t('操作'),
             valueType: 'option',
-            width: 200,
+            width: 260,
             search: false,
             render: (_, record) => (
               <Space size={0}>
