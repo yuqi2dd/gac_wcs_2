@@ -217,7 +217,6 @@ public record CmsHistoryTabDto(
     public record LitHisRecordDetailRow(
             String orderSeq,
             String outsourcingDate,
-            String contractId,
             String applicationNo,
             String customerName,
             String courtInstitution,

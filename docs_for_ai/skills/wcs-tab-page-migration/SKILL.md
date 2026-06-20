@@ -92,6 +92,7 @@ Map each old `objectEvent` to a new API.
 - Trace WebAction into Handler, Helper, Service, Command, SQL, HBM, and entity code.
 - Trace database dependencies through `*.hbm.xml`, table names, fields, HQL, SQL, `JdbcTemplateEx`, `HibernateTemplateEx`, and stored procedures.
 - Prefer project-standard DTO + Controller + Service + Repository/JdbcTemplate patterns. Use native query or `JdbcTemplate` when the legacy SQL shape, performance, or Oracle-specific behavior justifies it.
+- Table name  Map JPA:`references/wcs_base_hbm_migration_ledger.csv`
 - Expose tab-specific APIs only when the existing task detail API does not already provide the needed data.
 - Return the project `ApiResponse` format and keep request/response types explicit.
 

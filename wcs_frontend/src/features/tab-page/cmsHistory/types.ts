@@ -195,7 +195,6 @@ export type DisposalVehicleDetailRow = {
 export type LitHisRecordDetailRow = {
   orderSeq?: string | null;
   outsourcingDate?: string | null;
-  contractId?: string | null;
   applicationNo?: string | null;
   customerName?: string | null;
   courtInstitution?: string | null;
