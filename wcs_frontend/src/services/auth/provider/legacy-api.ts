@@ -128,6 +128,16 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
 
   if (
     hasUrl(
+      '/case-manager/case-entrust-setting',
+      '/default/case-manager/case-entrust-setting',
+      'base/entrustment/entrustmentQuery.jsp',
+    )
+  ) {
+    permissions.add('case-manager.case-entrust-setting.execute');
+  }
+
+  if (
+    hasUrl(
       '/case-manager/agent-outsource-cases',
       '/default/case-manager/agent-outsource-cases',
       'collection/agent/cs/caselist.jsp',
@@ -140,8 +150,8 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     hasUrl(
       '/case-manager/collection-tasks',
       '/default/case-manager/collection-tasks',
-      '/case-manager/my-collection-tasks',
-      '/default/case-manager/my-collection-tasks',
+      '/case-manager/case-entrust-handling',
+      '/default/case-manager/case-entrust-handling',
       'base/task/tasklist.jsp',
     )
   ) {

@@ -10,6 +10,7 @@ describe('access', () => {
         name: '管理员',
         roles: ['admin'],
         permissions: [
+          'case-manager.case-entrust-setting.execute',
           'case-manager.agent-outsource-cases.execute',
           'case-manager.task-reminder.execute',
           'case-manager.parallel-records.view',
@@ -41,6 +42,7 @@ describe('access', () => {
     });
 
     expect(result.canAdmin).toBe(true);
+    expect(result.canHandleCaseEntrustSetting).toBe(true);
     expect(result.canHandleAgentOutsourceCases).toBe(true);
     expect(result.canHandleTaskReminder).toBe(true);
     expect(result.canViewParallelRecords).toBe(true);

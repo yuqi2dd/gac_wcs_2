@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 public interface CaseEntrustmentRepository extends JpaRepository<CaseEntrustment, String>, JpaSpecificationExecutor<CaseEntrustment> {
 
     List<CaseEntrustment> findByRuTaskInOrderByEntrustmentDateDesc(Collection<String> ruTaskIds);
+
+    List<CaseEntrustment> findByRuTaskInAndValidOrderByEntrustmentDateDesc(Collection<String> ruTaskIds, String valid);
 }

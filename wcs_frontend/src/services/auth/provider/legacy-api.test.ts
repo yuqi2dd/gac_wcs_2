@@ -7,6 +7,9 @@ describe('derivePermissions', () => {
       collectionCode: {
         url: 'base/collectioncode/collectioncodelist.jsp?objectName=CollectionCode&objectEvent=Query',
       },
+      caseEntrustSetting: {
+        url: 'base/entrustment/entrustmentQuery.jsp?objectName=TaskEntrustment&objectEvent=PreQuery',
+      },
       portfolioRate: {
         url: 'base/portfolioReview/portfolioRate.jsp?objectName=portfolio&objectEvent=UpdatePortfolioRate',
       },
@@ -72,6 +75,7 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('biz-parameters.system-entity-manage.view');
     expect(permissions).toContain('biz-parameters.system-entity-manage.manage');
     expect(permissions).toContain('case-manager.agent-outsource-cases.execute');
+    expect(permissions).toContain('case-manager.case-entrust-setting.execute');
     expect(permissions).toContain('case-manager.task-reminder.execute');
     expect(permissions).toContain('case-manager.parallel-records.view');
     expect(permissions).toContain('case-manager.mandatory-coll.create.execute');

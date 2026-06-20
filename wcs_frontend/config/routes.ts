@@ -226,11 +226,25 @@ export default [
         redirect: '/case-manager/collection-tasks',
       },
       {
+        name: '案件代管',
+        icon: 'deploymentUnit',
+        path: '/case-manager/case-entrust-setting',
+        access: 'canHandleCaseEntrustSetting',
+        component: './case-manager/case-entrust-setting',
+      },
+      {
         name: '任务处理',
         icon: 'checkCircle',
         path: '/case-manager/collection-tasks',
         access: 'canHandleCollectionTasks',
         component: './case-manager/collection-tasks',
+      },
+      {
+        name: '代管案件处理',
+        icon: 'profile',
+        path: '/case-manager/case-entrust-handling',
+        access: 'canHandleCollectionTasks',
+        component: './case-manager/my-collection-tasks',
       },
       {
         name: '专员外包案件处理',
@@ -266,12 +280,6 @@ export default [
         path: '/case-manager/mandatory-coll/manage',
         access: 'canViewMandatoryCollManage',
         component: './case-manager/mandatory-coll/manage',
-      },
-      {
-        path: '/case-manager/my-collection-tasks',
-        redirect: '/case-manager/collection-tasks',
-        access: 'canHandleCollectionTasks',
-        hideInMenu: true,
       },
       {
         name: '任务详情',

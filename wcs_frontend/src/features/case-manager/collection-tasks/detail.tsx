@@ -6,6 +6,7 @@ import {
   getAgentOutsourceCaseDetail,
   getNextAgentOutsourceCase,
 } from '@/features/case-manager/agent-outsource-cases/api';
+import { getNextMyCollectionTask } from '@/features/case-manager/my-collection-tasks/api';
 import CollectionActionDrawer from '@/features/case-manager/collection-tasks/CollectionActionDrawer';
 import TaskOperationDrawer from '@/features/case-manager/collection-tasks/TaskOperationDrawer';
 import type {
@@ -279,7 +280,9 @@ const CollectionTaskDetailPage: React.FC = () => {
     }
     const next = source === 'agent-outsource-cases'
       ? await getNextAgentOutsourceCase(detail.taskId, queryParams)
-      : await getNextCollectionTask(detail.taskId, queryParams);
+      : source === 'my-collection-tasks'
+        ? await getNextMyCollectionTask(detail.taskId)
+        : await getNextCollectionTask(detail.taskId, queryParams);
     const nextTaskId = next.taskId;
     const nextTaskCategoryId = next.taskCategoryId;
     const nextType = next.type;
