@@ -207,6 +207,13 @@ export default [
         access: 'canViewSmsTemplates',
         component: './template-management/sms-template',
       },
+      {
+        name: '话术管理',
+        icon: 'message',
+        path: '/template-management/script-management',
+        access: 'canViewScriptManagement',
+        component: './template-management/script-management',
+      },
     ],
   },
   {

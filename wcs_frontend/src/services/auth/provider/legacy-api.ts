@@ -115,6 +115,8 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
           item.startsWith(`${pattern}?`),
       ),
     );
+  const hasExactUrl = (...patterns: string[]) =>
+    urls.some((item) => patterns.some((pattern) => item === pattern));
 
   if (hasUrl('/collection-query/task-query', '/default/collection-query/task-query')) {
     permissions.add('collection-query.task-query.view');
@@ -372,14 +374,26 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
   }
 
   if (
-    hasUrl(
-      '/template-management/sms-template',
-      '/default/template-management/sms-template',
-      'base/templatemg/templatemglist.jsp',
+    hasUrl('/template-management/sms-template', '/default/template-management/sms-template') ||
+    hasExactUrl(
+      'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1003',
     )
   ) {
     permissions.add('template-management.sms-template.view');
     permissions.add('template-management.sms-template.manage');
+  }
+
+  if (
+    hasUrl(
+      '/template-management/script-management',
+      '/default/template-management/script-management',
+    ) ||
+    hasExactUrl(
+      'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1004',
+    )
+  ) {
+    permissions.add('template-management.script-management.view');
+    permissions.add('template-management.script-management.manage');
   }
 
   if (

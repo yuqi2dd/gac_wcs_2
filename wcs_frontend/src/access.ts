@@ -116,6 +116,12 @@ export default function access(
     canManageSmsTemplates: permissions.includes(
       'template-management.sms-template.manage',
     ),
+    canViewScriptManagement: permissions.includes(
+      'template-management.script-management.view',
+    ),
+    canManageScriptManagement: permissions.includes(
+      'template-management.script-management.manage',
+    ),
     canViewBizParameters:
       permissions.includes('biz-parameters.portfolio-rate.view') ||
       permissions.includes('biz-parameters.agent-rate.view') ||
@@ -132,7 +138,8 @@ export default function access(
     canViewTemplateManagement: permissions.includes(
       'template-management.channel-template-auth.view',
     ) ||
-      permissions.includes('template-management.sms-template.view'),
+      permissions.includes('template-management.sms-template.view') ||
+      permissions.includes('template-management.script-management.view'),
     canViewOperationLinks: permissions.includes(
       'biz-parameters.operation-link.view',
     ),

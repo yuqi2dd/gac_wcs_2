@@ -152,6 +152,8 @@ const getPermissionSet = (username: string) =>
         'template-management.channel-template-auth.manage',
         'template-management.sms-template.view',
         'template-management.sms-template.manage',
+        'template-management.script-management.view',
+        'template-management.script-management.manage',
         'system.field-city.view',
         'system.field-city.manage',
         'system.controller-city.view',

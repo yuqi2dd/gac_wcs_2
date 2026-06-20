@@ -82,4 +82,28 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('system.controller-city.view');
     expect(permissions).toContain('system.controller-city.manage');
   });
+
+  it('should distinguish sms-template and script-management by legacy query string', () => {
+    const smsPermissions = derivePermissions({
+      smsTemplate: {
+        url: 'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1003',
+      },
+    });
+    const scriptPermissions = derivePermissions({
+      scriptManagement: {
+        url: 'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1004',
+      },
+    });
+
+    expect(smsPermissions).toContain('template-management.sms-template.view');
+    expect(smsPermissions).not.toContain(
+      'template-management.script-management.view',
+    );
+    expect(scriptPermissions).toContain(
+      'template-management.script-management.view',
+    );
+    expect(scriptPermissions).not.toContain(
+      'template-management.sms-template.view',
+    );
+  });
 });

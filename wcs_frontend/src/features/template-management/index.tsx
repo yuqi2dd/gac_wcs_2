@@ -4,6 +4,26 @@ import { Spin } from 'antd';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+export const resolveTemplateManagementDefaultPath = (access: {
+  canViewChannelTemplateAuth?: boolean;
+  canViewSmsTemplates?: boolean;
+  canViewScriptManagement?: boolean;
+}) => {
+  if (access.canViewChannelTemplateAuth) {
+    return '/template-management/channel-template-auth';
+  }
+
+  if (access.canViewSmsTemplates) {
+    return '/template-management/sms-template';
+  }
+
+  if (access.canViewScriptManagement) {
+    return '/template-management/script-management';
+  }
+
+  return null;
+};
+
 const TemplateManagementPage: React.FC = () => {
   const { t } = useTranslation();
   const access = useAccess();
@@ -21,20 +41,11 @@ const TemplateManagementPage: React.FC = () => {
       return;
     }
 
-    if (access.canViewChannelTemplateAuth) {
-      navigate('/template-management/channel-template-auth', { replace: true });
-      return;
+    const defaultPath = resolveTemplateManagementDefaultPath(access);
+    if (defaultPath) {
+      navigate(defaultPath, { replace: true });
     }
-
-    if (access.canViewSmsTemplates) {
-      navigate('/template-management/sms-template', { replace: true });
-    }
-  }, [
-    access.canViewChannelTemplateAuth,
-    access.canViewSmsTemplates,
-    isRootPath,
-    navigate,
-  ]);
+  }, [access, isRootPath, navigate]);
 
   if (isRootPath) {
     return (

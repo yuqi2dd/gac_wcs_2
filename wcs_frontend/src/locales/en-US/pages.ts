@@ -256,4 +256,22 @@ export default {
   '创建成功': 'Created successfully',
   '更新成功': 'Updated successfully',
   '删除成功': 'Deleted successfully',
+  '短信模板': 'SMS Template',
+  '维护短信模板内容、停用标识与短信属性占位符。':
+    'Maintain SMS template content, disable flag, and placeholder tokens.',
+  '确认删除短信模板 {{id}}？':
+    'Are you sure you want to delete SMS template {{id}}?',
+  '查看短信模板': 'View SMS Template',
+  '新增短信模板': 'Create SMS Template',
+  '编辑短信模板': 'Edit SMS Template',
+  '话术管理': 'Script Management',
+  '维护话术模板内容与属性占位符。':
+    'Maintain collection script content and placeholder tokens.',
+  '确认删除话术模板 {{id}}？':
+    'Are you sure you want to delete script template {{id}}?',
+  '查看话术模板': 'View Script Template',
+  '新增话术模板': 'Create Script Template',
+  '编辑话术模板': 'Edit Script Template',
+  '插入属性': 'Insert Placeholder',
+  '请选择属性': 'Please select a placeholder',
 };
