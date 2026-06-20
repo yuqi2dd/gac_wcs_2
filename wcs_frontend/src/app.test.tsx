@@ -1,7 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type React from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockReplace = vi.fn();
+const mockFetchCurrentUserContext = vi.fn();
+const mockGetCurrentSession = vi.fn();
 const mockHistory = {
   location: {
     pathname: '/home/workbench',
@@ -11,43 +13,70 @@ const mockHistory = {
   replace: mockReplace,
 };
 
-const mockGetCurrentUserFromStorage = vi.fn();
-
 vi.mock('@umijs/max', () => ({
   history: mockHistory,
   Link: ({ children }: { children: React.ReactNode }) => children,
 }));
 
 vi.mock('@/services/auth', () => ({
-  getCurrentUserFromStorage: mockGetCurrentUserFromStorage,
+  clearSession: vi.fn(),
+  fetchCurrentUserContext: mockFetchCurrentUserContext,
+  getCurrentSession: mockGetCurrentSession,
 }));
 
 vi.mock('@/components', () => ({
+  AppTabsLayout: ({ children }: { children: React.ReactNode }) => children,
   AvatarDropdown: () => null,
   ErrorBoundary: ({ children }: { children: React.ReactNode }) => children,
   Footer: () => null,
+  HeaderStatus: () => null,
   LangDropdown: () => null,
   OfflineBanner: () => null,
+  PositionDropdown: () => null,
 }));
 
 vi.mock('@/locales', () => ({
+  getProLocaleMessages: vi.fn(() => ({})),
   i18n: {
-    changeLanguage: vi.fn(),
-    resolvedLanguage: 'zh-CN',
+    t: vi.fn((value: string) => value),
   },
 }));
 
-vi.mock('@ant-design/pro-components', () => ({
-  SettingDrawer: () => null,
+vi.mock('@/services/auth/preferences', () => ({
+  fromLayoutSettings: vi.fn(),
+  getStoredPreferences: vi.fn(() => ({})),
+  savePreferences: vi.fn(),
+  toLayoutSettings: vi.fn(() => ({})),
 }));
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
-  return {
-    ...actual,
-    App: ({ children }: { children: React.ReactNode }) => children,
-  };
-});
+vi.mock('@ant-design/pro-components', () => ({
+  ProConfigProvider: ({ children }: { children: React.ReactNode }) => children,
+  SettingDrawer: () => null,
+  createIntl: vi.fn(() => ({})),
+}));
+
+vi.mock('react-i18next', () => ({
+  I18nextProvider: ({ children }: { children: React.ReactNode }) => children,
+  useTranslation: () => ({
+    i18n: {
+      resolvedLanguage: 'zh-CN',
+    },
+  }),
+}));
+
+vi.mock('antd', () => ({
+  App: ({ children }: { children: React.ReactNode }) => children,
+  ConfigProvider: ({ children }: { children: React.ReactNode }) => children,
+  Watermark: ({ children }: { children: React.ReactNode }) => children,
+}));
+
+vi.mock('antd/locale/en_US', () => ({
+  default: {},
+}));
+
+vi.mock('antd/locale/zh_CN', () => ({
+  default: {},
+}));
 
 vi.mock('./requestErrorConfig', () => ({
   errorConfig: {},
@@ -69,25 +98,45 @@ describe('app getInitialState', () => {
 
   it('should fetch currentUser when not on login page', async () => {
     const { getInitialState } = await import('./app');
-    mockGetCurrentUserFromStorage.mockResolvedValue({
-      name: '系统管理员',
-      roles: ['admin'],
+    mockGetCurrentSession.mockReturnValue({ token: 'token' });
+    mockFetchCurrentUserContext.mockResolvedValue({
+      currentUser: {
+        name: '系统管理员',
+        roles: ['admin'],
+      },
+      currentPosition: {
+        positionId: 'P1',
+        positionName: '主管',
+      },
+      positions: [
+        {
+          positionId: 'P1',
+          positionName: '主管',
+        },
+      ],
+      businessDate: '2026-06-20',
+      permissions: ['system.user.view'],
     });
 
     const state = await getInitialState();
 
-    expect(mockGetCurrentUserFromStorage).toHaveBeenCalled();
+    expect(mockGetCurrentSession).toHaveBeenCalled();
+    expect(mockFetchCurrentUserContext).toHaveBeenCalled();
     expect(state.currentUser).toEqual({
       name: '系统管理员',
       roles: ['admin'],
+    });
+    expect(state.currentPosition).toEqual({
+      positionId: 'P1',
+      positionName: '主管',
     });
     expect(state.settingDrawerOpen).toBe(false);
     expect(state.fetchUserInfo).toBeDefined();
   });
 
-  it('should redirect to login when no currentUser is found', async () => {
+  it('should redirect to login when no session is found', async () => {
     const { getInitialState } = await import('./app');
-    mockGetCurrentUserFromStorage.mockResolvedValue(undefined);
+    mockGetCurrentSession.mockReturnValue(undefined);
 
     const state = await getInitialState();
 
@@ -107,7 +156,21 @@ describe('app getInitialState', () => {
 
     const state = await getInitialState();
 
-    expect(mockGetCurrentUserFromStorage).not.toHaveBeenCalled();
+    expect(mockGetCurrentSession).not.toHaveBeenCalled();
     expect(state.currentUser).toBeUndefined();
+  });
+
+  it('should not redirect when session exists but currentUser is not ready on page change', async () => {
+    const { layout } = await import('./app');
+    mockGetCurrentSession.mockReturnValue({ token: 'token' });
+
+    const runtimeLayout = layout({
+      initialState: {},
+      setInitialState: vi.fn(),
+    });
+
+    runtimeLayout.onPageChange?.();
+
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 });

@@ -2,6 +2,7 @@ export type CaseInfoLabelValue = {
   label: string;
   value?: string | null;
   sensitiveType?: string | null;
+  highlight: boolean;
 };
 
 export type CaseInfoHeader = {
@@ -9,12 +10,9 @@ export type CaseInfoHeader = {
   contractId?: string | null;
   contractNo?: string | null;
   applicationNo?: string | null;
-  productName?: string | null;
-  jlFlag?: string | null;
-  jointBank?: string | null;
-  jointPercent?: string | null;
-  vpsShow?: string | null;
-  outsourceFlag?: string | null;
+  productGroup?: string | null;
+  jointLoanFlag?: string | null;
+  partnerBank?: string | null;
   canViewCbis?: string | null;
 };
 
@@ -57,7 +55,6 @@ export type CaseInfoOtherPhone = {
 export type CaseInfoBankAccount = {
   customerName?: string | null;
   accountNo?: string | null;
-  executeDate?: string | null;
   bankName?: string | null;
   branchName?: string | null;
 };

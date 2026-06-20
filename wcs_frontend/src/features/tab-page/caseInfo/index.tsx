@@ -38,11 +38,11 @@ const useStyles = createStyles(({ token, css }) => ({
   `,
   grid: css`
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     border-top: 1px solid ${token.colorBorderSecondary};
 
     @media (max-width: 1200px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     @media (max-width: 720px) {
@@ -65,6 +65,11 @@ const useStyles = createStyles(({ token, css }) => ({
     min-width: 0;
     padding: 8px 10px;
     word-break: break-word;
+  `,
+  valueHighlight: css`
+    background: #ffdddd;
+    color: #a61d24;
+    font-weight: 600;
   `,
   actions: css`
     padding: 10px 12px;
@@ -109,7 +114,9 @@ const FieldGrid: React.FC<{ fields: CaseInfoLabelValue[] }> = ({ fields }) => {
       {fields.map((field, index) => (
         <div className={styles.cell} key={`${field.label}-${index}`}>
           <div className={styles.label}>{t(field.label)}</div>
-          <div className={styles.value}>{maskValue(field.value, field.sensitiveType)}</div>
+          <div className={`${styles.value} ${field.highlight ? styles.valueHighlight : ''}`}>
+            {maskValue(field.value, field.sensitiveType)}
+          </div>
         </div>
       ))}
     </div>
@@ -152,14 +159,11 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
   // 字段顺序按旧 ViewCollectionInfo.jsp 顶部汇总区和 workbench_strings_zh.properties 保持。
   const headerFields = useMemo<CaseInfoLabelValue[]>(
     () => [
-      { label: '合同号', value: data?.header?.contractNo },
-      { label: '申请号', value: data?.header?.applicationNo },
-      { label: '贷款产品', value: data?.header?.productName },
-      { label: 'ABS标识', value: data?.header?.jlFlag },
-      { label: '联合贷', value: data?.header?.jointBank },
-      { label: '融资比例', value: data?.header?.jointPercent },
-      { label: 'VPS标识', value: data?.header?.vpsShow },
-      { label: '外包标识', value: data?.header?.outsourceFlag },
+      { label: '合同号', value: data?.header?.contractNo, highlight: false },
+      { label: '申请号', value: data?.header?.applicationNo, highlight: false },
+      { label: '产品组', value: data?.header?.productGroup, highlight: false },
+      { label: '联合贷', value: data?.header?.jointLoanFlag, highlight: false },
+      { label: '合作银行', value: data?.header?.partnerBank, highlight: false },
     ],
     [data],
   );
@@ -268,7 +272,6 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
           columns={[
             { title: t('客户姓名'), dataIndex: 'customerName', render: (value) => maskValue(value as string, 'name') },
             { title: t('银行账号'), dataIndex: 'accountNo' },
-            { title: t('更新日期'), dataIndex: 'executeDate' },
             { title: t('银行名称'), dataIndex: 'bankName' },
             { title: t('支行名称'), dataIndex: 'branchName' },
           ]}

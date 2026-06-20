@@ -67,10 +67,13 @@ public interface ModelRepository extends JpaRepository<Model, String>, JpaSpecif
             where (:modelId is null or lower(m.modelId) like lower(concat('%', :modelId, '%')))
               and (:modelName is null or lower(m.modelName) like lower(concat('%', :modelName, '%'))
                    or lower(m.modelNameEng) like lower(concat('%', :modelName, '%')))
+              and (:modelTypeName is null or lower(mt.modeltypeName) like lower(concat('%', :modelTypeName, '%'))
+                   or lower(mt.modeltypeNameEn) like lower(concat('%', :modelTypeName, '%')))
             order by mt.sort, m.modelTypeId, m.modelId
             """)
     Page<ModelDto> query(
             @Param("modelId") String modelId,
             @Param("modelName") String modelName,
+            @Param("modelTypeName") String modelTypeName,
             Pageable pageable);
 }

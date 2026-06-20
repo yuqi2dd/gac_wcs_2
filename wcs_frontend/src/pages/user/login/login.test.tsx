@@ -1,7 +1,7 @@
-﻿// @ts-ignore
+// @ts-ignore
 import { startMock } from '@@/requestRecordMock';
 import { TestBrowser } from '@@/testBrowser';
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import React, { act } from 'react';
 
 let server: {
@@ -31,7 +31,7 @@ describe('Login Page', () => {
       />,
     );
 
-    await rootContainer.findAllByText('Ant Design');
+    await rootContainer.findByText('Workbench Collection System');
 
     act(() => {
       historyRef.current?.push('/user/login');
@@ -40,16 +40,20 @@ describe('Login Page', () => {
     expect(
       rootContainer.baseElement?.querySelector('.ant-pro-form-login-desc')
         ?.textContent,
-    ).toBe(
-      'Ant Design is the most influential web design specification in Xihu district',
-    );
+    ).toBe('广汽汇理催收系统');
+
+    expect(
+      rootContainer.getAllByRole('button', {
+        name: '登录',
+      }),
+    ).toHaveLength(1);
 
     expect(rootContainer.asFragment()).toMatchSnapshot();
 
     rootContainer.unmount();
   });
 
-  it('should login success', async () => {
+  it('should login success on first submit', async () => {
     const historyRef = React.createRef<any>();
     const rootContainer = render(
       <TestBrowser
@@ -60,10 +64,10 @@ describe('Login Page', () => {
       />,
     );
 
-    await rootContainer.findAllByText('Ant Design');
+    await rootContainer.findByText('Workbench Collection System');
 
     const userNameInput = await rootContainer.findByPlaceholderText(
-      'Username: admin or user',
+      '请输入用户名',
     );
 
     act(() => {
@@ -71,17 +75,24 @@ describe('Login Page', () => {
     });
 
     const passwordInput = await rootContainer.findByPlaceholderText(
-      'Password: ant.design',
+      '请输入密码',
     );
 
     act(() => {
-      fireEvent.change(passwordInput, { target: { value: 'ant.design' } });
+      fireEvent.change(passwordInput, { target: { value: 'admin123' } });
     });
 
-    await (await rootContainer.findByText('Login')).click();
+    fireEvent.click(
+      await rootContainer.findByRole('button', {
+        name: '登录',
+      }),
+    );
 
-    // Wait for login to succeed and navigate to home page
-    await rootContainer.findByText(/Ant Design Pro/, undefined, {
+    await waitFor(() => {
+      expect(historyRef.current?.location?.pathname).toBe('/home/workbench');
+    });
+
+    await rootContainer.findByText(/WCS React/, undefined, {
       timeout: 10000,
     });
 

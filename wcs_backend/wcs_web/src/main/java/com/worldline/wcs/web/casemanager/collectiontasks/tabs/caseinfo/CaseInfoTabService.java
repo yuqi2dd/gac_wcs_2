@@ -63,17 +63,20 @@ public class CaseInfoTabService {
         GacContract contract = caseSum.getContractId() == null
                 ? null
                 : gacContractRepository.findById(caseSum.getContractId()).orElse(null);
+        ContractSum contractSum = caseSum.getContractId() == null
+                ? null
+                : contractSumRepository.findFirstByContractId(caseSum.getContractId()).orElse(null);
         StrawBuyer strawBuyer = strawBuyerRepository.findFirstByCaseId(normalizedCaseId).orElse(null);
         RepossEntry repossEntry = repossEntryRepository.findFirstByCaseId(normalizedCaseId).orElse(null);
 
         return new CaseInfoTabDto(
-                buildHeader(caseSum, contract, positionId),
+                buildHeader(caseSum, contract, contractSum, positionId),
                 loadContactGroups(normalizedCaseId, caseSum.getContractId()),
                 loadCustomers(normalizedCaseId, isCbisVisible(positionId)),
-                loadOtherPhones(caseSum.getBusinessPartnerId()),
+                loadOtherPhones(caseSum.getBusinessPartnerId(), caseSum.getContractId()),
                 buildOverdueInfo(caseSum),
                 buildStrawBuyerInfo(strawBuyer),
-                buildContractInfo(caseSum, contract),
+                buildContractInfo(caseSum, contract, contractSum),
                 buildAssetInfo(caseSum, repossEntry),
                 loadBankAccounts(normalizedCaseId),
                 loadParallelTasks(normalizedCaseId, taskId),
@@ -81,11 +84,10 @@ public class CaseInfoTabService {
                 disabledActions(caseSum));
     }
 
-    private CaseInfoTabDto.HeaderInfo buildHeader(CaseSumNew caseSum, GacContract contract, String positionId) {
+    private CaseInfoTabDto.HeaderInfo buildHeader(CaseSumNew caseSum, GacContract contract, ContractSum contractSum, String positionId) {
         Map<String, Object> joint = queryFirst("""
                 select bm.BUSINESS_PARTNER_NME as jointBank,
-                       ca.JNT_FINC_SHRG_PCNT as jointPercent,
-                       c.ABS_PROJECT as absProject
+                       ca.JNT_FINC_SHRG_PCNT as jointPercent
                   from CONTRACT c
                   left join CONTRACT_ASSET ca on ca.CONTRACT_ID = c.CONTRACT_ID
                   left join BP_MAIN bm on bm.BUSINESS_PARTNER_ID = c.JNT_FNCR_BP_ID
@@ -96,12 +98,9 @@ public class CaseInfoTabService {
                 stringValue(caseSum.getContractId()),
                 firstNonBlank(caseSum.getContractNo(), contract == null ? null : contract.getExternalContractNbr()),
                 contract == null ? null : contract.getProposalNbr(),
-                caseSum.getFinancialProductNme(),
+                contractSum == null ? null : contractSum.getFpGroupNme(),
                 caseSum.getJlFlag(),
                 get(joint, "JOINTBANK"),
-                get(joint, "JOINTPERCENT"),
-                loadVpsShow(caseSum),
-                loadOutsourceFlag(caseSum.getCaseId()),
                 boolText(isCbisVisible(positionId)));
     }
 
@@ -282,27 +281,83 @@ public class CaseInfoTabService {
                 .toList();
     }
 
-    private List<CaseInfoTabDto.OtherPhone> loadOtherPhones(Long businessPartnerId) {
-        if (businessPartnerId == null) {
+    private List<CaseInfoTabDto.OtherPhone> loadOtherPhones(Long businessPartnerId, Long contractId) {
+        if (businessPartnerId == null || contractId == null) {
             return List.of();
         }
-        return jdbcTemplate.queryForList("""
-                select '其他' as role,
-                       NAME_CH as name,
-                       case when MOBILE_NBR is not null then '手机' else '办公电话' end as phoneType,
-                       null as areaNo,
-                       coalesce(MOBILE_NBR, OFFICE_NBR) as phoneNo
-                  from BP_OTHR_CNCT_PRSN
-                 where BUSINESS_PARTNER_ID = :businessPartnerId
-                   and coalesce(MOBILE_NBR, OFFICE_NBR) is not null
-                """, params().addValue("businessPartnerId", businessPartnerId)).stream()
-                .map(row -> new CaseInfoTabDto.OtherPhone(
-                        get(row, "ROLE"),
-                        get(row, "NAME"),
-                        get(row, "PHONETYPE"),
-                        get(row, "AREANO"),
-                        get(row, "PHONENO")))
-                .toList();
+        Map<String, CaseInfoTabDto.OtherPhone> preferred = new LinkedHashMap<>();
+        Map<String, CaseInfoTabDto.OtherPhone> relationshipFallback = new LinkedHashMap<>();
+
+        List<Map<String, Object>> contractRoles = jdbcTemplate.queryForList("""
+                select cb.BUSINESS_PARTNER_ID as id,
+                       brc.ROLE_DSC as role
+                  from CONTRACT_BP cb
+                  join BP_ROLE_CODE brc on brc.ROLE_CDE = cb.ROLE_CDE
+                 where cb.ROLE_CDE not in ('00003','00004','00005')
+                   and cb.CONTRACT_ID = :contractId
+                """, params().addValue("contractId", contractId));
+        addPhonesByPartner(contractRoles, preferred, relationshipFallback);
+
+        List<Map<String, Object>> relationRoles = jdbcTemplate.queryForList("""
+                select (case when br.BP_PRIMARY_ID = :businessPartnerId then br.BP_SECONDARY_ID else br.BP_PRIMARY_ID end) as id,
+                       rc.RELATIONSHIP_DSC as role,
+                       br.RELATIONSHIP_CDE as code
+                  from BP_RELATIONSHIP br
+                  join RELATIONSHIP_CODE rc on br.RELATIONSHIP_CDE = rc.RELATIONSHIP_CDE
+                 where br.BP_PRIMARY_ID = :businessPartnerId
+                    or br.BP_SECONDARY_ID = :businessPartnerId
+                """, params().addValue("businessPartnerId", businessPartnerId));
+        for (Map<String, Object> relation : relationRoles) {
+            Object partnerId = rawValue(relation, "id");
+            if (partnerId == null || isContractParty(contractId, partnerId)) {
+                continue;
+            }
+            addPhonesByPartner(List.of(relation), preferred, relationshipFallback);
+        }
+
+        mergeOtherPhones(preferred, relationshipFallback, jdbcTemplate.queryForList("""
+                select wp.BUSINESS_PARTNER_ROLE as role,
+                       wp.BUSINESS_PARTNER_NAME as name,
+                       wp.PHONE_TYPE as phoneType,
+                       wp.AREA_CODE as areaNo,
+                       wp.PHONE_NBR as phoneNo
+                  from BD_WCS_CUSTOMER_PHONE_INFO wp
+                 where wp.BUSINESS_PARTNER_ROLE_CDE not in ('00003','00004','00005')
+                   and wp.CONTRACT_ID = :contractId
+                """, params().addValue("contractId", contractId)));
+
+        mergeOtherPhones(preferred, relationshipFallback, jdbcTemplate.queryForList("""
+                select '雇主Employer' as role,
+                       be.NME as name,
+                       ptc.PHONE_TYPE_DSC as phoneType,
+                       '' as areaNo,
+                       be.PHN_NUMB as phoneNo
+                  from CONTRACT_BP cb
+                  join BP_EMPLOYMENT be on cb.BUSINESS_PARTNER_ID = be.BP_SECONDARY_ID
+                  left join PHONE_TYPE_CODE ptc on be.EXTR_CODE = ptc.PHONE_TYPE_CDE
+                 where cb.ROLE_CDE = '00003'
+                   and cb.CONTRACT_ID = :contractId
+                   and be.NME is not null
+                """, params().addValue("contractId", contractId)));
+
+        mergeOtherPhones(preferred, relationshipFallback, jdbcTemplate.queryForList("""
+                select '--' as role,
+                       bc.NAME_CH as name,
+                       '手机 Mobile Phone' as phoneType,
+                       '--' as areaNo,
+                       bc.MOBILE_NBR as phoneNo
+                  from CONTRACT c
+                  join CONTRACT_BP cba on c.CONTRACT_ID = cba.CONTRACT_ID
+                  join BP_OTHR_CNCT_PRSN bc on bc.BUSINESS_PARTNER_ID = cba.BUSINESS_PARTNER_ID
+                 where c.CONTRACT_ID = :contractId
+                   and cba.ROLE_CDE = '00003'
+                   and bc.MOBILE_NBR is not null
+                """, params().addValue("contractId", contractId)));
+
+        for (Map.Entry<String, CaseInfoTabDto.OtherPhone> entry : relationshipFallback.entrySet()) {
+            preferred.putIfAbsent(entry.getKey(), entry.getValue());
+        }
+        return new ArrayList<>(preferred.values());
     }
 
     private List<CaseInfoTabDto.LabelValue> buildOverdueInfo(CaseSumNew caseSum) {
@@ -330,18 +385,18 @@ public class CaseInfoTabService {
                 item("逾期日期", displayFlagAware(caseSum, loadOverdueDate(caseSum.getContractId()), "")),
                 item("本次逾期天数", displayFlagAware(caseSum, stringValue(caseSum.getOverdueDD()), "0")),
                 item("本期逾期天数", displayFlagAware(caseSum, stringValue(loadCurrentTermOverdueDays(caseSum)), "0")),
-                item("逾期本金总计", writeOffAware(caseSum, caseSum.getOdPricipalAmt())),
-                item("到期利息总计", writeOffAware(caseSum, caseSum.getOdInterestAmt())),
-                item("逾期罚息总计", writeOffAware(caseSum, caseSum.getOdPenaltyAmt())),
-                item("未偿催收工本费", writeOffAware(caseSum, caseSum.getOdCollFeeAmt())),
-                item("逾期应收款总计", writeOffAware(caseSum, caseSum.getTotalOdAmt())),
                 item("最近一次还款日期", format(caseSum.getLastPaidDate())),
                 item("最近一次还款金额", caseSum.getLastPaidAmt()),
-                item("月还款额", loadCurrentRentalAmount(caseSum)),
+                item("逾期应收款总计", writeOffAware(caseSum, caseSum.getTotalOdAmt()), null, true),
+                item("逾期本金总计", writeOffAware(caseSum, caseSum.getOdPricipalAmt())),
+                item("到期利息总计", writeOffAware(caseSum, caseSum.getOdInterestAmt())),
+                item("未偿催收工本费", writeOffAware(caseSum, caseSum.getOdCollFeeAmt())),
+                item("逾期罚息总计", writeOffAware(caseSum, caseSum.getOdPenaltyAmt())),
+                item("月还款金额", loadCurrentRentalAmount(caseSum)),
                 item("逾期月还款总额", writeOffAware(caseSum, caseSum.getRentalTotalOdAmt())),
                 item("未到期本金", writeOffAware(caseSum, caseSum.getUnduePrincipalAmt())),
                 item("剩余本金总额", writeOffAware(caseSum, caseSum.getResiduePrincipalAmt())),
-                item("预收贷方应收利息", writeOffAware(caseSum, preInterest)),
+                item("次期应收利息", writeOffAware(caseSum, preInterest)),
                 item("收车费", writeOffSuffix(caseSum, caseSum.getRespossFeeAmt())),
                 item("诉讼费", writeOffSuffix(caseSum, loadLitigationFee(caseSum.getCaseId()))),
                 item("待分配金额", writeOffAware(caseSum, unallocatedAmt)),
@@ -478,7 +533,7 @@ public class CaseInfoTabService {
                 item("单位地址", strawBuyer == null ? null : strawBuyer.getStrawbuyerUnitAddress(), "address"));
     }
 
-    private List<CaseInfoTabDto.LabelValue> buildContractInfo(CaseSumNew caseSum, GacContract contract) {
+    private List<CaseInfoTabDto.LabelValue> buildContractInfo(CaseSumNew caseSum, GacContract contract, ContractSum contractSum) {
         return List.of(
                 item("合同状态", caseSum.getRequestStatusDsc()),
                 item("贷款产品", caseSum.getFinancialProductNme()),
@@ -488,6 +543,7 @@ public class CaseInfoTabService {
                 item("合同终止日期", contract == null ? null : format(contract.getContractEndDte())),
                 item("合同创建日期", contract == null ? null : format(contract.getContractCreationDte())),
                 item("贷款金额", caseSum.getFinancedAmt()),
+                item("出资比例", loadJointPercent(caseSum.getContractId())),
                 item("贷款期数", caseSum.getRentalTerms()),
                 item("首付比例", caseSum.getCashDepositPct()),
                 item("贷款余额", caseSum.getResidueTotalAmt()),
@@ -497,17 +553,14 @@ public class CaseInfoTabService {
                 item("核销状态", resolveWriteOff(caseSum.getWriteOffFlag())),
                 item("百灵尾款", caseSum.getResidualAmt()),
                 item("CMS合同欺诈标识", "wait cms to provide"),
-                item("是否放款给第三方", loadScalar("select PAYTO_OTHER_IND from CONTRACT where CONTRACT_ID = :contractId", caseSum.getContractId())),
-                item("GAP标识", caseSum.getGapInsuranceFlag()),
-                item("诉讼标识", caseSum.getLitigaFlag()),
-                item("外包标识", loadOutsourceFlag(caseSum.getCaseId())),
-                item("停催标识", caseSum.getCollectionPauseFlag()),
-                item("ABS标识", firstNonBlank(loadScalar("select ABS_PROJECT from CONTRACT where CONTRACT_ID = :contractId", caseSum.getContractId()), caseSum.getAbsFlag())),
-                item("VPS标识", caseSum.getVpsFlag()),
-                item("欺诈标识", loadFraudNames(caseSum.getFraudCode())),
-                item("敏感客户群标识", loadClientGroupName(caseSum.getClientGroupCode())),
-                item("死亡标识", caseSum.getDeathFlag()),
-                item("免抵押标识", caseSum.getMortageFlag()));
+                item("百灵展期状态", firstNonBlank(
+                        contractSum == null ? null : contractSum.getBalloonRestructureStatus(),
+                        caseSum.getBalloonRestructureStatus())),
+                item("ABS标识",
+                        firstNonBlank(loadScalar("select ABS_PROJECT from CONTRACT where CONTRACT_ID = :contractId", caseSum.getContractId()), caseSum.getAbsFlag()),
+                        null,
+                        true),
+                item("GAP标识", caseSum.getGapInsuranceFlag(), null, true));
     }
 
     private List<CaseInfoTabDto.LabelValue> buildAssetInfo(CaseSumNew caseSum, RepossEntry repossEntry) {
@@ -526,7 +579,6 @@ public class CaseInfoTabService {
         return jdbcTemplate.queryForList("""
                 select bm.BUSINESS_PARTNER_NME as customerName,
                        bb.ACCOUNT_NBR as accountNo,
-                       to_char(bb.EXECUTION_DTE, 'YYYY-MM-DD') as executeDate,
                        (select bpm.BUSINESS_PARTNER_NME from BP_MAIN bpm where bpm.BUSINESS_PARTNER_ID = bb.BP_PRIMARY_ID) as bankName,
                        (select bpm.BUSINESS_PARTNER_NME from BP_MAIN bpm where bpm.BUSINESS_PARTNER_ID = bb.BP_SECONDARY_ID) as branchName
                   from CM_CASE_SUM ccs
@@ -539,7 +591,6 @@ public class CaseInfoTabService {
                 .map(row -> new CaseInfoTabDto.BankAccount(
                         get(row, "CUSTOMERNAME"),
                         get(row, "ACCOUNTNO"),
-                        get(row, "EXECUTEDATE"),
                         get(row, "BANKNAME"),
                         get(row, "BRANCHNAME")))
                 .toList();
@@ -667,6 +718,17 @@ public class CaseInfoTabService {
         return loadScalar("select CLIENT_GROUP_NAME from CT_SENSITIVE_CLIENT_GROUP where CLIENT_GROUP_ID = :value", clientGroupCode);
     }
 
+    private String loadJointPercent(Long contractId) {
+        if (contractId == null) {
+            return null;
+        }
+        return loadScalar("""
+                select JNT_FINC_SHRG_PCNT
+                  from CONTRACT_ASSET
+                 where CONTRACT_ID = :contractId
+                """, contractId);
+    }
+
     private BigDecimal loadAmount(String sql, Object value) {
         Object result = queryScalar(sql, value);
         return amountValue(result);
@@ -714,11 +776,15 @@ public class CaseInfoTabService {
     }
 
     private CaseInfoTabDto.LabelValue item(String label, Object value) {
-        return item(label, value, null);
+        return item(label, value, null, false);
     }
 
     private CaseInfoTabDto.LabelValue item(String label, Object value, String sensitiveType) {
-        return new CaseInfoTabDto.LabelValue(label, stringValue(value), sensitiveType);
+        return item(label, value, sensitiveType, false);
+    }
+
+    private CaseInfoTabDto.LabelValue item(String label, Object value, String sensitiveType, boolean highlight) {
+        return new CaseInfoTabDto.LabelValue(label, stringValue(value), sensitiveType, highlight);
     }
 
     private String writeOffAware(CaseSumNew caseSum, Object value) {
@@ -782,6 +848,73 @@ public class CaseInfoTabService {
 
     private String contactKey(String roleCode, String name) {
         return (blank(roleCode) + blank(name)).toLowerCase(Locale.ROOT);
+    }
+
+    private void addPhonesByPartner(
+            List<Map<String, Object>> partners,
+            Map<String, CaseInfoTabDto.OtherPhone> preferred,
+            Map<String, CaseInfoTabDto.OtherPhone> relationshipFallback) {
+        for (Map<String, Object> partner : partners) {
+            Object partnerId = rawValue(partner, "id");
+            if (partnerId == null) {
+                continue;
+            }
+            mergeOtherPhones(preferred, relationshipFallback, jdbcTemplate.queryForList("""
+                    select :role as role,
+                           bm.BUSINESS_PARTNER_NME as name,
+                           ptc.PHONE_TYPE_DSC as phoneType,
+                           bp.AREA_CDE as areaNo,
+                           bp.PHONE_NBR as phoneNo,
+                           :code as relationCode
+                      from BP_PHONE bp
+                      left join PHONE_TYPE_CODE ptc on bp.PHONE_TYPE_CDE = ptc.PHONE_TYPE_CDE
+                      left join BP_MAIN bm on bm.BUSINESS_PARTNER_ID = bp.BUSINESS_PARTNER_ID
+                     where bp.BUSINESS_PARTNER_ID = :partnerId
+                    """, params()
+                    .addValue("role", get(partner, "ROLE"))
+                    .addValue("code", get(partner, "CODE"))
+                    .addValue("partnerId", partnerId)));
+        }
+    }
+
+    private void mergeOtherPhones(
+            Map<String, CaseInfoTabDto.OtherPhone> preferred,
+            Map<String, CaseInfoTabDto.OtherPhone> relationshipFallback,
+            List<Map<String, Object>> rows) {
+        for (Map<String, Object> row : rows) {
+            String phoneNo = get(row, "PHONENO");
+            if (!StringUtils.hasText(phoneNo)) {
+                continue;
+            }
+            CaseInfoTabDto.OtherPhone phone = new CaseInfoTabDto.OtherPhone(
+                    get(row, "ROLE"),
+                    get(row, "NAME"),
+                    get(row, "PHONETYPE"),
+                    get(row, "AREANO"),
+                    phoneNo);
+            String key = buildOtherPhoneKey(phone);
+            if ("00010".equals(get(row, "RELATIONCODE"))) {
+                relationshipFallback.putIfAbsent(key, phone);
+            } else {
+                preferred.putIfAbsent(key, phone);
+            }
+        }
+    }
+
+    private boolean isContractParty(Long contractId, Object partnerId) {
+        return queryFirst("""
+                select 1 as existing
+                  from CONTRACT_BP
+                 where CONTRACT_ID = :contractId
+                   and BUSINESS_PARTNER_ID = :partnerId
+                """, params()
+                .addValue("contractId", contractId)
+                .addValue("partnerId", partnerId)).containsKey("EXISTING");
+    }
+
+    private String buildOtherPhoneKey(CaseInfoTabDto.OtherPhone phone) {
+        return (blank(phone.name()) + "|" + blank(phone.phoneType()) + "|" + blank(phone.phoneNo()))
+                .toLowerCase(Locale.ROOT);
     }
 
     private String boolText(boolean value) {

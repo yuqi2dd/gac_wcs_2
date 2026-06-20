@@ -146,7 +146,11 @@ export const layout: RunTimeLayoutConfig = ({
   footerRender: () => <Footer />,
   onPageChange: () => {
     const { pathname } = history.location;
-    if (!initialState?.currentUser && pathname !== loginPath) {
+    if (pathname === loginPath) {
+      return;
+    }
+
+    if (!initialState?.currentUser && !getCurrentSession()) {
       redirectToLogin();
     }
   },

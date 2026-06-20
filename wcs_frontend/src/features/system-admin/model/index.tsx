@@ -52,6 +52,11 @@ const ModelPage: React.FC = () => {
     { title: t('模块ID'), dataIndex: 'modelId', width: 140 },
     { title: t('模块名称'), dataIndex: 'modelName', ellipsis: true },
     {
+      title: t('模块类型名称'),
+      dataIndex: 'modelTypeName',
+      hideInTable: true,
+    },
+    {
       title: t('模块英文名'),
       dataIndex: 'modelNameEng',
       ellipsis: true,
@@ -166,6 +171,7 @@ const ModelPage: React.FC = () => {
             filters: {
               modelId: params.modelId,
               modelName: params.modelName,
+              modelTypeName: params.modelTypeName,
             },
           });
 

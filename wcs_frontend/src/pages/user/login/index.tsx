@@ -1,6 +1,5 @@
 import {
   LockOutlined,
-  LoginOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import {
@@ -11,7 +10,7 @@ import {
 import { Helmet, history, useModel } from '@umijs/max';
 import { App, Alert, Typography } from 'antd';
 import { createStyles } from 'antd-style';
-import React, { startTransition, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Footer } from '@/components';
 import { fetchCurrentUserContext, getAuthMode, login } from '@/services/auth';
@@ -58,8 +57,7 @@ const LoginPage: React.FC = () => {
     try {
       await login(values);
       const context = await fetchCurrentUserContext();
-      startTransition(() => {
-        setInitialState((state) => ({
+      await setInitialState((state) => ({
           ...state,
           currentUser: context.currentUser,
           currentPosition: context.currentPosition,
@@ -67,7 +65,6 @@ const LoginPage: React.FC = () => {
           businessDate: context.businessDate,
           permissions: context.permissions,
         }));
-      });
       setErrorMessage(undefined);
       message.success(t('登录成功'));
       history.push(getRedirectUrl());
@@ -92,6 +89,22 @@ const LoginPage: React.FC = () => {
           title="Workbench Collection System"
           subTitle="广汽汇理催收系统"
           onFinish={handleSubmit}
+          submitter={{
+            searchConfig: {
+              submitText: t('登录'),
+            },
+            resetButtonProps: false,
+            submitButtonProps: {
+              size: 'large',
+              block: true,
+              style: {
+                height: 44,
+                borderRadius: 8,
+                background: '#0f766e',
+                borderColor: '#0f766e',
+              },
+            },
+          }}
           initialValues={{
             username: authMode === 'mock' ? 'admin' : '',
             password: authMode === 'mock' ? 'admin123' : '',
@@ -143,23 +156,6 @@ const LoginPage: React.FC = () => {
               {t('记住我')}
             </ProFormCheckbox>
           </div>
-
-          <button
-            type="submit"
-            style={{
-              width: '100%',
-              height: 44,
-              border: 0,
-              borderRadius: 8,
-              background: '#0f766e',
-              color: '#fff',
-              cursor: 'pointer',
-              fontSize: 16,
-            }}
-          >
-            <LoginOutlined style={{ marginRight: 8 }} />
-            {t('登录')}
-          </button>
         </LoginForm>
       </div>
       <Footer />

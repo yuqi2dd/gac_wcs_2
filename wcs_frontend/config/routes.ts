@@ -409,6 +409,12 @@ export default [
         access: 'canViewSensitiveOperations',
         component: './system-admin/sensitive-operation',
       },
+      {
+        name: '审批流程管理',
+        icon: 'node-index',
+        path: '/system-admin/process-definition',
+        component: './system-admin/process-definition',
+      },
     ],
   },
   {

@@ -21,12 +21,9 @@ public record CaseInfoTabDto(
             String contractId,
             String contractNo,
             String applicationNo,
-            String productName,
-            String jlFlag,
-            String jointBank,
-            String jointPercent,
-            String vpsShow,
-            String outsourceFlag,
+            String productGroup,
+            String jointLoanFlag,
+            String partnerBank,
             String canViewCbis) {
     }
 
@@ -69,13 +66,13 @@ public record CaseInfoTabDto(
     public record LabelValue(
             String label,
             String value,
-            String sensitiveType) {
+            String sensitiveType,
+            boolean highlight) {
     }
 
     public record BankAccount(
             String customerName,
             String accountNo,
-            String executeDate,
             String bankName,
             String branchName) {
     }

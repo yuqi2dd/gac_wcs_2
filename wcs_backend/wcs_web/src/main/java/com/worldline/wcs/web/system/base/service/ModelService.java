@@ -45,8 +45,13 @@ public class ModelService {
         ModelFilterDto filters = req == null ? null : req.getFilters();
         String modelId = filters == null ? null : trimToNull(filters.getModelId());
         String modelName = filters == null ? null : trimToNull(filters.getModelName());
+        String modelTypeName = filters == null ? null : trimToNull(filters.getModelTypeName());
 
-        Page<ModelDto> page = modelRepository.query(modelId, modelName, PageRequest.of(pageIndex - 1, pageSize));
+        Page<ModelDto> page = modelRepository.query(
+                modelId,
+                modelName,
+                modelTypeName,
+                PageRequest.of(pageIndex - 1, pageSize));
         return PageInfo.of(pageIndex, pageSize, page.getTotalElements(), page.getContent());
     }
 

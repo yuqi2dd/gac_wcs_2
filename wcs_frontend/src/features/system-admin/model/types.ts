@@ -11,7 +11,9 @@ export type ModelRecord = {
   icon?: string | null;
 };
 
-export type ModelFilters = Partial<Pick<ModelRecord, 'modelId' | 'modelName'>>;
+export type ModelFilters = Partial<
+  Pick<ModelRecord, 'modelId' | 'modelName' | 'modelTypeName'>
+>;
 
 export type ModelTypeOption = {
   label: string;

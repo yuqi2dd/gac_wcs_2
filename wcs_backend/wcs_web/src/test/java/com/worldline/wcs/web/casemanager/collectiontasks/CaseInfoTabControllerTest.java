@@ -48,7 +48,7 @@ class CaseInfoTabControllerTest {
 
     private CaseInfoTabDto emptyDto() {
         return new CaseInfoTabDto(
-                new CaseInfoTabDto.HeaderInfo("CASE-1", null, "CN001", null, null, null, null, null, null, null, "N"),
+                new CaseInfoTabDto.HeaderInfo("CASE-1", null, "CN001", null, null, null, null, "N"),
                 List.of(),
                 List.of(),
                 List.of(),
