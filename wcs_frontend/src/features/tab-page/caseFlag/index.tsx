@@ -2,13 +2,22 @@ import type { CollectionTaskDetailDto } from '@/features/case-manager/collection
 import { getCaseFlagTab } from '@/features/tab-page/caseFlag/api';
 import type {
   CaseFlagAddressSection,
-  CaseFlagItem,
   CaseFlagTabDto,
 } from '@/features/tab-page/caseFlag/types';
+import {
+  ProDescriptions,
+  type ProDescriptionsItemProps,
+} from '@ant-design/pro-components';
 import { Empty, Skeleton } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+type AddressRecord = {
+  party?: string | null;
+  coborrower?: string | null;
+  guarantor?: string | null;
+};
 
 const useStyles = createStyles(({ token, css }) => ({
   root: css`
@@ -17,107 +26,35 @@ const useStyles = createStyles(({ token, css }) => ({
     gap: 16px;
   `,
   section: css`
-    border: 1px solid ${token.colorBorderSecondary};
-    border-radius: 6px;
-    overflow: hidden;
-    background: ${token.colorBgContainer};
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   `,
-  sectionTitle: css`
-    padding: 10px 12px;
+  title: css`
+    font-size: 15px;
     font-weight: 600;
-    background: ${token.colorFillAlter};
-    border-bottom: 1px solid ${token.colorBorderSecondary};
+    color: ${token.colorTextHeading};
   `,
-  table: css`
-    width: 100%;
-    border-collapse: collapse;
-
-    th,
-    td {
-      border: 1px solid ${token.colorBorderSecondary};
-      padding: 8px 10px;
-      vertical-align: top;
-    }
-
-    th {
-      background: ${token.colorFillQuaternary};
-      color: ${token.colorTextSecondary};
-      font-weight: 500;
-      text-align: left;
-    }
+  subtitle: css`
+    font-size: 14px;
+    font-weight: 600;
+    color: ${token.colorText};
   `,
-  mortageHighlight: css`
+  highlight: css`
     display: inline-block;
     padding: 0 6px;
     background: #ff4d4f;
     color: #fff;
     font-weight: 600;
+    border-radius: 4px;
   `,
 }));
 
-const EMPTY_TEXT = '无';
-const WAITING_LITIGATION_TEXT = '等待回传';
-const MISSING_CASE_ID_TEXT =
-  '当前任务缺少案件ID，无法加载案件标识。';
-const ADDRESS_SECTION_TITLE = '地址类标识';
-const HOME_ADDRESS_TITLE = '家庭地址';
-const UNIT_ADDRESS_TITLE = '单位地址';
-const PARTY_LABEL = '当事人';
-const COBORROWER_LABEL = '共同借款人';
-const GUARANTOR_LABEL = '担保人';
-const CASE_FLAG_TITLE = '案件标识';
-
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({
-  title,
-  children,
-}) => {
-  const { styles } = useStyles();
-  return (
-    <section className={styles.section}>
-      <div className={styles.sectionTitle}>{title}</div>
-      {children}
-    </section>
-  );
-};
-
-const AddressTable: React.FC<{
-  title: string;
-  data?: CaseFlagAddressSection | null;
-}> = ({ title, data }) => {
-  const { styles } = useStyles();
-  return (
-    <Section title={title}>
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th>{PARTY_LABEL}</th>
-            <th>{COBORROWER_LABEL}</th>
-            <th>{GUARANTOR_LABEL}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{displayDefault(data?.borrower)}</td>
-            <td>{displayDefault(data?.coborrower)}</td>
-            <td>{displayDefault(data?.guarantor)}</td>
-          </tr>
-        </tbody>
-      </table>
-    </Section>
-  );
-};
-
-const displayDefault = (value?: string | null) => (value ? value : EMPTY_TEXT);
-
-const displayLitigaFlag = (value?: string | null) => {
-  if (value === 'W') {
-    return WAITING_LITIGATION_TEXT;
-  }
-  if (value === 'Y') {
-    return 'Y';
-  }
-  return '';
-};
+const toAddressRecord = (section?: CaseFlagAddressSection | null): AddressRecord => ({
+  party: section?.borrower,
+  coborrower: section?.coborrower,
+  guarantor: section?.guarantor,
+});
 
 const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
@@ -135,27 +72,123 @@ const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
       .finally(() => setLoading(false));
   }, [detail.caseId, detail.taskCategoryId, detail.taskId]);
 
-  const caseFlagItems = useMemo<CaseFlagItem[]>(
+  const renderValue = (value?: string | null) => value || t('无');
+
+  const renderLitigaValue = (value?: string | null) => {
+    if (!value || value === 'N') {
+      return '';
+    }
+    if (value === 'W') {
+      return t('等待回传');
+    }
+    if (value === 'Y') {
+      return 'Y';
+    }
+    return value;
+  };
+
+  const homeAddress = useMemo(() => toAddressRecord(data?.homeAddress), [data?.homeAddress]);
+  const unitAddress = useMemo(() => toAddressRecord(data?.unitAddress), [data?.unitAddress]);
+
+  const addressColumns = useMemo<ProDescriptionsItemProps<AddressRecord>[]>(
     () => [
-      { label: '欺诈标识', value: data?.fraudCode },
-      { label: '敏感客户群标识', value: data?.clientGroupCode },
-      { label: '代购人情况标识', value: data?.strawBuyer },
-      { label: '实地催收情况标识', value: data?.fieldFlag },
-      { label: '车辆情况标识', value: data?.vehicleFlag },
-      { label: '催收员定位', value: data?.gpsFlag },
-      { label: '停催标识', value: data?.collectionPauseFlag },
-      { label: '是否已签署变更管辖权协议', value: data?.signJurisdictionFlag },
-      { label: '核销后不再追偿标识', value: data?.ncaWriteoffFlag },
-      { label: '手工风险标识', value: data?.manualRiskFlag },
-      { label: '是否已失联', value: data?.lostContactFlag },
-      { label: '诉讼标识', value: data?.litigaFlag, blankWhenEmpty: true },
-      { label: '免抵押标识', value: data?.mortageFlag, highlight: data?.mortageFlag === 'Y' },
+      {
+        title: t('当事人'),
+        dataIndex: 'party',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('共同借款人'),
+        dataIndex: 'coborrower',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('担保人'),
+        dataIndex: 'guarantor',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
     ],
-    [data],
+    [t],
+  );
+
+  const caseFlagColumns = useMemo<ProDescriptionsItemProps<CaseFlagTabDto>[]>(
+    () => [
+      {
+        title: t('欺诈标识'),
+        dataIndex: 'fraudCode',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('敏感客户群标识'),
+        dataIndex: 'clientGroupCode',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('代购人情况标识'),
+        dataIndex: 'strawBuyer',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('实地催收情况标识'),
+        dataIndex: 'fieldFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('车辆情况标识'),
+        dataIndex: 'vehicleFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('催收员定位'),
+        dataIndex: 'gpsFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('停催标识'),
+        dataIndex: 'collectionPauseFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('是否已签署变更管辖权协议'),
+        dataIndex: 'signJurisdictionFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('核销后不再追偿标识'),
+        dataIndex: 'ncaWriteoffFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('手工风险标识'),
+        dataIndex: 'manualRiskFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('是否已失联'),
+        dataIndex: 'lostContactFlag',
+        renderText: (value) => renderValue(value as string | null | undefined),
+      },
+      {
+        title: t('诉讼标识'),
+        dataIndex: 'litigaFlag',
+        renderText: (value) => renderLitigaValue(value as string | null | undefined),
+      },
+      {
+        title: t('免抵押标识'),
+        dataIndex: 'mortageFlag',
+        render: (_, record) =>
+          record?.mortageFlag === 'Y' ? (
+            <span className={styles.highlight}>Y</span>
+          ) : (
+            renderValue(record?.mortageFlag)
+          ),
+      },
+    ],
+    [styles.highlight, t],
   );
 
   if (!detail.caseId) {
-    return <Empty description={t(MISSING_CASE_ID_TEXT)} />;
+    return <Empty description={t('当前任务缺少案件ID，无法加载案件标识。')} />;
   }
 
   if (loading && !data) {
@@ -164,63 +197,39 @@ const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
 
   return (
     <div className={styles.root}>
-      <Section title={ADDRESS_SECTION_TITLE}>
-        <AddressTable title={HOME_ADDRESS_TITLE} data={data?.homeAddress} />
-        <AddressTable title={UNIT_ADDRESS_TITLE} data={data?.unitAddress} />
-      </Section>
+      <div className={styles.section}>
+        <div className={styles.title}>{t('地址类标识')}</div>
 
-      <Section title={CASE_FLAG_TITLE}>
-        <table className={styles.table}>
-          <tbody>
-            <tr>
-              <th>{caseFlagItems[0].label}</th>
-              <td>{displayDefault(caseFlagItems[0].value)}</td>
-              <th>{caseFlagItems[1].label}</th>
-              <td>{displayDefault(caseFlagItems[1].value)}</td>
-              <th>{caseFlagItems[2].label}</th>
-              <td>{displayDefault(caseFlagItems[2].value)}</td>
-              <th>{caseFlagItems[3].label}</th>
-              <td>{displayDefault(caseFlagItems[3].value)}</td>
-            </tr>
-            <tr>
-              <th>{caseFlagItems[4].label}</th>
-              <td>{displayDefault(caseFlagItems[4].value)}</td>
-              <th>{caseFlagItems[5].label}</th>
-              <td>{displayDefault(caseFlagItems[5].value)}</td>
-              <th>{caseFlagItems[6].label}</th>
-              <td>{displayDefault(caseFlagItems[6].value)}</td>
-              <th>{caseFlagItems[7].label}</th>
-              <td>{displayDefault(caseFlagItems[7].value)}</td>
-            </tr>
-            <tr>
-              <th>{caseFlagItems[8].label}</th>
-              <td>{displayDefault(caseFlagItems[8].value)}</td>
-              <th>{caseFlagItems[9].label}</th>
-              <td>{displayDefault(caseFlagItems[9].value)}</td>
-              <th>{caseFlagItems[10].label}</th>
-              <td>{displayDefault(caseFlagItems[10].value)}</td>
-              <th>{caseFlagItems[11].label}</th>
-              <td>{displayLitigaFlag(caseFlagItems[11].value)}</td>
-            </tr>
-            <tr>
-              <th>{caseFlagItems[12].label}</th>
-              <td>
-                {caseFlagItems[12].highlight && caseFlagItems[12].value === 'Y' ? (
-                  <span className={styles.mortageHighlight}>Y</span>
-                ) : (
-                  displayDefault(caseFlagItems[12].value)
-                )}
-              </td>
-              <th />
-              <td />
-              <th />
-              <td />
-              <th />
-              <td />
-            </tr>
-          </tbody>
-        </table>
-      </Section>
+        <div className={styles.subtitle}>{t('家庭地址')}</div>
+        <ProDescriptions<AddressRecord>
+          column={3}
+          bordered
+          size="small"
+          columns={addressColumns}
+          dataSource={homeAddress}
+        />
+
+        <div className={styles.subtitle}>{t('单位地址')}</div>
+        <ProDescriptions<AddressRecord>
+          column={3}
+          bordered
+          size="small"
+          columns={addressColumns}
+          dataSource={unitAddress}
+        />
+      </div>
+
+      <div className={styles.section}>
+        <div className={styles.title}>{t('案件标识')}</div>
+        <ProDescriptions<CaseFlagTabDto>
+          column={5}
+          bordered
+          size="small"
+          columns={caseFlagColumns}
+          dataSource={data}
+          emptyText={t('无')}
+        />
+      </div>
     </div>
   );
 };
