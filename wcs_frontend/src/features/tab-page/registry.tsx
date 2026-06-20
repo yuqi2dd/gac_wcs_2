@@ -3,6 +3,7 @@ import ApproveProgressTab from '@/features/tab-page/approveProgress';
 import CaseFlagTab from '@/features/tab-page/caseFlag';
 import CollectionHistoryTab from '@/features/tab-page/collectionHistory';
 import CaseInfoTab from '@/features/tab-page/caseInfo';
+import CmsHistoryTab from '@/features/tab-page/cmsHistory';
 import DdPaymentTab from '@/features/tab-page/ddPayment';
 import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
 import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
@@ -15,6 +16,7 @@ export type TaskDetailTabComponent = React.ComponentType<{
 export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_approveInquery: ApproveProgressTab,
   tab_CaseFlag: CaseFlagTab,
+  tab_CMSHistory: CmsHistoryTab,
   tab_caseInfo: CaseInfoTab,
   tab_collectionHistory: CollectionHistoryTab,
   tab_Ddpayment: DdPaymentTab,
