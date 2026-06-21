@@ -6,6 +6,7 @@ import CaseInfoTab from '@/features/tab-page/caseInfo';
 import CmsHistoryTab from '@/features/tab-page/cmsHistory';
 import DdPaymentTab from '@/features/tab-page/ddPayment';
 import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
+import RepossHandleInfoTab from '@/features/tab-page/repossHandleInfo';
 import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
 import ViewLitigationInfoTab from '@/features/tab-page/viewLitigationInfo';
 import React from 'react';
@@ -22,6 +23,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_collectionHistory: CollectionHistoryTab,
   tab_Ddpayment: DdPaymentTab,
   tab_outsourcingInfo: OutsourcingInfoTab,
+  tab_RepossHandleInfo: RepossHandleInfoTab,
   tab_repaymentPlan: RepaymentPlanTab,
   tab_viewLitigaInfo: ViewLitigationInfoTab,
 };
