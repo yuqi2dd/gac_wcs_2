@@ -7,6 +7,7 @@ import CmsHistoryTab from '@/features/tab-page/cmsHistory';
 import DdPaymentTab from '@/features/tab-page/ddPayment';
 import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
 import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
+import ViewLitigationInfoTab from '@/features/tab-page/viewLitigationInfo';
 import React from 'react';
 
 export type TaskDetailTabComponent = React.ComponentType<{
@@ -22,6 +23,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_Ddpayment: DdPaymentTab,
   tab_outsourcingInfo: OutsourcingInfoTab,
   tab_repaymentPlan: RepaymentPlanTab,
+  tab_viewLitigaInfo: ViewLitigationInfoTab,
 };
 
 export const getTaskDetailTabComponent = (tabPageCode?: string | null) => {

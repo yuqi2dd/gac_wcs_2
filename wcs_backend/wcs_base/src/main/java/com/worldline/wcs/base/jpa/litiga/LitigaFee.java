@@ -73,7 +73,7 @@ public class LitigaFee {
     private String accountFlag;
 
     @Column(name = "CASE_ID", nullable = false, length = 20)
-    private String caseSumNew;
+    private String caseId;
 
     public String getFeeId() {
         return feeId;
@@ -219,11 +219,11 @@ public class LitigaFee {
         this.accountFlag = accountFlag;
     }
 
-    public String getCaseSumNew() {
-        return caseSumNew;
+    public String getCaseId() {
+        return caseId;
     }
 
-    public void setCaseSumNew(String caseSumNew) {
-        this.caseSumNew = caseSumNew;
+    public void setCaseId(String caseSumNew) {
+        this.caseId = caseSumNew;
     }
 }
