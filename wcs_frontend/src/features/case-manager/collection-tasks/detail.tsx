@@ -22,7 +22,7 @@ import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
 import { useLocation, useNavigate, useParams } from '@umijs/max';
 import { Alert, Button, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type TaskTabItem = {
@@ -72,6 +72,7 @@ const CollectionTaskDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [operationOpen, setOperationOpen] = useState(false);
   const [actionOpen, setActionOpen] = useState(false);
+  const [activeTabKey, setActiveTabKey] = useState('overview');
   const [tabRefreshVersion, setTabRefreshVersion] = useState<Record<string, number>>({});
   const [floatingTop, setFloatingTop] = useState<Record<FloatingActionKey, number>>({
     operation: 248,
@@ -146,6 +147,21 @@ const CollectionTaskDetailPage: React.FC = () => {
   }, [source, taskId, taskCategoryId, type]);
 
   useEffect(() => {
+    if (!detail) {
+      setActiveTabKey('overview');
+      return;
+    }
+
+    const availableTabKeys = new Set([
+      'overview',
+      ...(detail.tabPages ?? []).map((tab) => tab.tabPageCode),
+    ]);
+    if (!availableTabKeys.has(activeTabKey)) {
+      setActiveTabKey('overview');
+    }
+  }, [activeTabKey, detail]);
+
+  useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => {
       const dragState = dragStateRef.current;
       if (!dragState) {
@@ -210,24 +226,24 @@ const CollectionTaskDetailPage: React.FC = () => {
     [detail, t],
   );
 
-  const handleTabRefresh = async (tabKey: string) => {
-    await loadDetail();
+  const handleTabRefresh = useCallback((tabKey: string) => {
+    setActiveTabKey(tabKey);
     setTabRefreshVersion((current) => ({
       ...current,
       [tabKey]: (current[tabKey] ?? 0) + 1,
     }));
-  };
+  }, []);
 
-  const renderRefreshableTabLabel = (tabKey: string, label: React.ReactNode) => (
+  const renderRefreshableTabLabel = useCallback((tabKey: string, label: React.ReactNode) => (
     <span
       onContextMenu={(event) => {
         event.preventDefault();
-        void handleTabRefresh(tabKey);
+        handleTabRefresh(tabKey);
       }}
     >
       {label}
     </span>
-  );
+  ), [handleTabRefresh]);
 
   const taskTabs = useMemo(() => {
     const items: TaskTabItem[] = [
@@ -336,7 +352,7 @@ const CollectionTaskDetailPage: React.FC = () => {
       }
     >
       {detail ? (
-        <Tabs items={taskTabs} />
+        <Tabs activeKey={activeTabKey} items={taskTabs} onChange={setActiveTabKey} />
       ) : (
         <Alert showIcon type="info" message={t('正在加载任务详情。')} />
       )}
