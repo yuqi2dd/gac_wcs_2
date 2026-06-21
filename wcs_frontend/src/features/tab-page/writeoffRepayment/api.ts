@@ -6,7 +6,7 @@ export const getWriteoffRepaymentTab = (
   taskId?: string,
   taskCategoryId?: string,
 ) =>
-  getApi<WriteoffRepaymentTabDto>('/case-manager/collection-tasks/tabs/writeoff-repayment', {
+  getApi<WriteoffRepaymentTabDto>('/case-manager/tabs/writeoff-repayment', {
     params: {
       caseId,
       ...(taskId ? { taskId } : {}),

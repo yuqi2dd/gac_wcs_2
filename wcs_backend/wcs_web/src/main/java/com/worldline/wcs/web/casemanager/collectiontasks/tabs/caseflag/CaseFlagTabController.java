@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/case-flag")
+@RequestMapping("/case-manager/tabs/case-flag")
 public class CaseFlagTabController {
 
     private final CaseFlagTabService caseFlagTabService;

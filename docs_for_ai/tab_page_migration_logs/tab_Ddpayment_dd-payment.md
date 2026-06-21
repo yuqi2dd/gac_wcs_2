@@ -1,4 +1,4 @@
-# `tab_Ddpayment` 还款信息 -> `/case-manager/collection-tasks/tabs/dd-payment`
+# `tab_Ddpayment` 还款信息 -> `/case-manager/tabs/dd-payment`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - `TAB_PAGE_NAME_EN`: `DDpayment`
 - 脚本说明: `还款信息TAB页`
 - 旧 URL: `base/caseinfo/viewDDpayment.jsp?objectName=Case&objectEvent=ViewDDpayment`
-- 新 route: `/case-manager/collection-tasks/tabs/dd-payment`
+- 新 route: `/case-manager/tabs/dd-payment`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -86,8 +86,8 @@
   - Service: `DdPaymentTabService`
   - DTO: `DdPaymentTabDto`
   - 导出返回: `DdPaymentExportResult`
-  - API: `GET /wcs/case-manager/collection-tasks/tabs/dd-payment`
-  - 导出 API: `GET /wcs/case-manager/collection-tasks/tabs/dd-payment/export`
+  - API: `GET /wcs/case-manager/tabs/dd-payment`
+  - 导出 API: `GET /wcs/case-manager/tabs/dd-payment/export`
 - 数据访问决策
   - `CaseSumNewRepository` 负责 `caseId -> contractId/contractNo/客户名`
   - `NamedParameterJdbcTemplate` 保留旧只读查询形状，直接查询成功/失败流水

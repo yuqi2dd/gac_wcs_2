@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/fee-waiveoff")
+@RequestMapping("/case-manager/tabs/fee-waiveoff")
 public class FeeWaiveoffTabController {
 
     private final FeeWaiveoffTabService feeWaiveoffTabService;

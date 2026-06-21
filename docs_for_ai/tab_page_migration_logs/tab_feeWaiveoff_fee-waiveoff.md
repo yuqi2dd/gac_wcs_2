@@ -1,4 +1,4 @@
-# tab_feeWaiveoff -> `/case-manager/collection-tasks/tabs/fee-waiveoff`
+# tab_feeWaiveoff -> `/case-manager/tabs/fee-waiveoff`
 
 ## Tab information
 
@@ -7,7 +7,7 @@
 - 英文名: `feeWaiveoff`
 - 旧脚本说明: `费用减免TAB页`
 - 旧 URL: `base/waiveOff/feeList.jsp?objectName=FeeWaiveoff&objectEvent=WaiveOffList`
-- 新路由: `/case-manager/collection-tasks/tabs/fee-waiveoff`
+- 新路由: `/case-manager/tabs/fee-waiveoff`
 - SQL 状态: 已写入 `db_script/update_tab_page.sql`
 
 ## Visibility rules
@@ -102,11 +102,11 @@
   - DTO: `FeeWaiveoffTabDto`
   - Requests: `FeeWaiveoffTabRequests`
 - 接口
-  - `GET /case-manager/collection-tasks/tabs/fee-waiveoff/detail`
-  - `POST /case-manager/collection-tasks/tabs/fee-waiveoff/apply`
-  - `POST /case-manager/collection-tasks/tabs/fee-waiveoff/cancel`
-  - `GET /case-manager/collection-tasks/tabs/fee-waiveoff/cancel/{waiveoffId}`
-  - `POST /case-manager/collection-tasks/tabs/fee-waiveoff/resync/{waiveoffId}`
+  - `GET /case-manager/tabs/fee-waiveoff/detail`
+  - `POST /case-manager/tabs/fee-waiveoff/apply`
+  - `POST /case-manager/tabs/fee-waiveoff/cancel`
+  - `GET /case-manager/tabs/fee-waiveoff/cancel/{waiveoffId}`
+  - `POST /case-manager/tabs/fee-waiveoff/resync/{waiveoffId}`
 
 ## Data access decision
 

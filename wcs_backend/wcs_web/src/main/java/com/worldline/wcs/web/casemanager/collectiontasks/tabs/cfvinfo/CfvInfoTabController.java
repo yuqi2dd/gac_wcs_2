@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/cfv-info")
+@RequestMapping("/case-manager/tabs/cfv-info")
 public class CfvInfoTabController {
 
     private final CfvInfoTabService cfvInfoTabService;

@@ -1,4 +1,4 @@
-# `tab_WriteOffRepmentInfo` 核销后还款 -> `/case-manager/collection-tasks/tabs/writeoff-repayment`
+# `tab_WriteOffRepmentInfo` 核销后还款 -> `/case-manager/tabs/writeoff-repayment`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - `TAB_PAGE_NAME_EN`: `WriteOffRepmentInfo`
 - 脚本说明: `核销后还款TAB页`
 - 旧 URL: `base/writeoff/viewWriteoffInfoWithRepay.jsp?objectName=Case&objectEvent=ViewWriteoffinfo`
-- 新 route: `/case-manager/collection-tasks/tabs/writeoff-repayment`
+- 新 route: `/case-manager/tabs/writeoff-repayment`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -114,7 +114,7 @@
   - Controller: `WriteoffRepaymentTabController`
   - Service: `WriteoffRepaymentTabService`
   - DTO: `WriteoffRepaymentTabDto`
-  - API: `GET /wcs/case-manager/collection-tasks/tabs/writeoff-repayment`
+  - API: `GET /wcs/case-manager/tabs/writeoff-repayment`
 
 ## 数据库依赖与访问方式
 

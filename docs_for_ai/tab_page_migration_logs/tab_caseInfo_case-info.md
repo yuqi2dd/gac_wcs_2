@@ -7,7 +7,7 @@
 - 英文名称: `caseInfo`
 - 旧 URL: `base/caseinfo/ViewCollectionInfo.jsp?objectName=Case&objectEvent=ViewCaseInfo`
 - 新承载: 任务详情页动态 tab registry `tab_caseInfo -> CaseInfoTab`
-- 新 API: `GET /wcs/case-manager/collection-tasks/tabs/case-info`
+- 新 API: `GET /wcs/case-manager/tabs/case-info`
 - SQL 状态: `db_script/update_tab_page.sql` 已更新 `CT_TAB_PAGE_NEW.TAB_PAGE_URL`
 
 ## 旧系统证据

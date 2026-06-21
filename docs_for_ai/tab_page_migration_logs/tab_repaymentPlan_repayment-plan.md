@@ -1,4 +1,4 @@
-# `tab_repaymentPlan` 还款计划 -> `/case-manager/collection-tasks/tabs/repayment-plan`
+# `tab_repaymentPlan` 还款计划 -> `/case-manager/tabs/repayment-plan`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - `TAB_PAGE_NAME_EN`: `repaymentPlan`
 - 脚本说明: `还款计划TAB页`
 - 旧 URL: `base/caseinfo/repaymentplan.jsp?objectName=RepaymentPlan&objectEvent=ViewPlan`
-- 新 route: `/case-manager/collection-tasks/tabs/repayment-plan`
+- 新 route: `/case-manager/tabs/repayment-plan`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -77,7 +77,7 @@
   - Controller: `RepaymentPlanTabController`
   - Service: `RepaymentPlanTabService`
   - DTO: `RepaymentPlanTabDto`
-  - API: `GET /wcs/case-manager/collection-tasks/tabs/repayment-plan`
+  - API: `GET /wcs/case-manager/tabs/repayment-plan`
 - 数据访问决策
   - `CaseSumNewRepository` 负责 `caseId -> contractId`
   - `NamedParameterJdbcTemplate` 保留旧只读查询形状，直接查询还款计划明细

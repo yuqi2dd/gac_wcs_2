@@ -13,7 +13,7 @@ import type {
   SaveMemoRequest,
 } from './types';
 
-const BASE_URL = '/case-manager/collection-tasks/tabs/reposs-handle-info';
+const BASE_URL = '/case-manager/tabs/reposs-handle-info';
 
 export const getRepossHandleInfoTab = (caseId: string, positionId?: string) =>
   getApi<RepossHandleInfoTabDto>(BASE_URL, {
@@ -67,12 +67,13 @@ export const uploadAttachment = async (
   }
   formData.append('file', file);
 
+  // Keep the raw FormData body so the browser can generate the multipart boundary.
   const response = await request<{ success: boolean; code: number; message: string; data: AttachmentRow }>(
     `${BASE_URL}/attachments`,
     {
       method: 'POST',
       data: formData,
-      requestType: 'form',
+      headers: {},
     },
   );
 

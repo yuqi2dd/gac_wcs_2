@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/reposs-handle-info")
+@RequestMapping("/case-manager/tabs/reposs-handle-info")
 public class RepossHandleInfoTabController {
 
     private final RepossHandleInfoTabService repossHandleInfoTabService;

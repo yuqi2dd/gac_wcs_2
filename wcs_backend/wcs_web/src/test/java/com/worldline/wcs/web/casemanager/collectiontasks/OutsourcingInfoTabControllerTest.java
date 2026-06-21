@@ -41,7 +41,7 @@ class OutsourcingInfoTabControllerTest {
                         true,
                         List.of(new OutsourcingInfoHistoryRowDto("历史公司", "收逾期款", "2", "2025-12-01", "2025-12-31", "900", "3", "王五"))));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/outsourcing-info")
+        mockMvc.perform(get("/case-manager/tabs/outsourcing-info")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1"))
                 .andExpect(status().isOk())

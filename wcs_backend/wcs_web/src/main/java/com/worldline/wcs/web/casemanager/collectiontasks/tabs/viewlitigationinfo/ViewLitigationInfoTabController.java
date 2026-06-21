@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/view-litigation-info")
+@RequestMapping("/case-manager/tabs/view-litigation-info")
 public class ViewLitigationInfoTabController {
 
     private final ViewLitigationInfoTabService viewLitigationInfoTabService;

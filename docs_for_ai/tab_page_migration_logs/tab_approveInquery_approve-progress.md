@@ -1,4 +1,4 @@
-# `tab_approveInquery` 审批进度 -> `/case-manager/collection-tasks/tabs/approve-progress`
+# `tab_approveInquery` 审批进度 -> `/case-manager/tabs/approve-progress`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - 英文名: `approveInquery`
 - 脚本说明: `审批进度TAB页`
 - 旧 URL: `collection/approveInquery/viewApproveInfo.jsp?objectName=ApproveInfoWebAction&objectEvent=ViewApproveInfo`
-- 新 route: `/case-manager/collection-tasks/tabs/approve-progress`
+- 新 route: `/case-manager/tabs/approve-progress`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加更新语句
 
 ## 可见范围与入口
@@ -111,7 +111,7 @@
   - `ApproveProgressTabDto`
   - `ApproveProgressRowDto`
 - API
-  - `GET /case-manager/collection-tasks/tabs/approve-progress?caseId=...&page=...&size=...`
+  - `GET /case-manager/tabs/approve-progress?caseId=...&page=...&size=...`
 
 ## 数据访问决策
 
@@ -145,7 +145,7 @@
 
 - 后端
   - 编译 `wcs_backend/wcs_web`
-  - 验证 `GET /wcs/case-manager/collection-tasks/tabs/approve-progress`
+  - 验证 `GET /wcs/case-manager/tabs/approve-progress`
   - 验证分页参数 `page/size`
   - 验证 `status` / `INST_RESULT` 映射
 - 前端

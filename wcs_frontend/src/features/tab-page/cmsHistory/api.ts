@@ -6,7 +6,7 @@ export const getCmsHistoryTab = (
   contractId?: string | null,
   contractNo?: string | null,
 ) =>
-  getApi<CmsHistoryTabDto>('/case-manager/collection-tasks/tabs/cms-history', {
+  getApi<CmsHistoryTabDto>('/case-manager/tabs/cms-history', {
     params: {
       caseId,
       ...(contractId ? { contractId } : {}),

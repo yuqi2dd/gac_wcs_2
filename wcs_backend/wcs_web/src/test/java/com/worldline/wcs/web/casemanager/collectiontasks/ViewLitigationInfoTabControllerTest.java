@@ -49,7 +49,7 @@ class ViewLitigationInfoTabControllerTest {
                         List.of(),
                         List.of()));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/view-litigation-info")
+        mockMvc.perform(get("/case-manager/tabs/view-litigation-info")
                         .param("caseId", "CASE-1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))

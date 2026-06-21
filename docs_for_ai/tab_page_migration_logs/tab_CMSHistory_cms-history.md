@@ -1,4 +1,4 @@
-# `tab_CMSHistory` CMS历史 -> `/case-manager/collection-tasks/tabs/cms-history`
+# `tab_CMSHistory` CMS历史 -> `/case-manager/tabs/cms-history`
 
 ## 页签信息
 
@@ -7,7 +7,7 @@
 - 英文名: `CMSHistory`
 - 脚本说明: `CMS历史TAB页`
 - 旧 URL: `base/cmshistory/cmshistory.jsp?objectName=CMSHisQuery&objectEvent=ViewCMSHis`
-- 新 route: `/case-manager/collection-tasks/tabs/cms-history`
+- 新 route: `/case-manager/tabs/cms-history`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见范围与入口
@@ -88,7 +88,7 @@
 - Controller: `CmsHistoryTabController`
 - Service: `CmsHistoryTabService`
 - DTO: `CmsHistoryTabDto`
-- API: `GET /case-manager/collection-tasks/tabs/cms-history`
+- API: `GET /case-manager/tabs/cms-history`
 - 参数策略
   - `caseId` 必传
   - `contractId / contractNo` 可选透传
@@ -143,7 +143,7 @@
 
 - 后端
   - 编译 `wcs_backend/wcs_web`
-  - 验证 `GET /case-manager/collection-tasks/tabs/cms-history?caseId=...`
+  - 验证 `GET /case-manager/tabs/cms-history?caseId=...`
   - 验证 `caseId` 无效时返回业务错误
   - 验证缺少 `contractId / contractNo` 时由 `CM_CASE_SUM` 自动派生
 - 前端

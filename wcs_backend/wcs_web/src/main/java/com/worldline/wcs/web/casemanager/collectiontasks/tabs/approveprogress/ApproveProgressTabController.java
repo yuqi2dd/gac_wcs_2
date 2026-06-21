@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/approve-progress")
+@RequestMapping("/case-manager/tabs/approve-progress")
 public class ApproveProgressTabController {
 
     private final ApproveProgressTabService approveProgressTabService;

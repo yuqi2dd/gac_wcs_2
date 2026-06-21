@@ -1,5 +1,6 @@
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import ApproveProgressTab from '@/features/tab-page/approveProgress';
+import CarInfoTab from '@/features/tab-page/carInfo';
 import CaseFlagTab from '@/features/tab-page/caseFlag';
 import CollectionHistoryTab from '@/features/tab-page/collectionHistory';
 import CaseInfoTab from '@/features/tab-page/caseInfo';
@@ -22,6 +23,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_approveInquery: ApproveProgressTab,
   tab_CaseFlag: CaseFlagTab,
   tab_CMSHistory: CmsHistoryTab,
+  tab_carInfo: CarInfoTab,
   tab_caseInfo: CaseInfoTab,
   tab_collectionHistory: CollectionHistoryTab,
   tab_cfvInfo: CfvInfoTab,

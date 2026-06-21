@@ -53,7 +53,7 @@ class CaseFlagTabControllerTest {
                         "W",
                         "Y"));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/case-flag")
+        mockMvc.perform(get("/case-manager/tabs/case-flag")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("taskId", "TASK-1")
@@ -69,7 +69,7 @@ class CaseFlagTabControllerTest {
         when(caseFlagTabService.detail(eq(""), eq(null), eq(null), eq(null)))
                 .thenThrow(new WcsException("CASE_FLAG_BAD_REQUEST", "caseId 不能为空"));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/case-flag")
+        mockMvc.perform(get("/case-manager/tabs/case-flag")
                         .param("caseId", ""))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false))

@@ -6,7 +6,7 @@ export const getApproveProgressTab = (
   page = 1,
   size = 7,
 ) =>
-  getApi<ApproveProgressTabDto>('/case-manager/collection-tasks/tabs/approve-progress', {
+  getApi<ApproveProgressTabDto>('/case-manager/tabs/approve-progress', {
     params: {
       caseId,
       page,

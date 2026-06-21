@@ -1,4 +1,4 @@
-# `tab_viewLitigaInfo` 查看诉讼信息 -> `/case-manager/collection-tasks/tabs/view-litigation-info`
+# `tab_viewLitigaInfo` 查看诉讼信息 -> `/case-manager/tabs/view-litigation-info`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - 英文名称: `viewlitigaInfo`
 - 脚本说明: `查看诉讼信息TAB页`
 - 旧 URL: `collection/lawsuit/viewcase.jsp?objectName=LitigaDetail&objectEvent=ViewCase`
-- 新 route: `/case-manager/collection-tasks/tabs/view-litigation-info`
+- 新 route: `/case-manager/tabs/view-litigation-info`
 - SQL 状态: 已在 `db_script/update_tab_page.sql` 追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -110,7 +110,7 @@
 - Controller: `ViewLitigationInfoTabController`
 - Service: `ViewLitigationInfoTabService`
 - DTO: `ViewLitigationInfoTabDto`
-- API: `GET /wcs/case-manager/collection-tasks/tabs/view-litigation-info?caseId=...`
+- API: `GET /wcs/case-manager/tabs/view-litigation-info?caseId=...`
 
 ## 数据访问决策
 

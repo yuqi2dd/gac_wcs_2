@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/writeoff-repayment")
+@RequestMapping("/case-manager/tabs/writeoff-repayment")
 /**
  * 提供“核销后还款”页签的只读查询接口。
  */

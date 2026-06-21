@@ -6,7 +6,7 @@ import type {
   FeeWaiveoffTabDto,
 } from './types';
 
-const BASE_URL = '/case-manager/collection-tasks/tabs/fee-waiveoff';
+const BASE_URL = '/case-manager/tabs/fee-waiveoff';
 
 export const getFeeWaiveoffTab = (taskId: string, caseId: string, contractId: string) =>
   getApi<FeeWaiveoffTabDto>(`${BASE_URL}/detail`, {

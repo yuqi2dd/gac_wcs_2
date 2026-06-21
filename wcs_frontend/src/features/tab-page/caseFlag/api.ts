@@ -6,7 +6,7 @@ export const getCaseFlagTab = (
   taskId?: string,
   taskCategoryId?: string,
 ) =>
-  getApi<CaseFlagTabDto>('/case-manager/collection-tasks/tabs/case-flag', {
+  getApi<CaseFlagTabDto>('/case-manager/tabs/case-flag', {
     params: {
       caseId,
       ...(taskId ? { taskId } : {}),

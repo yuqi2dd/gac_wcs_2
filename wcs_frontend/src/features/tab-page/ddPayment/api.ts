@@ -12,7 +12,7 @@ export const getDdPaymentTab = (
   taskId?: string,
   taskCategoryId?: string,
 ) =>
-  getApi<DdPaymentTabDto>('/case-manager/collection-tasks/tabs/dd-payment', {
+  getApi<DdPaymentTabDto>('/case-manager/tabs/dd-payment', {
     params: {
       caseId,
       deductionResult,
@@ -28,7 +28,7 @@ export const exportDdPaymentTab = async (
   taskCategoryId?: string,
 ): Promise<DdPaymentExportResponse> => {
   const response = await request<Blob>(
-    '/case-manager/collection-tasks/tabs/dd-payment/export',
+    '/case-manager/tabs/dd-payment/export',
     {
       method: 'GET',
       params: {

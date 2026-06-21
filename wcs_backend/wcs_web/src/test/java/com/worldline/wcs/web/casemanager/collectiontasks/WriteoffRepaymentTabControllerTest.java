@@ -48,7 +48,7 @@ class WriteoffRepaymentTabControllerTest {
                         List.of(new WriteoffRepaymentTabDto.InterestHistoryRow(
                                 "500.00", "50.00", "10.00", "20.00", "2024-01-01 10:00"))));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/writeoff-repayment")
+        mockMvc.perform(get("/case-manager/tabs/writeoff-repayment")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("taskId", "TASK-1")

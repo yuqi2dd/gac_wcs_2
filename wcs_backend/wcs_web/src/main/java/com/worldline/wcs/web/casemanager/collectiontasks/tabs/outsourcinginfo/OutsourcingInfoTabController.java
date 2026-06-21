@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/outsourcing-info")
+@RequestMapping("/case-manager/tabs/outsourcing-info")
 public class OutsourcingInfoTabController {
 
     private final OutsourcingInfoTabService outsourcingInfoTabService;

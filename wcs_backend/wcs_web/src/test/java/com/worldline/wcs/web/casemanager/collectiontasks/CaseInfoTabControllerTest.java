@@ -36,7 +36,7 @@ class CaseInfoTabControllerTest {
         when(caseInfoTabService.detail(eq("CASE-1"), eq("TASK-1"), eq("CAT-1"), eq("POS-1")))
                 .thenReturn(emptyDto());
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/case-info")
+        mockMvc.perform(get("/case-manager/tabs/case-info")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("taskId", "TASK-1")

@@ -8,11 +8,11 @@
 - 旧 URL: `collection/field/CFVInfo.jsp?objectName=cfvInfo&objectEvent=ViewCfvInfo`
 - 新承载: 任务详情页动态 tab registry `tab_cfvInfo -> CfvInfoTab`
 - 新 API:
-  - `GET /wcs/case-manager/collection-tasks/tabs/cfv-info`
-  - `PUT /wcs/case-manager/collection-tasks/tabs/cfv-info`
-  - `POST /wcs/case-manager/collection-tasks/tabs/cfv-info/records`
-  - `PUT /wcs/case-manager/collection-tasks/tabs/cfv-info/records/{cfvRecordId}`
-  - `DELETE /wcs/case-manager/collection-tasks/tabs/cfv-info/records/{cfvRecordId}?caseId=...`
+  - `GET /wcs/case-manager/tabs/cfv-info`
+  - `PUT /wcs/case-manager/tabs/cfv-info`
+  - `POST /wcs/case-manager/tabs/cfv-info/records`
+  - `PUT /wcs/case-manager/tabs/cfv-info/records/{cfvRecordId}`
+  - `DELETE /wcs/case-manager/tabs/cfv-info/records/{cfvRecordId}?caseId=...`
 - SQL 状态: `db_script/update_tab_page.sql` 已更新 `CT_TAB_PAGE_NEW.TAB_PAGE_URL`
 
 ## 可见性规则
@@ -145,15 +145,15 @@
 
 ## 新接口职责
 
-- `GET /case-manager/collection-tasks/tabs/cfv-info`
+- `GET /case-manager/tabs/cfv-info`
   - 返回只读标识、warning、摘要、主表单数据、枚举选项、家访记录列表
-- `PUT /case-manager/collection-tasks/tabs/cfv-info`
+- `PUT /case-manager/tabs/cfv-info`
   - 保存 `CFV_RESULT`
-- `POST /case-manager/collection-tasks/tabs/cfv-info/records`
+- `POST /case-manager/tabs/cfv-info/records`
   - 新增 `CFV_RECORD`
-- `PUT /case-manager/collection-tasks/tabs/cfv-info/records/{cfvRecordId}`
+- `PUT /case-manager/tabs/cfv-info/records/{cfvRecordId}`
   - 更新 `CFV_RECORD`
-- `DELETE /case-manager/collection-tasks/tabs/cfv-info/records/{cfvRecordId}`
+- `DELETE /case-manager/tabs/cfv-info/records/{cfvRecordId}`
   - 删除 `CFV_RECORD`
 
 ## 实施计划
@@ -167,7 +167,7 @@
 4. 前端 tab 组件接入
    - 已完成。通过显式 registry 将 `tab_cfvInfo` 渲染为本地 React 组件。
 5. SQL 路由切换
-   - 已完成。`CT_TAB_PAGE_NEW.TAB_PAGE_URL` 指向 `/case-manager/collection-tasks/tabs/cfv-info`。
+   - 已完成。`CT_TAB_PAGE_NEW.TAB_PAGE_URL` 指向 `/case-manager/tabs/cfv-info`。
 6. 文档与验证
    - 进行中。迁移日志已补齐；受仓库现存编译问题影响，仅完成局部校验，待公共编译问题清理后做完整回归。
 

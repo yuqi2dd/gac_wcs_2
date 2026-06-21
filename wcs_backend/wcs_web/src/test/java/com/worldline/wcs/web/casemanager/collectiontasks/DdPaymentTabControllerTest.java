@@ -50,7 +50,7 @@ class DdPaymentTabControllerTest {
                                 "",
                                 "C"))));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/dd-payment")
+        mockMvc.perform(get("/case-manager/tabs/dd-payment")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("deductionResult", "success")
@@ -66,7 +66,7 @@ class DdPaymentTabControllerTest {
         when(ddPaymentTabService.export(eq("CASE-1"), eq("success"), eq("TASK-1"), eq("CAT-1"), eq("POS-1")))
                 .thenReturn(new DdPaymentExportResult("CONT-1.xls", "ok".getBytes(StandardCharsets.UTF_8)));
 
-        mockMvc.perform(get("/case-manager/collection-tasks/tabs/dd-payment/export")
+        mockMvc.perform(get("/case-manager/tabs/dd-payment/export")
                         .header("X-Position-Id", "POS-1")
                         .param("caseId", "CASE-1")
                         .param("deductionResult", "success")

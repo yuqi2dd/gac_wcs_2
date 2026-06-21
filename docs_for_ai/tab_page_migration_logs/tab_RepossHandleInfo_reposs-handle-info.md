@@ -1,4 +1,4 @@
-# `tab_RepossHandleInfo` 车辆处置 -> `/case-manager/collection-tasks/tabs/reposs-handle-info`
+# `tab_RepossHandleInfo` 车辆处置 -> `/case-manager/tabs/reposs-handle-info`
 
 ## 页签信息
 
@@ -6,7 +6,7 @@
 - 中文名: `车辆处置`
 - 英文名: `repossHandleInfo`
 - 旧 URL: `base/repossession/CCarTaskHandle.jsp?objectName=Reposs&objectEvent=TaskHandle`
-- 新 route: `/case-manager/collection-tasks/tabs/reposs-handle-info`
+- 新 route: `/case-manager/tabs/reposs-handle-info`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加最终 route 更新语句
 
 ## 范围结论
@@ -71,20 +71,20 @@
 
 ## API 清单
 
-- `GET /wcs/case-manager/collection-tasks/tabs/reposs-handle-info`
-- `PUT /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/reposs-entry`
-- `PUT /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/reposs-process`
-- `PUT /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/reposs-put`
-- `POST /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/estimates`
-- `PUT /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/estimates/{estimateId}`
-- `DELETE /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/estimates/{estimateId}`
-- `POST /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/buyer-prices`
-- `PUT /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/buyer-prices/{buyerPriceId}`
-- `DELETE /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/buyer-prices/{buyerPriceId}`
-- `POST /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/memos`
-- `POST /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/attachments`
-- `GET /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/attachments/{attachmentId}/download`
-- `DELETE /wcs/case-manager/collection-tasks/tabs/reposs-handle-info/attachments/{attachmentId}`
+- `GET /wcs/case-manager/tabs/reposs-handle-info`
+- `PUT /wcs/case-manager/tabs/reposs-handle-info/reposs-entry`
+- `PUT /wcs/case-manager/tabs/reposs-handle-info/reposs-process`
+- `PUT /wcs/case-manager/tabs/reposs-handle-info/reposs-put`
+- `POST /wcs/case-manager/tabs/reposs-handle-info/estimates`
+- `PUT /wcs/case-manager/tabs/reposs-handle-info/estimates/{estimateId}`
+- `DELETE /wcs/case-manager/tabs/reposs-handle-info/estimates/{estimateId}`
+- `POST /wcs/case-manager/tabs/reposs-handle-info/buyer-prices`
+- `PUT /wcs/case-manager/tabs/reposs-handle-info/buyer-prices/{buyerPriceId}`
+- `DELETE /wcs/case-manager/tabs/reposs-handle-info/buyer-prices/{buyerPriceId}`
+- `POST /wcs/case-manager/tabs/reposs-handle-info/memos`
+- `POST /wcs/case-manager/tabs/reposs-handle-info/attachments`
+- `GET /wcs/case-manager/tabs/reposs-handle-info/attachments/{attachmentId}/download`
+- `DELETE /wcs/case-manager/tabs/reposs-handle-info/attachments/{attachmentId}`
 
 ## 数据承接
 

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/case-manager/collection-tasks/tabs/cms-history")
+@RequestMapping("/case-manager/tabs/cms-history")
 public class CmsHistoryTabController {
 
     private final CmsHistoryTabService cmsHistoryTabService;

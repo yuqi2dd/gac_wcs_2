@@ -1,4 +1,4 @@
-# `tab_CaseFlag` 案件标识 -> `/case-manager/collection-tasks/tabs/case-flag`
+# `tab_CaseFlag` 案件标识 -> `/case-manager/tabs/case-flag`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - 英文名: `CaseFlag`
 - 脚本说明: `案件标识TAB页`
 - 旧 URL: `base/caseinfo/viewCaseFlag.jsp?objectName=FlagMaintain&objectEvent=ViewFlag`
-- 新 route: `/case-manager/collection-tasks/tabs/case-flag`
+- 新 route: `/case-manager/tabs/case-flag`
 - SQL 状态: 已在 `db_script/update_tab_page.sql` 追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -117,7 +117,7 @@
 - Controller: `CaseFlagTabController`
 - Service: `CaseFlagTabService`
 - DTO: `CaseFlagTabDto`
-- API: `GET /wcs/case-manager/collection-tasks/tabs/case-flag`
+- API: `GET /wcs/case-manager/tabs/case-flag`
 
 ## 数据访问决策
 

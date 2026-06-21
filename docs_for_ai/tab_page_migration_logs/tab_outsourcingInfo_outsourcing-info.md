@@ -1,4 +1,4 @@
-# `tab_outsourcingInfo` 外包信息 -> `/case-manager/collection-tasks/tabs/outsourcing-info`
+# `tab_outsourcingInfo` 外包信息 -> `/case-manager/tabs/outsourcing-info`
 
 ## Tab 信息
 
@@ -7,7 +7,7 @@
 - 英文名称: `outsourcingInfo`
 - 脚本说明: `外包信息TAB页`
 - 旧 URL: `collection/outsorc/outsourcingInfo.jsp?objectName=OutsourcingInfo&objectEvent=ViewInfo`
-- 新 route: `/case-manager/collection-tasks/tabs/outsourcing-info`
+- 新 route: `/case-manager/tabs/outsourcing-info`
 - SQL 状态: `db_script/update_tab_page.sql` 已追加 `CT_TAB_PAGE_NEW.TAB_PAGE_URL` 更新语句
 
 ## 可见性与入口
@@ -139,7 +139,7 @@
   - `OutsourcingInfoCurrentDto`
   - `OutsourcingInfoHistoryRowDto`
 - API
-  - `GET /wcs/case-manager/collection-tasks/tabs/outsourcing-info`
+  - `GET /wcs/case-manager/tabs/outsourcing-info`
 
 ## 数据访问决策
 

@@ -1,4 +1,4 @@
-# `tab_collectionHistory` 催收历史 -> `/case-manager/collection-tasks/tabs/collection-history`
+# `tab_collectionHistory` 催收历史 -> `/case-manager/tabs/collection-history`
 
 ## 页签信息
 
@@ -7,7 +7,7 @@
 - 英文名: `collectionHistory`
 - 脚本说明: `催收历史TAB页`
 - 旧 URL: `base/caseinfo/viewcollectHS.jsp?objectName=Case&objectEvent=ViewCollectHS`
-- 新 route: `/case-manager/collection-tasks/tabs/collection-history`
+- 新 route: `/case-manager/tabs/collection-history`
 - SQL 状态: `db_script/update_tab_page.sql` 已更新为最终新 route
 
 ## 可见范围与入口
@@ -184,7 +184,7 @@
 
 - 后端
   - 编译 `wcs_backend/wcs_web`
-  - 验证 `GET /wcs/case-manager/collection-tasks/tabs/collection-history`
+  - 验证 `GET /wcs/case-manager/tabs/collection-history`
   - 验证筛选条件组合生效
   - 验证外包岗位不返回任务轨迹
   - 验证 `POST /memo` 可新增和覆写最新备注
