@@ -14,6 +14,9 @@ import com.worldline.wcs.base.jpa.system.User;
 import com.worldline.wcs.base.jpa.system.UserPosition;
 import com.worldline.wcs.base.jpa.system.UserPositionRepository;
 import com.worldline.wcs.base.jpa.system.UserRepository;
+import com.worldline.wcs.base.jpa.task.RuTask;
+import com.worldline.wcs.base.jpa.task.RuTaskRepository;
+import com.worldline.wcs.base.jpa.taskcategory.TaskCategoryRepository;
 import com.worldline.wcs.base.jpa.waiveoff.CtWaiveOff;
 import com.worldline.wcs.base.jpa.waiveoff.CtWaiveOffRepository;
 import com.worldline.wcs.base.jpa.waiveoff.FeeWaiveoff;
@@ -81,6 +84,8 @@ public class FeeWaiveoffTabService {
     private final UserPositionRepository userPositionRepository;
     private final UserRepository userRepository;
     private final PositionRepository positionRepository;
+    private final RuTaskRepository ruTaskRepository;
+    private final TaskCategoryRepository taskCategoryRepository;
     private final WfProcInstRepository wfProcInstRepository;
     private final NodeDefRepository nodeDefRepository;
     private final NamedParameterJdbcTemplate jdbcTemplate;
@@ -96,6 +101,8 @@ public class FeeWaiveoffTabService {
             UserPositionRepository userPositionRepository,
             UserRepository userRepository,
             PositionRepository positionRepository,
+            RuTaskRepository ruTaskRepository,
+            TaskCategoryRepository taskCategoryRepository,
             WfProcInstRepository wfProcInstRepository,
             NodeDefRepository nodeDefRepository,
             NamedParameterJdbcTemplate jdbcTemplate) {
@@ -109,6 +116,8 @@ public class FeeWaiveoffTabService {
         this.userPositionRepository = userPositionRepository;
         this.userRepository = userRepository;
         this.positionRepository = positionRepository;
+        this.ruTaskRepository = ruTaskRepository;
+        this.taskCategoryRepository = taskCategoryRepository;
         this.wfProcInstRepository = wfProcInstRepository;
         this.nodeDefRepository = nodeDefRepository;
         this.jdbcTemplate = jdbcTemplate;
@@ -132,8 +141,8 @@ public class FeeWaiveoffTabService {
                 .filter(item -> StringUtils.hasText(item.getWaiveoffId()))
                 .collect(Collectors.toMap(WaiveOffCancel::getWaiveoffId, Function.identity(), (left, right) -> left, LinkedHashMap::new));
         List<ApproverOption> approverOptions = loadApprovers(normalizedTaskId, caseSum);
-        List<String> pendingHandles = splitHandleTokens(loadPendingHandleTokens(normalizedCaseId));
-        List<String> sameDaySyncedHandles = splitHandleTokens(loadSameDaySyncedHandleTokens(normalizedCaseId, caseSum.getContractId()));
+        List<String> pendingHandles = loadPendingHandleTokens(feeWaiveoffs);
+        List<String> sameDaySyncedHandles = loadSameDaySyncedHandleTokens(feeWaiveoffs, caseSum.getContractId());
 
         return new FeeWaiveoffTabDto(
                 normalizedTaskId,
@@ -662,54 +671,62 @@ public class FeeWaiveoffTabService {
         return (root, query, cb) -> cb.equal(root.get("procInstId"), procInstId);
     }
 
-    private String loadPendingHandleTokens(String caseId) {
-        String value = jdbcTemplate.queryForObject("""
-                select ',' || wm_concat(distinct WAIVE_TYPE ||
-                       (case
-                            when WAIVE_TYPE = '1' then to_char(CHARGE_SEQ)
-                            when WAIVE_TYPE = '2' then to_char(CHARGE_SEQ) || to_char(WAIVE_RENTAL)
-                            else to_char(WAIVE_RENTAL)
-                        end)) || ','
-                  from BD_FEE_WAIVEOFF
-                 where CASE_ID = :caseId
-                   and WAIVE_AMT > 0
-                   and cancel_status is null
-                   and (IS_SYN = 'N' or IS_SYN is null)
-                   and (IS_APPROVE is null or IS_APPROVE <> '1')
-                """, params("caseId", caseId), String.class);
-        return blankToNull(value);
+    private List<String> loadPendingHandleTokens(List<FeeWaiveoff> waiveoffs) {
+        return waiveoffs.stream()
+                .filter(item -> item.getWaiveAmt() != null && item.getWaiveAmt() > 0)
+                .filter(item -> blankToNull(item.getCancelStatus()) == null)
+                .filter(item -> !"Y".equalsIgnoreCase(blankToNull(item.getIsSyn())))
+                .filter(item -> !"1".equals(blankToNull(item.getIsApprove())))
+                .map(this::buildPendingHandleToken)
+                .filter(StringUtils::hasText)
+                .distinct()
+                .toList();
     }
 
-    private String loadSameDaySyncedHandleTokens(String caseId, Long contractId) {
+    private List<String> loadSameDaySyncedHandleTokens(List<FeeWaiveoff> waiveoffs, Long contractId) {
         if (contractId == null) {
-            return null;
-        }
-        String value = jdbcTemplate.queryForObject("""
-                select ',' || wm_concat(distinct WAIVE_TYPE ||
-                       (case when WAIVE_TYPE = '1' then to_char(CHARGE_SEQ) end) ||
-                       ',' ||
-                       (trunc(syn_success_dt, 'DD') - trunc(sysdate, 'DD'))) || ','
-                  from BD_FEE_WAIVEOFF
-                 where CASE_ID = :caseId
-                   and CONTRACT_ID = :contractId
-                   and WAIVE_AMT > 0
-                   and cancel_status is null
-                   and IS_SYN = 'Y'
-                   and (IS_APPROVE is null or IS_APPROVE <> '1')
-                """, new MapSqlParameterSource()
-                .addValue("caseId", caseId)
-                .addValue("contractId", contractId), String.class);
-        return blankToNull(value);
-    }
-
-    private List<String> splitHandleTokens(String raw) {
-        if (!StringUtils.hasText(raw)) {
             return List.of();
         }
-        return List.of(raw.split(",")).stream()
-                .map(String::trim)
+        LocalDate today = LocalDate.now();
+        return waiveoffs.stream()
+                .filter(item -> item.getWaiveAmt() != null && item.getWaiveAmt() > 0)
+                .filter(item -> blankToNull(item.getCancelStatus()) == null)
+                .filter(item -> "Y".equalsIgnoreCase(blankToNull(item.getIsSyn())))
+                .filter(item -> Objects.equals(blankToNull(item.getContractId()), String.valueOf(contractId)))
+                .filter(item -> item.getSynSuccessDt() != null)
+                .filter(item -> LocalDate.ofInstant(item.getSynSuccessDt().toInstant(), java.time.ZoneId.systemDefault()).isEqual(today))
+                .map(this::buildSameDayHandleToken)
                 .filter(StringUtils::hasText)
+                .distinct()
                 .toList();
+    }
+
+    private String buildPendingHandleToken(FeeWaiveoff item) {
+        String waiveType = blankToNull(item.getWaiveType());
+        if (waiveType == null) {
+            return null;
+        }
+        if ("1".equals(waiveType) && item.getChargeSeq() != null) {
+            return waiveType + item.getChargeSeq();
+        }
+        if ("2".equals(waiveType) && item.getChargeSeq() != null && item.getWaiveRental() != null) {
+            return waiveType + item.getChargeSeq() + item.getWaiveRental();
+        }
+        if (item.getWaiveRental() != null) {
+            return waiveType + item.getWaiveRental();
+        }
+        if (WRITE_OFF_TYPES.contains(waiveType)) {
+            return waiveType;
+        }
+        return null;
+    }
+
+    private String buildSameDayHandleToken(FeeWaiveoff item) {
+        String waiveType = blankToNull(item.getWaiveType());
+        if (!"1".equals(waiveType) || item.getChargeSeq() == null) {
+            return null;
+        }
+        return waiveType + item.getChargeSeq() + ",0";
     }
 
     private String statusLabel(FeeWaiveoff item) {
