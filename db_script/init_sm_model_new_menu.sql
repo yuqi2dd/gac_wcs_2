@@ -45,6 +45,7 @@ JOIN (
     SELECT '2000004020' MODEL_ID, '新增强制入催' MODEL_NAME, '/case-manager/mandatory-coll/create' MODEL_URL, 'plus-circle' ICON FROM DUAL UNION ALL
     SELECT '2000004021' MODEL_ID, '强制入催管理' MODEL_NAME, '/case-manager/mandatory-coll/manage' MODEL_URL, 'setting' ICON FROM DUAL UNION ALL
     SELECT '2000004022' MODEL_ID, '并行操作记录' MODEL_NAME, '/case-manager/parallel-records' MODEL_URL, 'history' ICON FROM DUAL UNION ALL
+    SELECT '2000004026' MODEL_ID, '任务跟进人重分配' MODEL_NAME, '/case-manager/task-reassign' MODEL_URL, 'swap' ICON FROM DUAL UNION ALL
     SELECT '0100000009' MODEL_ID, '任务提醒' MODEL_NAME, '/case-manager/task-reminder' MODEL_URL, 'bell' ICON FROM DUAL UNION ALL
     SELECT '0000000102' MODEL_ID, '岗位管理' MODEL_NAME, '/system/position' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL
     SELECT '0000000103' MODEL_ID, '用户管理' MODEL_NAME, '/system/user' MODEL_URL, 'user' ICON FROM DUAL UNION ALL

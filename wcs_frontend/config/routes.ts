@@ -296,7 +296,7 @@ export default [
         component: './case-manager/collection-tasks/detail',
       },
       {
-        name: '任务重分配',
+        name: '任务跟进人重分配',
         icon: 'swap',
         path: '/case-manager/task-reassign',
         access: 'canReassignTasks',

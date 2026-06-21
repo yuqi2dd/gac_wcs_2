@@ -215,6 +215,37 @@ const enUSMessages: Record<string, string> = {
   '代管案件处理': 'Entrusted Case Handling',
   '任务提醒': 'Task Reminder',
   '并行操作记录': 'Parallel Operation Records',
+  '任务跟进人重分配': 'Task Follow-up Reassignment',
+  '按旧系统菜单能力迁移，支持筛选任务、批量重分配专员和批量取消重分配。':
+    'Migrated from the legacy menu, supporting task filtering, batch PS reassignment, and batch reassignment cancellation.',
+  '案件类型': 'Case Type',
+  '处理人/处理岗位': 'Handler / Position',
+  '专员': 'Specialist',
+  '逾期天数从': 'Overdue Days From',
+  '逾期天数到': 'Overdue Days To',
+  '逾期金额从': 'Overdue Amount From',
+  '逾期金额到': 'Overdue Amount To',
+  '最近动作代码': 'Latest Action Code',
+  '跟进专员': 'Follow-up Specialist',
+  '查询结果全选': 'Select All Query Results',
+  '取消全选': 'Clear Selection',
+  '取消重分配': 'Cancel Reassignment',
+  '当前操作范围为全部查询结果，执行时将按当前筛选条件处理全部命中记录。':
+    'The current scope is all query results. Execution will process all matched records under the current filters.',
+  '当前操作范围为本页勾选记录。':
+    'The current scope is the selected records on this page.',
+  '请选择需要处理的任务': 'Please select tasks to process',
+  '确认取消当前查询结果全部任务的跟进专员吗':
+    'Cancel follow-up specialist for all tasks in the current query results?',
+  '确认取消选中任务的跟进专员吗':
+    'Cancel follow-up specialist for the selected tasks?',
+  '系统将按当前筛选条件处理全部命中记录。':
+    'The system will process all matched records under the current filters.',
+  '取消重分配成功': 'Reassignment cancellation completed',
+  '目标专员': 'Target Specialist',
+  '请选择目标专员': 'Please select a target specialist',
+  '确认重分配当前查询结果全部任务吗':
+    'Reassign all tasks in the current query results?',
   '新增强制入催': 'Create Mandatory Collection',
   '强制入催管理': 'Mandatory Collection Management',
   '查询合同并批量发起强制入催。': 'Query contracts and submit mandatory collection in batch.',
