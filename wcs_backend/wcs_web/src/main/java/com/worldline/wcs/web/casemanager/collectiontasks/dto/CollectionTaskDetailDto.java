@@ -32,6 +32,7 @@ public record CollectionTaskDetailDto(
         String m2ScoreCard,
         String totalOdDays,
         String totalOdAmt,
+        String writeOffFlagRaw,
         String writeoffStatus,
         String repossStatus,
         String jlFlag,
