@@ -48,6 +48,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
@@ -65,6 +68,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class RepossHandleInfoTabService {
+    private static final Logger log = LoggerFactory.getLogger(RepossHandleInfoTabService.class);
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final SimpleDateFormat LEGACY_DATE_TIME = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT);
@@ -99,7 +103,7 @@ public class RepossHandleInfoTabService {
             AttachmentTypeRepository attachmentTypeRepository,
             AssessCompanyRepository assessCompanyRepository,
             NamedParameterJdbcTemplate jdbcTemplate,
-            @Value("${wcs.attachments.base-path:Z:/wcs_attachments}") String attachmentBasePath) {
+            @Value("${wcs.attachments.base-path}") String attachmentBasePath) {
         this.caseSumNewRepository = caseSumNewRepository;
         this.contractSumRepository = contractSumRepository;
         this.repossEntryRepository = repossEntryRepository;
@@ -428,7 +432,7 @@ public class RepossHandleInfoTabService {
             Files.createDirectories(targetDir);
             Files.copy(file.getInputStream(), targetFile, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
-            throw new WcsException("ATTACHMENT_UPLOAD_FAILED", "附件上传失败");
+            throw new WcsException("ATTACHMENT_UPLOAD_FAILED", "附件上传失败", ex);
         }
 
         Attachment attachment = new Attachment();
@@ -463,7 +467,7 @@ public class RepossHandleInfoTabService {
                             .build().toString())
                     .body(resource);
         } catch (MalformedURLException ex) {
-            throw new WcsException("ATTACHMENT_DOWNLOAD_FAILED", "附件下载失败");
+            throw new WcsException("ATTACHMENT_DOWNLOAD_FAILED", "附件下载失败",ex);
         }
     }
 
@@ -476,8 +480,8 @@ public class RepossHandleInfoTabService {
         if (StringUtils.hasText(attachment.getFileLocation())) {
             try {
                 Files.deleteIfExists(Path.of(attachment.getFileLocation()));
-            } catch (IOException ignored) {
-                // Keep database state authoritative even if the file cleanup fails.
+            } catch (IOException ex) {
+                throw new WcsException("ATTACHMENT_DELETE_FAILED", "附件删除失败", ex);
             }
         }
     }
@@ -871,7 +875,7 @@ public class RepossHandleInfoTabService {
         try {
             return java.sql.Date.valueOf(LocalDate.parse(value.trim(), DATE_FORMATTER));
         } catch (DateTimeParseException ex) {
-            throw new WcsException("REPOSS_HANDLE_BAD_DATE", "日期格式必须为 yyyy-MM-dd");
+            throw new WcsException("REPOSS_HANDLE_BAD_DATE", "日期格式必须为 yyyy-MM-dd", ex);
         }
     }
 

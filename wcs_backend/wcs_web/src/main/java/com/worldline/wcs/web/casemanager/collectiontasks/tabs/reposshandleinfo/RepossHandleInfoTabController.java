@@ -9,6 +9,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.tabs.reposshandleinfo.R
 import com.worldline.wcs.web.casemanager.collectiontasks.tabs.reposshandleinfo.RepossHandleInfoRequests.SaveRepossPutRequest;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -116,14 +116,14 @@ public class RepossHandleInfoTabController {
         return ApiResponse.ok(repossHandleInfoTabService.createMemo(userId, request));
     }
 
-    @PostMapping("/attachments")
+    @PostMapping(value = "/attachments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse<RepossHandleInfoTabDto.AttachmentRow> uploadAttachment(
             @RequestHeader(value = "X-User-Id", required = false) String userId,
             @RequestHeader(value = "X-Position-Id", required = false) String positionId,
             @RequestParam("caseId") String caseId,
             @RequestParam("atmtType") String atmtType,
             @RequestParam(value = "realName", required = false) String realName,
-            @RequestPart("file") MultipartFile file) {
+            @RequestParam("file") MultipartFile file) {
         return ApiResponse.ok(repossHandleInfoTabService.uploadAttachment(
                 userId, positionId, caseId, atmtType, realName, file));
     }

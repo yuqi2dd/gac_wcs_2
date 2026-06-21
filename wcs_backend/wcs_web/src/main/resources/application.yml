@@ -52,6 +52,8 @@ wcs:
       user-id: ${WCS_BOOTSTRAP_ADMIN_USER_ID:admin}
       username: ${WCS_BOOTSTRAP_ADMIN_USERNAME:admin}
       password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD:admin}
+  attachments:
+    base-path: ${WCS_ATTACHMENTS_BASE_PATH:./data/wcs_attachments}
 
 springdoc:
   swagger-ui:

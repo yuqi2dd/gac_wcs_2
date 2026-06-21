@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(WcsException.class)
     public ResponseEntity<ApiResponse<Void>> handleWcsException(WcsException ex) {
-        log.warn("业务异常，traceId={}，code={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getCode(), ex.getMessage());
+        log.error("业务异常，traceId={}，code={}，message={}", MDC.get(TraceIds.MDC_KEY), ex.getCode(), ex.getMessage(),ex.getCause());
         return ResponseEntity.badRequest().body(error(HttpStatus.BAD_REQUEST.value(), ex.getMessage()));
     }
 

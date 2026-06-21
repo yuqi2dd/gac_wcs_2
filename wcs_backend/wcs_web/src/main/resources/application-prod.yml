@@ -29,6 +29,8 @@ wcs:
       user-id: ${WCS_BOOTSTRAP_ADMIN_USER_ID}
       username: ${WCS_BOOTSTRAP_ADMIN_USERNAME}
       password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD}
+  attachments:
+    base-path: ${WCS_ATTACHMENTS_BASE_PATH:Z:/wcs_attachments}
 
 springdoc:
   api-docs:
