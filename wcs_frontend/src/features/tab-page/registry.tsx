@@ -11,6 +11,7 @@ import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
 import RepossHandleInfoTab from '@/features/tab-page/repossHandleInfo';
 import RepaymentPlanTab from '@/features/tab-page/repaymentPlan';
 import ViewLitigationInfoTab from '@/features/tab-page/viewLitigationInfo';
+import WriteoffRepaymentTab from '@/features/tab-page/writeoffRepayment';
 import React from 'react';
 
 export type TaskDetailTabComponent = React.ComponentType<{
@@ -30,6 +31,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_RepossHandleInfo: RepossHandleInfoTab,
   tab_repaymentPlan: RepaymentPlanTab,
   tab_viewLitigaInfo: ViewLitigationInfoTab,
+  tab_WriteOffRepmentInfo: WriteoffRepaymentTab,
 };
 
 export const getTaskDetailTabComponent = (tabPageCode?: string | null) => {

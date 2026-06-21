@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface WriteoffsRepository extends JpaRepository<Writeoffs, String>, JpaSpecificationExecutor<Writeoffs> {
     Optional<Writeoffs> findFirstByCaseIdAndWriteOffFlag(String caseId, String writeOffFlag);
+
+    Optional<Writeoffs> findFirstByCaseIdOrderByApprovedDateDesc(String caseId);
 }

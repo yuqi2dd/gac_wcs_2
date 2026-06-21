@@ -5,4 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface RepayEntryDetailRepository extends JpaRepository<RepayEntryDetail, String>, JpaSpecificationExecutor<RepayEntryDetail> {
+    java.util.List<RepayEntryDetail> findByEntryIdIn(java.util.Collection<String> entryIds);
 }
