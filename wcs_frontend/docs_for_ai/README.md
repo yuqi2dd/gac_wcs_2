@@ -12,6 +12,7 @@
 
 - `docs_for_ai/frontend-development-standards.md`
   - React 项目的通用开发规范入口
+  - 包含页面组件、Hook、服务层、复杂副作用的注释硬规则
 - `docs_for_ai/standards/wcs-migration-workflow.md`
   - 页面迁移前后的默认执行顺序与检查项
 - `src/services/auth/**`
@@ -32,6 +33,7 @@
 - 页面必须实现国际化，不允许新增只支持单语言的页面
 - 中文作为 key，统一写法 `t('中文')`
 - 操作列如果超出列宽，优先去掉 icon，默认使用文本按钮
+- 新增页面、组件、Hook、服务函数和复杂逻辑时必须补齐中文注释
 
 ## 当前参考实现
 

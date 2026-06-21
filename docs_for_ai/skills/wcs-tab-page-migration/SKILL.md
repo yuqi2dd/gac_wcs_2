@@ -16,9 +16,19 @@ Read in this order before changing code:
 3. `WCS/README.md`
 4. `docs_for_ai/standards/api-contract.md`
 5. `docs_for_ai/standards/backend-data-access.md`
-6. `references/old_tab_page.md`
-7. `docs_for_ai/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
-8. Existing tab migration log, if present.
+6. `docs_for_ai/standards/commenting.md`
+7. `references/old_tab_page.md`
+8. `docs_for_ai/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
+9. Existing tab migration log, if present.
+
+## Commenting Requirement
+
+Treat comments as required output for every migrated tab.
+
+- New tab components, hooks, API helpers, and state-linkage logic must include Chinese comments for responsibilities and tricky behavior.
+- New backend classes, public methods, DTO assembly logic, and tab-specific high-risk logic must include Chinese comments.
+- Add inline comments before non-obvious parameter parsing, runtime value mapping, fallback behavior, permission rules, and data transformation logic.
+- A tab migration is not complete if the code works but key classes, methods, and difficult logic remain undocumented.
 
 ## Tab Page Discovery
 
@@ -145,6 +155,7 @@ Include:
 - New frontend entrypoints: tab registry key, component, route if any, API/types.
 - New backend entrypoints: Controller, Service, DTO, Repository/JdbcTemplate queries, API list.
 - Database dependencies and data access decision.
+- Commenting status: class comments, method comments, and critical inline comments completed.
 - Problems, deferrals, and verification checklist.
 
 ## Completion Criteria
@@ -156,5 +167,6 @@ A tab page migration is complete only when:
 - New frontend tab rendering uses the explicit `TAB_PAGE_CODE` registry.
 - New backend APIs and DTOs exist for data not already available from the detail API.
 - `db_script/update_tab_page.sql` contains an update for the migrated tab only.
+- New or modified code includes required comments for classes, methods, and critical logic.
 - The tab migration log records old evidence, new implementation, SQL status, deferrals, and verification results.
 - Backend smoke tests and frontend build/type checks or targeted manual verification have been run, or any skipped verification is documented with reason.

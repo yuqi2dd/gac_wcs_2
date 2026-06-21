@@ -19,7 +19,9 @@ Before changing backend code, read these references when they exist:
 - Use UTF-8 as the default encoding for new or modified backend source files, resources, scripts, and documentation.
 - Never commit real database hosts, usernames, passwords, private keys, or JWT secrets.
 - Do not migrate old JSP rendering or Struts navigation.
-- Add concise Chinese class and public method comments where they help current code maintenance.
+- Treat code comments as required deliverables, not optional polish.
+- New or modified backend classes, public methods, transaction methods, and high-risk logic must include Chinese comments that explain responsibility, business intent, and side effects.
+- Key branches, state transitions, calculations, and non-obvious data handling must include inline Chinese comments that explain why the logic is written this way.
 - Keep migration history and old-menu context in `docs_for_ai/menu_migration_logs/`, not in code comments.
 
 ## Module Ownership
@@ -36,6 +38,7 @@ Before changing backend code, read these references when they exist:
 4. Create a REST controller in `wcs_web` with DTOs that model the frontend contract.
 5. Add tests for context startup, security, transaction/logging path, and the migrated business behavior.
 6. Keep SQL and table interactions compatible with the shared Oracle database because old WCS and the new system will run in parallel.
+7. Before finishing, verify that class comments, method comments, and critical inline comments were added or updated together with the code change.
 
 ## Validation Commands
 

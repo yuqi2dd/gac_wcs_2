@@ -17,8 +17,18 @@ Read in this order before changing code:
 4. `docs_for_ai/standards/api-contract.md`
 5. `docs_for_ai/standards/backend-data-access.md`
 6. `docs_for_ai/standards/menu-routing.md`
-7. Target frontend/backend `docs_for_ai/README.md` when editing that side.
-8. Existing menu migration log, if present.
+7. `docs_for_ai/standards/commenting.md`
+8. Target frontend/backend `docs_for_ai/README.md` when editing that side.
+9. Existing menu migration log, if present.
+
+## Commenting Requirement
+
+Treat comments as part of the migration deliverable.
+
+- New frontend pages, components, hooks, services, and complex state logic must include Chinese comments for responsibilities and hard-to-follow behavior.
+- New backend classes, public methods, transaction methods, and high-risk logic must include Chinese comments for responsibilities, input/output meaning, and side effects.
+- Critical branches, calculations, state transitions, fallback behavior, and non-obvious mappings must include inline comments that explain why the logic exists.
+- Do not submit migrated code that only works functionally but leaves classes, methods, or critical logic undocumented.
 
 ## Menu Discovery
 
@@ -110,6 +120,7 @@ Include:
 - New frontend entrypoints: route, page directory, service, config, i18n.
 - New backend entrypoints: Controller, Service, DTO, Repository, API list.
 - Database dependencies and data access decision.
+- Commenting status: class comments, method comments, and critical inline comments completed.
 - Problems, deferrals, and verification checklist.
 
 ## Completion Criteria
@@ -119,4 +130,5 @@ A menu migration is complete only when:
 - Menu SQL, Angular route, frontend page, backend API, and migration log agree.
 - Every old JSP visible/triggerable function is implemented or explicitly deferred with reason.
 - All JSP i18n keys used by migrated UI are resolved from old zh/en properties or logged as missing.
+- New or modified code includes required comments for classes, methods, and critical logic.
 - Backend smoke tests and frontend build or targeted manual verification have been run, or any skipped verification is documented with reason.
