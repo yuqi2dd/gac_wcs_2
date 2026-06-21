@@ -37,3 +37,7 @@ UPDATE CT_TAB_PAGE_NEW
 UPDATE CT_TAB_PAGE_NEW
    SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/reposs-handle-info'
  WHERE TAB_PAGE_CODE = 'tab_RepossHandleInfo';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/collection-tasks/tabs/cfv-info'
+ WHERE TAB_PAGE_CODE = 'tab_cfvInfo';

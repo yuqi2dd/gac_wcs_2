@@ -3,6 +3,7 @@ import ApproveProgressTab from '@/features/tab-page/approveProgress';
 import CaseFlagTab from '@/features/tab-page/caseFlag';
 import CollectionHistoryTab from '@/features/tab-page/collectionHistory';
 import CaseInfoTab from '@/features/tab-page/caseInfo';
+import CfvInfoTab from '@/features/tab-page/cfvInfo';
 import CmsHistoryTab from '@/features/tab-page/cmsHistory';
 import DdPaymentTab from '@/features/tab-page/ddPayment';
 import OutsourcingInfoTab from '@/features/tab-page/outsourcingInfo';
@@ -21,6 +22,7 @@ export const taskDetailTabRegistry: Record<string, TaskDetailTabComponent> = {
   tab_CMSHistory: CmsHistoryTab,
   tab_caseInfo: CaseInfoTab,
   tab_collectionHistory: CollectionHistoryTab,
+  tab_cfvInfo: CfvInfoTab,
   tab_Ddpayment: DdPaymentTab,
   tab_outsourcingInfo: OutsourcingInfoTab,
   tab_RepossHandleInfo: RepossHandleInfoTab,
