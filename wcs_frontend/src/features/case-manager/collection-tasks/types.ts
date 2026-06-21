@@ -62,6 +62,7 @@ export type CollectionTaskListItem = {
   m2ScoreCard?: string | null;
   totalOdDays?: string | null;
   totalOdAmt?: string | null;
+  writeOffFlagRaw?: string | null;
   loanAmount?: string | null;
   unpaidPrincipal?: string | null;
   ptpFlag?: string | null;
