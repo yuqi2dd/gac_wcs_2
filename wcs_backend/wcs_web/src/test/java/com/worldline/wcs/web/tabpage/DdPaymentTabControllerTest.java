@@ -1,4 +1,4 @@
-package com.worldline.wcs.web.casemanager.collectiontasks;
+package com.worldline.wcs.web.tabpage;
 
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;

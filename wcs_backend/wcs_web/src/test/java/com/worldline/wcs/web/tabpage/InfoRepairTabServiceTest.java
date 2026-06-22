@@ -1,4 +1,4 @@
-package com.worldline.wcs.web.casemanager.collectiontasks;
+package com.worldline.wcs.web.tabpage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -29,10 +29,12 @@ import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.FeedbackDetailD
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.FeedbackSaveRequest;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.PhoneSaveRequest;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.StatusSaveRequest;
-import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabService;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

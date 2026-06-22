@@ -1,4 +1,4 @@
-package com.worldline.wcs.web.casemanager.collectiontasks;
+package com.worldline.wcs.web.tabpage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
