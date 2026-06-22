@@ -1,8 +1,8 @@
 import { type ProColumns, ProDescriptions, ProTable } from '@ant-design/pro-components';
 import { Button, Card, Input, Select, Space } from 'antd';
-import { createStyles } from 'antd-style';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 import {
   OUTSOC_VALID_LABELS,
   REPAIR_STATUS_OPTIONS,
@@ -18,28 +18,6 @@ import type {
   InfoRepairSecurityRow,
 } from '@/features/tab-page/infoRepair/types';
 import type { InfoRepairTabState } from '@/features/tab-page/infoRepair/useInfoRepairTab';
-
-const useStyles = createStyles(({ css, token }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  `,
-  sectionHeader: css`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: ${token.colorTextHeading};
-  `,
-  sectionActions: css`
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  `,
-}));
 
 const formatLabel = (
   value?: string | null,
@@ -60,7 +38,7 @@ type InfoRepairPanelProps = {
  */
 export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles } = useTabPageStyles();
   const {
     data,
     compactTableLocale,
@@ -234,7 +212,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
   const vehicleInfo = data?.vehicleInfo;
 
   return (
-    <div className={styles.root}>
+    <div className={styles.rootDense}>
       <Card>
         <div className={styles.sectionHeader}>{t('贷款信息')}</div>
         <ProDescriptions
