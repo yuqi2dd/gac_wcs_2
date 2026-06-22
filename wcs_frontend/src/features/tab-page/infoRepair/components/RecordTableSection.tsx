@@ -1,8 +1,8 @@
 import { type ProColumns, ProTable } from '@ant-design/pro-components';
-import { Button, Card } from 'antd';
+import { Button } from 'antd';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTabPageStyles } from '@/features/tab-page/styles';
+import { TabPageSection } from '@/features/tab-page/components/TabPageSection';
 
 type RecordTableSectionProps<T extends { id: string }> = {
   title: string;
@@ -25,21 +25,21 @@ export function RecordTableSection<T extends { id: string }>({
   locale,
 }: RecordTableSectionProps<T>) {
   const { t } = useTranslation();
-  const { styles } = useTabPageStyles();
 
   return (
-    <Card>
-      <div className={styles.sectionHeader}>
-        <span>{title}</span>
-        <div className={styles.sectionActions}>
+    <TabPageSection
+      title={title}
+      actions={
+        <>
           <Button type="primary" onClick={onAdd}>
             {t('添加')}
           </Button>
           <Button type="link" onClick={onToggle}>
             {expanded ? t('收起') : t('展开')}
           </Button>
-        </div>
-      </div>
+        </>
+      }
+    >
       {expanded ? (
         <ProTable<T>
           rowKey="id"
@@ -52,6 +52,6 @@ export function RecordTableSection<T extends { id: string }>({
           dataSource={dataSource}
         />
       ) : null}
-    </Card>
+    </TabPageSection>
   );
 }

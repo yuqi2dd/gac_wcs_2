@@ -1,11 +1,9 @@
-import {
-  type ProColumns,
-  ProDescriptions,
-  ProTable,
-} from '@ant-design/pro-components';
-import { Button, Card, Input, Select, Space } from 'antd';
+import { type ProColumns, ProTable } from '@ant-design/pro-components';
+import { Button, Input, Select, Space } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FieldGrid } from '@/components/FieldGrid';
+import { TabPageSection } from '@/features/tab-page/components/TabPageSection';
 import { RecordTableSection } from '@/features/tab-page/infoRepair/components/RecordTableSection';
 import type {
   InfoRepairAddressRow,
@@ -17,16 +15,7 @@ import type {
 import { useInfoRepairLabels } from '@/features/tab-page/infoRepair/useInfoRepairLabels';
 import type { InfoRepairTabState } from '@/features/tab-page/infoRepair/useInfoRepairTab';
 import { useTabPageStyles } from '@/features/tab-page/styles';
-
-const formatLabel = (
-  value?: string | null,
-  labels?: Record<string, string>,
-) => {
-  if (!value) {
-    return '-';
-  }
-  return labels?.[value] ?? value;
-};
+import { displayCodeLabel } from '@/utils';
 
 type InfoRepairPanelProps = {
   tab: InfoRepairTabState;
@@ -98,7 +87,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('角色'),
         dataIndex: 'role',
-        render: (_, row) => formatLabel(row.role, labels.roleLabels),
+        render: (_, row) => displayCodeLabel(row.role, labels.roleLabels),
       },
       { title: t('名称'), dataIndex: 'businessName' },
       { title: t('电话类型'), dataIndex: 'phoneType' },
@@ -107,7 +96,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, labels.validLabels),
+        render: (_, row) => displayCodeLabel(row.isValid, labels.validLabels),
       },
       { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300 },
       { title: t('操作用户'), dataIndex: 'updateUser' },
@@ -126,7 +115,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('角色'),
         dataIndex: 'role',
-        render: (_, row) => formatLabel(row.role, labels.roleLabels),
+        render: (_, row) => displayCodeLabel(row.role, labels.roleLabels),
       },
       { title: t('名称'), dataIndex: 'businessName' },
       { title: t('地址类型'), dataIndex: 'addressType' },
@@ -135,9 +124,9 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, labels.validLabels),
+        render: (_, row) => displayCodeLabel(row.isValid, labels.validLabels),
       },
-      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300  },
+      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300 },
       { title: t('操作用户'), dataIndex: 'updateUser' },
       { title: t('操作时间'), dataIndex: 'updateTime' },
       {
@@ -154,11 +143,12 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
   const outsocColumns = useMemo<ProColumns<InfoRepairOutsocRow>[]>(
     () => [
       { title: t('外包公司'), dataIndex: 'outsocName' },
-      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300  },
+      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300 },
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, labels.outsocValidLabels),
+        render: (_, row) =>
+          displayCodeLabel(row.isValid, labels.outsocValidLabels),
       },
       { title: t('操作用户'), dataIndex: 'updateUser' },
       { title: t('操作时间'), dataIndex: 'updateTime' },
@@ -190,7 +180,10 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
         title: t('类型'),
         dataIndex: 'dataType',
         render: (_, row) =>
-          formatLabel(row.dataType ?? undefined, labels.securityTypeLabels),
+          displayCodeLabel(
+            row.dataType ?? undefined,
+            labels.securityTypeLabels,
+          ),
       },
       { title: t('省份'), dataIndex: 'stateName' },
       { title: t('城市'), dataIndex: 'cityName' },
@@ -203,67 +196,47 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
   const vehicleInfo = data?.vehicleInfo;
 
   return (
-    <div className={styles.rootDense}>
-      <Card>
-        <div className={styles.sectionHeader}>{t('贷款信息')}</div>
-        <ProDescriptions
-          column={5}
-          bordered
-          size="small"
-          dataSource={{
-            businessPartnerName: loanInfo?.businessPartnerName,
-            contractNo: loanInfo?.contractNo,
-            nidNbr: loanInfo?.nidNbr,
-            proposalNbr: loanInfo?.proposalNbr,
-            cityName: loanInfo?.cityName,
-          }}
-          columns={[
-            { title: t('客户名称'), dataIndex: 'businessPartnerName' },
-            { title: t('合同号'), dataIndex: 'contractNo' },
-            { title: t('证件号'), dataIndex: 'nidNbr' },
-            { title: t('申请号'), dataIndex: 'proposalNbr' },
-            { title: t('城市'), dataIndex: 'cityName' },
+    <div className={styles.root}>
+      <TabPageSection title={t('贷款信息')}>
+        <FieldGrid
+          fields={[
+            { label: '客户名称', value: loanInfo?.businessPartnerName },
+            { label: '合同号', value: loanInfo?.contractNo },
+            { label: '证件号', value: loanInfo?.nidNbr },
+            { label: '申请号', value: loanInfo?.proposalNbr },
+            { label: '城市', value: loanInfo?.cityName },
           ]}
         />
-      </Card>
+      </TabPageSection>
 
       {!data?.smeMode ? (
-        <Card>
-          <div className={styles.sectionHeader}>{t('车辆信息')}</div>
-          <ProDescriptions
-            column={5}
-            bordered
-            size="small"
-            dataSource={{
-              vehicleRegNbr: vehicleInfo?.vehicleRegNbr,
-              carColour: vehicleInfo?.carColour,
-              vinNbr: vehicleInfo?.vinNbr,
-              engineNbr: vehicleInfo?.engineNbr,
-              assetModelDsc: vehicleInfo?.assetModelDsc,
-            }}
-            columns={[
-              { title: t('车牌号'), dataIndex: 'vehicleRegNbr' },
-              { title: t('颜色'), dataIndex: 'carColour' },
-              { title: t('车架号'), dataIndex: 'vinNbr' },
-              { title: t('发动机'), dataIndex: 'engineNbr' },
-              { title: t('车型'), dataIndex: 'assetModelDsc', span: 2 },
+        <TabPageSection title={t('车辆信息')}>
+          <FieldGrid
+            fields={[
+              { label: '车牌号', value: vehicleInfo?.vehicleRegNbr },
+              { label: '颜色', value: vehicleInfo?.carColour },
+              { label: '车架号', value: vehicleInfo?.vinNbr },
+              { label: '发动机', value: vehicleInfo?.engineNbr },
+              { label: '车型', value: vehicleInfo?.assetModelDsc },
             ]}
           />
-          <Space direction="vertical" style={{ width: '100%', marginTop: 12 }}>
-            <Input.TextArea
-              rows={3}
-              value={carRemark}
-              onChange={(event) => setCarRemark(event.target.value)}
-            />
-            <Button
-              type="primary"
-              loading={savingCarRemark}
-              onClick={() => void handleSaveCarRemark()}
-            >
-              {t('保存')}
-            </Button>
-          </Space>
-        </Card>
+          <div className={styles.sectionBody}>
+            <Space direction="vertical" style={{ width: '100%' }}>
+              <Input.TextArea
+                rows={3}
+                value={carRemark}
+                onChange={(event) => setCarRemark(event.target.value)}
+              />
+              <Button
+                type="primary"
+                loading={savingCarRemark}
+                onClick={() => void handleSaveCarRemark()}
+              >
+                {t('保存')}
+              </Button>
+            </Space>
+          </div>
+        </TabPageSection>
       ) : null}
 
       <RecordTableSection
@@ -296,56 +269,57 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
         locale={compactTableLocale}
       />
 
-      <Card>
-        <div className={styles.sectionHeader}>{t('行政区域')}</div>
-        <Space wrap style={{ marginBottom: 12 }}>
-          <Select
-            style={{ width: 140 }}
-            placeholder={t('省份')}
-            allowClear
-            value={selectedState}
-            onChange={(value) => void handleStateChange(value)}
-            options={provinces.map((item) => ({
-              value: item.code,
-              label: item.name ?? item.code,
-            }))}
-          />
-          <Select
-            style={{ width: 140 }}
-            placeholder={t('城市')}
-            allowClear
-            value={selectedCity}
-            onChange={(value) => void handleCityChange(value)}
-            options={cities.map((item) => ({
-              value: item.code,
-              label: item.name ?? item.code,
-            }))}
-          />
-          <Select
-            style={{ width: 140 }}
-            placeholder={t('区/镇')}
-            allowClear
-            value={selectedTown}
-            onChange={setSelectedTown}
-            options={towns.map((item) => ({
-              value: item.code,
-              label: item.name ?? item.code,
-            }))}
-          />
-          <Input
-            style={{ width: 180 }}
-            placeholder={t('村委/街道')}
-            value={villageStreet}
-            onChange={(event) => setVillageStreet(event.target.value)}
-          />
-          <Button
-            type="primary"
-            loading={adminSearching}
-            onClick={() => void handleSearchAdminArea()}
-          >
-            {t('查询')}
-          </Button>
-        </Space>
+      <TabPageSection title={t('行政区域')}>
+        <div className={styles.sectionBody}>
+          <Space wrap>
+            <Select
+              style={{ width: 140 }}
+              placeholder={t('省份')}
+              allowClear
+              value={selectedState}
+              onChange={(value) => void handleStateChange(value)}
+              options={provinces.map((item) => ({
+                value: item.code,
+                label: item.name ?? item.code,
+              }))}
+            />
+            <Select
+              style={{ width: 140 }}
+              placeholder={t('城市')}
+              allowClear
+              value={selectedCity}
+              onChange={(value) => void handleCityChange(value)}
+              options={cities.map((item) => ({
+                value: item.code,
+                label: item.name ?? item.code,
+              }))}
+            />
+            <Select
+              style={{ width: 140 }}
+              placeholder={t('区/镇')}
+              allowClear
+              value={selectedTown}
+              onChange={setSelectedTown}
+              options={towns.map((item) => ({
+                value: item.code,
+                label: item.name ?? item.code,
+              }))}
+            />
+            <Input
+              style={{ width: 180 }}
+              placeholder={t('村委/街道')}
+              value={villageStreet}
+              onChange={(event) => setVillageStreet(event.target.value)}
+            />
+            <Button
+              type="primary"
+              loading={adminSearching}
+              onClick={() => void handleSearchAdminArea()}
+            >
+              {t('查询')}
+            </Button>
+          </Space>
+        </div>
         <ProTable<InfoRepairAdminAreaRow>
           rowKey={(row, index) =>
             `${row.stateName}-${row.townArea}-${row.villageStreet}-${index}`
@@ -358,10 +332,9 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
           columns={adminColumns}
           dataSource={adminSearchResult}
         />
-      </Card>
+      </TabPageSection>
 
-      <Card>
-        <div className={styles.sectionHeader}>{t('社保、公积金')}</div>
+      <TabPageSection title={t('社保、公积金')}>
         <ProTable<InfoRepairSecurityRow>
           rowKey={(row, index) => `${row.dataType}-${row.data}-${index}`}
           search={false}
@@ -372,27 +345,28 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
           columns={securityColumns}
           dataSource={data?.securityList ?? []}
         />
-      </Card>
+      </TabPageSection>
 
-      <Card>
-        <div className={styles.sectionHeader}>{t('信息修复状态')}</div>
-        <Space>
-          <Select
-            style={{ width: 220 }}
-            placeholder={t('请选择信息修复状态')}
-            value={repairStatus}
-            onChange={setRepairStatus}
-            options={labels.repairStatusOptions}
-          />
-          <Button
-            type="primary"
-            loading={savingStatus}
-            onClick={() => void handleSaveStatus()}
-          >
-            {t('保存')}
-          </Button>
-        </Space>
-      </Card>
+      <TabPageSection title={t('信息修复状态')}>
+        <div className={styles.sectionBody}>
+          <Space>
+            <Select
+              style={{ width: 220 }}
+              placeholder={t('请选择信息修复状态')}
+              value={repairStatus}
+              onChange={setRepairStatus}
+              options={labels.repairStatusOptions}
+            />
+            <Button
+              type="primary"
+              loading={savingStatus}
+              onClick={() => void handleSaveStatus()}
+            >
+              {t('保存')}
+            </Button>
+          </Space>
+        </div>
+      </TabPageSection>
     </div>
   );
 };

@@ -8,16 +8,7 @@ import type {
   InfoRepairFeedbackDetail,
 } from '@/features/tab-page/infoRepair/types';
 import { useInfoRepairLabels } from '@/features/tab-page/infoRepair/useInfoRepairLabels';
-
-const formatLabel = (
-  value?: string | null,
-  labels?: Record<string, string>,
-) => {
-  if (!value) {
-    return '-';
-  }
-  return labels?.[value] ?? value;
-};
+import { displayCodeLabel } from '@/utils';
 
 export type FeedbackModalProps = {
   open: boolean;
@@ -52,7 +43,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         title: t('是否有效'),
         dataIndex: 'isValid',
         render: (_: unknown, row: { isValid?: string | null }) =>
-          formatLabel(
+          displayCodeLabel(
             row.isValid ?? undefined,
             target?.feedbackType === 'O'
               ? labels.outsocValidLabels
