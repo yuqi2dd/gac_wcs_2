@@ -22,6 +22,7 @@ import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairStatus;
 import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairStatusRepository;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.web.context.CurrentRequestContextService;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.PhoneSaveRequest;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.StatusSaveRequest;
@@ -65,11 +66,14 @@ class InfoRepairTabServiceTest {
     private CityCodeRepository cityCodeRepository;
     @Mock
     private NamedParameterJdbcTemplate jdbcTemplate;
+    @Mock
+    private CurrentRequestContextService currentRequestContextService;
 
     private InfoRepairTabService service;
 
     @BeforeEach
     void setUp() {
+        when(currentRequestContextService.currentUserId()).thenReturn("USER-1");
         service = new InfoRepairTabService(
                 caseSumNewRepository,
                 contractSumRepository,
@@ -82,7 +86,8 @@ class InfoRepairTabServiceTest {
                 repossEntryRepository,
                 stateCodeRepository,
                 cityCodeRepository,
-                jdbcTemplate);
+                jdbcTemplate,
+                currentRequestContextService);
     }
 
     @Test
@@ -136,7 +141,7 @@ class InfoRepairTabServiceTest {
 
         PhoneSaveRequest request = new PhoneSaveRequest(
                 "CASE-1", "A", "张三", "手机", "13800000000", "外包", "Y", "测试备注");
-        service.createPhone("USER-1", request);
+        service.createPhone(request);
 
         ArgumentCaptor<InfoRepairPhone> phoneCaptor = ArgumentCaptor.forClass(InfoRepairPhone.class);
         verify(phoneRepository).save(phoneCaptor.capture());
@@ -157,7 +162,7 @@ class InfoRepairTabServiceTest {
         when(jdbcTemplate.queryForMap(anyString(), any(MapSqlParameterSource.class))).thenReturn(Map.of());
         when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
 
-        service.saveStatus("USER-1", new StatusSaveRequest("CASE-1", "CN-001", "A"));
+        service.saveStatus(new StatusSaveRequest("CASE-1", "CN-001", "A"));
 
         ArgumentCaptor<InfoRepairStatus> statusCaptor = ArgumentCaptor.forClass(InfoRepairStatus.class);
         verify(statusRepository).save(statusCaptor.capture());

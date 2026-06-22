@@ -25,6 +25,7 @@ import com.worldline.wcs.base.util.WcsValidation;
 import com.worldline.wcs.base.util.WcsStrings;
 import com.worldline.wcs.base.util.WcsIds;
 import com.worldline.wcs.base.util.WcsDates;
+import com.worldline.wcs.web.context.CurrentRequestContextService;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.AddressRowDto;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.AdminAreaRowDto;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.FeedbackDetailDto;
@@ -94,6 +95,7 @@ public class InfoRepairTabService {
     private final StateCodeRepository stateCodeRepository;
     private final CityCodeRepository cityCodeRepository;
     private final NamedParameterJdbcTemplate jdbcTemplate;
+    private final CurrentRequestContextService currentRequestContextService;
 
     public InfoRepairTabService(
             CaseSumNewRepository caseSumNewRepository,
@@ -107,7 +109,8 @@ public class InfoRepairTabService {
             RepossEntryRepository repossEntryRepository,
             StateCodeRepository stateCodeRepository,
             CityCodeRepository cityCodeRepository,
-            NamedParameterJdbcTemplate jdbcTemplate) {
+            NamedParameterJdbcTemplate jdbcTemplate,
+            CurrentRequestContextService currentRequestContextService) {
         this.caseSumNewRepository = caseSumNewRepository;
         this.contractSumRepository = contractSumRepository;
         this.phoneRepository = phoneRepository;
@@ -120,6 +123,7 @@ public class InfoRepairTabService {
         this.stateCodeRepository = stateCodeRepository;
         this.cityCodeRepository = cityCodeRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.currentRequestContextService = currentRequestContextService;
     }
 
     /**
@@ -155,7 +159,7 @@ public class InfoRepairTabService {
     }
 
     @Transactional
-    public InfoRepairTabDto saveCarRemark(String userId, CarRemarkRequest request) {
+    public InfoRepairTabDto saveCarRemark(CarRemarkRequest request) {
         String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
         String contractNo = WcsStrings.firstNonBlank(WcsStrings.blankToNull(request.contractNo()), WcsStrings.blankToNull(caseSum.getContractNo()));
@@ -163,87 +167,87 @@ public class InfoRepairTabService {
         car.setCaseId(caseId);
         car.setContractNo(contractNo);
         car.setRemark(WcsStrings.blankToNull(request.carRemark()));
-        car.setUpdateUser(WcsStrings.blankToNull(userId));
+        car.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         car.setUpdateTime(now());
         carRepository.save(car);
         return detail(caseId, contractNo);
     }
 
     @Transactional
-    public InfoRepairTabDto createPhone(String userId, PhoneSaveRequest request) {
+    public InfoRepairTabDto createPhone(PhoneSaveRequest request) {
         validatePhoneRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairPhone phone = new InfoRepairPhone();
         phone.setId(WcsIds.newUuidHex());
-        applyPhone(phone, request, caseSum.getContractNo(), userId, true);
+        applyPhone(phone, request, caseSum.getContractNo(), true);
         phoneRepository.save(phone);
-        saveFeedback(caseSum, phone.getId(), "P", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, phone.getId(), "P", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
     @Transactional
-    public InfoRepairTabDto updatePhone(String userId, String id, PhoneSaveRequest request) {
+    public InfoRepairTabDto updatePhone(String id, PhoneSaveRequest request) {
         validatePhoneRequest(request);
         InfoRepairPhone phone = loadPhone(id);
         if (!Objects.equals(phone.getCaseId(), request.caseId())) {
             throw new WcsException("INFO_REPAIR_PHONE_MISMATCH", "电话记录与案件不匹配");
         }
         CaseSumNew caseSum = loadCaseSum(request.caseId());
-        applyPhone(phone, request, phone.getContractNo(), userId, false);
+        applyPhone(phone, request, phone.getContractNo(), false);
         phoneRepository.save(phone);
-        saveFeedback(caseSum, phone.getId(), "P", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, phone.getId(), "P", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
     @Transactional
-    public InfoRepairTabDto createAddress(String userId, AddressSaveRequest request) {
+    public InfoRepairTabDto createAddress(AddressSaveRequest request) {
         validateAddressRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairAddress address = new InfoRepairAddress();
         address.setId(WcsIds.newUuidHex());
-        applyAddress(address, request, caseSum.getContractNo(), userId, true);
+        applyAddress(address, request, caseSum.getContractNo(), true);
         addressRepository.save(address);
-        saveFeedback(caseSum, address.getId(), "A", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, address.getId(), "A", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
     @Transactional
-    public InfoRepairTabDto updateAddress(String userId, String id, AddressSaveRequest request) {
+    public InfoRepairTabDto updateAddress(String id, AddressSaveRequest request) {
         validateAddressRequest(request);
         InfoRepairAddress address = loadAddress(id);
         if (!Objects.equals(address.getCaseId(), request.caseId())) {
             throw new WcsException("INFO_REPAIR_ADDRESS_MISMATCH", "地址记录与案件不匹配");
         }
         CaseSumNew caseSum = loadCaseSum(request.caseId());
-        applyAddress(address, request, address.getContractNo(), userId, false);
+        applyAddress(address, request, address.getContractNo(), false);
         addressRepository.save(address);
-        saveFeedback(caseSum, address.getId(), "A", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, address.getId(), "A", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
     @Transactional
-    public InfoRepairTabDto createOutsoc(String userId, OutsocSaveRequest request) {
+    public InfoRepairTabDto createOutsoc(OutsocSaveRequest request) {
         validateOutsocRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairOutsoc outsoc = new InfoRepairOutsoc();
         outsoc.setId(WcsIds.newUuidHex());
-        applyOutsoc(outsoc, request, caseSum.getContractNo(), userId, true);
+        applyOutsoc(outsoc, request, caseSum.getContractNo(), true);
         outsocRepository.save(outsoc);
-        saveFeedback(caseSum, outsoc.getId(), "O", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, outsoc.getId(), "O", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
     @Transactional
-    public InfoRepairTabDto updateOutsoc(String userId, String id, OutsocSaveRequest request) {
+    public InfoRepairTabDto updateOutsoc(String id, OutsocSaveRequest request) {
         validateOutsocRequest(request);
         InfoRepairOutsoc outsoc = loadOutsoc(id);
         if (!Objects.equals(outsoc.getCaseId(), request.caseId())) {
             throw new WcsException("INFO_REPAIR_OUTSOC_MISMATCH", "外包记录与案件不匹配");
         }
         CaseSumNew caseSum = loadCaseSum(request.caseId());
-        applyOutsoc(outsoc, request, outsoc.getContractNo(), userId, false);
+        applyOutsoc(outsoc, request, outsoc.getContractNo(), false);
         outsocRepository.save(outsoc);
-        saveFeedback(caseSum, outsoc.getId(), "O", request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, outsoc.getId(), "O", request.isValid(), request.remark());
         return detail(request.caseId(), caseSum.getContractNo());
     }
 
@@ -264,18 +268,18 @@ public class InfoRepairTabService {
     }
 
     @Transactional
-    public FeedbackDetailDto saveFeedback(String userId, FeedbackSaveRequest request) {
+    public FeedbackDetailDto saveFeedback(FeedbackSaveRequest request) {
         String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
         String feedbackId = WcsValidation.requireText(request.feedbackId(), "VALIDATION_ERROR", "feedbackId 不能为空");
         String feedbackType = WcsValidation.requireText(request.feedbackType(), "VALIDATION_ERROR", "feedbackType 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
         syncSourceRecord(feedbackType, feedbackId, request.isValid(), request.remark());
-        saveFeedback(caseSum, feedbackId, feedbackType, request.isValid(), request.remark(), userId);
+        saveFeedback(caseSum, feedbackId, feedbackType, request.isValid(), request.remark());
         return feedbackDetail(caseId, feedbackId, feedbackType);
     }
 
     @Transactional
-    public InfoRepairTabDto saveStatus(String userId, StatusSaveRequest request) {
+    public InfoRepairTabDto saveStatus(StatusSaveRequest request) {
         String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
         String status = WcsValidation.requireText(request.status(), "VALIDATION_ERROR", "status 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
@@ -285,7 +289,7 @@ public class InfoRepairTabService {
         repairStatus.setCaseId(caseId);
         repairStatus.setContractNo(contractNo);
         repairStatus.setStatus(status);
-        repairStatus.setUpdateUser(WcsStrings.blankToNull(userId));
+        repairStatus.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         repairStatus.setUpdateTime(now());
         statusRepository.save(repairStatus);
 
@@ -533,7 +537,7 @@ public class InfoRepairTabService {
         WcsValidation.requireText(request.isValid(), "VALIDATION_ERROR", "isValid 不能为空");
     }
 
-    private void applyPhone(InfoRepairPhone phone, PhoneSaveRequest request, String contractNo, String userId, boolean isNew) {
+    private void applyPhone(InfoRepairPhone phone, PhoneSaveRequest request, String contractNo, boolean isNew) {
         if (isNew) {
             phone.setCaseId(request.caseId());
             phone.setContractNo(contractNo);
@@ -545,7 +549,7 @@ public class InfoRepairTabService {
         phone.setSource(WcsStrings.blankToNull(request.source()));
         phone.setIsValid(WcsStrings.blankToNull(request.isValid()));
         phone.setRemark(WcsStrings.blankToNull(request.remark()));
-        phone.setUpdateUser(WcsStrings.blankToNull(userId));
+        phone.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         phone.setUpdateTime(now());
     }
 
@@ -553,7 +557,6 @@ public class InfoRepairTabService {
             InfoRepairAddress address,
             AddressSaveRequest request,
             String contractNo,
-            String userId,
             boolean isNew) {
         if (isNew) {
             address.setCaseId(request.caseId());
@@ -566,7 +569,7 @@ public class InfoRepairTabService {
         address.setSource(WcsStrings.blankToNull(request.source()));
         address.setIsValid(WcsStrings.blankToNull(request.isValid()));
         address.setRemark(WcsStrings.blankToNull(request.remark()));
-        address.setUpdateUser(WcsStrings.blankToNull(userId));
+        address.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         address.setUpdateTime(now());
     }
 
@@ -574,7 +577,6 @@ public class InfoRepairTabService {
             InfoRepairOutsoc outsoc,
             OutsocSaveRequest request,
             String contractNo,
-            String userId,
             boolean isNew) {
         if (isNew) {
             outsoc.setCaseId(request.caseId());
@@ -583,7 +585,7 @@ public class InfoRepairTabService {
         outsoc.setOutsocName(WcsStrings.blankToNull(request.outsocName()));
         outsoc.setIsValid(WcsStrings.blankToNull(request.isValid()));
         outsoc.setRemark(WcsStrings.blankToNull(request.remark()));
-        outsoc.setUpdateUser(WcsStrings.blankToNull(userId));
+        outsoc.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         outsoc.setUpdateTime(now());
     }
 
@@ -592,8 +594,7 @@ public class InfoRepairTabService {
             String feedbackId,
             String feedbackType,
             String isValid,
-            String remark,
-            String userId) {
+            String remark) {
         InfoRepairFeedback feedback = new InfoRepairFeedback();
         feedback.setId(WcsIds.newUuidHex());
         feedback.setCaseId(caseSum.getCaseId());
@@ -602,9 +603,13 @@ public class InfoRepairTabService {
         feedback.setFeedbackType(feedbackType);
         feedback.setIsValid(WcsStrings.blankToNull(isValid));
         feedback.setRemark(WcsStrings.blankToNull(remark));
-        feedback.setUpdateUser(WcsStrings.blankToNull(userId));
+        feedback.setUpdateUser(WcsStrings.blankToNull(currentUserId()));
         feedback.setUpdateTime(now());
         feedbackRepository.save(feedback);
+    }
+
+    private String currentUserId() {
+        return currentRequestContextService.currentUserId();
     }
 
     /**

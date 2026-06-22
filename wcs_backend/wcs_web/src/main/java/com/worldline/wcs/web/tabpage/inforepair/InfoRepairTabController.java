@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -42,55 +41,44 @@ public class InfoRepairTabController {
     }
 
     @PutMapping("/car-remark")
-    public ApiResponse<InfoRepairTabDto> saveCarRemark(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody CarRemarkRequest request) {
-        return ApiResponse.ok(infoRepairTabService.saveCarRemark(userId, request));
+    public ApiResponse<InfoRepairTabDto> saveCarRemark(@RequestBody CarRemarkRequest request) {
+        return ApiResponse.ok(infoRepairTabService.saveCarRemark(request));
     }
 
     @PostMapping("/phones")
-    public ApiResponse<InfoRepairTabDto> createPhone(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody PhoneSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.createPhone(userId, request));
+    public ApiResponse<InfoRepairTabDto> createPhone(@RequestBody PhoneSaveRequest request) {
+        return ApiResponse.ok(infoRepairTabService.createPhone(request));
     }
 
     @PutMapping("/phones/{id}")
     public ApiResponse<InfoRepairTabDto> updatePhone(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
             @PathVariable("id") String id,
             @RequestBody PhoneSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.updatePhone(userId, id, request));
+        return ApiResponse.ok(infoRepairTabService.updatePhone(id, request));
     }
 
     @PostMapping("/addresses")
-    public ApiResponse<InfoRepairTabDto> createAddress(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody AddressSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.createAddress(userId, request));
+    public ApiResponse<InfoRepairTabDto> createAddress(@RequestBody AddressSaveRequest request) {
+        return ApiResponse.ok(infoRepairTabService.createAddress(request));
     }
 
     @PutMapping("/addresses/{id}")
     public ApiResponse<InfoRepairTabDto> updateAddress(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
             @PathVariable("id") String id,
             @RequestBody AddressSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.updateAddress(userId, id, request));
+        return ApiResponse.ok(infoRepairTabService.updateAddress(id, request));
     }
 
     @PostMapping("/outsocs")
-    public ApiResponse<InfoRepairTabDto> createOutsoc(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody OutsocSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.createOutsoc(userId, request));
+    public ApiResponse<InfoRepairTabDto> createOutsoc(@RequestBody OutsocSaveRequest request) {
+        return ApiResponse.ok(infoRepairTabService.createOutsoc(request));
     }
 
     @PutMapping("/outsocs/{id}")
     public ApiResponse<InfoRepairTabDto> updateOutsoc(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
             @PathVariable("id") String id,
             @RequestBody OutsocSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.updateOutsoc(userId, id, request));
+        return ApiResponse.ok(infoRepairTabService.updateOutsoc(id, request));
     }
 
     @GetMapping("/feedback")
@@ -102,17 +90,13 @@ public class InfoRepairTabController {
     }
 
     @PostMapping("/feedback")
-    public ApiResponse<FeedbackDetailDto> saveFeedback(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody FeedbackSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.saveFeedback(userId, request));
+    public ApiResponse<FeedbackDetailDto> saveFeedback(@RequestBody FeedbackSaveRequest request) {
+        return ApiResponse.ok(infoRepairTabService.saveFeedback(request));
     }
 
     @PutMapping("/status")
-    public ApiResponse<InfoRepairTabDto> saveStatus(
-            @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestBody StatusSaveRequest request) {
-        return ApiResponse.ok(infoRepairTabService.saveStatus(userId, request));
+    public ApiResponse<InfoRepairTabDto> saveStatus(@RequestBody StatusSaveRequest request) {
+        return ApiResponse.ok(infoRepairTabService.saveStatus(request));
     }
 
     @GetMapping("/regions/provinces")
