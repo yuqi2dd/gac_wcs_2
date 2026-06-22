@@ -53,3 +53,7 @@ UPDATE CT_TAB_PAGE_NEW
 UPDATE CT_TAB_PAGE_NEW
    SET TAB_PAGE_URL = '/case-manager/tabs/car-info'
  WHERE TAB_PAGE_CODE = 'tab_carInfo';
+
+UPDATE CT_TAB_PAGE_NEW
+   SET TAB_PAGE_URL = '/case-manager/tabs/info-repair'
+ WHERE TAB_PAGE_CODE = 'tab_infoRepair';

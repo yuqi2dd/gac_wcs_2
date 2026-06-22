@@ -1,0 +1,183 @@
+package com.worldline.wcs.web.casemanager.collectiontasks;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.worldline.wcs.base.jpa.cases.CaseSumNew;
+import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
+import com.worldline.wcs.base.jpa.cases.ContractSumRepository;
+import com.worldline.wcs.base.jpa.fieldcity.CityCodeRepository;
+import com.worldline.wcs.base.jpa.fieldcity.StateCodeRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairAddressRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairCarRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairFeedbackRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairOutsocRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairPhone;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairPhoneRepository;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairStatus;
+import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairStatusRepository;
+import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
+import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto;
+import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.PhoneSaveRequest;
+import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.StatusSaveRequest;
+import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabService;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+@ExtendWith(MockitoExtension.class)
+class InfoRepairTabServiceTest {
+
+    @Mock
+    private CaseSumNewRepository caseSumNewRepository;
+    @Mock
+    private ContractSumRepository contractSumRepository;
+    @Mock
+    private InfoRepairPhoneRepository phoneRepository;
+    @Mock
+    private InfoRepairAddressRepository addressRepository;
+    @Mock
+    private InfoRepairOutsocRepository outsocRepository;
+    @Mock
+    private InfoRepairFeedbackRepository feedbackRepository;
+    @Mock
+    private InfoRepairCarRepository carRepository;
+    @Mock
+    private InfoRepairStatusRepository statusRepository;
+    @Mock
+    private RepossEntryRepository repossEntryRepository;
+    @Mock
+    private StateCodeRepository stateCodeRepository;
+    @Mock
+    private CityCodeRepository cityCodeRepository;
+    @Mock
+    private NamedParameterJdbcTemplate jdbcTemplate;
+
+    private InfoRepairTabService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new InfoRepairTabService(
+                caseSumNewRepository,
+                contractSumRepository,
+                phoneRepository,
+                addressRepository,
+                outsocRepository,
+                feedbackRepository,
+                carRepository,
+                statusRepository,
+                repossEntryRepository,
+                stateCodeRepository,
+                cityCodeRepository,
+                jdbcTemplate);
+    }
+
+    @Test
+    void detailThrowsWhenCaseDoesNotExist() {
+        when(caseSumNewRepository.findById("CASE-404")).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.detail("CASE-404", null))
+                .isInstanceOf(WcsException.class)
+                .hasMessage("案件不存在");
+    }
+
+    @Test
+    void detailMapsLoanVehicleAndLists() {
+        CaseSumNew caseSum = baseCase();
+        when(caseSumNewRepository.findById("CASE-1")).thenReturn(Optional.of(caseSum));
+        when(repossEntryRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
+        when(phoneRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(addressRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(outsocRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(statusRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(carRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(jdbcTemplate.queryForMap(anyString(), any(MapSqlParameterSource.class))).thenReturn(Map.of(
+                "PROPOSAL_NBR", "P-001",
+                "nid_nbr", "110101199001011234"));
+        when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of(
+                Map.of("STATE_NME", "上海", "CITY_NME", "上海市", "TOWN_AREA", "浦东新区", "VILLAGE_STREET", "张江镇", "DATA", "021-123456"),
+                Map.of("DATA_TYPE", "SS", "STATE_NME", "上海", "CITY_NME", "上海市", "DATA", "http://social.example")));
+
+        InfoRepairTabDto dto = service.detail("CASE-1", null);
+
+        assertThat(dto.smeMode()).isFalse();
+        assertThat(dto.loanInfo().businessPartnerName()).isEqualTo("张三");
+        assertThat(dto.loanInfo().proposalNbr()).isEqualTo("P-001");
+        assertThat(dto.vehicleInfo().vehicleRegNbr()).isEqualTo("沪A12345");
+        assertThat(dto.adminAreas()).hasSize(1);
+        assertThat(dto.securityList()).hasSize(1);
+    }
+
+    @Test
+    void createPhonePersistsPhoneAndFeedback() {
+        CaseSumNew caseSum = baseCase();
+        when(caseSumNewRepository.findById("CASE-1")).thenReturn(Optional.of(caseSum));
+        when(repossEntryRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
+        when(phoneRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(addressRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(outsocRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(statusRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(carRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(jdbcTemplate.queryForMap(anyString(), any(MapSqlParameterSource.class))).thenReturn(Map.of());
+        when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
+
+        PhoneSaveRequest request = new PhoneSaveRequest(
+                "CASE-1", "A", "张三", "手机", "13800000000", "外包", "Y", "测试备注");
+        service.createPhone("USER-1", request);
+
+        ArgumentCaptor<InfoRepairPhone> phoneCaptor = ArgumentCaptor.forClass(InfoRepairPhone.class);
+        verify(phoneRepository).save(phoneCaptor.capture());
+        assertThat(phoneCaptor.getValue().getPhoneNbr()).isEqualTo("13800000000");
+        verify(feedbackRepository).save(any());
+    }
+
+    @Test
+    void saveStatusUpdatesStatusAndCaseSum() {
+        CaseSumNew caseSum = baseCase();
+        when(caseSumNewRepository.findById("CASE-1")).thenReturn(Optional.of(caseSum));
+        when(statusRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(repossEntryRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
+        when(phoneRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(addressRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(outsocRepository.findByCaseIdOrderByUpdateTimeDesc("CASE-1")).thenReturn(List.of());
+        when(carRepository.findById("CASE-1")).thenReturn(Optional.empty());
+        when(jdbcTemplate.queryForMap(anyString(), any(MapSqlParameterSource.class))).thenReturn(Map.of());
+        when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
+
+        service.saveStatus("USER-1", new StatusSaveRequest("CASE-1", "CN-001", "A"));
+
+        ArgumentCaptor<InfoRepairStatus> statusCaptor = ArgumentCaptor.forClass(InfoRepairStatus.class);
+        verify(statusRepository).save(statusCaptor.capture());
+        assertThat(statusCaptor.getValue().getStatus()).isEqualTo("A");
+        assertThat(caseSum.getRepairStatus()).isEqualTo("A");
+        verify(caseSumNewRepository).save(caseSum);
+    }
+
+    private CaseSumNew baseCase() {
+        CaseSumNew caseSum = new CaseSumNew();
+        caseSum.setCaseId("CASE-1");
+        caseSum.setContractNo("CN-001");
+        caseSum.setContractId(100L);
+        caseSum.setBusinessPartnerName("张三");
+        caseSum.setCityCde("310100");
+        caseSum.setCityNme("上海市");
+        caseSum.setVehicleRegNbr("沪A12345");
+        caseSum.setVinNbr("VIN-001");
+        caseSum.setEngineNo("ENG-001");
+        caseSum.setAssetModelDsc("SUV");
+        return caseSum;
+    }
+}

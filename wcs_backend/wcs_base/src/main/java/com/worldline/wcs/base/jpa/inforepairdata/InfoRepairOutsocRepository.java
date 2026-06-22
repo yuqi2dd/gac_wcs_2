@@ -5,4 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface InfoRepairOutsocRepository extends JpaRepository<InfoRepairOutsoc, String>, JpaSpecificationExecutor<InfoRepairOutsoc> {
+
+    java.util.List<InfoRepairOutsoc> findByCaseIdOrderByUpdateTimeDesc(String caseId);
 }

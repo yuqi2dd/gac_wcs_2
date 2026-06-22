@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 public interface ContractSumRepository extends JpaRepository<ContractSum, String>, JpaSpecificationExecutor<ContractSum> {
 
     Optional<ContractSum> findFirstByContractId(Long contractId);
+
+    Optional<ContractSum> findFirstByCaseIdAndContractNo(String caseId, String contractNo);
 }
