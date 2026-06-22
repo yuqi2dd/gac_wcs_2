@@ -1,66 +1,17 @@
+import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import { getCarInfoTab, saveCarInfoTab } from '@/features/tab-page/carInfo/api';
 import type { CarInfoForm, CarInfoOption, CarInfoRow, CarInfoTabDto } from '@/features/tab-page/carInfo/types';
-import { Button, Card, Empty, Form, Input, Select, Skeleton, Space, Table, Tag, message } from 'antd';
+import { Button, Card, Empty, Form, Skeleton, Space, Table, Tag, message } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const { TextArea } = Input;
-
-const CAR_INFO_I18N = {
-  tabTitle: { zh: '车辆信息', en: 'Car Info' },
-  fields: {
-    vehicleNo: { zh: '车牌号码', en: 'vehicleNo' },
-    carColor: { zh: '车辆颜色', en: 'car Color' },
-    isStrawbuyer: { zh: '是否代购', en: 'is Strawbuyer' },
-    isGps: { zh: '是否粘贴GPS', en: 'is Gps' },
-    vinNbr: { zh: '车架号', en: 'vinNumber' },
-    engineNo: { zh: '发动机号', en: 'engine No' },
-    assetModelDsc: { zh: '车型', en: 'asset ModelDsc' },
-    carYear: { zh: '车的年份', en: 'car Year' },
-    isReposs: { zh: '是否已收车', en: 'is Reposs' },
-    repossPerson: { zh: '收车人', en: 'reposs Person' },
-    isSell: { zh: '是否已售', en: 'is Sell' },
-    beforeRepossStatus: { zh: '收车前状态', en: 'before Reposs Status' },
-    carLocation: { zh: '车辆存放地点', en: 'car Location' },
-    carAppearance: { zh: '车辆外观', en: 'car Appearance' },
-    carStatus: { zh: '车辆状态', en: 'car Status' },
-    carStatusInfo: { zh: '车辆状态说明', en: 'car Status Info' },
-    carControlman: { zh: '车辆控制人', en: 'car Controlman' },
-    carControlmanRel: { zh: '与客户的关系', en: 'car Controlman Rel' },
-    carControlmanPhone: { zh: '联系方式', en: 'car Controlman Phone' },
-    carControlmanName: { zh: '姓名', en: 'car Controlman Name' },
-    carControlmanAddr: { zh: '车辆控制人车地址', en: 'car Controlman Addr' },
-    drivingDistance: { zh: '行驶里程,单位(万公里)', en: 'driving Distance' },
-  },
-} as const;
-
-const useStyles = createStyles(({ token, css }) => ({
+const useStyles = createStyles(({ css }) => ({
   root: css`
     display: flex;
     flex-direction: column;
     gap: 16px;
-  `,
-  formGrid: css`
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 16px;
-
-    @media (max-width: 1200px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (max-width: 720px) {
-      grid-template-columns: 1fr;
-    }
-  `,
-  wideItem: css`
-    grid-column: 1 / span 2;
-
-    @media (max-width: 720px) {
-      grid-column: auto;
-    }
   `,
   toolbar: css`
     display: flex;
@@ -70,6 +21,9 @@ const useStyles = createStyles(({ token, css }) => ({
     flex-wrap: wrap;
   `,
 }));
+
+const QUARTER_WIDTH = { xs: 24, md: 12, xl: 6 };
+const HALF_WIDTH = { xs: 24, md: 12, xl: 12 };
 
 /**
  * 车辆信息页签。
@@ -86,6 +40,12 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
 
   const caseId = detail.caseId;
   const contractNo = detail.contractNo ?? undefined;
+
+  const optionItems = (options?: CarInfoOption[]) =>
+    (options ?? []).map((option) => ({
+      value: option.value,
+      label: option.label,
+    }));
 
   /**
    * 加载页签数据。
@@ -111,12 +71,6 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
   }, [caseId, contractNo]);
 
   const editable = data?.editable ?? false;
-
-  const optionItems = (options?: CarInfoOption[]) =>
-    (options ?? []).map((option) => ({
-      value: option.value,
-      label: option.label,
-    }));
 
   /**
    * 顶部历史记录点击“查看”后，直接用该行数据覆盖表单。
@@ -183,15 +137,15 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
 
   const historyColumns = useMemo(
     () => [
-      { title: CAR_INFO_I18N.fields.vehicleNo.zh, dataIndex: 'vehicleNo' },
-      { title: CAR_INFO_I18N.fields.carColor.zh, dataIndex: 'carColor' },
-      { title: CAR_INFO_I18N.fields.isStrawbuyer.zh, dataIndex: 'isStrawbuyer' },
-      { title: CAR_INFO_I18N.fields.isGps.zh, dataIndex: 'isGps' },
-      { title: CAR_INFO_I18N.fields.vinNbr.zh, dataIndex: 'vinNbr' },
-      { title: CAR_INFO_I18N.fields.engineNo.zh, dataIndex: 'engineNo' },
-      { title: CAR_INFO_I18N.fields.assetModelDsc.zh, dataIndex: 'assetModelDsc' },
-      { title: CAR_INFO_I18N.fields.carYear.zh, dataIndex: 'carYear' },
-      { title: CAR_INFO_I18N.fields.isReposs.zh, dataIndex: 'isReposs' },
+      { title: t('车牌号码'), dataIndex: 'vehicleNo' },
+      { title: t('车辆颜色'), dataIndex: 'carColor' },
+      { title: t('是否代购'), dataIndex: 'isStrawbuyer' },
+      { title: t('是否粘贴GPS'), dataIndex: 'isGps' },
+      { title: t('车架号'), dataIndex: 'vinNbr' },
+      { title: t('发动机号'), dataIndex: 'engineNo' },
+      { title: t('车型'), dataIndex: 'assetModelDsc' },
+      { title: t('车的年份'), dataIndex: 'carYear' },
+      { title: t('是否已收车'), dataIndex: 'isReposs' },
       {
         title: t('操作'),
         render: (_: unknown, row: CarInfoRow) => (
@@ -214,10 +168,7 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
 
   return (
     <div className={styles.root}>
-      <Card
-        title={CAR_INFO_I18N.tabTitle.zh}
-        extra={editable ? <Tag color="processing">{t('可编辑')}</Tag> : <Tag>{t('只读')}</Tag>}
-      >
+      <Card title={t('车辆信息')} extra={editable ? <Tag color="processing">{t('可编辑')}</Tag> : <Tag>{t('只读')}</Tag>}>
         <Table<CarInfoRow>
           size="small"
           rowKey={(row) => row.carInfoId || `${row.caseId}-${row.contractNo}-${row.createTime}`}
@@ -254,119 +205,127 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
           </div>
         }
       >
-        <Form form={form} layout="vertical" disabled={!editable}>
-          <div className={styles.formGrid}>
-            <Form.Item name="carInfoId" hidden>
-              <Input />
-            </Form.Item>
-            <Form.Item name="caseId" hidden initialValue={caseId}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="contractNo" hidden initialValue={contractNo}>
-              <Input />
-            </Form.Item>
+        <ProForm<CarInfoForm>
+          form={form}
+          submitter={false}
+          disabled={!editable}
+          layout="vertical"
+          grid
+          rowProps={{ gutter: 16 }}
+        >
+          <ProFormText name="carInfoId" hidden />
+          <ProFormText name="caseId" hidden initialValue={caseId} />
+          <ProFormText name="contractNo" hidden initialValue={contractNo} />
 
-            <Form.Item
-              name="vehicleNo"
-              label={CAR_INFO_I18N.fields.vehicleNo.zh}
-              rules={[{ max: 12, message: t('车牌号码长度不能超过12') }]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item name="carColor" label={CAR_INFO_I18N.fields.carColor.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="isStrawbuyer" label={CAR_INFO_I18N.fields.isStrawbuyer.zh}>
-              <Select allowClear options={optionItems(data?.options.yesNoOptions)} />
-            </Form.Item>
-            <Form.Item name="isGps" label={CAR_INFO_I18N.fields.isGps.zh}>
-              <Select allowClear options={optionItems(data?.options.yesNoOptions)} />
-            </Form.Item>
+          <ProFormText
+            name="vehicleNo"
+            label={t('车牌号码')}
+            colProps={QUARTER_WIDTH}
+            rules={[{ max: 12, message: t('车牌号码长度不能超过12') }]}
+          />
+          <ProFormText name="carColor" label={t('车辆颜色')} colProps={QUARTER_WIDTH} />
+          <ProFormSelect
+            name="isStrawbuyer"
+            label={t('是否代购')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.yesNoOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormSelect
+            name="isGps"
+            label={t('是否粘贴GPS')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.yesNoOptions)}
+            fieldProps={{ allowClear: true }}
+          />
 
-            <Form.Item name="vinNbr" label={CAR_INFO_I18N.fields.vinNbr.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="engineNo" label={CAR_INFO_I18N.fields.engineNo.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="assetModelDsc" label={CAR_INFO_I18N.fields.assetModelDsc.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="carYear" label={CAR_INFO_I18N.fields.carYear.zh}>
-              <Input />
-            </Form.Item>
+          <ProFormText name="vinNbr" label={t('车架号')} colProps={QUARTER_WIDTH} />
+          <ProFormText name="engineNo" label={t('发动机号')} colProps={QUARTER_WIDTH} />
+          <ProFormText name="assetModelDsc" label={t('车型')} colProps={QUARTER_WIDTH} />
+          <ProFormText name="carYear" label={t('车的年份')} colProps={QUARTER_WIDTH} />
 
-            <Form.Item name="isReposs" label={CAR_INFO_I18N.fields.isReposs.zh}>
-              <Select allowClear options={optionItems(data?.options.yesNoOptions)} />
-            </Form.Item>
-            <Form.Item name="repossPerson" label={CAR_INFO_I18N.fields.repossPerson.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="isSell" label={CAR_INFO_I18N.fields.isSell.zh}>
-              <Select allowClear options={optionItems(data?.options.yesNoOptions)} />
-            </Form.Item>
-            <Form.Item name="beforeRepossStatus" label={CAR_INFO_I18N.fields.beforeRepossStatus.zh}>
-              <Select allowClear options={optionItems(data?.options.beforeRepossStatusOptions)} />
-            </Form.Item>
+          <ProFormSelect
+            name="isReposs"
+            label={t('是否已收车')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.yesNoOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormText name="repossPerson" label={t('收车人')} colProps={QUARTER_WIDTH} />
+          <ProFormSelect
+            name="isSell"
+            label={t('是否已售')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.yesNoOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormSelect
+            name="beforeRepossStatus"
+            label={t('收车前状态')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.beforeRepossStatusOptions)}
+            fieldProps={{ allowClear: true }}
+          />
 
-            <Form.Item name="carLocation" label={CAR_INFO_I18N.fields.carLocation.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="carAppearance" label={CAR_INFO_I18N.fields.carAppearance.zh}>
-              <Select allowClear options={optionItems(data?.options.carAppearanceOptions)} />
-            </Form.Item>
-            <Form.Item name="carStatus" label={CAR_INFO_I18N.fields.carStatus.zh}>
-              <Select allowClear options={optionItems(data?.options.carStatusOptions)} />
-            </Form.Item>
-            <Form.Item name="carControlman" label={CAR_INFO_I18N.fields.carControlman.zh}>
-              <Select allowClear options={optionItems(data?.options.carControlmanOptions)} />
-            </Form.Item>
+          <ProFormText name="carLocation" label={t('车辆存放地点')} colProps={QUARTER_WIDTH} />
+          <ProFormSelect
+            name="carAppearance"
+            label={t('车辆外观')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.carAppearanceOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormSelect
+            name="carStatus"
+            label={t('车辆状态')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.carStatusOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormSelect
+            name="carControlman"
+            label={t('车辆控制人')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.carControlmanOptions)}
+            fieldProps={{ allowClear: true }}
+          />
 
-            <Form.Item name="carControlmanRel" label={CAR_INFO_I18N.fields.carControlmanRel.zh}>
-              <Select allowClear options={optionItems(data?.options.carControlmanRelOptions)} />
-            </Form.Item>
-            <Form.Item name="carControlmanPhone" label={CAR_INFO_I18N.fields.carControlmanPhone.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item name="carControlmanName" label={CAR_INFO_I18N.fields.carControlmanName.zh}>
-              <Input />
-            </Form.Item>
-            <Form.Item
-              name="drivingDistance"
-              label={CAR_INFO_I18N.fields.drivingDistance.zh}
-              rules={[
-                {
-                  validator: async (_rule, value?: string) => {
-                    if (!value) {
-                      return;
-                    }
-                    const parsed = Number(value);
-                    if (Number.isNaN(parsed) || parsed < 0) {
-                      throw new Error(t('行驶里程必须为非负数字'));
-                    }
-                  },
+          <ProFormSelect
+            name="carControlmanRel"
+            label={t('与客户的关系')}
+            colProps={QUARTER_WIDTH}
+            options={optionItems(data?.options.carControlmanRelOptions)}
+            fieldProps={{ allowClear: true }}
+          />
+          <ProFormText name="carControlmanPhone" label={t('联系方式')} colProps={QUARTER_WIDTH} />
+          <ProFormText name="carControlmanName" label={t('姓名')} colProps={QUARTER_WIDTH} />
+          <ProFormText
+            name="drivingDistance"
+            label={t('行驶里程,单位(万公里)')}
+            colProps={QUARTER_WIDTH}
+            rules={[
+              {
+                validator: async (_rule, value?: string) => {
+                  if (!value) {
+                    return;
+                  }
+                  const parsed = Number(value);
+                  if (Number.isNaN(parsed) || parsed < 0) {
+                    throw new Error(t('行驶里程必须为非负数字'));
+                  }
                 },
-              ]}
-            >
-              <Input />
-            </Form.Item>
+              },
+            ]}
+          />
 
-            <Form.Item
-              name="carStatusInfo"
-              label={CAR_INFO_I18N.fields.carStatusInfo.zh}
-              className={styles.wideItem}
-            >
-              <TextArea rows={4} />
-            </Form.Item>
-            <Form.Item
-              name="carControlmanAddr"
-              label={CAR_INFO_I18N.fields.carControlmanAddr.zh}
-              className={styles.wideItem}
-            >
-              <TextArea rows={4} />
-            </Form.Item>
-          </div>
-        </Form>
+          <ProFormTextArea name="carStatusInfo" label={t('车辆状态说明')} colProps={HALF_WIDTH} fieldProps={{ rows: 4 }} />
+          <ProFormTextArea
+            name="carControlmanAddr"
+            label={t('车辆控制人车地址')}
+            colProps={HALF_WIDTH}
+            fieldProps={{ rows: 4 }}
+          />
+        </ProForm>
       </Card>
     </div>
   );
