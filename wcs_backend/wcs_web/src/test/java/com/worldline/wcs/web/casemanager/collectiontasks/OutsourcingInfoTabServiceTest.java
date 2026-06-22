@@ -4,15 +4,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.worldline.wcs.base.jpa.system.Position;
 import com.worldline.wcs.base.jpa.system.PositionRepository;
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoTabService;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoTabDto;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoTabService;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;

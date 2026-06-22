@@ -7,9 +7,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.worldline.wcs.base.model.WcsException;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseflag.CaseFlagTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseflag.CaseFlagTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.caseflag.CaseFlagTabService;
+import com.worldline.wcs.web.tabpage.caseflag.CaseFlagTabController;
+import com.worldline.wcs.web.tabpage.caseflag.CaseFlagTabDto;
+import com.worldline.wcs.web.tabpage.caseflag.CaseFlagTabService;
 import com.worldline.wcs.web.config.GlobalExceptionHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

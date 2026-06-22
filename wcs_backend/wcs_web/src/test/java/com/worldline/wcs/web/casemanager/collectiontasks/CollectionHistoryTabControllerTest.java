@@ -6,9 +6,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.collectionhistory.CollectionHistoryTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.collectionhistory.CollectionHistoryTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.collectionhistory.CollectionHistoryTabService;
+import com.worldline.wcs.web.tabpage.collectionhistory.CollectionHistoryTabController;
+import com.worldline.wcs.web.tabpage.collectionhistory.CollectionHistoryTabDto;
+import com.worldline.wcs.web.tabpage.collectionhistory.CollectionHistoryTabService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

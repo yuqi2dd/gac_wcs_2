@@ -6,11 +6,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoCurrentDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoHistoryRowDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.outsourcinginfo.OutsourcingInfoTabService;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoCurrentDto;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoHistoryRowDto;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoTabController;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoTabDto;
+import com.worldline.wcs.web.tabpage.outsourcinginfo.OutsourcingInfoTabService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

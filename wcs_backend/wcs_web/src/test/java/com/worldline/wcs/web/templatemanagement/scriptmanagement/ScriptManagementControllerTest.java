@@ -8,15 +8,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.worldline.wcs.web.templatemanagement.scriptmanagement.controller.ScriptManagementController;
-import com.worldline.wcs.web.templatemanagement.scriptmanagement.service.ScriptManagementService;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateDetailDto;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateListItem;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateOptionDto;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplatePreloadResponse;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateQueryFilter;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateQueryResponse;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateSaveRequest;
+import com.worldline.wcs.web.template.scriptmanagement.controller.ScriptManagementController;
+import com.worldline.wcs.web.template.scriptmanagement.service.ScriptManagementService;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateDetailDto;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateListItem;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateOptionDto;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplatePreloadResponse;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateQueryFilter;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateQueryResponse;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateSaveRequest;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

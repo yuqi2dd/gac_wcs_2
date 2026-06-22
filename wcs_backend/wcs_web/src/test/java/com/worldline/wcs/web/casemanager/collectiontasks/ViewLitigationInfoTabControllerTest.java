@@ -6,9 +6,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.viewlitigationinfo.ViewLitigationInfoTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.viewlitigationinfo.ViewLitigationInfoTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.viewlitigationinfo.ViewLitigationInfoTabService;
+import com.worldline.wcs.web.tabpage.viewlitigationinfo.ViewLitigationInfoTabController;
+import com.worldline.wcs.web.tabpage.viewlitigationinfo.ViewLitigationInfoTabDto;
+import com.worldline.wcs.web.tabpage.viewlitigationinfo.ViewLitigationInfoTabService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

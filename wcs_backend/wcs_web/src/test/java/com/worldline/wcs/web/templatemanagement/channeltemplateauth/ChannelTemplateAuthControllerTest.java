@@ -8,14 +8,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.controller.ChannelTemplateAuthController;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthDetailDto;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthListItem;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthOptionDto;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthPreloadResponse;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthQueryResponse;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.dto.ChannelTemplateAuthSaveRequest;
-import com.worldline.wcs.web.templatemanagement.channeltemplateauth.service.ChannelTemplateAuthService;
+import com.worldline.wcs.web.template.channeltemplateauth.controller.ChannelTemplateAuthController;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthDetailDto;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthListItem;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthOptionDto;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthPreloadResponse;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthQueryResponse;
+import com.worldline.wcs.web.template.channeltemplateauth.dto.ChannelTemplateAuthSaveRequest;
+import com.worldline.wcs.web.template.channeltemplateauth.service.ChannelTemplateAuthService;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;

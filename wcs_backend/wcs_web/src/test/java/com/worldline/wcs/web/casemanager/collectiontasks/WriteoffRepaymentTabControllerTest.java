@@ -6,9 +6,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.worldline.wcs.base.exception.GlobalExceptionHandler;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.writeoffrepayment.WriteoffRepaymentTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.writeoffrepayment.WriteoffRepaymentTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.writeoffrepayment.WriteoffRepaymentTabService;
+import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabController;
+import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabDto;
+import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -8,14 +8,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.worldline.wcs.web.templatemanagement.smstemplate.controller.SmsTemplateController;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateDetailDto;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateListItem;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateOptionDto;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplatePreloadResponse;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateQueryResponse;
-import com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateSaveRequest;
-import com.worldline.wcs.web.templatemanagement.smstemplate.service.SmsTemplateService;
+import com.worldline.wcs.web.template.smstemplate.controller.SmsTemplateController;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateDetailDto;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateListItem;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateQueryFilter;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateOptionDto;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplatePreloadResponse;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateQueryResponse;
+import com.worldline.wcs.web.template.smstemplate.dto.SmsTemplateSaveRequest;
+import com.worldline.wcs.web.template.smstemplate.service.SmsTemplateService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -45,7 +46,7 @@ class SmsTemplateControllerTest {
 
     @Test
     void queryReturnsPagedItems() throws Exception {
-        when(smsTemplateService.query(1, 10, new com.worldline.wcs.web.templatemanagement.smstemplate.dto.SmsTemplateQueryFilter("TMP", "首催")))
+        when(smsTemplateService.query(1, 10, new SmsTemplateQueryFilter("TMP", "首催")))
                 .thenReturn(new SmsTemplateQueryResponse(
                         List.of(new SmsTemplateListItem("TMP00001", "首催短信", "1003", "短信", "N")),
                         1,

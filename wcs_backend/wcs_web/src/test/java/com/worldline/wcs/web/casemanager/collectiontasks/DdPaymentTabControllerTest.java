@@ -7,10 +7,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.ddpayment.DdPaymentExportResult;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.ddpayment.DdPaymentTabController;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.ddpayment.DdPaymentTabDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.tabs.ddpayment.DdPaymentTabService;
+import com.worldline.wcs.web.tabpage.ddpayment.DdPaymentExportResult;
+import com.worldline.wcs.web.tabpage.ddpayment.DdPaymentTabController;
+import com.worldline.wcs.web.tabpage.ddpayment.DdPaymentTabDto;
+import com.worldline.wcs.web.tabpage.ddpayment.DdPaymentTabService;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
