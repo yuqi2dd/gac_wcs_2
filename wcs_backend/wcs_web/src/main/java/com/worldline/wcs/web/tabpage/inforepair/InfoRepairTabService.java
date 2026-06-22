@@ -21,6 +21,10 @@ import com.worldline.wcs.base.jpa.inforepairdata.InfoRepairStatusRepository;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntry;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsIds;
+import com.worldline.wcs.base.util.WcsDates;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.AddressRowDto;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.AdminAreaRowDto;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabDto.FeedbackDetailDto;
@@ -37,14 +41,11 @@ import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.FeedbackSa
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.OutsocSaveRequest;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.PhoneSaveRequest;
 import com.worldline.wcs.web.tabpage.inforepair.InfoRepairTabRequests.StatusSaveRequest;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Sort;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -64,7 +65,6 @@ import org.slf4j.LoggerFactory;
 public class InfoRepairTabService {
     private static final Logger log = LoggerFactory.getLogger(InfoRepairTabService.class);
 
-    private static final SimpleDateFormat DATE_TIME_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT);
 
     private static final String ADMIN_AREA_SQL = """
             select a.seq_id         seq_id,
@@ -130,7 +130,7 @@ public class InfoRepairTabService {
         CaseSumNew caseSum = loadCaseSum(caseId);
         ContractSum contractSum = resolveContractSum(caseSum, contractNo);
         boolean smeMode = "Y".equals(caseSum.getSmeFlag());
-        String cityCde = smeMode ? blankToNull(contractSum.getCityCde()) : blankToNull(caseSum.getCityCde());
+        String cityCde = smeMode ? WcsStrings.blankToNull(contractSum.getCityCde()) : WcsStrings.blankToNull(caseSum.getCityCde());
         Long contractId = smeMode ? contractSum.getContractId() : caseSum.getContractId();
         Map<String, Object> customerView = loadCustomerView(contractId);
 
@@ -139,7 +139,7 @@ public class InfoRepairTabService {
         String carRemark = carRepository.findById(caseId).map(InfoRepairCar::getRemark).orElse(null);
         String repairStatus = statusRepository.findById(caseId)
                 .map(InfoRepairStatus::getStatus)
-                .orElse(blankToNull(caseSum.getRepairStatus()));
+                .orElse(WcsStrings.blankToNull(caseSum.getRepairStatus()));
 
         return new InfoRepairTabDto(
                 smeMode,
@@ -156,14 +156,14 @@ public class InfoRepairTabService {
 
     @Transactional
     public InfoRepairTabDto saveCarRemark(String userId, CarRemarkRequest request) {
-        String caseId = requireText(request == null ? null : request.caseId(), "caseId 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
-        String contractNo = firstNonBlank(blankToNull(request.contractNo()), blankToNull(caseSum.getContractNo()));
+        String contractNo = WcsStrings.firstNonBlank(WcsStrings.blankToNull(request.contractNo()), WcsStrings.blankToNull(caseSum.getContractNo()));
         InfoRepairCar car = carRepository.findById(caseId).orElseGet(InfoRepairCar::new);
         car.setCaseId(caseId);
         car.setContractNo(contractNo);
-        car.setRemark(blankToNull(request.carRemark()));
-        car.setUpdateUser(blankToNull(userId));
+        car.setRemark(WcsStrings.blankToNull(request.carRemark()));
+        car.setUpdateUser(WcsStrings.blankToNull(userId));
         car.setUpdateTime(now());
         carRepository.save(car);
         return detail(caseId, contractNo);
@@ -174,7 +174,7 @@ public class InfoRepairTabService {
         validatePhoneRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairPhone phone = new InfoRepairPhone();
-        phone.setId(newId());
+        phone.setId(WcsIds.newUuidHex());
         applyPhone(phone, request, caseSum.getContractNo(), userId, true);
         phoneRepository.save(phone);
         saveFeedback(caseSum, phone.getId(), "P", request.isValid(), request.remark(), userId);
@@ -200,7 +200,7 @@ public class InfoRepairTabService {
         validateAddressRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairAddress address = new InfoRepairAddress();
-        address.setId(newId());
+        address.setId(WcsIds.newUuidHex());
         applyAddress(address, request, caseSum.getContractNo(), userId, true);
         addressRepository.save(address);
         saveFeedback(caseSum, address.getId(), "A", request.isValid(), request.remark(), userId);
@@ -226,7 +226,7 @@ public class InfoRepairTabService {
         validateOutsocRequest(request);
         CaseSumNew caseSum = loadCaseSum(request.caseId());
         InfoRepairOutsoc outsoc = new InfoRepairOutsoc();
-        outsoc.setId(newId());
+        outsoc.setId(WcsIds.newUuidHex());
         applyOutsoc(outsoc, request, caseSum.getContractNo(), userId, true);
         outsocRepository.save(outsoc);
         saveFeedback(caseSum, outsoc.getId(), "O", request.isValid(), request.remark(), userId);
@@ -249,15 +249,15 @@ public class InfoRepairTabService {
 
     @Transactional(readOnly = true)
     public FeedbackDetailDto feedbackDetail(String caseId, String feedbackId, String feedbackType) {
-        requireText(feedbackId, "feedbackId 不能为空");
-        requireText(feedbackType, "feedbackType 不能为空");
+        WcsValidation.requireText(feedbackId, "VALIDATION_ERROR", "feedbackId 不能为空");
+        WcsValidation.requireText(feedbackType, "VALIDATION_ERROR", "feedbackType 不能为空");
         List<InfoRepairFeedback> history = feedbackRepository.findByFeedbackIdAndFeedbackTypeOrderByUpdateTimeDesc(
                 feedbackId, feedbackType);
         InfoRepairFeedback latest = history.isEmpty() ? null : history.get(0);
         return new FeedbackDetailDto(
                 feedbackId,
                 feedbackType,
-                blankToNull(caseId),
+                WcsStrings.blankToNull(caseId),
                 latest == null ? null : latest.getIsValid(),
                 latest == null ? null : latest.getRemark(),
                 history.stream().map(this::toFeedbackHistory).toList());
@@ -265,9 +265,9 @@ public class InfoRepairTabService {
 
     @Transactional
     public FeedbackDetailDto saveFeedback(String userId, FeedbackSaveRequest request) {
-        String caseId = requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        String feedbackId = requireText(request.feedbackId(), "feedbackId 不能为空");
-        String feedbackType = requireText(request.feedbackType(), "feedbackType 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
+        String feedbackId = WcsValidation.requireText(request.feedbackId(), "VALIDATION_ERROR", "feedbackId 不能为空");
+        String feedbackType = WcsValidation.requireText(request.feedbackType(), "VALIDATION_ERROR", "feedbackType 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
         syncSourceRecord(feedbackType, feedbackId, request.isValid(), request.remark());
         saveFeedback(caseSum, feedbackId, feedbackType, request.isValid(), request.remark(), userId);
@@ -276,16 +276,16 @@ public class InfoRepairTabService {
 
     @Transactional
     public InfoRepairTabDto saveStatus(String userId, StatusSaveRequest request) {
-        String caseId = requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        String status = requireText(request.status(), "status 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
+        String status = WcsValidation.requireText(request.status(), "VALIDATION_ERROR", "status 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
-        String contractNo = firstNonBlank(blankToNull(request.contractNo()), blankToNull(caseSum.getContractNo()));
+        String contractNo = WcsStrings.firstNonBlank(WcsStrings.blankToNull(request.contractNo()), WcsStrings.blankToNull(caseSum.getContractNo()));
 
         InfoRepairStatus repairStatus = statusRepository.findById(caseId).orElseGet(InfoRepairStatus::new);
         repairStatus.setCaseId(caseId);
         repairStatus.setContractNo(contractNo);
         repairStatus.setStatus(status);
-        repairStatus.setUpdateUser(blankToNull(userId));
+        repairStatus.setUpdateUser(WcsStrings.blankToNull(userId));
         repairStatus.setUpdateTime(now());
         statusRepository.save(repairStatus);
 
@@ -304,7 +304,7 @@ public class InfoRepairTabService {
 
     @Transactional(readOnly = true)
     public List<RegionOptionDto> listCities(String stateCde) {
-        String normalizedState = requireText(stateCde, "stateCde 不能为空");
+        String normalizedState = WcsValidation.requireText(stateCde, "VALIDATION_ERROR", "stateCde 不能为空");
         return cityCodeRepository.findAll(Sort.by("cityCde")).stream()
                 .filter(city -> normalizedState.equals(city.getStateCde()))
                 .map(city -> new RegionOptionDto(city.getCityCde(), city.getCityNme()))
@@ -313,8 +313,8 @@ public class InfoRepairTabService {
 
     @Transactional(readOnly = true)
     public List<RegionOptionDto> listTowns(String stateCde, String cityCode) {
-        requireText(stateCde, "stateCde 不能为空");
-        requireText(cityCode, "cityCode 不能为空");
+        WcsValidation.requireText(stateCde, "VALIDATION_ERROR", "stateCde 不能为空");
+        WcsValidation.requireText(cityCode, "VALIDATION_ERROR", "cityCode 不能为空");
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("stateCde", stateCde)
                 .addValue("cityCode", cityCode);
@@ -323,7 +323,7 @@ public class InfoRepairTabService {
                 params);
         List<RegionOptionDto> result = new ArrayList<>();
         for (Map<String, Object> row : rows) {
-            String town = stringValue(row.get("TOWN_AREA"), row.get("town_area"));
+            String town = WcsStrings.asString(row.get("TOWN_AREA"), row.get("town_area"));
             if (StringUtils.hasText(town)) {
                 result.add(new RegionOptionDto(town, town));
             }
@@ -333,8 +333,8 @@ public class InfoRepairTabService {
 
     @Transactional(readOnly = true)
     public List<AdminAreaRowDto> searchAdminArea(String stateCde, String cityCode, String townName, String villageStreet) {
-        requireText(stateCde, "stateCde 不能为空");
-        requireText(cityCode, "cityCode 不能为空");
+        WcsValidation.requireText(stateCde, "VALIDATION_ERROR", "stateCde 不能为空");
+        WcsValidation.requireText(cityCode, "VALIDATION_ERROR", "cityCode 不能为空");
         StringBuilder sql = new StringBuilder(ADMIN_AREA_SQL).append(" where a.data_type = 'AA' ");
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("stateCde", stateCde)
@@ -355,12 +355,12 @@ public class InfoRepairTabService {
     }
 
     private CaseSumNew loadCaseSum(String caseId) {
-        return caseSumNewRepository.findById(requireText(caseId, "caseId 不能为空"))
+        return caseSumNewRepository.findById(WcsValidation.requireText(caseId, "VALIDATION_ERROR", "caseId 不能为空"))
                 .orElseThrow(() -> new WcsException("CASE_NOT_FOUND", "案件不存在"));
     }
 
     private ContractSum resolveContractSum(CaseSumNew caseSum, String contractNo) {
-        String normalizedContractNo = blankToNull(contractNo);
+        String normalizedContractNo = WcsStrings.blankToNull(contractNo);
         if (!StringUtils.hasText(normalizedContractNo)) {
             return null;
         }
@@ -384,13 +384,13 @@ public class InfoRepairTabService {
     }
 
     private LoanInfoDto buildLoanInfo(CaseSumNew caseSum, ContractSum contractSum, Map<String, Object> customerView) {
-        String businessPartnerName = firstNonBlank(
-                stringValue(customerView.get("BUSINESS_PARTNER_NME"), customerView.get("business_partner_nme")),
+        String businessPartnerName = WcsStrings.firstNonBlank(
+                WcsStrings.asString(customerView.get("BUSINESS_PARTNER_NME"), customerView.get("business_partner_nme")),
                 contractSum == null ? null : contractSum.getBusinessPartnerName(),
                 caseSum.getBusinessPartnerName());
         String contractNo = contractSum == null ? caseSum.getContractNo() : contractSum.getContractNo();
-        String nidNbr = stringValue(customerView.get("NID_NBR"), customerView.get("nid_nbr"));
-        String proposalNbr = stringValue(customerView.get("PROPOSAL_NBR"), customerView.get("proposal_nbr"));
+        String nidNbr = WcsStrings.asString(customerView.get("NID_NBR"), customerView.get("nid_nbr"));
+        String proposalNbr = WcsStrings.asString(customerView.get("PROPOSAL_NBR"), customerView.get("proposal_nbr"));
         String cityName = caseSum.getCityNme();
         return new LoanInfoDto(businessPartnerName, contractNo, nidNbr, proposalNbr, cityName);
     }
@@ -414,7 +414,7 @@ public class InfoRepairTabService {
             Map<String, Object> row = jdbcTemplate.queryForMap(
                     "select car_Color from BD_CAR_INFO where create_Time is not null and case_Id = :caseId order by create_Time desc fetch first 1 rows only",
                     params);
-            return stringValue(row.get("CAR_COLOR"), row.get("car_Color"));
+            return WcsStrings.asString(row.get("CAR_COLOR"), row.get("car_Color"));
         } catch (EmptyResultDataAccessException ex) {
             return null;
         }
@@ -432,7 +432,7 @@ public class InfoRepairTabService {
                         phone.getIsValid(),
                         phone.getRemark(),
                         phone.getUpdateUser(),
-                        formatDate(phone.getUpdateTime())))
+                        WcsDates.formatDateTime(phone.getUpdateTime())))
                 .toList();
     }
 
@@ -448,7 +448,7 @@ public class InfoRepairTabService {
                         address.getIsValid(),
                         address.getRemark(),
                         address.getUpdateUser(),
-                        formatDate(address.getUpdateTime())))
+                        WcsDates.formatDateTime(address.getUpdateTime())))
                 .toList();
     }
 
@@ -460,7 +460,7 @@ public class InfoRepairTabService {
                         outsoc.getIsValid(),
                         outsoc.getRemark(),
                         outsoc.getUpdateUser(),
-                        formatDate(outsoc.getUpdateTime())))
+                        WcsDates.formatDateTime(outsoc.getUpdateTime())))
                 .toList();
     }
 
@@ -483,20 +483,20 @@ public class InfoRepairTabService {
                         ADMIN_AREA_SQL + " where a.data_type in ('SS','AF') and a.city_name = :cityCde",
                         params).stream()
                 .map(row -> new SecurityRowDto(
-                        stringValue(row.get("DATA_TYPE"), row.get("data_type")),
-                        stringValue(row.get("STATE_NME"), row.get("state_nme")),
-                        stringValue(row.get("CITY_NME"), row.get("city_nme")),
-                        stringValue(row.get("DATA"), row.get("data"))))
+                        WcsStrings.asString(row.get("DATA_TYPE"), row.get("data_type")),
+                        WcsStrings.asString(row.get("STATE_NME"), row.get("state_nme")),
+                        WcsStrings.asString(row.get("CITY_NME"), row.get("city_nme")),
+                        WcsStrings.asString(row.get("DATA"), row.get("data"))))
                 .toList();
     }
 
     private AdminAreaRowDto toAdminAreaRow(Map<String, Object> row) {
         return new AdminAreaRowDto(
-                stringValue(row.get("STATE_NME"), row.get("state_nme")),
-                stringValue(row.get("CITY_NME"), row.get("city_nme")),
-                stringValue(row.get("TOWN_AREA"), row.get("town_area")),
-                stringValue(row.get("VILLAGE_STREET"), row.get("village_street")),
-                stringValue(row.get("DATA"), row.get("data")));
+                WcsStrings.asString(row.get("STATE_NME"), row.get("state_nme")),
+                WcsStrings.asString(row.get("CITY_NME"), row.get("city_nme")),
+                WcsStrings.asString(row.get("TOWN_AREA"), row.get("town_area")),
+                WcsStrings.asString(row.get("VILLAGE_STREET"), row.get("village_street")),
+                WcsStrings.asString(row.get("DATA"), row.get("data")));
     }
 
     private FeedbackHistoryRowDto toFeedbackHistory(InfoRepairFeedback feedback) {
@@ -504,33 +504,33 @@ public class InfoRepairTabService {
                 feedback.getIsValid(),
                 feedback.getRemark(),
                 feedback.getUpdateUser(),
-                formatDate(feedback.getUpdateTime()));
+                WcsDates.formatDateTime(feedback.getUpdateTime()));
     }
 
     private void validatePhoneRequest(PhoneSaveRequest request) {
-        requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        requireText(request.role(), "role 不能为空");
-        requireText(request.businessName(), "businessName 不能为空");
-        requireText(request.phoneType(), "phoneType 不能为空");
-        requireText(request.phoneNbr(), "phoneNbr 不能为空");
-        requireText(request.source(), "source 不能为空");
-        requireText(request.isValid(), "isValid 不能为空");
+        WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
+        WcsValidation.requireText(request.role(), "VALIDATION_ERROR", "role 不能为空");
+        WcsValidation.requireText(request.businessName(), "VALIDATION_ERROR", "businessName 不能为空");
+        WcsValidation.requireText(request.phoneType(), "VALIDATION_ERROR", "phoneType 不能为空");
+        WcsValidation.requireText(request.phoneNbr(), "VALIDATION_ERROR", "phoneNbr 不能为空");
+        WcsValidation.requireText(request.source(), "VALIDATION_ERROR", "source 不能为空");
+        WcsValidation.requireText(request.isValid(), "VALIDATION_ERROR", "isValid 不能为空");
     }
 
     private void validateAddressRequest(AddressSaveRequest request) {
-        requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        requireText(request.role(), "role 不能为空");
-        requireText(request.businessName(), "businessName 不能为空");
-        requireText(request.addressType(), "addressType 不能为空");
-        requireText(request.addressDetail(), "addressDetail 不能为空");
-        requireText(request.source(), "source 不能为空");
-        requireText(request.isValid(), "isValid 不能为空");
+        WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
+        WcsValidation.requireText(request.role(), "VALIDATION_ERROR", "role 不能为空");
+        WcsValidation.requireText(request.businessName(), "VALIDATION_ERROR", "businessName 不能为空");
+        WcsValidation.requireText(request.addressType(), "VALIDATION_ERROR", "addressType 不能为空");
+        WcsValidation.requireText(request.addressDetail(), "VALIDATION_ERROR", "addressDetail 不能为空");
+        WcsValidation.requireText(request.source(), "VALIDATION_ERROR", "source 不能为空");
+        WcsValidation.requireText(request.isValid(), "VALIDATION_ERROR", "isValid 不能为空");
     }
 
     private void validateOutsocRequest(OutsocSaveRequest request) {
-        requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        requireText(request.outsocName(), "outsocName 不能为空");
-        requireText(request.isValid(), "isValid 不能为空");
+        WcsValidation.requireText(request == null ? null : request.caseId(), "VALIDATION_ERROR", "caseId 不能为空");
+        WcsValidation.requireText(request.outsocName(), "VALIDATION_ERROR", "outsocName 不能为空");
+        WcsValidation.requireText(request.isValid(), "VALIDATION_ERROR", "isValid 不能为空");
     }
 
     private void applyPhone(InfoRepairPhone phone, PhoneSaveRequest request, String contractNo, String userId, boolean isNew) {
@@ -538,14 +538,14 @@ public class InfoRepairTabService {
             phone.setCaseId(request.caseId());
             phone.setContractNo(contractNo);
         }
-        phone.setRole(trimToNull(request.role()));
-        phone.setBussinessName(trimToNull(request.businessName()));
-        phone.setPhoneType(trimToNull(request.phoneType()));
-        phone.setPhoneNbr(trimToNull(request.phoneNbr()));
-        phone.setSource(trimToNull(request.source()));
-        phone.setIsValid(trimToNull(request.isValid()));
-        phone.setRemark(blankToNull(request.remark()));
-        phone.setUpdateUser(blankToNull(userId));
+        phone.setRole(WcsStrings.blankToNull(request.role()));
+        phone.setBussinessName(WcsStrings.blankToNull(request.businessName()));
+        phone.setPhoneType(WcsStrings.blankToNull(request.phoneType()));
+        phone.setPhoneNbr(WcsStrings.blankToNull(request.phoneNbr()));
+        phone.setSource(WcsStrings.blankToNull(request.source()));
+        phone.setIsValid(WcsStrings.blankToNull(request.isValid()));
+        phone.setRemark(WcsStrings.blankToNull(request.remark()));
+        phone.setUpdateUser(WcsStrings.blankToNull(userId));
         phone.setUpdateTime(now());
     }
 
@@ -559,14 +559,14 @@ public class InfoRepairTabService {
             address.setCaseId(request.caseId());
             address.setContractNo(contractNo);
         }
-        address.setRole(trimToNull(request.role()));
-        address.setBussinessName(trimToNull(request.businessName()));
-        address.setAddressType(trimToNull(request.addressType()));
-        address.setAddressDetail(trimToNull(request.addressDetail()));
-        address.setSource(trimToNull(request.source()));
-        address.setIsValid(trimToNull(request.isValid()));
-        address.setRemark(blankToNull(request.remark()));
-        address.setUpdateUser(blankToNull(userId));
+        address.setRole(WcsStrings.blankToNull(request.role()));
+        address.setBussinessName(WcsStrings.blankToNull(request.businessName()));
+        address.setAddressType(WcsStrings.blankToNull(request.addressType()));
+        address.setAddressDetail(WcsStrings.blankToNull(request.addressDetail()));
+        address.setSource(WcsStrings.blankToNull(request.source()));
+        address.setIsValid(WcsStrings.blankToNull(request.isValid()));
+        address.setRemark(WcsStrings.blankToNull(request.remark()));
+        address.setUpdateUser(WcsStrings.blankToNull(userId));
         address.setUpdateTime(now());
     }
 
@@ -580,10 +580,10 @@ public class InfoRepairTabService {
             outsoc.setCaseId(request.caseId());
             outsoc.setContractNo(contractNo);
         }
-        outsoc.setOutsocName(trimToNull(request.outsocName()));
-        outsoc.setIsValid(trimToNull(request.isValid()));
-        outsoc.setRemark(blankToNull(request.remark()));
-        outsoc.setUpdateUser(blankToNull(userId));
+        outsoc.setOutsocName(WcsStrings.blankToNull(request.outsocName()));
+        outsoc.setIsValid(WcsStrings.blankToNull(request.isValid()));
+        outsoc.setRemark(WcsStrings.blankToNull(request.remark()));
+        outsoc.setUpdateUser(WcsStrings.blankToNull(userId));
         outsoc.setUpdateTime(now());
     }
 
@@ -595,14 +595,14 @@ public class InfoRepairTabService {
             String remark,
             String userId) {
         InfoRepairFeedback feedback = new InfoRepairFeedback();
-        feedback.setId(newId());
+        feedback.setId(WcsIds.newUuidHex());
         feedback.setCaseId(caseSum.getCaseId());
         feedback.setContractNo(caseSum.getContractNo());
         feedback.setFeedbackId(feedbackId);
         feedback.setFeedbackType(feedbackType);
-        feedback.setIsValid(trimToNull(isValid));
-        feedback.setRemark(blankToNull(remark));
-        feedback.setUpdateUser(blankToNull(userId));
+        feedback.setIsValid(WcsStrings.blankToNull(isValid));
+        feedback.setRemark(WcsStrings.blankToNull(remark));
+        feedback.setUpdateUser(WcsStrings.blankToNull(userId));
         feedback.setUpdateTime(now());
         feedbackRepository.save(feedback);
     }
@@ -613,79 +613,49 @@ public class InfoRepairTabService {
     private void syncSourceRecord(String feedbackType, String feedbackId, String isValid, String remark) {
         if ("P".equals(feedbackType)) {
             InfoRepairPhone phone = loadPhone(feedbackId);
-            phone.setIsValid(trimToNull(isValid));
-            phone.setRemark(blankToNull(remark));
+            phone.setIsValid(WcsStrings.blankToNull(isValid));
+            phone.setRemark(WcsStrings.blankToNull(remark));
             phoneRepository.save(phone);
             return;
         }
         if ("A".equals(feedbackType)) {
             InfoRepairAddress address = loadAddress(feedbackId);
-            address.setIsValid(trimToNull(isValid));
-            address.setRemark(blankToNull(remark));
+            address.setIsValid(WcsStrings.blankToNull(isValid));
+            address.setRemark(WcsStrings.blankToNull(remark));
             addressRepository.save(address);
             return;
         }
         if ("O".equals(feedbackType)) {
             InfoRepairOutsoc outsoc = loadOutsoc(feedbackId);
-            outsoc.setIsValid(trimToNull(isValid));
-            outsoc.setRemark(blankToNull(remark));
+            outsoc.setIsValid(WcsStrings.blankToNull(isValid));
+            outsoc.setRemark(WcsStrings.blankToNull(remark));
             outsocRepository.save(outsoc);
         }
     }
 
     private InfoRepairPhone loadPhone(String id) {
-        return phoneRepository.findById(requireText(id, "id 不能为空"))
+        return phoneRepository.findById(WcsValidation.requireText(id, "VALIDATION_ERROR", "id 不能为空"))
                 .orElseThrow(() -> new WcsException("INFO_REPAIR_PHONE_NOT_FOUND", "电话记录不存在"));
     }
 
     private InfoRepairAddress loadAddress(String id) {
-        return addressRepository.findById(requireText(id, "id 不能为空"))
+        return addressRepository.findById(WcsValidation.requireText(id, "VALIDATION_ERROR", "id 不能为空"))
                 .orElseThrow(() -> new WcsException("INFO_REPAIR_ADDRESS_NOT_FOUND", "地址记录不存在"));
     }
 
     private InfoRepairOutsoc loadOutsoc(String id) {
-        return outsocRepository.findById(requireText(id, "id 不能为空"))
+        return outsocRepository.findById(WcsValidation.requireText(id, "VALIDATION_ERROR", "id 不能为空"))
                 .orElseThrow(() -> new WcsException("INFO_REPAIR_OUTSOC_NOT_FOUND", "外包记录不存在"));
     }
 
-    private String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
-    }
 
     private Date now() {
         return new Date();
     }
 
-    private String formatDate(Date value) {
-        return value == null ? null : DATE_TIME_FORMAT.format(value);
-    }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("VALIDATION_ERROR", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String trimToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
-    private String stringValue(Object primary, Object fallback) {
-        Object value = primary != null ? primary : fallback;
-        return value == null ? null : String.valueOf(value);
-    }
 }

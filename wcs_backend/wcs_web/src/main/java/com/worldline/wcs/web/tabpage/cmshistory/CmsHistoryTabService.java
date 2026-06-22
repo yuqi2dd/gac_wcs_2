@@ -10,6 +10,9 @@ import com.worldline.wcs.base.jpa.disposal.BdDisposalAssetTypeRepository;
 import com.worldline.wcs.base.jpa.disposaldetail.BdDisposalAssetDetailRepository;
 import com.worldline.wcs.base.jpa.lit.BdLitHisRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsDates;
 import com.worldline.wcs.base.jpa.outsourcing.BdOutsourcingReceivableRepository;
 import com.worldline.wcs.base.jpa.repossession.BdOutsourcingRepossessionRepository;
 import java.math.BigDecimal;
@@ -68,13 +71,13 @@ public class CmsHistoryTabService {
 
     @Transactional(readOnly = true)
     public CmsHistoryTabDto detail(String caseId, String contractId, String contractNo) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "CMS_HISTORY_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("CMS_HISTORY_NOT_FOUND", "案件不存在"));
 
-        String resolvedContractId = firstNonBlank(contractId, longToString(caseSum.getContractId()));
-        String resolvedContractNo = firstNonBlank(contractNo, blankToNull(caseSum.getContractNo()));
-        String disposalContractKey = firstNonBlank(resolvedContractNo, resolvedContractId);
+        String resolvedContractId = WcsStrings.firstNonBlank(contractId, longToString(caseSum.getContractId()));
+        String resolvedContractNo = WcsStrings.firstNonBlank(contractNo, WcsStrings.blankToNull(caseSum.getContractNo()));
+        String disposalContractKey = WcsStrings.firstNonBlank(resolvedContractNo, resolvedContractId);
 
         return new CmsHistoryTabDto(
                 normalizedCaseId,
@@ -109,12 +112,12 @@ public class CmsHistoryTabService {
         Map<String, String> resultDescriptions = loadCollectionResultDescriptions(details);
         List<CmsHistoryTabDto.CollectionFollowInfoRow> rows = details.stream()
                 .map(detail -> new CmsHistoryTabDto.CollectionFollowInfoRow(
-                        formatDateTime(detail.getExecutionDte()),
+                        WcsDates.formatObject(detail.getExecutionDte()),
                         resultDescriptions.get(detail.getResultCde()),
                         formatDate(detail.getPromiseDte()),
                         formatDate(detail.getReviewDte()),
                         detail.getInsertedBy(),
-                        stringValue(detail.getPromiseAmt()),
+                        WcsStrings.asString(detail.getPromiseAmt()),
                         detail.getFeildVisitInd(),
                         formatDate(detail.getFeildVisitDte()),
                         detail.getSpecialCaseInd(),
@@ -143,8 +146,8 @@ public class CmsHistoryTabService {
                         Sort.by(Sort.Direction.DESC, "executionDte"))
                 .stream()
                 .map(detail -> new CmsHistoryTabDto.TransDetailInfoRow(
-                        stringValue(detail.getCreditAmt()),
-                        stringValue(detail.getRentalId()),
+                        WcsStrings.asString(detail.getCreditAmt()),
+                        WcsStrings.asString(detail.getRentalId()),
                         formatDate(detail.getExecutionDte()),
                         detail.getTransactionDsc()))
                 .toList();
@@ -167,13 +170,13 @@ public class CmsHistoryTabService {
                  where r.contract_id = :contractId
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.RepossInfoRow(
-                        stringValue(rawValue(row, "ASSET_ID")),
-                        stringValue(rawValue(row, "BP_REPOSSESSION_ID")),
+                        WcsStrings.asString(rawValue(row, "ASSET_ID")),
+                        WcsStrings.asString(rawValue(row, "BP_REPOSSESSION_ID")),
                         formatDate(rawValue(row, "REPOSSESSION_DTE")),
-                        stringValue(rawValue(row, "REPOSSESSION_PLACE_NME")),
-                        stringValue(rawValue(row, "ESTIMATE_VALUE_AMT")),
-                        stringValue(rawValue(row, "ESTIMATE_REFUND_AMT")),
-                        stringValue(rawValue(row, "STORAGE_FEE_AMT"))))
+                        WcsStrings.asString(rawValue(row, "REPOSSESSION_PLACE_NME")),
+                        WcsStrings.asString(rawValue(row, "ESTIMATE_VALUE_AMT")),
+                        WcsStrings.asString(rawValue(row, "ESTIMATE_REFUND_AMT")),
+                        WcsStrings.asString(rawValue(row, "STORAGE_FEE_AMT"))))
                 .toList();
         return visibleSection(rows);
     }
@@ -195,10 +198,10 @@ public class CmsHistoryTabService {
                  where cra.contract_id = :contractId
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.RepossAgentInfoRow(
-                        stringValue(rawValue(row, "BUSINESS_PARTNER_NME")),
-                        stringValue(rawValue(row, "ROLE_DSC")),
+                        WcsStrings.asString(rawValue(row, "BUSINESS_PARTNER_NME")),
+                        WcsStrings.asString(rawValue(row, "ROLE_DSC")),
                         formatDate(rawValue(row, "ASSIGN_DTE")),
-                        stringValue(rawValue(row, "AGENT_FEE"))))
+                        WcsStrings.asString(rawValue(row, "AGENT_FEE"))))
                 .toList();
         return visibleSection(rows);
     }
@@ -221,11 +224,11 @@ public class CmsHistoryTabService {
                  where cfv.contract_id = :contractId
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.FieldHisInfoRow(
-                        stringValue(rawValue(row, "BUSINESS_PARTNER_NME")),
-                        stringValue(rawValue(row, "ROLE_DSC")),
+                        WcsStrings.asString(rawValue(row, "BUSINESS_PARTNER_NME")),
+                        WcsStrings.asString(rawValue(row, "ROLE_DSC")),
                         formatDate(rawValue(row, "APPOINTMENT_DTE")),
-                        stringValue(rawValue(row, "PRIORITY_IND")),
-                        stringValue(rawValue(row, "COMMENT_TXT"))))
+                        WcsStrings.asString(rawValue(row, "PRIORITY_IND")),
+                        WcsStrings.asString(rawValue(row, "COMMENT_TXT"))))
                 .toList();
         return visibleSection(rows);
     }
@@ -247,10 +250,10 @@ public class CmsHistoryTabService {
                  )
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.LitHearHistoryRow(
-                        stringValue(rawValue(row, "LITIGATION_ID")),
-                        formatDateTime(rawValue(row, "HEARING_DTE")),
-                        formatDateTime(rawValue(row, "NEXT_HEARING_DTE")),
-                        stringValue(rawValue(row, "HEARING_DSC"))))
+                        WcsStrings.asString(rawValue(row, "LITIGATION_ID")),
+                        WcsDates.formatObject(rawValue(row, "HEARING_DTE")),
+                        WcsDates.formatObject(rawValue(row, "NEXT_HEARING_DTE")),
+                        WcsStrings.asString(rawValue(row, "HEARING_DSC"))))
                 .toList();
         return visibleSection(rows);
     }
@@ -275,13 +278,13 @@ public class CmsHistoryTabService {
                  )
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.LitHearDetailHistoryRow(
-                        stringValue(rawValue(row, "LITIGATION_ID")),
-                        stringValue(rawValue(row, "BP_COURT_ID")),
-                        stringValue(rawValue(row, "CASE_NBR")),
+                        WcsStrings.asString(rawValue(row, "LITIGATION_ID")),
+                        WcsStrings.asString(rawValue(row, "BP_COURT_ID")),
+                        WcsStrings.asString(rawValue(row, "CASE_NBR")),
                         formatDate(rawValue(row, "CASE_FILE_DTE")),
-                        stringValue(rawValue(row, "PETITION_AMT")),
-                        stringValue(rawValue(row, "CASE_STS")),
-                        formatDateTime(rawValue(row, "CLAIM_SENT_DTE"))))
+                        WcsStrings.asString(rawValue(row, "PETITION_AMT")),
+                        WcsStrings.asString(rawValue(row, "CASE_STS")),
+                        WcsDates.formatObject(rawValue(row, "CLAIM_SENT_DTE"))))
                 .toList();
         return visibleSection(rows);
     }
@@ -492,8 +495,8 @@ public class CmsHistoryTabService {
                  order by dm.execution_dte desc
                 """, params("contractId", contractId)).stream()
                 .map(row -> new CmsHistoryTabDto.CmsMemoRow(
-                        stringValue(rawValue(row, "DIARY_COMMENT_TXT")),
-                        stringValue(rawValue(row, "INSERTED_BY")),
+                        WcsStrings.asString(rawValue(row, "DIARY_COMMENT_TXT")),
+                        WcsStrings.asString(rawValue(row, "INSERTED_BY")),
                         formatDate(rawValue(row, "EXECUTION_DTE"))))
                 .toList();
         return visibleSection(rows);
@@ -521,8 +524,8 @@ public class CmsHistoryTabService {
                  where result_cde in (:resultCodes)
                 """, new MapSqlParameterSource("resultCodes", resultCodes)).stream()
                 .collect(Collectors.toMap(
-                        row -> stringValue(rawValue(row, "RESULT_CDE")),
-                        row -> stringValue(rawValue(row, "RESULT_DSC")),
+                        row -> WcsStrings.asString(rawValue(row, "RESULT_CDE")),
+                        row -> WcsStrings.asString(rawValue(row, "RESULT_DSC")),
                         (left, right) -> left));
     }
 
@@ -530,25 +533,8 @@ public class CmsHistoryTabService {
         return new MapSqlParameterSource().addValue(key, value);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("CMS_HISTORY_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
     private String longToString(Long value) {
         return value == null ? null : String.valueOf(value);
@@ -579,15 +565,6 @@ public class CmsHistoryTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal decimal) {
-            return decimal.stripTrailingZeros().toPlainString();
-        }
-        return String.valueOf(value);
-    }
 
     private String formatDate(Object value) {
         if (value instanceof Timestamp timestamp) {
@@ -599,13 +576,4 @@ public class CmsHistoryTabService {
         return value == null ? null : String.valueOf(value);
     }
 
-    private String formatDateTime(Object value) {
-        if (value instanceof Timestamp timestamp) {
-            return new SimpleDateFormat(DATE_TIME_FORMAT).format(new Date(timestamp.getTime()));
-        }
-        if (value instanceof Date date) {
-            return new SimpleDateFormat(DATE_TIME_FORMAT).format(date);
-        }
-        return value == null ? null : String.valueOf(value);
-    }
 }

@@ -3,6 +3,8 @@ package com.worldline.wcs.web.tabpage.ddpayment;
 import com.worldline.wcs.base.jpa.cases.CaseSumNew;
 import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
@@ -39,7 +41,7 @@ public class DdPaymentTabService {
 
     @Transactional(readOnly = true)
     public DdPaymentTabDto detail(String caseId, String deductionResult, String taskId, String taskCategoryId, String positionId) {
-        CaseMeta caseMeta = loadCaseMeta(requireText(caseId, "caseId 不能为空"));
+        CaseMeta caseMeta = loadCaseMeta(WcsValidation.requireText(caseId, "DD_PAYMENT_BAD_REQUEST", "caseId 不能为空"));
         String normalizedDeductionResult = normalizeDeductionResult(deductionResult);
         List<DdPaymentTabDto.DdPaymentRow> rows = FAILURE.equals(normalizedDeductionResult)
                 ? queryFailureRows(caseMeta)
@@ -49,7 +51,7 @@ public class DdPaymentTabService {
 
     @Transactional(readOnly = true)
     public DdPaymentExportResult export(String caseId, String deductionResult, String taskId, String taskCategoryId, String positionId) {
-        CaseMeta caseMeta = loadCaseMeta(requireText(caseId, "caseId 不能为空"));
+        CaseMeta caseMeta = loadCaseMeta(WcsValidation.requireText(caseId, "DD_PAYMENT_BAD_REQUEST", "caseId 不能为空"));
         String normalizedDeductionResult = normalizeDeductionResult(deductionResult);
         if (!SUCCESS.equals(normalizedDeductionResult)) {
             throw new WcsException("DD_PAYMENT_EXPORT_UNSUPPORTED", "当前筛选条件不支持导出");
@@ -117,13 +119,13 @@ public class DdPaymentTabService {
     private DdPaymentTabDto.DdPaymentRow toRow(Map<String, Object> row) {
         return new DdPaymentTabDto.DdPaymentRow(
                 formatDate(rawValue(row, "VALUEDATE")),
-                stringValue(rawValue(row, "PAYMENTAMOUNT")),
-                stringValue(rawValue(row, "PAYERNAME")),
-                stringValue(rawValue(row, "BANKCODE")),
-                stringValue(rawValue(row, "PAYERACCOUNTNO")),
-                stringValue(rawValue(row, "DEDUCTIONRESULT")),
-                stringValue(rawValue(row, "BANKMEMO")),
-                stringValue(rawValue(row, "RECEIPTSTATUS")));
+                WcsStrings.asString(rawValue(row, "PAYMENTAMOUNT")),
+                WcsStrings.asString(rawValue(row, "PAYERNAME")),
+                WcsStrings.asString(rawValue(row, "BANKCODE")),
+                WcsStrings.asString(rawValue(row, "PAYERACCOUNTNO")),
+                WcsStrings.asString(rawValue(row, "DEDUCTIONRESULT")),
+                WcsStrings.asString(rawValue(row, "BANKMEMO")),
+                WcsStrings.asString(rawValue(row, "RECEIPTSTATUS")));
     }
 
     private Workbook createWorkbook(List<DdPaymentTabDto.DdPaymentRow> rows) {
@@ -183,7 +185,7 @@ public class DdPaymentTabService {
     }
 
     private String normalizeDeductionResult(String value) {
-        String normalized = blankToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null || SUCCESS.equalsIgnoreCase(normalized)) {
             return SUCCESS;
         }
@@ -193,12 +195,6 @@ public class DdPaymentTabService {
         throw new WcsException("DD_PAYMENT_BAD_REQUEST", "deductionResult 仅支持 success 或 failure");
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("DD_PAYMENT_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
     private MapSqlParameterSource params() {
         return new MapSqlParameterSource();
@@ -218,15 +214,6 @@ public class DdPaymentTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal decimal) {
-            return decimal.stripTrailingZeros().toPlainString();
-        }
-        return String.valueOf(value);
-    }
 
     private String formatDate(Object value) {
         if (value instanceof Date date) {
@@ -235,9 +222,6 @@ public class DdPaymentTabService {
         return value == null ? null : String.valueOf(value);
     }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
     private String defaultString(String value) {
         return value == null ? "" : value;

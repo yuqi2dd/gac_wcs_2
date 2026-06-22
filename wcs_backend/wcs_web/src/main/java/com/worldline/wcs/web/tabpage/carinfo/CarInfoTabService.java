@@ -7,6 +7,10 @@ import com.worldline.wcs.base.jpa.carinfo.CarInfoRepository;
 import com.worldline.wcs.base.jpa.cases.CaseSumNew;
 import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsIds;
+import com.worldline.wcs.base.util.WcsDates;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -25,7 +29,6 @@ import org.springframework.util.StringUtils;
 @Service
 public class CarInfoTabService {
 
-    private static final SimpleDateFormat DATE_TIME_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT);
 
     private final CarInfoRepository carInfoRepository;
     private final CarInfoMainRepository carInfoMainRepository;
@@ -50,7 +53,7 @@ public class CarInfoTabService {
     @Transactional(readOnly = true)
     public CarInfoTabDto detail(String caseId, String contractNo) {
         CaseSumNew caseSum = loadCaseSum(caseId);
-        return buildTabDto(caseSum, blankToNull(contractNo), null);
+        return buildTabDto(caseSum, WcsStrings.blankToNull(contractNo), null);
     }
 
     /**
@@ -73,36 +76,36 @@ public class CarInfoTabService {
         Date now = new Date();
 
         if (!StringUtils.hasText(carInfo.getId())) {
-            carInfo.setId(newId());
+            carInfo.setId(WcsIds.newUuidHex());
             // 旧逻辑依赖 CREATE_TIME 非空才能出现在顶部列表，因此新增时必须主动补时间。
             carInfo.setCreateTime(now);
         } else if (carInfo.getCreateTime() == null) {
             carInfo.setCreateTime(now);
         }
 
-        String resolvedContractNo = firstNonBlank(blankToNull(request.contractNo()), blankToNull(caseSum.getContractNo()));
+        String resolvedContractNo = WcsStrings.firstNonBlank(WcsStrings.blankToNull(request.contractNo()), WcsStrings.blankToNull(caseSum.getContractNo()));
         applyCarInfo(carInfo, request, caseSum.getCaseId(), resolvedContractNo);
         carInfoRepository.save(carInfo);
 
         // 旧页签保存后会同步案件汇总中的车牌、车架号、车型和发动机号，任务概览等区域仍依赖这些字段。
-        caseSum.setVehicleRegNbr(blankToNull(request.vehicleNo()));
-        caseSum.setVinNbr(trimToNull(request.vinNbr()));
-        caseSum.setAssetModelDsc(blankToNull(request.assetModelDsc()));
-        caseSum.setEngineNo(blankToNull(request.engineNo()));
+        caseSum.setVehicleRegNbr(WcsStrings.blankToNull(request.vehicleNo()));
+        caseSum.setVinNbr(WcsStrings.blankToNull(request.vinNbr()));
+        caseSum.setAssetModelDsc(WcsStrings.blankToNull(request.assetModelDsc()));
+        caseSum.setEngineNo(WcsStrings.blankToNull(request.engineNo()));
         caseSumNewRepository.save(caseSum);
 
         CarInfoMain carInfoMain = carInfoMainRepository.findFirstByCaseId(caseSum.getCaseId()).orElseGet(CarInfoMain::new);
         if (!StringUtils.hasText(carInfoMain.getId())) {
-            carInfoMain.setId(newId());
+            carInfoMain.setId(WcsIds.newUuidHex());
             carInfoMain.setCaseId(caseSum.getCaseId());
             carInfoMain.setContractNo(resolvedContractNo);
             carInfoMain.setCreateTime(now);
         }
-        carInfoMain.setVehicleNo(blankToNull(request.vehicleNo()));
-        carInfoMain.setVinNbr(trimToNull(request.vinNbr()));
-        carInfoMain.setEngineNo(blankToNull(request.engineNo()));
-        carInfoMain.setAssetModelDsc(blankToNull(request.assetModelDsc()));
-        carInfoMain.setCarColor(blankToNull(request.carColor()));
+        carInfoMain.setVehicleNo(WcsStrings.blankToNull(request.vehicleNo()));
+        carInfoMain.setVinNbr(WcsStrings.blankToNull(request.vinNbr()));
+        carInfoMain.setEngineNo(WcsStrings.blankToNull(request.engineNo()));
+        carInfoMain.setAssetModelDsc(WcsStrings.blankToNull(request.assetModelDsc()));
+        carInfoMain.setCarColor(WcsStrings.blankToNull(request.carColor()));
         carInfoMainRepository.save(carInfoMain);
 
         return buildTabDto(caseSum, resolvedContractNo, carInfo.getId());
@@ -139,21 +142,21 @@ public class CarInfoTabService {
             String contractNo,
             CarInfoMain carInfoMain,
             CarInfo selected) {
-        String fallbackContractNo = firstNonBlank(contractNo, blankToNull(caseSum.getContractNo()));
+        String fallbackContractNo = WcsStrings.firstNonBlank(contractNo, WcsStrings.blankToNull(caseSum.getContractNo()));
         if (selected == null) {
             return new CarInfoTabDto.CarInfoForm(
                     null,
                     caseSum.getCaseId(),
                     fallbackContractNo,
-                    blankToNull(caseSum.getVehicleRegNbr()),
-                    carInfoMain == null ? null : blankToNull(carInfoMain.getCarColor()),
+                    WcsStrings.blankToNull(caseSum.getVehicleRegNbr()),
+                    carInfoMain == null ? null : WcsStrings.blankToNull(carInfoMain.getCarColor()),
                     null,
                     null,
-                    trimToNull(caseSum.getVinNbr()),
-                    blankToNull(caseSum.getEngineNo()),
-                    blankToNull(caseSum.getAssetModelDsc()),
+                    WcsStrings.blankToNull(caseSum.getVinNbr()),
+                    WcsStrings.blankToNull(caseSum.getEngineNo()),
+                    WcsStrings.blankToNull(caseSum.getAssetModelDsc()),
                     null,
-                    blankToNull(caseSum.getRepossStatus()),
+                    WcsStrings.blankToNull(caseSum.getRepossStatus()),
                     null,
                     null,
                     null,
@@ -173,58 +176,58 @@ public class CarInfoTabService {
                 selected.getId(),
                 caseSum.getCaseId(),
                 fallbackContractNo,
-                firstNonBlank(blankToNull(caseSum.getVehicleRegNbr()), blankToNull(selected.getVehicleNo())),
-                firstNonBlank(carInfoMain == null ? null : blankToNull(carInfoMain.getCarColor()), blankToNull(selected.getCarColor())),
-                blankToNull(selected.getIsStrawbuyer()),
-                blankToNull(selected.getIsGps()),
-                firstNonBlank(trimToNull(caseSum.getVinNbr()), trimToNull(selected.getVinNbr())),
-                firstNonBlank(blankToNull(caseSum.getEngineNo()), blankToNull(selected.getEngineNo())),
-                firstNonBlank(blankToNull(caseSum.getAssetModelDsc()), blankToNull(selected.getAssetModelDsc())),
-                blankToNull(selected.getCarYear()),
-                firstNonBlank(blankToNull(caseSum.getRepossStatus()), blankToNull(selected.getIsReposs())),
-                blankToNull(selected.getRepossPerson()),
-                blankToNull(selected.getIsSell()),
-                blankToNull(selected.getBeforeRepossStatus()),
-                blankToNull(selected.getCarLocation()),
-                blankToNull(selected.getCarAppearance()),
-                blankToNull(selected.getCarStatus()),
-                blankToNull(selected.getCarStatusInfo()),
-                blankToNull(selected.getCarControlman()),
-                blankToNull(selected.getCarControlmanRel()),
-                blankToNull(selected.getCarControlmanPhone()),
-                blankToNull(selected.getCarControlmanName()),
-                blankToNull(selected.getCarControlmanAddr()),
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(caseSum.getVehicleRegNbr()), WcsStrings.blankToNull(selected.getVehicleNo())),
+                WcsStrings.firstNonBlank(carInfoMain == null ? null : WcsStrings.blankToNull(carInfoMain.getCarColor()), WcsStrings.blankToNull(selected.getCarColor())),
+                WcsStrings.blankToNull(selected.getIsStrawbuyer()),
+                WcsStrings.blankToNull(selected.getIsGps()),
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(caseSum.getVinNbr()), WcsStrings.blankToNull(selected.getVinNbr())),
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(caseSum.getEngineNo()), WcsStrings.blankToNull(selected.getEngineNo())),
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(caseSum.getAssetModelDsc()), WcsStrings.blankToNull(selected.getAssetModelDsc())),
+                WcsStrings.blankToNull(selected.getCarYear()),
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(caseSum.getRepossStatus()), WcsStrings.blankToNull(selected.getIsReposs())),
+                WcsStrings.blankToNull(selected.getRepossPerson()),
+                WcsStrings.blankToNull(selected.getIsSell()),
+                WcsStrings.blankToNull(selected.getBeforeRepossStatus()),
+                WcsStrings.blankToNull(selected.getCarLocation()),
+                WcsStrings.blankToNull(selected.getCarAppearance()),
+                WcsStrings.blankToNull(selected.getCarStatus()),
+                WcsStrings.blankToNull(selected.getCarStatusInfo()),
+                WcsStrings.blankToNull(selected.getCarControlman()),
+                WcsStrings.blankToNull(selected.getCarControlmanRel()),
+                WcsStrings.blankToNull(selected.getCarControlmanPhone()),
+                WcsStrings.blankToNull(selected.getCarControlmanName()),
+                WcsStrings.blankToNull(selected.getCarControlmanAddr()),
                 formatDecimal(selected.getDrivingDistance()));
     }
 
     private CarInfoTabDto.CarInfoRow toRow(CarInfo carInfo) {
         return new CarInfoTabDto.CarInfoRow(
-                blankToNull(carInfo.getId()),
-                blankToNull(carInfo.getCaseId()),
-                blankToNull(carInfo.getContractNo()),
-                blankToNull(carInfo.getVehicleNo()),
-                blankToNull(carInfo.getCarColor()),
-                blankToNull(carInfo.getIsStrawbuyer()),
-                blankToNull(carInfo.getIsGps()),
-                trimToNull(carInfo.getVinNbr()),
-                blankToNull(carInfo.getEngineNo()),
-                blankToNull(carInfo.getAssetModelDsc()),
-                blankToNull(carInfo.getCarYear()),
-                blankToNull(carInfo.getIsReposs()),
-                blankToNull(carInfo.getRepossPerson()),
-                blankToNull(carInfo.getIsSell()),
-                blankToNull(carInfo.getBeforeRepossStatus()),
-                blankToNull(carInfo.getCarLocation()),
-                blankToNull(carInfo.getCarAppearance()),
-                blankToNull(carInfo.getCarStatus()),
-                blankToNull(carInfo.getCarStatusInfo()),
-                blankToNull(carInfo.getCarControlman()),
-                blankToNull(carInfo.getCarControlmanRel()),
-                blankToNull(carInfo.getCarControlmanPhone()),
-                blankToNull(carInfo.getCarControlmanName()),
-                blankToNull(carInfo.getCarControlmanAddr()),
+                WcsStrings.blankToNull(carInfo.getId()),
+                WcsStrings.blankToNull(carInfo.getCaseId()),
+                WcsStrings.blankToNull(carInfo.getContractNo()),
+                WcsStrings.blankToNull(carInfo.getVehicleNo()),
+                WcsStrings.blankToNull(carInfo.getCarColor()),
+                WcsStrings.blankToNull(carInfo.getIsStrawbuyer()),
+                WcsStrings.blankToNull(carInfo.getIsGps()),
+                WcsStrings.blankToNull(carInfo.getVinNbr()),
+                WcsStrings.blankToNull(carInfo.getEngineNo()),
+                WcsStrings.blankToNull(carInfo.getAssetModelDsc()),
+                WcsStrings.blankToNull(carInfo.getCarYear()),
+                WcsStrings.blankToNull(carInfo.getIsReposs()),
+                WcsStrings.blankToNull(carInfo.getRepossPerson()),
+                WcsStrings.blankToNull(carInfo.getIsSell()),
+                WcsStrings.blankToNull(carInfo.getBeforeRepossStatus()),
+                WcsStrings.blankToNull(carInfo.getCarLocation()),
+                WcsStrings.blankToNull(carInfo.getCarAppearance()),
+                WcsStrings.blankToNull(carInfo.getCarStatus()),
+                WcsStrings.blankToNull(carInfo.getCarStatusInfo()),
+                WcsStrings.blankToNull(carInfo.getCarControlman()),
+                WcsStrings.blankToNull(carInfo.getCarControlmanRel()),
+                WcsStrings.blankToNull(carInfo.getCarControlmanPhone()),
+                WcsStrings.blankToNull(carInfo.getCarControlmanName()),
+                WcsStrings.blankToNull(carInfo.getCarControlmanAddr()),
                 formatDecimal(carInfo.getDrivingDistance()),
-                formatDateTime(carInfo.getCreateTime()));
+                WcsDates.formatDateTime(carInfo.getCreateTime()));
     }
 
     private CarInfoTabDto.Options buildOptions() {
@@ -240,33 +243,33 @@ public class CarInfoTabService {
     private void applyCarInfo(CarInfo carInfo, SaveCarInfoRequest request, String caseId, String contractNo) {
         carInfo.setCaseId(caseId);
         carInfo.setContractNo(contractNo);
-        carInfo.setVehicleNo(blankToNull(request.vehicleNo()));
-        carInfo.setCarColor(blankToNull(request.carColor()));
-        carInfo.setIsStrawbuyer(blankToNull(request.isStrawbuyer()));
-        carInfo.setIsGps(blankToNull(request.isGps()));
-        carInfo.setVinNbr(trimToNull(request.vinNbr()));
-        carInfo.setEngineNo(blankToNull(request.engineNo()));
-        carInfo.setAssetModelDsc(blankToNull(request.assetModelDsc()));
-        carInfo.setCarYear(blankToNull(request.carYear()));
-        carInfo.setIsReposs(blankToNull(request.isReposs()));
-        carInfo.setRepossPerson(blankToNull(request.repossPerson()));
-        carInfo.setIsSell(blankToNull(request.isSell()));
-        carInfo.setBeforeRepossStatus(blankToNull(request.beforeRepossStatus()));
-        carInfo.setCarLocation(blankToNull(request.carLocation()));
-        carInfo.setCarAppearance(blankToNull(request.carAppearance()));
-        carInfo.setCarStatus(blankToNull(request.carStatus()));
-        carInfo.setCarStatusInfo(blankToNull(request.carStatusInfo()));
-        carInfo.setCarControlman(blankToNull(request.carControlman()));
-        carInfo.setCarControlmanRel(blankToNull(request.carControlmanRel()));
-        carInfo.setCarControlmanPhone(blankToNull(request.carControlmanPhone()));
-        carInfo.setCarControlmanName(blankToNull(request.carControlmanName()));
-        carInfo.setCarControlmanAddr(blankToNull(request.carControlmanAddr()));
+        carInfo.setVehicleNo(WcsStrings.blankToNull(request.vehicleNo()));
+        carInfo.setCarColor(WcsStrings.blankToNull(request.carColor()));
+        carInfo.setIsStrawbuyer(WcsStrings.blankToNull(request.isStrawbuyer()));
+        carInfo.setIsGps(WcsStrings.blankToNull(request.isGps()));
+        carInfo.setVinNbr(WcsStrings.blankToNull(request.vinNbr()));
+        carInfo.setEngineNo(WcsStrings.blankToNull(request.engineNo()));
+        carInfo.setAssetModelDsc(WcsStrings.blankToNull(request.assetModelDsc()));
+        carInfo.setCarYear(WcsStrings.blankToNull(request.carYear()));
+        carInfo.setIsReposs(WcsStrings.blankToNull(request.isReposs()));
+        carInfo.setRepossPerson(WcsStrings.blankToNull(request.repossPerson()));
+        carInfo.setIsSell(WcsStrings.blankToNull(request.isSell()));
+        carInfo.setBeforeRepossStatus(WcsStrings.blankToNull(request.beforeRepossStatus()));
+        carInfo.setCarLocation(WcsStrings.blankToNull(request.carLocation()));
+        carInfo.setCarAppearance(WcsStrings.blankToNull(request.carAppearance()));
+        carInfo.setCarStatus(WcsStrings.blankToNull(request.carStatus()));
+        carInfo.setCarStatusInfo(WcsStrings.blankToNull(request.carStatusInfo()));
+        carInfo.setCarControlman(WcsStrings.blankToNull(request.carControlman()));
+        carInfo.setCarControlmanRel(WcsStrings.blankToNull(request.carControlmanRel()));
+        carInfo.setCarControlmanPhone(WcsStrings.blankToNull(request.carControlmanPhone()));
+        carInfo.setCarControlmanName(WcsStrings.blankToNull(request.carControlmanName()));
+        carInfo.setCarControlmanAddr(WcsStrings.blankToNull(request.carControlmanAddr()));
         carInfo.setDrivingDistance(parseDrivingDistance(request.drivingDistance()));
     }
 
     private void validateRequest(SaveCarInfoRequest request) {
-        requireText(request.caseId(), "caseId 不能为空");
-        String vehicleNo = blankToNull(request.vehicleNo());
+        WcsValidation.requireText(request.caseId(), "CAR_INFO_BAD_REQUEST", "caseId 不能为空");
+        String vehicleNo = WcsStrings.blankToNull(request.vehicleNo());
         if (vehicleNo != null && vehicleNo.length() > 12) {
             throw new WcsException("CAR_INFO_BAD_REQUEST", "车牌号码长度不能超过12");
         }
@@ -274,7 +277,7 @@ public class CarInfoTabService {
     }
 
     private CaseSumNew loadCaseSum(String caseId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "CAR_INFO_BAD_REQUEST", "caseId 不能为空");
         return caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("CASE_NOT_FOUND", "案件不存在"));
     }
@@ -304,37 +307,11 @@ public class CarInfoTabService {
         return BigDecimal.valueOf(value.doubleValue()).stripTrailingZeros().toPlainString();
     }
 
-    private String formatDateTime(Date date) {
-        return date == null ? null : DATE_TIME_FORMAT.format(date);
-    }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("CAR_INFO_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String trimToNull(String value) {
-        return blankToNull(value);
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
-    private String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
-    }
 
     private CarInfoTabDto.Option option(String value, String label) {
         return new CarInfoTabDto.Option(value, label);

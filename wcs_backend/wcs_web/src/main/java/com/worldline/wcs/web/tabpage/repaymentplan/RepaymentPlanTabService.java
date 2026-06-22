@@ -3,6 +3,8 @@ package com.worldline.wcs.web.tabpage.repaymentplan;
 import com.worldline.wcs.base.jpa.cases.CaseSumNew;
 import com.worldline.wcs.base.jpa.cases.CaseSumNewRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -32,7 +34,7 @@ public class RepaymentPlanTabService {
 
     @Transactional(readOnly = true)
     public RepaymentPlanTabDto detail(String caseId, String taskId, String taskCategoryId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "REPAYMENT_PLAN_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("REPAYMENT_PLAN_NOT_FOUND", "案件不存在"));
         if (caseSum.getContractId() == null) {
@@ -73,30 +75,24 @@ public class RepaymentPlanTabService {
         return new RepaymentPlanTabDto.RepaymentPlanRow(
                 get(row, "RENTALID"),
                 formatDate(rawValue(row, "PAYMENTDATE")),
-                stringValue(rawValue(row, "PRINCIPALSETTLEDAMT")),
-                stringValue(rawValue(row, "INTERESTSETTLEDAMT")),
-                stringValue(rawValue(row, "MONTHLYINTERESTAMT")),
-                stringValue(rawValue(row, "COMPOUNDINTERESTAMT")),
-                stringValue(rawValue(row, "RENTALAMT")),
-                stringValue(rawValue(row, "SETTLEAMT")),
-                stringValue(rawValue(row, "PRINCIPALOUTSTANDINGAMT")),
+                WcsStrings.asString(rawValue(row, "PRINCIPALSETTLEDAMT")),
+                WcsStrings.asString(rawValue(row, "INTERESTSETTLEDAMT")),
+                WcsStrings.asString(rawValue(row, "MONTHLYINTERESTAMT")),
+                WcsStrings.asString(rawValue(row, "COMPOUNDINTERESTAMT")),
+                WcsStrings.asString(rawValue(row, "RENTALAMT")),
+                WcsStrings.asString(rawValue(row, "SETTLEAMT")),
+                WcsStrings.asString(rawValue(row, "PRINCIPALOUTSTANDINGAMT")),
                 formatDate(rawValue(row, "ACTUALPAYMENTDATE")),
-                stringValue(rawValue(row, "OVERDUEDAYS")));
+                WcsStrings.asString(rawValue(row, "OVERDUEDAYS")));
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("REPAYMENT_PLAN_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
     private MapSqlParameterSource params() {
         return new MapSqlParameterSource();
     }
 
     private String get(Map<String, Object> row, String key) {
-        return stringValue(rawValue(row, key));
+        return WcsStrings.asString(rawValue(row, key));
     }
 
     private Object rawValue(Map<String, Object> row, String key) {
@@ -113,15 +109,6 @@ public class RepaymentPlanTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal decimal) {
-            return decimal.stripTrailingZeros().toPlainString();
-        }
-        return String.valueOf(value);
-    }
 
     private String formatDate(Object value) {
         if (value instanceof Date date) {

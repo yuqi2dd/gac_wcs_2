@@ -15,6 +15,8 @@ import com.worldline.wcs.base.jpa.system.UserRepository;
 import com.worldline.wcs.base.jpa.task.RuTask;
 import com.worldline.wcs.base.jpa.task.RuTaskRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import com.worldline.wcs.web.context.CurrentRequestContextService;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
@@ -79,16 +81,16 @@ public class CollectionHistoryTabService {
             String collectionDateFrom,
             String collectionDateTo) {
         String positionId = currentRequestContextService.currentPositionId();
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "COLLECTION_HISTORY_BAD_REQUEST", "caseId 不能为空");
         String normalizedFrom = parseDate(collectionDateFrom, "collectionDateFrom");
         String normalizedTo = parseDate(collectionDateTo, "collectionDateTo");
         boolean taskTraceVisible = canViewTaskTrace(positionId);
         return new CollectionHistoryTabDto(
                 new CollectionHistoryTabDto.CollectionHistoryFilter(
                         normalizedCaseId,
-                        blankToNull(userIdKeyword),
-                        blankToNull(actionCodeKeyword),
-                        blankToNull(memoKeyword),
+                        WcsStrings.blankToNull(userIdKeyword),
+                        WcsStrings.blankToNull(actionCodeKeyword),
+                        WcsStrings.blankToNull(memoKeyword),
                         normalizedFrom,
                         normalizedTo),
                 loadLatestMemo(normalizedCaseId),
@@ -97,9 +99,9 @@ public class CollectionHistoryTabService {
                 loadActionCodes(normalizedCaseId),
                 loadCollectionHistory(
                         normalizedCaseId,
-                        blankToNull(userIdKeyword),
-                        blankToNull(actionCodeKeyword),
-                        blankToNull(memoKeyword),
+                        WcsStrings.blankToNull(userIdKeyword),
+                        WcsStrings.blankToNull(actionCodeKeyword),
+                        WcsStrings.blankToNull(memoKeyword),
                         normalizedFrom,
                         normalizedTo));
     }
@@ -107,8 +109,8 @@ public class CollectionHistoryTabService {
     @Transactional
     public CollectionHistoryTabDto.CollectionHistoryMemoDto saveMemo(CollectionHistoryMemoSaveRequest request) {
         String normalizedUserId = currentRequestContextService.currentUserId();
-        String caseId = requireText(request == null ? null : request.getCaseId(), "caseId 不能为空");
-        String memoContent = requireText(request == null ? null : request.getMemoContent(), "memoContent 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.getCaseId(), "COLLECTION_HISTORY_BAD_REQUEST", "caseId 不能为空");
+        String memoContent = WcsValidation.requireText(request == null ? null : request.getMemoContent(), "COLLECTION_HISTORY_BAD_REQUEST", "memoContent 不能为空");
 
         CaseMemo memo = caseMemoRepository.findTopByCaseIdOrderByCreateTimeDesc(caseId)
                 .orElseGet(CaseMemo::new);
@@ -140,7 +142,7 @@ public class CollectionHistoryTabService {
         return new CollectionHistoryTabDto.CollectionHistoryMemoDto(
                 memo.getMemoContent(),
                 memo.getUserId(),
-                user == null ? null : firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
+                user == null ? null : WcsStrings.firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
                 format(memo.getCreateTime()));
     }
 
@@ -167,11 +169,11 @@ public class CollectionHistoryTabService {
                         LinkedHashMap::new));
         return tasks.stream()
                 .map(task -> new CollectionHistoryTabDto.CollectionHistoryTaskTraceRow(
-                        blankToNull(task.getUserId()),
-                        blankToNull(task.getHandler()),
+                        WcsStrings.blankToNull(task.getUserId()),
+                        WcsStrings.blankToNull(task.getHandler()),
                         resolveEntrustmentUser(task, entrustments.get(task.getTaskId())),
-                        blankToNull(task.getTaskCategoryId()),
-                        blankToNull(task.getTaskCategoryName()),
+                        WcsStrings.blankToNull(task.getTaskCategoryId()),
+                        WcsStrings.blankToNull(task.getTaskCategoryName()),
                         resolvePositionName(positions.get(task.getPositionId())),
                         resolveTaskType(task.getCreateType()),
                         formatTimestamp(task.getCreateTime()),
@@ -182,9 +184,9 @@ public class CollectionHistoryTabService {
     private List<CollectionHistoryTabDto.CollectionHistoryActionCodeRow> loadActionCodes(String caseId) {
         return sysCollectionRepository.findByCaseIdOrderByCommitDateDesc(caseId).stream()
                 .map(row -> new CollectionHistoryTabDto.CollectionHistoryActionCodeRow(
-                        blankToNull(row.getCollectionUser()),
-                        blankToNull(row.getCollectionCodeName()),
-                        blankToNull(row.getCollectionCodeComment()),
+                        WcsStrings.blankToNull(row.getCollectionUser()),
+                        WcsStrings.blankToNull(row.getCollectionCodeName()),
+                        WcsStrings.blankToNull(row.getCollectionCodeComment()),
                         formatTimestamp(row.getCommitDate())))
                 .toList();
 
@@ -209,26 +211,26 @@ public class CollectionHistoryTabService {
         return custCollectionRepository.findAll(specification, Sort.by(Sort.Direction.DESC, "createDatetime")).stream()
                 .map(row -> new CollectionHistoryTabDto.CollectionHistoryRow(
                         formatTimestamp(row.getCreateDatetime()),
-                        blankToNull(row.getContactType()),
+                        WcsStrings.blankToNull(row.getContactType()),
                         DefaultContactPerson.resolveLabel(row.getContactPerson()),
-                        blankToNull(row.getCollectionCodeName()),
-                        blankToNull(row.getCollectionResult()),
-                        blankToNull(row.getCollectionCodeComment()),
+                        WcsStrings.blankToNull(row.getCollectionCodeName()),
+                        WcsStrings.blankToNull(row.getCollectionResult()),
+                        WcsStrings.blankToNull(row.getCollectionCodeComment()),
                         formatTimestamp(row.getNotifyTime()),
                         formatDecimal(row.getCommitAmount()),
                         formatTimestamp(row.getCommitDate()),
-                        blankToNull(row.getContractNo()),
-                        blankToNull(row.getCollectionUser()),
-                        blankToNull(row.getCollectionComment())))
+                        WcsStrings.blankToNull(row.getContractNo()),
+                        WcsStrings.blankToNull(row.getCollectionUser()),
+                        WcsStrings.blankToNull(row.getCollectionComment())))
                 .toList();
     }
 
     private String resolveEntrustmentUser(RuTask task, CaseEntrustment entrustment) {
-        if (Objects.equals("Y", blankToNull(task.getIsentrustment()))
-                && Objects.equals("Y", entrustment == null ? null : blankToNull(entrustment.getValid()))) {
-            return blankToNull(entrustment == null ? null : entrustment.getNewuserId());
+        if (Objects.equals("Y", WcsStrings.blankToNull(task.getIsentrustment()))
+                && Objects.equals("Y", entrustment == null ? null : WcsStrings.blankToNull(entrustment.getValid()))) {
+            return WcsStrings.blankToNull(entrustment == null ? null : entrustment.getNewuserId());
         }
-        return firstNonBlank(task.getFollowUpPs());
+        return WcsStrings.firstNonBlank(task.getFollowUpPs());
     }
 
     private String resolveTaskType(String createType) {
@@ -240,7 +242,7 @@ public class CollectionHistoryTabService {
     }
 
     private String parseDate(String value, String fieldName) {
-        String normalized = blankToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -255,7 +257,7 @@ public class CollectionHistoryTabService {
         if (position == null) {
             return null;
         }
-        return firstNonBlank(position.getPositionName(), position.getPositionNameEn(), position.getPositionId());
+        return WcsStrings.firstNonBlank(position.getPositionName(), position.getPositionNameEn(), position.getPositionId());
     }
 
     private Specification<CustCollection> equalSpec(String fieldName, String value) {
@@ -263,7 +265,7 @@ public class CollectionHistoryTabService {
     }
 
     private Specification<CustCollection> likeSpec(String fieldName, String value) {
-        String normalized = blankToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -271,7 +273,7 @@ public class CollectionHistoryTabService {
     }
 
     private Specification<CustCollection> dateFromSpec(String fieldName, String value) {
-        String normalized = blankToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -280,7 +282,7 @@ public class CollectionHistoryTabService {
     }
 
     private Specification<CustCollection> dateToExclusiveSpec(String fieldName, String value) {
-        String normalized = blankToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -288,25 +290,8 @@ public class CollectionHistoryTabService {
         return (root, query, cb) -> cb.lessThan(root.get(fieldName).as(Date.class), toExclusive);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("COLLECTION_HISTORY_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
     private String format(LocalDateTime value) {
         return value == null ? null : value.format(DATE_TIME_FORMAT);

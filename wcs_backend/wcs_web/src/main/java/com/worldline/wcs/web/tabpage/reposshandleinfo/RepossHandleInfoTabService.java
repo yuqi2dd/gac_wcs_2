@@ -24,6 +24,9 @@ import com.worldline.wcs.base.jpa.repossmemo.RepossMemoRepository;
 import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentType;
 import com.worldline.wcs.base.jpa.systementity.attachmenttype.AttachmentTypeRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsIds;
 import com.worldline.wcs.web.tabpage.reposshandleinfo.RepossHandleInfoRequests.SaveBuyerPriceRequest;
 import com.worldline.wcs.web.tabpage.reposshandleinfo.RepossHandleInfoRequests.SaveEstimateRequest;
 import com.worldline.wcs.web.tabpage.reposshandleinfo.RepossHandleInfoRequests.SaveMemoRequest;
@@ -122,7 +125,7 @@ public class RepossHandleInfoTabService {
 
     @Transactional(readOnly = true)
     public RepossHandleInfoTabDto detail(String caseId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = loadCaseSum(normalizedCaseId);
         RepossEntry repossEntry = repossEntryRepository.findFirstByCaseId(normalizedCaseId).orElse(null);
         RepossProcess repossProcess = repossProcessRepository.findFirstByCaseId(normalizedCaseId).orElse(null);
@@ -162,8 +165,8 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.RepossEntryForm saveRepossEntry(String userId, SaveRepossEntryRequest request) {
-        requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
         ContractSum contractSum = loadContractSum(caseSum);
         RepossEntry repossEntry = repossEntryRepository.findFirstByCaseId(caseId).orElseGet(RepossEntry::new);
@@ -171,69 +174,69 @@ public class RepossHandleInfoTabService {
 
         Date now = new Date();
         if (!StringUtils.hasText(repossEntry.getId())) {
-            repossEntry.setId(newId());
+            repossEntry.setId(WcsIds.newUuidHex());
             repossEntry.setCaseId(caseId);
             repossEntry.setContractNo(caseSum.getContractNo());
             repossEntry.setEntryDate(now);
             repossEntry.setOperator(userId.trim());
         }
 
-        repossEntry.setVehicleRegNbr(blankToNull(request.vehicleRegNbr()));
-        repossEntry.setCarStyle(blankToNull(request.carStyle()));
+        repossEntry.setVehicleRegNbr(WcsStrings.blankToNull(request.vehicleRegNbr()));
+        repossEntry.setCarStyle(WcsStrings.blankToNull(request.carStyle()));
         repossEntry.setVinNbr(trimOrNull(request.vinNbr()));
-        repossEntry.setColor(blankToNull(request.color()));
-        repossEntry.setCarEngineNbr(blankToNull(request.carEngineNbr()));
-        repossEntry.setCarSource(blankToNull(request.carSource()));
+        repossEntry.setColor(WcsStrings.blankToNull(request.color()));
+        repossEntry.setCarEngineNbr(WcsStrings.blankToNull(request.carEngineNbr()));
+        repossEntry.setCarSource(WcsStrings.blankToNull(request.carSource()));
         repossEntry.setSignDate(parseDate(request.signDate()));
         repossEntry.setKeliometer(parseLong(request.keliometer()));
         repossEntry.setCarPrice(parseDouble(request.carPrice()));
-        repossEntry.setLicenceType(blankToNull(request.idType()));
+        repossEntry.setLicenceType(WcsStrings.blankToNull(request.idType()));
         repossEntry.setQuantityKey(parseInteger(request.quantityKey()));
-        repossEntry.setKeyManager(blankToNull(request.keyManager()));
-        repossEntry.setKeyManagerPhone(blankToNull(request.keyManagerPhone()));
+        repossEntry.setKeyManager(WcsStrings.blankToNull(request.keyManager()));
+        repossEntry.setKeyManagerPhone(WcsStrings.blankToNull(request.keyManagerPhone()));
         repossEntry.setParkingFee(defaultZero(parseDouble(request.parkingFees())));
-        repossEntry.setRepossPerson(blankToNull(request.repossPerson()));
-        repossEntry.setParkingLocation(blankToNull(request.parkingLocation()));
-        repossEntry.setParkingCity(blankToNull(request.parkingCity()));
-        repossEntry.setParkingStationPro(blankToNull(request.parkingStationPro()));
-        repossEntry.setParkingStationInfo(blankToNull(request.parkingStationInfo()));
+        repossEntry.setRepossPerson(WcsStrings.blankToNull(request.repossPerson()));
+        repossEntry.setParkingLocation(WcsStrings.blankToNull(request.parkingLocation()));
+        repossEntry.setParkingCity(WcsStrings.blankToNull(request.parkingCity()));
+        repossEntry.setParkingStationPro(WcsStrings.blankToNull(request.parkingStationPro()));
+        repossEntry.setParkingStationInfo(WcsStrings.blankToNull(request.parkingStationInfo()));
         repossEntry.setRepossDate(parseDate(request.repossDate()));
         repossEntry.setRepossDays(parseInteger(request.repossDays()));
-        repossEntry.setCarSituation(blankToNull(request.carSituation()));
-        repossEntry.setCustRemainGoods(blankToNull(request.custRemainGoods()));
+        repossEntry.setCarSituation(WcsStrings.blankToNull(request.carSituation()));
+        repossEntry.setCustRemainGoods(WcsStrings.blankToNull(request.custRemainGoods()));
         repossEntry.setUpdateDate(now);
         repossEntry.setRepossStatus(repossEntry.getRepossDate() == null ? "N" : "Y");
         repossEntryRepository.save(repossEntry);
 
-        caseSum.setAssetModelDsc(blankToNull(request.carStyle()));
-        caseSum.setVehicleRegNbr(blankToNull(request.vehicleRegNbr()));
+        caseSum.setAssetModelDsc(WcsStrings.blankToNull(request.carStyle()));
+        caseSum.setVehicleRegNbr(WcsStrings.blankToNull(request.vehicleRegNbr()));
         caseSum.setVinNbr(trimOrNull(request.vinNbr()));
-        caseSum.setEngineNo(blankToNull(request.carEngineNbr()));
+        caseSum.setEngineNo(WcsStrings.blankToNull(request.carEngineNbr()));
         caseSum.setRepossDate(parseDate(request.repossDate()));
         caseSum.setRepossStatus(repossEntry.getRepossStatus());
         caseSumNewRepository.save(caseSum);
 
         if (contractSum != null) {
-            contractSum.setAssetModelDsc(blankToNull(request.carStyle()));
-            contractSum.setVehicleRegNbr(blankToNull(request.vehicleRegNbr()));
+            contractSum.setAssetModelDsc(WcsStrings.blankToNull(request.carStyle()));
+            contractSum.setVehicleRegNbr(WcsStrings.blankToNull(request.vehicleRegNbr()));
             contractSum.setVinNbr(trimOrNull(request.vinNbr()));
-            contractSum.setEngineNo(blankToNull(request.carEngineNbr()));
+            contractSum.setEngineNo(WcsStrings.blankToNull(request.carEngineNbr()));
             contractSum.setRepossDate(parseDate(request.repossDate()));
             contractSum.setRepossStatus(repossEntry.getRepossStatus());
             contractSumRepository.save(contractSum);
         }
 
         if (!StringUtils.hasText(carInfoMain.getId())) {
-            carInfoMain.setId(StringUtils.hasText(request.carInfoMainId()) ? request.carInfoMainId().trim() : newId());
+            carInfoMain.setId(StringUtils.hasText(request.carInfoMainId()) ? request.carInfoMainId().trim() : WcsIds.newUuidHex());
             carInfoMain.setCaseId(caseId);
             carInfoMain.setContractNo(caseSum.getContractNo());
             carInfoMain.setCreateTime(now);
         }
-        carInfoMain.setVehicleNo(blankToNull(request.vehicleRegNbr()));
+        carInfoMain.setVehicleNo(WcsStrings.blankToNull(request.vehicleRegNbr()));
         carInfoMain.setVinNbr(trimOrNull(request.vinNbr()));
-        carInfoMain.setEngineNo(blankToNull(request.carEngineNbr()));
-        carInfoMain.setAssetModelDsc(blankToNull(request.carStyle()));
-        carInfoMain.setCarColor(blankToNull(request.color()));
+        carInfoMain.setEngineNo(WcsStrings.blankToNull(request.carEngineNbr()));
+        carInfoMain.setAssetModelDsc(WcsStrings.blankToNull(request.carStyle()));
+        carInfoMain.setCarColor(WcsStrings.blankToNull(request.color()));
         carInfoMainRepository.save(carInfoMain);
 
         return toRepossEntryForm(caseId, caseSum, repossEntry, carInfoMain);
@@ -241,8 +244,8 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.RepossProcessForm saveRepossProcess(String userId, SaveRepossProcessRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = loadCaseSum(caseId);
         ContractSum contractSum = loadContractSum(caseSum);
         RepossProcess repossProcess = repossProcessRepository.findFirstByCaseId(caseId).orElseGet(RepossProcess::new);
@@ -250,38 +253,38 @@ public class RepossHandleInfoTabService {
                 .orElseThrow(() -> new WcsException("REPOSS_ENTRY_NOT_FOUND", "请先维护收车信息"));
 
         if (!StringUtils.hasText(repossProcess.getId())) {
-            repossProcess.setId(newId());
+            repossProcess.setId(WcsIds.newUuidHex());
             repossProcess.setCaseId(caseId);
             repossProcess.setContractNo(caseSum.getContractNo());
         }
 
-        repossProcess.setCollectionPart(blankToNull(request.collectionPart()));
-        repossProcess.setCollectionPartInfo(blankToNull(request.collectionPartInfo()));
+        repossProcess.setCollectionPart(WcsStrings.blankToNull(request.collectionPart()));
+        repossProcess.setCollectionPartInfo(WcsStrings.blankToNull(request.collectionPartInfo()));
         repossProcess.setClinchPrice(parseDouble(request.clinchPrice()));
         repossProcess.setCarSellTime(parseDate(request.carSellTime()));
-        repossProcess.setCarHandleMode(blankToNull(request.carHandleMode()));
+        repossProcess.setCarHandleMode(WcsStrings.blankToNull(request.carHandleMode()));
         repossProcess.setCarPutTime(parseDate(request.carPutTime()));
-        repossProcess.setDischargeMode(blankToNull(request.dischargeMode()));
-        repossProcess.setBuyerName(blankToNull(request.buyerName()));
-        repossProcess.setBuyerPhone(blankToNull(request.buyerPhone()));
-        repossProcess.setBuyerId(blankToNull(request.buyerId()));
-        repossProcess.setBuyerWorkUnit(blankToNull(request.buyerWorkUnit()));
+        repossProcess.setDischargeMode(WcsStrings.blankToNull(request.dischargeMode()));
+        repossProcess.setBuyerName(WcsStrings.blankToNull(request.buyerName()));
+        repossProcess.setBuyerPhone(WcsStrings.blankToNull(request.buyerPhone()));
+        repossProcess.setBuyerId(WcsStrings.blankToNull(request.buyerId()));
+        repossProcess.setBuyerWorkUnit(WcsStrings.blankToNull(request.buyerWorkUnit()));
         repossProcess.setReduceFees(parseDouble(request.reduceFees()));
         repossProcess.setReduceInt(parseDouble(request.reduceInt()));
         repossProcess.setWriteOffInt(parseDouble(request.writeOffInt()));
         repossProcess.setWriteOffBalance(parseDouble(request.writeOffBalance()));
-        repossProcess.setSignContract(blankToNull(request.signContract()));
-        repossProcess.setDebtExpect(blankToNull(request.debtExpect()));
+        repossProcess.setSignContract(WcsStrings.blankToNull(request.signContract()));
+        repossProcess.setDebtExpect(WcsStrings.blankToNull(request.debtExpect()));
         repossProcess.setSellDebtAgio(parseDouble(request.sellDebtAgio()));
-        repossProcess.setViolateRegulationInfo(blankToNull(request.violateRegulationInfo()));
-        repossProcess.setEstimateValue(blankToNull(request.estimateValue()));
+        repossProcess.setViolateRegulationInfo(WcsStrings.blankToNull(request.violateRegulationInfo()));
+        repossProcess.setEstimateValue(WcsStrings.blankToNull(request.estimateValue()));
         repossProcess.setUserId(normalizedUserId);
         repossProcessRepository.save(repossProcess);
 
-        repossEntry.setHandoverWish(blankToNull(request.handoverWish()));
-        repossEntry.setIsSeal(blankToNull(request.isSeal()));
-        repossEntry.setSealPartInfo(blankToNull(request.sealPartInfo()));
-        repossEntry.setCollectionPart(blankToNull(request.collectionPart()));
+        repossEntry.setHandoverWish(WcsStrings.blankToNull(request.handoverWish()));
+        repossEntry.setIsSeal(WcsStrings.blankToNull(request.isSeal()));
+        repossEntry.setSealPartInfo(WcsStrings.blankToNull(request.sealPartInfo()));
+        repossEntry.setCollectionPart(WcsStrings.blankToNull(request.collectionPart()));
         repossEntry.setUpdateDate(new Date());
         if (parseDate(request.carPutTime()) != null) {
             repossEntry.setRepossStatus("P");
@@ -308,24 +311,24 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.RepossPutForm saveRepossPut(String userId, SaveRepossPutRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         RepossPut repossPut = repossPutRepository.findFirstByCaseId(caseId).orElseGet(RepossPut::new);
         if (!StringUtils.hasText(repossPut.getId())) {
-            repossPut.setId(newId());
+            repossPut.setId(WcsIds.newUuidHex());
             repossPut.setCaseId(caseId);
             repossPut.setContractNo(loadCaseSum(caseId).getContractNo());
         }
-        repossPut.setTakerName(blankToNull(request.takerName()));
-        repossPut.setTakerId(blankToNull(request.takerId()));
-        repossPut.setTakerPhone(blankToNull(request.takerPhone()));
-        repossPut.setApprover(blankToNull(request.approver()));
-        repossPut.setStopStation(blankToNull(request.stopStation()));
+        repossPut.setTakerName(WcsStrings.blankToNull(request.takerName()));
+        repossPut.setTakerId(WcsStrings.blankToNull(request.takerId()));
+        repossPut.setTakerPhone(WcsStrings.blankToNull(request.takerPhone()));
+        repossPut.setApprover(WcsStrings.blankToNull(request.approver()));
+        repossPut.setStopStation(WcsStrings.blankToNull(request.stopStation()));
         repossPut.setVehicleKeyQuantity(parseInteger(request.vehicleKeyQuantity()));
-        repossPut.setKeyStation(blankToNull(request.keyStation()));
-        repossPut.setVehicleColor(blankToNull(request.vehicleColor()));
+        repossPut.setKeyStation(WcsStrings.blankToNull(request.keyStation()));
+        repossPut.setVehicleColor(WcsStrings.blankToNull(request.vehicleColor()));
         repossPut.setKilometer(parseLong(request.kilometer()));
-        repossPut.setVehicleSituation(blankToNull(request.vehicleSituation()));
+        repossPut.setVehicleSituation(WcsStrings.blankToNull(request.vehicleSituation()));
         repossPut.setPutName(normalizedUserId);
         repossPut.setPutDate(new Date());
         repossPutRepository.save(repossPut);
@@ -336,10 +339,10 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.EstimateRow createEstimate(String userId, SaveEstimateRequest request) {
-        requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         AssessEstimate estimate = new AssessEstimate();
-        estimate.setEstimateId(newId());
+        estimate.setEstimateId(WcsIds.newUuidHex());
         estimate.setCaseId(caseId);
         estimate.setContractNo(loadCaseSum(caseId).getContractNo());
         applyEstimate(estimate, userId, request);
@@ -349,8 +352,8 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.EstimateRow updateEstimate(String userId, String estimateId, SaveEstimateRequest request) {
-        requireText(userId, "X-User-Id 不能为空");
-        AssessEstimate estimate = assessEstimateRepository.findById(requireText(estimateId, "estimateId 不能为空"))
+        WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        AssessEstimate estimate = assessEstimateRepository.findById(WcsValidation.requireText(estimateId, "REPOSS_HANDLE_BAD_REQUEST", "estimateId 不能为空"))
                 .orElseThrow(() -> new WcsException("ESTIMATE_NOT_FOUND", "评估记录不存在"));
         applyEstimate(estimate, userId, request);
         assessEstimateRepository.save(estimate);
@@ -360,15 +363,15 @@ public class RepossHandleInfoTabService {
     @Transactional
     public void deleteEstimate(String positionId, String estimateId) {
         ensureEditable(positionId);
-        assessEstimateRepository.deleteById(requireText(estimateId, "estimateId 不能为空"));
+        assessEstimateRepository.deleteById(WcsValidation.requireText(estimateId, "REPOSS_HANDLE_BAD_REQUEST", "estimateId 不能为空"));
     }
 
     @Transactional
     public RepossHandleInfoTabDto.BuyerPriceRow createBuyerPrice(String userId, SaveBuyerPriceRequest request) {
-        requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         BuyerPrice buyerPrice = new BuyerPrice();
-        buyerPrice.setBuyerPriceId(newId());
+        buyerPrice.setBuyerPriceId(WcsIds.newUuidHex());
         buyerPrice.setCaseId(caseId);
         buyerPrice.setContractNo(loadCaseSum(caseId).getContractNo());
         applyBuyerPrice(buyerPrice, userId, request);
@@ -378,8 +381,8 @@ public class RepossHandleInfoTabService {
 
     @Transactional
     public RepossHandleInfoTabDto.BuyerPriceRow updateBuyerPrice(String userId, String buyerPriceId, SaveBuyerPriceRequest request) {
-        requireText(userId, "X-User-Id 不能为空");
-        BuyerPrice buyerPrice = buyerPriceRepository.findById(requireText(buyerPriceId, "buyerPriceId 不能为空"))
+        WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        BuyerPrice buyerPrice = buyerPriceRepository.findById(WcsValidation.requireText(buyerPriceId, "REPOSS_HANDLE_BAD_REQUEST", "buyerPriceId 不能为空"))
                 .orElseThrow(() -> new WcsException("BUYER_PRICE_NOT_FOUND", "报价记录不存在"));
         applyBuyerPrice(buyerPrice, userId, request);
         buyerPriceRepository.save(buyerPrice);
@@ -389,18 +392,18 @@ public class RepossHandleInfoTabService {
     @Transactional
     public void deleteBuyerPrice(String positionId, String buyerPriceId) {
         ensureEditable(positionId);
-        buyerPriceRepository.deleteById(requireText(buyerPriceId, "buyerPriceId 不能为空"));
+        buyerPriceRepository.deleteById(WcsValidation.requireText(buyerPriceId, "REPOSS_HANDLE_BAD_REQUEST", "buyerPriceId 不能为空"));
     }
 
     @Transactional
     public RepossHandleInfoTabDto.MemoRow createMemo(String userId, SaveMemoRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request.caseId(), "caseId 不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request.caseId(), "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
         RepossMemo memo = new RepossMemo();
-        memo.setRepossMemoId(newId());
+        memo.setRepossMemoId(WcsIds.newUuidHex());
         memo.setCaseId(caseId);
         memo.setContractNo(loadCaseSum(caseId).getContractNo());
-        memo.setRepossMemo(requireText(request.repossMemo(), "备注内容不能为空"));
+        memo.setRepossMemo(WcsValidation.requireText(request.repossMemo(), "REPOSS_HANDLE_BAD_REQUEST", "备注内容不能为空"));
         memo.setOperator(normalizedUserId);
         memo.setAddTime(new Date());
         repossMemoRepository.save(memo);
@@ -415,17 +418,17 @@ public class RepossHandleInfoTabService {
             String atmtType,
             String realName,
             MultipartFile file) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
-        String normalizedType = requireText(atmtType, "附件类型不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "REPOSS_HANDLE_BAD_REQUEST", "X-User-Id 不能为空");
+        String normalizedPositionId = WcsValidation.requireText(positionId, "REPOSS_HANDLE_BAD_REQUEST", "X-Position-Id 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "REPOSS_HANDLE_BAD_REQUEST", "caseId 不能为空");
+        String normalizedType = WcsValidation.requireText(atmtType, "REPOSS_HANDLE_BAD_REQUEST", "附件类型不能为空");
         if (file == null || file.isEmpty()) {
             throw new WcsException("ATTACHMENT_FILE_REQUIRED", "上传文件不能为空");
         }
 
         String originalName = StringUtils.hasText(realName) ? realName.trim() : file.getOriginalFilename();
         String safeName = StringUtils.hasText(originalName) ? originalName.trim() : file.getOriginalFilename();
-        String storedName = newId() + extensionOf(safeName);
+        String storedName = WcsIds.newUuidHex() + extensionOf(safeName);
         Path targetDir = attachmentBasePath.resolve(normalizedCaseId);
         Path targetFile = targetDir.resolve(storedName);
         try {
@@ -436,7 +439,7 @@ public class RepossHandleInfoTabService {
         }
 
         Attachment attachment = new Attachment();
-        attachment.setAtmtId(newId());
+        attachment.setAtmtId(WcsIds.newUuidHex());
         attachment.setCaseId(normalizedCaseId);
         attachment.setContractNo(loadCaseSum(normalizedCaseId).getContractNo());
         attachment.setAtmtType(normalizedType);
@@ -452,7 +455,7 @@ public class RepossHandleInfoTabService {
 
     @Transactional(readOnly = true)
     public ResponseEntity<Resource> downloadAttachment(String attachmentId) {
-        Attachment attachment = attachmentRepository.findById(requireText(attachmentId, "attachmentId 不能为空"))
+        Attachment attachment = attachmentRepository.findById(WcsValidation.requireText(attachmentId, "REPOSS_HANDLE_BAD_REQUEST", "attachmentId 不能为空"))
                 .orElseThrow(() -> new WcsException("ATTACHMENT_NOT_FOUND", "附件不存在"));
         Path path = Path.of(attachment.getFileLocation());
         if (!Files.exists(path)) {
@@ -474,7 +477,7 @@ public class RepossHandleInfoTabService {
     @Transactional
     public void deleteAttachment(String positionId, String attachmentId) {
         ensureEditable(positionId);
-        Attachment attachment = attachmentRepository.findById(requireText(attachmentId, "attachmentId 不能为空"))
+        Attachment attachment = attachmentRepository.findById(WcsValidation.requireText(attachmentId, "REPOSS_HANDLE_BAD_REQUEST", "attachmentId 不能为空"))
                 .orElseThrow(() -> new WcsException("ATTACHMENT_NOT_FOUND", "附件不存在"));
         attachmentRepository.delete(attachment);
         if (StringUtils.hasText(attachment.getFileLocation())) {
@@ -487,21 +490,21 @@ public class RepossHandleInfoTabService {
     }
 
     private void applyEstimate(AssessEstimate estimate, String userId, SaveEstimateRequest request) {
-        estimate.setAssessCompany(requireText(request.assessCompany(), "评估公司不能为空"));
+        estimate.setAssessCompany(WcsValidation.requireText(request.assessCompany(), "REPOSS_HANDLE_BAD_REQUEST", "评估公司不能为空"));
         estimate.setAssessPrice(parseDouble(request.assessPrice()));
         estimate.setEstimateDate(parseDate(request.estimateDate()));
-        estimate.setAssessRecord(blankToNull(request.assessRecord()));
-        estimate.setAssessMode(blankToNull(request.assessMode()));
+        estimate.setAssessRecord(WcsStrings.blankToNull(request.assessRecord()));
+        estimate.setAssessMode(WcsStrings.blankToNull(request.assessMode()));
         estimate.setOperator(userId.trim());
         estimate.setAddTime(new Date());
     }
 
     private void applyBuyerPrice(BuyerPrice buyerPrice, String userId, SaveBuyerPriceRequest request) {
-        buyerPrice.setBuyerName(requireText(request.buyerName(), "报价人不能为空"));
+        buyerPrice.setBuyerName(WcsValidation.requireText(request.buyerName(), "REPOSS_HANDLE_BAD_REQUEST", "报价人不能为空"));
         buyerPrice.setBuyerPrice(parseDouble(request.buyerPrice()));
-        buyerPrice.setBuyerPhone(blankToNull(request.buyerPhone()));
+        buyerPrice.setBuyerPhone(WcsStrings.blankToNull(request.buyerPhone()));
         buyerPrice.setBuyerPriceDate(parseDate(request.buyerPriceDate()));
-        buyerPrice.setBuyerPriceMode(blankToNull(request.buyerPriceMode()));
+        buyerPrice.setBuyerPriceMode(WcsStrings.blankToNull(request.buyerPriceMode()));
         buyerPrice.setOperator(userId.trim());
         buyerPrice.setAddTime(new Date());
     }
@@ -532,12 +535,12 @@ public class RepossHandleInfoTabService {
             CarInfoMain carInfoMain) {
         return new RepossHandleInfoTabDto.RepossEntryForm(
                 caseId,
-                firstNonBlank(repossEntry == null ? null : repossEntry.getVehicleRegNbr(), caseSum.getVehicleRegNbr()),
-                firstNonBlank(repossEntry == null ? null : repossEntry.getCarStyle(), caseSum.getAssetModelDsc()),
-                firstNonBlank(repossEntry == null ? null : repossEntry.getVinNbr(), caseSum.getVinNbr()),
+                WcsStrings.firstNonBlank(repossEntry == null ? null : repossEntry.getVehicleRegNbr(), caseSum.getVehicleRegNbr()),
+                WcsStrings.firstNonBlank(repossEntry == null ? null : repossEntry.getCarStyle(), caseSum.getAssetModelDsc()),
+                WcsStrings.firstNonBlank(repossEntry == null ? null : repossEntry.getVinNbr(), caseSum.getVinNbr()),
                 carInfoMain == null ? null : carInfoMain.getCarColor(),
                 carInfoMain == null ? null : carInfoMain.getId(),
-                firstNonBlank(repossEntry == null ? null : repossEntry.getCarEngineNbr(), caseSum.getEngineNo()),
+                WcsStrings.firstNonBlank(repossEntry == null ? null : repossEntry.getCarEngineNbr(), caseSum.getEngineNo()),
                 repossEntry == null ? null : repossEntry.getCarSource(),
                 formatDate(repossEntry == null ? null : repossEntry.getSignDate()),
                 formatLong(repossEntry == null ? null : repossEntry.getKeliometer()),
@@ -809,7 +812,7 @@ public class RepossHandleInfoTabService {
         BigDecimal etFee = BigDecimal.ZERO;
         BigDecimal collectionFee = BigDecimal.ZERO;
         for (Map<String, Object> row : rows) {
-            String chargeCode = stringValue(rawValue(row, "charge_cde"));
+            String chargeCode = WcsStrings.asString(rawValue(row, "charge_cde"));
             BigDecimal amount = decimalValue(rawValue(row, "charge_amt"));
             if (amount == null) {
                 continue;
@@ -825,7 +828,7 @@ public class RepossHandleInfoTabService {
     }
 
     private void applyManWriteoffFlag(CaseSumNew caseSum, String opType) {
-        String current = blankToNull(caseSum.getManWriteoffColl());
+        String current = WcsStrings.blankToNull(caseSum.getManWriteoffColl());
         if ("P".equals(opType)) {
             if ("M".equals(current)) {
                 caseSum.setManWriteoffColl("Y");
@@ -845,24 +848,12 @@ public class RepossHandleInfoTabService {
         return new MapSqlParameterSource().addValue(key, value);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("REPOSS_HANDLE_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
-    }
 
     private String trimOrNull(String value) {
         return StringUtils.hasText(value) ? value.trim() : null;
     }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
     private String blank(String value) {
         return value == null ? "" : value.trim();
@@ -985,9 +976,6 @@ public class RepossHandleInfoTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        return value == null ? null : String.valueOf(value);
-    }
 
     private int numberValue(Object value) {
         if (value instanceof Number number) {
@@ -1009,9 +997,6 @@ public class RepossHandleInfoTabService {
         return new BigDecimal(String.valueOf(value));
     }
 
-    private String firstNonBlank(String first, String second) {
-        return StringUtils.hasText(first) ? first : second;
-    }
 
     private record FeeSummary(BigDecimal etFee, BigDecimal collectionFee) {
     }

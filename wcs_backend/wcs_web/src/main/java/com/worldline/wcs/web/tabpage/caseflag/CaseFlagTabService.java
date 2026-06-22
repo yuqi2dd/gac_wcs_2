@@ -11,6 +11,8 @@ import com.worldline.wcs.base.jpa.systementity.fraudflag.FraudFlagRepository;
 import com.worldline.wcs.base.jpa.writeoff.Writeoffs;
 import com.worldline.wcs.base.jpa.writeoff.WriteoffsRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -51,7 +53,7 @@ public class CaseFlagTabService {
 
     @Transactional(readOnly = true)
     public CaseFlagTabDto detail(String caseId, String taskId, String taskCategoryId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "CASE_FLAG_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("CASE_FLAG_NOT_FOUND", "案件不存在"));
         CaseFlag caseFlag = caseFlagRepository.findFirstByCaseId(normalizedCaseId).orElse(null);
@@ -77,14 +79,14 @@ public class CaseFlagTabService {
                 resolveFlagDesc(caseFlag == null ? null : caseFlag.getStrawBuyer(), flagDescById),
                 resolveFlagDesc(caseFlag == null ? null : caseFlag.getFieldFlag(), flagDescById),
                 resolveFlagDesc(caseFlag == null ? null : caseFlag.getVehicleFlag(), flagDescById),
-                blankToNull(caseFlag == null ? null : caseFlag.getGpsFlag()),
-                blankToNull(caseSum.getCollectionPauseFlag()),
-                blankToNull(caseSum.getSignJurisdictionFlag()),
-                blankToNull(writeoffs == null ? null : writeoffs.getNcaWriteoffFlag()),
-                blankToNull(caseSum.getManualRiskFlag()),
-                blankToNull(caseSum.getLostContactFlag()),
-                blankToNull(caseSum.getOdLBFlag()),
-                blankToNull(caseSum.getMortageFlag()));
+                WcsStrings.blankToNull(caseFlag == null ? null : caseFlag.getGpsFlag()),
+                WcsStrings.blankToNull(caseSum.getCollectionPauseFlag()),
+                WcsStrings.blankToNull(caseSum.getSignJurisdictionFlag()),
+                WcsStrings.blankToNull(writeoffs == null ? null : writeoffs.getNcaWriteoffFlag()),
+                WcsStrings.blankToNull(caseSum.getManualRiskFlag()),
+                WcsStrings.blankToNull(caseSum.getLostContactFlag()),
+                WcsStrings.blankToNull(caseSum.getOdLBFlag()),
+                WcsStrings.blankToNull(caseSum.getMortageFlag()));
     }
 
     private List<String> collectCollectionFlagIds(CaseFlag caseFlag) {
@@ -102,7 +104,7 @@ public class CaseFlagTabService {
                         caseFlag.getStrawBuyer(),
                         caseFlag.getVehicleFlag())
                 .stream()
-                .map(this::blankToNull)
+                .map(WcsStrings::blankToNull)
                 .filter(StringUtils::hasText)
                 .distinct()
                 .toList();
@@ -119,11 +121,11 @@ public class CaseFlagTabService {
                 """, new MapSqlParameterSource().addValue("flagIds", flagIds));
         Map<String, String> result = new LinkedHashMap<>();
         for (Map<String, Object> row : rows) {
-            String flagId = stringValue(rawValue(row, "FLAG_ID"));
+            String flagId = WcsStrings.asString(rawValue(row, "FLAG_ID"));
             if (flagId == null) {
                 continue;
             }
-            result.put(flagId, stringValue(rawValue(row, "FLAG_DESC")));
+            result.put(flagId, WcsStrings.asString(rawValue(row, "FLAG_DESC")));
         }
         return result;
     }
@@ -135,7 +137,7 @@ public class CaseFlagTabService {
         }
         return fraudFlagRepository.findByFraudIdIn(fraudIds).stream()
                 .collect(Collectors.toMap(
-                        item -> blankToNull(item.getFraudId()),
+                        item -> WcsStrings.blankToNull(item.getFraudId()),
                         FraudFlag::getFraudName,
                         (left, right) -> left,
                         LinkedHashMap::new));
@@ -144,7 +146,7 @@ public class CaseFlagTabService {
     private String joinFraudNames(String fraudCode, Map<String, String> fraudNameById) {
         List<String> names = new ArrayList<>();
         for (String fraudId : splitCodes(fraudCode)) {
-            String name = blankToNull(fraudNameById.get(fraudId));
+            String name = WcsStrings.blankToNull(fraudNameById.get(fraudId));
             if (name != null) {
                 names.add(name);
             }
@@ -153,30 +155,30 @@ public class CaseFlagTabService {
     }
 
     private String resolveClientGroupName(String clientGroupCode) {
-        String normalizedCode = blankToNull(clientGroupCode);
+        String normalizedCode = WcsStrings.blankToNull(clientGroupCode);
         if (normalizedCode == null) {
             return null;
         }
         Optional<ClientGroupCode> clientGroup = clientGroupCodeRepository.findById(normalizedCode);
-        return clientGroup.map(ClientGroupCode::getClientGroupName).map(this::blankToNull).orElse(null);
+        return clientGroup.map(ClientGroupCode::getClientGroupName).map(WcsStrings::blankToNull).orElse(null);
     }
 
     private String resolveFlagDesc(String flagId, Map<String, String> flagDescById) {
-        String normalizedFlagId = blankToNull(flagId);
+        String normalizedFlagId = WcsStrings.blankToNull(flagId);
         if (normalizedFlagId == null) {
             return null;
         }
-        return blankToNull(flagDescById.get(normalizedFlagId));
+        return WcsStrings.blankToNull(flagDescById.get(normalizedFlagId));
     }
 
     private List<String> splitCodes(String codes) {
-        String normalized = blankToNull(codes);
+        String normalized = WcsStrings.blankToNull(codes);
         if (normalized == null) {
             return List.of();
         }
         List<String> result = new ArrayList<>();
         for (String part : normalized.split(",")) {
-            String code = blankToNull(part);
+            String code = WcsStrings.blankToNull(part);
             if (code != null) {
                 result.add(code);
             }
@@ -184,16 +186,7 @@ public class CaseFlagTabService {
         return result;
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("CASE_FLAG_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
     private Object rawValue(Map<String, Object> row, String key) {
         if (row == null || key == null) {
@@ -209,7 +202,4 @@ public class CaseFlagTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        return value == null ? null : String.valueOf(value);
-    }
 }

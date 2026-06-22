@@ -11,6 +11,8 @@ import com.worldline.wcs.base.jpa.litiga.LitigaEstimateRepository;
 import com.worldline.wcs.base.jpa.litiga.LitigaFee;
 import com.worldline.wcs.base.jpa.litiga.LitigaFeeRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -102,7 +104,7 @@ public class ViewLitigationInfoTabService {
 
     @Transactional(readOnly = true)
     public ViewLitigationInfoTabDto detail(String caseId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "VIEW_LITIGATION_INFO_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("VIEW_LITIGATION_INFO_NOT_FOUND", "案件不存在"));
         LitigaDetail lawsuit = litigaDetailRepository.findById(normalizedCaseId).orElse(null);
@@ -133,8 +135,8 @@ public class ViewLitigationInfoTabService {
     private ViewLitigationInfoTabDto.BasicInfo buildBasicInfo(CaseSumNew caseSum, LitigaDetail lawsuit, SupplementalInfo supplemental) {
         return new ViewLitigationInfoTabDto.BasicInfo(
                 supplemental.customerName(),
-                blankToNull(caseSum.getContractNo()),
-                lawsuit == null ? null : blankToNull(lawsuit.getLawsuitSn()),
+                WcsStrings.blankToNull(caseSum.getContractNo()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getLawsuitSn()),
                 supplemental.customerIdNo(),
                 supplemental.coborrowerName(),
                 resolveLabel(LAW_STEP_LABELS, lawsuit == null ? null : lawsuit.getLawStep()),
@@ -142,177 +144,177 @@ public class ViewLitigationInfoTabService {
                 supplemental.coborrowerIdNo(),
                 supplemental.guaranteeName(),
                 supplemental.guaranteeIdNo(),
-                blankToNull(caseSum.getStateNme()),
+                WcsStrings.blankToNull(caseSum.getStateNme()),
                 supplemental.regionName(),
-                blankToNull(caseSum.getVehicleRegNbr()),
+                WcsStrings.blankToNull(caseSum.getVehicleRegNbr()),
                 supplemental.agentStartDate(),
                 resolveLabel(OUTSOURCING_EVENT_LABELS, lawsuit == null ? null : lawsuit.getOutsourcingEvent()),
                 supplemental.propertyTypeDescription(),
-                lawsuit == null ? null : blankToNull(lawsuit.getHasContractOrig()),
-                lawsuit == null ? null : blankToNull(lawsuit.getHasContractCopy()),
-                lawsuit == null ? null : blankToNull(lawsuit.getHasTransferVoucher()),
-                lawsuit == null ? null : blankToNull(lawsuit.getHasVehicleCertOrig()),
-                lawsuit == null ? null : blankToNull(lawsuit.getHasVehicleCertCopy()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getHasContractOrig()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getHasContractCopy()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getHasTransferVoucher()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getHasVehicleCertOrig()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getHasVehicleCertCopy()));
     }
 
     private ViewLitigationInfoTabDto.ClaimInfo buildClaimInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.ClaimInfo(
-                stringValue(lawsuit == null ? null : lawsuit.getAdvocateTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getAdvocateResultTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getCollDocTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getFee2MyAccountTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getFee2SystemTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getAdvocateResult()));
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAdvocateTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAdvocateResultTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCollDocTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFee2MyAccountTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFee2SystemTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getAdvocateResult()));
     }
 
     private ViewLitigationInfoTabDto.FirstTrialInfo buildFirstTrialInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.FirstTrialInfo(
-                lawsuit == null ? null : blankToNull(lawsuit.getAppointArbitration()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCaseNbrFst()),
-                stringValue(lawsuit == null ? null : lawsuit.getDocs2CourtTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getArbitrationMoney()),
-                stringValue(lawsuit == null ? null : lawsuit.getArbitrationPrincipal()),
-                stringValue(lawsuit == null ? null : lawsuit.getArbitrationInterest()),
-                stringValue(lawsuit == null ? null : lawsuit.getArbitrationPenalty()),
-                stringValue(lawsuit == null ? null : lawsuit.getArbitrationFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getCaseDataTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getCaseAcceptedTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeFst()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressFst()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeFst2()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressFst2()),
-                stringValue(lawsuit == null ? null : lawsuit.getJudgmentTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getAdjustTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getOtherArbitrationTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getJudgmentResult()),
-                lawsuit == null ? null : blankToNull(lawsuit.getAdjustResult()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOtherArbitrationResult()),
-                stringValue(lawsuit == null ? null : lawsuit.getAdjustFinalPaymentTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getAdjustFirstPaymentTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileEffectTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileSignedTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getArbitrationResultFst()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getAppointArbitration()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCaseNbrFst()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getDocs2CourtTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getArbitrationMoney()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getArbitrationPrincipal()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getArbitrationInterest()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getArbitrationPenalty()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getArbitrationFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCaseDataTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCaseAcceptedTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeFst()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressFst()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeFst2()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressFst2()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getJudgmentTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAdjustTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getOtherArbitrationTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getJudgmentResult()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getAdjustResult()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOtherArbitrationResult()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAdjustFinalPaymentTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAdjustFirstPaymentTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileEffectTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileSignedTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getArbitrationResultFst()));
     }
 
     private ViewLitigationInfoTabDto.SecondTrialInfo buildSecondTrialInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.SecondTrialInfo(
-                lawsuit == null ? null : blankToNull(lawsuit.getCaseNbrSec()),
-                lawsuit == null ? null : blankToNull(lawsuit.getAppellor()),
-                stringValue(lawsuit == null ? null : lawsuit.getAppellatePetitionSubmitedTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getAppellatePetitionReceivedTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeSec()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressSec()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeSec2()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressSec2()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileEffectTimeSec()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileSignedTimeSec()),
-                lawsuit == null ? null : blankToNull(lawsuit.getArbitrationResultSec()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCaseNbrSec()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getAppellor()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAppellatePetitionSubmitedTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAppellatePetitionReceivedTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeSec()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressSec()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeSec2()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressSec2()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileEffectTimeSec()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileSignedTimeSec()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getArbitrationResultSec()));
     }
 
     private ViewLitigationInfoTabDto.RetrialInfo buildRetrialInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.RetrialInfo(
-                lawsuit == null ? null : blankToNull(lawsuit.getCaseNbrRetrial()),
-                lawsuit == null ? null : blankToNull(lawsuit.getRetrialAppellor()),
-                stringValue(lawsuit == null ? null : lawsuit.getRetrialAppellatePetitionSubmitedTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getFeeReturnedAfterJudgment()),
-                stringValue(lawsuit == null ? null : lawsuit.getFeeReturnedDoc2CourtTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getFee2AccountTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeRetrial()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressRetrial()),
-                stringValue(lawsuit == null ? null : lawsuit.getCourtOpentimeRetrial2()),
-                lawsuit == null ? null : blankToNull(lawsuit.getCourtOpenAddressRetrial2()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileEffectTimeRetrial()),
-                stringValue(lawsuit == null ? null : lawsuit.getFileSignedTimeRetrial()),
-                lawsuit == null ? null : blankToNull(lawsuit.getArbitrationResultRetrial()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCaseNbrRetrial()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getRetrialAppellor()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getRetrialAppellatePetitionSubmitedTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getFeeReturnedAfterJudgment()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFeeReturnedDoc2CourtTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFee2AccountTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeRetrial()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressRetrial()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getCourtOpentimeRetrial2()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getCourtOpenAddressRetrial2()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileEffectTimeRetrial()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getFileSignedTimeRetrial()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getArbitrationResultRetrial()));
     }
 
     private ViewLitigationInfoTabDto.AwardInfo buildAwardInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.AwardInfo(
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyNoteFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyEvaluateFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyJudgementFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyAPF()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyHoldFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyOtherFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyExecuteFee()),
-                stringValue(lawsuit == null ? null : lawsuit.getAbamMyWinFee()));
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyNoteFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyEvaluateFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyJudgementFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyAPF()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyHoldFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyOtherFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyExecuteFee()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getAbamMyWinFee()));
     }
 
     private ViewLitigationInfoTabDto.PropertyPreservationInfo buildPropertyPreservationInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.PropertyPreservationInfo(
-                stringValue(lawsuit == null ? null : lawsuit.getApplyPropertyProtectTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getPropertyProtectType()),
-                stringValue(lawsuit == null ? null : lawsuit.getTakePropertyProtectTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getApplyPropertyProtectStatus()),
-                lawsuit == null ? null : blankToNull(lawsuit.getPropertyProtectCarUnderControl()),
-                stringValue(lawsuit == null ? null : lawsuit.getPropertyProtectStartTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getPropertyProtectEndTime()));
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getApplyPropertyProtectTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getPropertyProtectType()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getTakePropertyProtectTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getApplyPropertyProtectStatus()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getPropertyProtectCarUnderControl()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getPropertyProtectStartTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getPropertyProtectEndTime()));
     }
 
     private ViewLitigationInfoTabDto.ExecutionInfo buildExecutionInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.ExecutionInfo(
-                lawsuit == null ? null : blankToNull(lawsuit.getExecuteCaseNbr()),
-                stringValue(lawsuit == null ? null : lawsuit.getExecuteMoney2AccountTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getExecuteArbitrationForceTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getExecuteJudgementTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getExecuteAdjustPaymentTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getExecutePayment2BorrowerAccountTime()),
-                lawsuit == null ? null : blankToNull(lawsuit.getExecuteAdjustContent()),
-                lawsuit == null ? null : blankToNull(lawsuit.getExecuteResult()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getExecuteCaseNbr()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getExecuteMoney2AccountTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getExecuteArbitrationForceTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getExecuteJudgementTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getExecuteAdjustPaymentTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getExecutePayment2BorrowerAccountTime()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getExecuteAdjustContent()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getExecuteResult()));
     }
 
     private ViewLitigationInfoTabDto.PaymentInfo buildPaymentInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.PaymentInfo(
-                stringValue(lawsuit == null ? null : lawsuit.getPaymentTime()),
-                stringValue(lawsuit == null ? null : lawsuit.getPaymentAmount()),
-                lawsuit == null ? null : stringValue(lawsuit.getPaymentReturnDays()));
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getPaymentTime()),
+                WcsStrings.asString(lawsuit == null ? null : lawsuit.getPaymentAmount()),
+                lawsuit == null ? null : WcsStrings.asString(lawsuit.getPaymentReturnDays()));
     }
 
     private ViewLitigationInfoTabDto.OperatorInfo buildOperatorInfo(LitigaDetail lawsuit) {
         return new ViewLitigationInfoTabDto.OperatorInfo(
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorLawyerName()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorLawyerTel()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorLawyerAssistantName()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorLawyerAssistantTel()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorSpecialistName()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorSpecialistTel()),
-                lawsuit == null ? null : blankToNull(lawsuit.getOperatorNote()));
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorLawyerName()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorLawyerTel()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorLawyerAssistantName()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorLawyerAssistantTel()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorSpecialistName()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorSpecialistTel()),
+                lawsuit == null ? null : WcsStrings.blankToNull(lawsuit.getOperatorNote()));
     }
 
     private ViewLitigationInfoTabDto.FeeRow toFeeRow(LitigaFee fee) {
         return new ViewLitigationInfoTabDto.FeeRow(
                 resolveLabel(FEE_TYPE_LABELS, fee.getFeeType()),
-                stringValue(fee.getFeeAmount()),
-                stringValue(fee.getFeeDate()),
-                blankToNull(fee.getPaymentUser()),
-                blankToNull(fee.getInvoiceReimbursementStatus()),
-                blankToNull(fee.getEnterUserId()));
+                WcsStrings.asString(fee.getFeeAmount()),
+                WcsStrings.asString(fee.getFeeDate()),
+                WcsStrings.blankToNull(fee.getPaymentUser()),
+                WcsStrings.blankToNull(fee.getInvoiceReimbursementStatus()),
+                WcsStrings.blankToNull(fee.getEnterUserId()));
     }
 
     private ViewLitigationInfoTabDto.EstimateRow toEstimateRow(LitigaEstimate estimate) {
         return new ViewLitigationInfoTabDto.EstimateRow(
-                blankToNull(estimate.getOrgName()),
+                WcsStrings.blankToNull(estimate.getOrgName()),
                 resolveLabel(AGENCY_PROPERTY_LABELS, estimate.getAgencyProperty()),
-                blankToNull(estimate.getOrgAddress()),
-                blankToNull(estimate.getLinkman()),
-                blankToNull(estimate.getPhone()),
-                stringValue(estimate.getEstimateTime()),
-                stringValue(estimate.getEstimateAmount()),
-                blankToNull(estimate.getEnterUserId()),
-                stringValue(estimate.getEnterTime()));
+                WcsStrings.blankToNull(estimate.getOrgAddress()),
+                WcsStrings.blankToNull(estimate.getLinkman()),
+                WcsStrings.blankToNull(estimate.getPhone()),
+                WcsStrings.asString(estimate.getEstimateTime()),
+                WcsStrings.asString(estimate.getEstimateAmount()),
+                WcsStrings.blankToNull(estimate.getEnterUserId()),
+                WcsStrings.asString(estimate.getEnterTime()));
     }
 
     private ViewLitigationInfoTabDto.CourtRow toCourtRow(LitigaCourt court) {
         return new ViewLitigationInfoTabDto.CourtRow(
-                blankToNull(court.getCourtName()),
+                WcsStrings.blankToNull(court.getCourtName()),
                 resolveLabel(COURT_TYPE_LABELS, court.getCourtType()),
-                blankToNull(court.getJustice()),
-                blankToNull(court.getPhone()),
-                blankToNull(court.getCourtAddress()),
-                blankToNull(court.getCity()),
-                blankToNull(court.getDistrict()),
-                blankToNull(court.getEnterUserId()),
-                stringValue(court.getEnterTime()));
+                WcsStrings.blankToNull(court.getJustice()),
+                WcsStrings.blankToNull(court.getPhone()),
+                WcsStrings.blankToNull(court.getCourtAddress()),
+                WcsStrings.blankToNull(court.getCity()),
+                WcsStrings.blankToNull(court.getDistrict()),
+                WcsStrings.blankToNull(court.getEnterUserId()),
+                WcsStrings.asString(court.getEnterTime()));
     }
 
     private SupplementalInfo loadSupplemental(CaseSumNew caseSum) {
@@ -384,8 +386,8 @@ public class ViewLitigationInfoTabService {
         Map<String, Object> row = rows.get(0);
         Map<String, String> result = new LinkedHashMap<>();
         for (Map.Entry<String, Object> entry : row.entrySet()) {
-            result.put(entry.getKey(), stringValue(entry.getValue()));
-            result.put(entry.getKey().toLowerCase(Locale.ROOT), stringValue(entry.getValue()));
+            result.put(entry.getKey(), WcsStrings.asString(entry.getValue()));
+            result.put(entry.getKey().toLowerCase(Locale.ROOT), WcsStrings.asString(entry.getValue()));
         }
         return result;
     }
@@ -405,30 +407,15 @@ public class ViewLitigationInfoTabService {
     }
 
     private String resolveLabel(Map<String, String> labels, String code) {
-        String normalized = blankToNull(code);
+        String normalized = WcsStrings.blankToNull(code);
         if (normalized == null) {
             return null;
         }
         return labels.getOrDefault(normalized, normalized);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("VIEW_LITIGATION_INFO_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        return String.valueOf(value);
-    }
 
     private record SupplementalInfo(
             String customerName,

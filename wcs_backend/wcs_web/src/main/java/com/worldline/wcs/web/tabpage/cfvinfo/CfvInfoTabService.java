@@ -11,6 +11,8 @@ import com.worldline.wcs.base.jpa.system.UserRepository;
 import com.worldline.wcs.base.jpa.task.RuTask;
 import com.worldline.wcs.base.jpa.task.RuTaskRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import com.worldline.wcs.web.tabpage.cfvinfo.CfvInfoTabDto.CfvInfoFormDto;
 import com.worldline.wcs.web.tabpage.cfvinfo.CfvInfoTabDto.CfvInfoOptionItemDto;
 import com.worldline.wcs.web.tabpage.cfvinfo.CfvInfoTabDto.CfvInfoRecordDto;
@@ -77,7 +79,7 @@ public class CfvInfoTabService {
             String caseId,
             String taskId,
             String taskCategoryId) {
-        return buildDetail(userId, requireText(caseId, "caseId 不能为空"));
+        return buildDetail(userId, WcsValidation.requireText(caseId, "CFV_INFO_BAD_REQUEST", "caseId 不能为空"));
     }
 
     @Transactional
@@ -87,86 +89,86 @@ public class CfvInfoTabService {
             String taskId,
             String taskCategoryId,
             CfvInfoSaveRequest request) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request == null ? null : request.getCaseId(), "caseId 不能为空");
+        String operator = WcsValidation.requireText(userId, "CFV_INFO_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.getCaseId(), "CFV_INFO_BAD_REQUEST", "caseId 不能为空");
         CfvContext context = loadContext(caseId);
         ensureEditable(operator, context.result());
 
         CfvResult result = context.result();
         result.setOdAmountWhenAlloc(request.getOdAmountWhenAlloc());
         result.setOdDaysWhenAlloc(request.getOdDaysWhenAlloc());
-        result.setCustMobileVerifyRslt(trimToNull(request.getCustMobileVerifyRslt()));
-        result.setCustHmPhoneVerifyRslt(trimToNull(request.getCustHmPhoneVerifyRslt()));
-        result.setCustWkPhoneVerifyRslt(trimToNull(request.getCustWkPhoneVerifyRslt()));
-        result.setCoAplcMobileVerifyRslt(trimToNull(request.getCoAplcMobileVerifyRslt()));
-        result.setCoAplcHmPhoneVerifyRslt(trimToNull(request.getCoAplcHmPhoneVerifyRslt()));
-        result.setCoAplcWkPhoneVerifyRslt(trimToNull(request.getCoAplcWkPhoneVerifyRslt()));
-        result.setGuarantorMobileVerifyRslt(trimToNull(request.getGuarantorMobileVerifyRslt()));
-        result.setGuarantorHmPhoneVerifyRslt(trimToNull(request.getGuarantorHmPhoneVerifyRslt()));
-        result.setGuarantorWkPhoneVerifyRslt(trimToNull(request.getGuarantorWkPhoneVerifyRslt()));
-        result.setParentMobileVerifyRslt(trimToNull(request.getParentMobileVerifyRslt()));
-        result.setParentHmPhoneVerifyRslt(trimToNull(request.getParentHmPhoneVerifyRslt()));
-        result.setParentWkPhoneVerifyRslt(trimToNull(request.getParentWkPhoneVerifyRslt()));
-        result.setOtherMobilesVerifyRslt(trimToNull(request.getOtherMobilesVerifyRslt()));
-        result.setOtherHmPhoneVerifyRslt(trimToNull(request.getOtherHmPhoneVerifyRslt()));
-        result.setOtherWkPhoneVerifyRslt(trimToNull(request.getOtherWkPhoneVerifyRslt()));
-        result.setAddtnlStatusOnGmap(trimToNull(request.getAddtnlStatusOnGmap()));
-        result.setCustAddrConfirmedOnPhone(trimToNull(request.getCustAddrConfirmedOnPhone()));
-        result.setCustAddrConfirmedOnCfv(trimToNull(request.getCustAddrConfirmedOnCfv()));
-        result.setCustLivesInTheAddr(trimToNull(request.getCustLivesInTheAddr()));
-        result.setMetCustAtTheAddr(trimToNull(request.getMetCustAtTheAddr()));
-        result.setCustLivedInTheAddr(trimToNull(request.getCustLivedInTheAddr()));
-        result.setAplcWkAddrConfirmedOnCfv(trimToNull(request.getAplcWkAddrConfirmedOnCfv()));
-        result.setCoAplcWkAddrCfmOnCfv(trimToNull(request.getCoAplcWkAddrCfmOnCfv()));
-        result.setAplcParentHmAddrCollected(trimToNull(request.getAplcParentHmAddrCollected()));
-        result.setAplcParentWkAddrCollected(trimToNull(request.getAplcParentWkAddrCollected()));
-        result.setCoAplcParentHmAddrClct(trimToNull(request.getCoAplcParentHmAddrClct()));
-        result.setCoAplcParentWkAddrClct(trimToNull(request.getCoAplcParentWkAddrClct()));
-        result.setGuarantorHmAddrConfirmed(trimToNull(request.getGuarantorHmAddrConfirmed()));
-        result.setGuarantorWkAddrConfirmed(trimToNull(request.getGuarantorWkAddrConfirmed()));
-        result.setGuarantorContacted(trimToNull(request.getGuarantorContacted()));
-        result.setOtherContactsHmAddrClct(trimToNull(request.getOtherContactsHmAddrClct()));
-        result.setOtherContactsWkAddrClct(trimToNull(request.getOtherContactsWkAddrClct()));
-        result.setAddrOtherInfo(trimToNull(request.getAddrOtherInfo()));
-        result.setMaritalStatus(trimToNull(request.getMaritalStatus()));
+        result.setCustMobileVerifyRslt(WcsStrings.blankToNull(request.getCustMobileVerifyRslt()));
+        result.setCustHmPhoneVerifyRslt(WcsStrings.blankToNull(request.getCustHmPhoneVerifyRslt()));
+        result.setCustWkPhoneVerifyRslt(WcsStrings.blankToNull(request.getCustWkPhoneVerifyRslt()));
+        result.setCoAplcMobileVerifyRslt(WcsStrings.blankToNull(request.getCoAplcMobileVerifyRslt()));
+        result.setCoAplcHmPhoneVerifyRslt(WcsStrings.blankToNull(request.getCoAplcHmPhoneVerifyRslt()));
+        result.setCoAplcWkPhoneVerifyRslt(WcsStrings.blankToNull(request.getCoAplcWkPhoneVerifyRslt()));
+        result.setGuarantorMobileVerifyRslt(WcsStrings.blankToNull(request.getGuarantorMobileVerifyRslt()));
+        result.setGuarantorHmPhoneVerifyRslt(WcsStrings.blankToNull(request.getGuarantorHmPhoneVerifyRslt()));
+        result.setGuarantorWkPhoneVerifyRslt(WcsStrings.blankToNull(request.getGuarantorWkPhoneVerifyRslt()));
+        result.setParentMobileVerifyRslt(WcsStrings.blankToNull(request.getParentMobileVerifyRslt()));
+        result.setParentHmPhoneVerifyRslt(WcsStrings.blankToNull(request.getParentHmPhoneVerifyRslt()));
+        result.setParentWkPhoneVerifyRslt(WcsStrings.blankToNull(request.getParentWkPhoneVerifyRslt()));
+        result.setOtherMobilesVerifyRslt(WcsStrings.blankToNull(request.getOtherMobilesVerifyRslt()));
+        result.setOtherHmPhoneVerifyRslt(WcsStrings.blankToNull(request.getOtherHmPhoneVerifyRslt()));
+        result.setOtherWkPhoneVerifyRslt(WcsStrings.blankToNull(request.getOtherWkPhoneVerifyRslt()));
+        result.setAddtnlStatusOnGmap(WcsStrings.blankToNull(request.getAddtnlStatusOnGmap()));
+        result.setCustAddrConfirmedOnPhone(WcsStrings.blankToNull(request.getCustAddrConfirmedOnPhone()));
+        result.setCustAddrConfirmedOnCfv(WcsStrings.blankToNull(request.getCustAddrConfirmedOnCfv()));
+        result.setCustLivesInTheAddr(WcsStrings.blankToNull(request.getCustLivesInTheAddr()));
+        result.setMetCustAtTheAddr(WcsStrings.blankToNull(request.getMetCustAtTheAddr()));
+        result.setCustLivedInTheAddr(WcsStrings.blankToNull(request.getCustLivedInTheAddr()));
+        result.setAplcWkAddrConfirmedOnCfv(WcsStrings.blankToNull(request.getAplcWkAddrConfirmedOnCfv()));
+        result.setCoAplcWkAddrCfmOnCfv(WcsStrings.blankToNull(request.getCoAplcWkAddrCfmOnCfv()));
+        result.setAplcParentHmAddrCollected(WcsStrings.blankToNull(request.getAplcParentHmAddrCollected()));
+        result.setAplcParentWkAddrCollected(WcsStrings.blankToNull(request.getAplcParentWkAddrCollected()));
+        result.setCoAplcParentHmAddrClct(WcsStrings.blankToNull(request.getCoAplcParentHmAddrClct()));
+        result.setCoAplcParentWkAddrClct(WcsStrings.blankToNull(request.getCoAplcParentWkAddrClct()));
+        result.setGuarantorHmAddrConfirmed(WcsStrings.blankToNull(request.getGuarantorHmAddrConfirmed()));
+        result.setGuarantorWkAddrConfirmed(WcsStrings.blankToNull(request.getGuarantorWkAddrConfirmed()));
+        result.setGuarantorContacted(WcsStrings.blankToNull(request.getGuarantorContacted()));
+        result.setOtherContactsHmAddrClct(WcsStrings.blankToNull(request.getOtherContactsHmAddrClct()));
+        result.setOtherContactsWkAddrClct(WcsStrings.blankToNull(request.getOtherContactsWkAddrClct()));
+        result.setAddrOtherInfo(WcsStrings.blankToNull(request.getAddrOtherInfo()));
+        result.setMaritalStatus(WcsStrings.blankToNull(request.getMaritalStatus()));
         result.setPeopleInFamily(request.getPeopleInFamily());
-        result.setCustomerSituation(trimToNull(request.getCustomerSituation()));
+        result.setCustomerSituation(WcsStrings.blankToNull(request.getCustomerSituation()));
         result.setAplcSalary(request.getAplcSalary());
         result.setCoAplcSalary(request.getCoAplcSalary());
-        result.setHousingStatus(trimToNull(request.getHousingStatus()));
+        result.setHousingStatus(WcsStrings.blankToNull(request.getHousingStatus()));
         result.setMonthlyOutgo4OtherLoan(request.getMonthlyOutgo4OtherLoan());
         result.setMonthlyAvaiIncome(request.getMonthlyAvaiIncome());
         result.setMonthlyOutgo4Gsafc(request.getMonthlyOutgo4Gsafc());
-        result.setCustType4PhPtp(trimToNull(request.getCustType4PhPtp()));
-        result.setCustPtpOnPhone(trimToNull(request.getCustPtpOnPhone()));
-        result.setCustType4CfvPtp(trimToNull(request.getCustType4CfvPtp()));
-        result.setCustPtpOnCfv(trimToNull(request.getCustPtpOnCfv()));
-        result.setCustRefusedToPay(trimToNull(request.getCustRefusedToPay()));
+        result.setCustType4PhPtp(WcsStrings.blankToNull(request.getCustType4PhPtp()));
+        result.setCustPtpOnPhone(WcsStrings.blankToNull(request.getCustPtpOnPhone()));
+        result.setCustType4CfvPtp(WcsStrings.blankToNull(request.getCustType4CfvPtp()));
+        result.setCustPtpOnCfv(WcsStrings.blankToNull(request.getCustPtpOnCfv()));
+        result.setCustRefusedToPay(WcsStrings.blankToNull(request.getCustRefusedToPay()));
         result.setPtpDueDate(parseDate(request.getPtpDueDate()));
         result.setPtpAmount(request.getPtpAmount());
-        result.setCarAtHmAddr(trimToNull(request.getCarAtHmAddr()));
-        result.setCarAtWkAddr(trimToNull(request.getCarAtWkAddr()));
-        result.setCarIsInHandOfDebtor(trimToNull(request.getCarIsInHandOfDebtor()));
-        result.setCarSituation(trimToNull(request.getCarSituation()));
+        result.setCarAtHmAddr(WcsStrings.blankToNull(request.getCarAtHmAddr()));
+        result.setCarAtWkAddr(WcsStrings.blankToNull(request.getCarAtWkAddr()));
+        result.setCarIsInHandOfDebtor(WcsStrings.blankToNull(request.getCarIsInHandOfDebtor()));
+        result.setCarSituation(WcsStrings.blankToNull(request.getCarSituation()));
         result.setDays3rdPartyCtrlCar(request.getDays3rdPartyCtrlCar());
-        result.setCfvLocatedCar(trimToNull(request.getCfvLocatedCar()));
-        result.setCfvCfmStickGps(trimToNull(request.getCfvCfmStickGps()));
-        result.setCfvConfirmedCarLctn(trimToNull(request.getCfvConfirmedCarLctn()));
-        result.setCfvConfirmedCarKcode(trimToNull(request.getCfvConfirmedCarKcode()));
+        result.setCfvLocatedCar(WcsStrings.blankToNull(request.getCfvLocatedCar()));
+        result.setCfvCfmStickGps(WcsStrings.blankToNull(request.getCfvCfmStickGps()));
+        result.setCfvConfirmedCarLctn(WcsStrings.blankToNull(request.getCfvConfirmedCarLctn()));
+        result.setCfvConfirmedCarKcode(WcsStrings.blankToNull(request.getCfvConfirmedCarKcode()));
         result.setTimeLocatedCar(parseDateTime(request.getTimeLocatedCar()));
-        result.setCustCarEvaluation(trimToNull(request.getCustCarEvaluation()));
-        result.setCfvCarEvaluation(trimToNull(request.getCfvCarEvaluation()));
-        result.setCustReasonOfNotPay(trimToNull(request.getCustReasonOfNotPay()));
-        result.setCfvReasonOfNotPay(trimToNull(request.getCfvReasonOfNotPay()));
-        result.setDetailOfNotPay(trimToNull(request.getDetailOfNotPay()));
-        result.setSignedAgrChgJrdtn(trimToNull(request.getSignedAgrChgJrdtn()));
-        result.setFraudFlag(trimToNull(request.getFraudFlag()));
-        result.setFraudType(trimToNull(request.getFraudType()));
+        result.setCustCarEvaluation(WcsStrings.blankToNull(request.getCustCarEvaluation()));
+        result.setCfvCarEvaluation(WcsStrings.blankToNull(request.getCfvCarEvaluation()));
+        result.setCustReasonOfNotPay(WcsStrings.blankToNull(request.getCustReasonOfNotPay()));
+        result.setCfvReasonOfNotPay(WcsStrings.blankToNull(request.getCfvReasonOfNotPay()));
+        result.setDetailOfNotPay(WcsStrings.blankToNull(request.getDetailOfNotPay()));
+        result.setSignedAgrChgJrdtn(WcsStrings.blankToNull(request.getSignedAgrChgJrdtn()));
+        result.setFraudFlag(WcsStrings.blankToNull(request.getFraudFlag()));
+        result.setFraudType(WcsStrings.blankToNull(request.getFraudType()));
         result.setFraudObjects(joinCodes(request.getFraudObjects()));
-        result.setBorrowerWkUnitFake(trimToNull(request.getBorrowerWkUnitFake()));
-        result.setFakeAddrInAplcnForm(trimToNull(request.getFakeAddrInAplcnForm()));
-        result.setConfidenceLevel(trimToNull(request.getConfidenceLevel()));
-        result.setEmergencyLevel(trimToNull(request.getEmergencyLevel()));
+        result.setBorrowerWkUnitFake(WcsStrings.blankToNull(request.getBorrowerWkUnitFake()));
+        result.setFakeAddrInAplcnForm(WcsStrings.blankToNull(request.getFakeAddrInAplcnForm()));
+        result.setConfidenceLevel(WcsStrings.blankToNull(request.getConfidenceLevel()));
+        result.setEmergencyLevel(WcsStrings.blankToNull(request.getEmergencyLevel()));
         result.setUpdateDate(new Date());
         result.setUpdatePerson(operator);
         cfvResultRepository.save(result);
@@ -176,13 +178,13 @@ public class CfvInfoTabService {
 
     @Transactional
     public CfvInfoRecordDto createRecord(String userId, CfvInfoRecordSaveRequest request) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request == null ? null : request.getCaseId(), "caseId 不能为空");
+        String operator = WcsValidation.requireText(userId, "CFV_INFO_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.getCaseId(), "CFV_INFO_BAD_REQUEST", "caseId 不能为空");
         CfvContext context = loadContext(caseId);
         ensureEditable(operator, context.result());
 
         Date visitDate = parseRequiredDateTime(request.getVisitDate(), "visitDate 不能为空");
-        String visitType = requireText(request.getVisitType(), "visitType 不能为空");
+        String visitType = WcsValidation.requireText(request.getVisitType(), "CFV_INFO_BAD_REQUEST", "visitType 不能为空");
         if (cfvRecordRepository.existsByCaseIdAndCfvUserIdAndVisitDateAndVisitType(caseId, operator, visitDate, visitType)) {
             throw new WcsException("CFV_RECORD_DUPLICATE", DUPLICATE_RECORD_MESSAGE);
         }
@@ -198,19 +200,19 @@ public class CfvInfoTabService {
 
     @Transactional
     public CfvInfoRecordDto updateRecord(String userId, String cfvRecordId, CfvInfoRecordSaveRequest request) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        String caseId = requireText(request == null ? null : request.getCaseId(), "caseId 不能为空");
+        String operator = WcsValidation.requireText(userId, "CFV_INFO_BAD_REQUEST", "X-User-Id 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.getCaseId(), "CFV_INFO_BAD_REQUEST", "caseId 不能为空");
         CfvContext context = loadContext(caseId);
         ensureEditable(operator, context.result());
 
-        CfvRecord record = cfvRecordRepository.findById(requireText(cfvRecordId, "cfvRecordId 不能为空"))
+        CfvRecord record = cfvRecordRepository.findById(WcsValidation.requireText(cfvRecordId, "CFV_INFO_BAD_REQUEST", "cfvRecordId 不能为空"))
                 .orElseThrow(() -> new WcsException("CFV_RECORD_NOT_FOUND", "家访记录不存在"));
-        if (!Objects.equals(trimToNull(record.getCaseId()), caseId)) {
+        if (!Objects.equals(WcsStrings.blankToNull(record.getCaseId()), caseId)) {
             throw new WcsException("CFV_RECORD_BAD_REQUEST", "家访记录与案件不匹配");
         }
 
         Date visitDate = parseRequiredDateTime(request.getVisitDate(), "visitDate 不能为空");
-        String visitType = requireText(request.getVisitType(), "visitType 不能为空");
+        String visitType = WcsValidation.requireText(request.getVisitType(), "CFV_INFO_BAD_REQUEST", "visitType 不能为空");
         if (cfvRecordRepository.existsDuplicateForUpdate(caseId, operator, visitDate, visitType, record.getCfvRecordId())) {
             throw new WcsException("CFV_RECORD_DUPLICATE", DUPLICATE_RECORD_MESSAGE);
         }
@@ -223,34 +225,34 @@ public class CfvInfoTabService {
 
     @Transactional
     public void deleteRecord(String userId, String caseId, String cfvRecordId) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String operator = WcsValidation.requireText(userId, "CFV_INFO_BAD_REQUEST", "X-User-Id 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "CFV_INFO_BAD_REQUEST", "caseId 不能为空");
         CfvContext context = loadContext(normalizedCaseId);
         ensureEditable(operator, context.result());
 
-        CfvRecord record = cfvRecordRepository.findById(requireText(cfvRecordId, "cfvRecordId 不能为空"))
+        CfvRecord record = cfvRecordRepository.findById(WcsValidation.requireText(cfvRecordId, "CFV_INFO_BAD_REQUEST", "cfvRecordId 不能为空"))
                 .orElseThrow(() -> new WcsException("CFV_RECORD_NOT_FOUND", "家访记录不存在"));
-        if (!Objects.equals(trimToNull(record.getCaseId()), normalizedCaseId)) {
+        if (!Objects.equals(WcsStrings.blankToNull(record.getCaseId()), normalizedCaseId)) {
             throw new WcsException("CFV_RECORD_BAD_REQUEST", "家访记录与案件不匹配");
         }
         cfvRecordRepository.delete(record);
     }
 
     private void applyRecord(CfvRecord record, CfvInfoRecordSaveRequest request, Date visitDate, String visitType) {
-        record.setContactedBfVisit(requireText(request.getContactedBfVisit(), "contactedBfVisit 不能为空"));
+        record.setContactedBfVisit(WcsValidation.requireText(request.getContactedBfVisit(), "CFV_INFO_BAD_REQUEST", "contactedBfVisit 不能为空"));
         record.setVisitDate(visitDate);
         record.setVisitType(visitType);
         record.setOdAmountWhenVisit(request.getOdAmountWhenVisit());
-        record.setNextAction(requireText(request.getNextAction(), "nextAction 不能为空"));
-        record.setDetailOfNextAction(trimToNull(request.getDetailOfNextAction()));
+        record.setNextAction(WcsValidation.requireText(request.getNextAction(), "CFV_INFO_BAD_REQUEST", "nextAction 不能为空"));
+        record.setDetailOfNextAction(WcsStrings.blankToNull(request.getDetailOfNextAction()));
         record.setNextReviewDate(parseRequiredDate(request.getNextReviewDate(), "nextReviewDate 不能为空"));
     }
 
     private CfvInfoTabDto buildDetail(String userId, String caseId) {
         CfvContext context = loadContext(caseId);
         Map<String, List<CfvInfoOptionItemDto>> options = buildOptions();
-        String normalizedUserId = trimToNull(userId);
-        boolean readonly = !Objects.equals(trimToNull(context.result().getCfvUserId()), normalizedUserId);
+        String normalizedUserId = WcsStrings.blankToNull(userId);
+        boolean readonly = !Objects.equals(WcsStrings.blankToNull(context.result().getCfvUserId()), normalizedUserId);
         List<CfvInfoRecordDto> records = loadRecords(context.result(), options);
         return new CfvInfoTabDto(
                 readonly,
@@ -258,7 +260,7 @@ public class CfvInfoTabService {
                 new CfvInfoSummaryDto(
                         findUserName(context.result().getCfvUserId()),
                         loadBorrowerName(context.caseSum()),
-                        trimToNull(context.caseSum().getContractNo()),
+                        WcsStrings.blankToNull(context.caseSum().getContractNo()),
                         existsRole(context.caseSum().getContractId(), "00004"),
                         existsRole(context.caseSum().getContractId(), "00005"),
                         formatDateTime(context.latestTask() == null ? null : context.latestTask().getCreateTime())),
@@ -293,8 +295,8 @@ public class CfvInfoTabService {
             }
             changed = true;
         }
-        String latestUserId = latestTask == null ? null : trimToNull(latestTask.getUserId());
-        if (!Objects.equals(trimToNull(result.getCfvUserId()), latestUserId)) {
+        String latestUserId = latestTask == null ? null : WcsStrings.blankToNull(latestTask.getUserId());
+        if (!Objects.equals(WcsStrings.blankToNull(result.getCfvUserId()), latestUserId)) {
             result.setCfvUserId(latestUserId);
             changed = true;
         }
@@ -306,13 +308,13 @@ public class CfvInfoTabService {
 
     private Optional<RuTask> findLatestCfvTask(String caseId) {
         return ruTaskRepository.findByCaseIdOrderByCreateTimeDesc(caseId).stream()
-                .filter(task -> Objects.equals(trimToNull(task.getTaskCategoryId()), TASK_CATEGORY_CFV_FIELD)
-                        || Objects.equals(trimToNull(task.getTaskCategoryId()), TASK_CATEGORY_SME_CFV_FIELD))
+                .filter(task -> Objects.equals(WcsStrings.blankToNull(task.getTaskCategoryId()), TASK_CATEGORY_CFV_FIELD)
+                        || Objects.equals(WcsStrings.blankToNull(task.getTaskCategoryId()), TASK_CATEGORY_SME_CFV_FIELD))
                 .findFirst();
     }
 
     private void ensureEditable(String userId, CfvResult result) {
-        if (!Objects.equals(trimToNull(result.getCfvUserId()), trimToNull(userId))) {
+        if (!Objects.equals(WcsStrings.blankToNull(result.getCfvUserId()), WcsStrings.blankToNull(userId))) {
             throw new WcsException("CFV_INFO_READONLY", "当前用户没有编辑实地信息的权限");
         }
     }
@@ -396,8 +398,8 @@ public class CfvInfoTabService {
     }
 
     private List<CfvInfoRecordDto> loadRecords(CfvResult result, Map<String, List<CfvInfoOptionItemDto>> options) {
-        String caseId = trimToNull(result.getCaseId());
-        String cfvUserId = trimToNull(result.getCfvUserId());
+        String caseId = WcsStrings.blankToNull(result.getCaseId());
+        String cfvUserId = WcsStrings.blankToNull(result.getCfvUserId());
         if (caseId == null || cfvUserId == null) {
             return List.of();
         }
@@ -408,16 +410,16 @@ public class CfvInfoTabService {
 
     private CfvInfoRecordDto toRecordDto(CfvRecord record, Map<String, List<CfvInfoOptionItemDto>> options) {
         return new CfvInfoRecordDto(
-                trimToNull(record.getCfvRecordId()),
-                trimToNull(record.getContactedBfVisit()),
+                WcsStrings.blankToNull(record.getCfvRecordId()),
+                WcsStrings.blankToNull(record.getContactedBfVisit()),
                 resolveLabel(options.get("commonMap0"), record.getContactedBfVisit()),
                 formatDateTime(record.getVisitDate()),
-                trimToNull(record.getVisitType()),
+                WcsStrings.blankToNull(record.getVisitType()),
                 resolveLabel(options.get("visitAddrTypeMap"), record.getVisitType()),
                 record.getOdAmountWhenVisit(),
-                trimToNull(record.getNextAction()),
+                WcsStrings.blankToNull(record.getNextAction()),
                 resolveLabel(options.get("cfvNextActionMap"), record.getNextAction()),
-                trimToNull(record.getDetailOfNextAction()),
+                WcsStrings.blankToNull(record.getDetailOfNextAction()),
                 formatDate(record.getNextReviewDate()));
     }
 
@@ -608,12 +610,12 @@ public class CfvInfoTabService {
     }
 
     private String resolveLabel(List<CfvInfoOptionItemDto> options, String value) {
-        String normalized = trimToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null || options == null) {
             return null;
         }
         return options.stream()
-                .filter(item -> Objects.equals(normalized, trimToNull(item.value())))
+                .filter(item -> Objects.equals(normalized, WcsStrings.blankToNull(item.value())))
                 .map(CfvInfoOptionItemDto::label)
                 .findFirst()
                 .orElse(normalized);
@@ -646,7 +648,7 @@ public class CfvInfoTabService {
         if (name != null) {
             return name;
         }
-        return trimToNull(caseSum.getBusinessPartnerName());
+        return WcsStrings.blankToNull(caseSum.getBusinessPartnerName());
     }
 
     private Double loadCurrentRentalAmount(Long contractId, Integer currRentalId) {
@@ -665,7 +667,7 @@ public class CfvInfoTabService {
     }
 
     private String findUserName(String userId) {
-        String normalizedUserId = trimToNull(userId);
+        String normalizedUserId = WcsStrings.blankToNull(userId);
         if (normalizedUserId == null) {
             return null;
         }
@@ -675,29 +677,29 @@ public class CfvInfoTabService {
     }
 
     private String displayUserName(User user) {
-        return firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId());
+        return WcsStrings.firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId());
     }
 
     private String querySingleString(String sql, MapSqlParameterSource params) {
         try {
-            return trimToNull(jdbcTemplate.queryForObject(sql, params, String.class));
+            return WcsStrings.blankToNull(jdbcTemplate.queryForObject(sql, params, String.class));
         } catch (EmptyResultDataAccessException ex) {
             return null;
         }
     }
 
     private Date parseRequiredDate(String value, String message) {
-        String normalized = requireText(value, message);
+        String normalized = WcsValidation.requireText(value, "CFV_INFO_BAD_REQUEST", message);
         return parseDate(normalized);
     }
 
     private Date parseRequiredDateTime(String value, String message) {
-        String normalized = requireText(value, message);
+        String normalized = WcsValidation.requireText(value, "CFV_INFO_BAD_REQUEST", message);
         return parseDateTime(normalized);
     }
 
     private Date parseDate(String value) {
-        String normalized = trimToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -710,7 +712,7 @@ public class CfvInfoTabService {
     }
 
     private Date parseDateTime(String value) {
-        String normalized = trimToNull(value);
+        String normalized = WcsStrings.blankToNull(value);
         if (normalized == null) {
             return null;
         }
@@ -737,12 +739,12 @@ public class CfvInfoTabService {
     }
 
     private List<String> splitCodes(String raw) {
-        String normalized = trimToNull(raw);
+        String normalized = WcsStrings.blankToNull(raw);
         if (normalized == null) {
             return List.of();
         }
         return List.of(normalized.split(",")).stream()
-                .map(this::trimToNull)
+                .map(WcsStrings::blankToNull)
                 .filter(StringUtils::hasText)
                 .toList();
     }
@@ -752,32 +754,15 @@ public class CfvInfoTabService {
             return null;
         }
         List<String> values = codes.stream()
-                .map(this::trimToNull)
+                .map(WcsStrings::blankToNull)
                 .filter(StringUtils::hasText)
                 .distinct()
                 .collect(Collectors.toList());
         return values.isEmpty() ? null : String.join(",", values);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("CFV_INFO_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String trimToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
     private record CfvContext(
             CaseSumNew caseSum,

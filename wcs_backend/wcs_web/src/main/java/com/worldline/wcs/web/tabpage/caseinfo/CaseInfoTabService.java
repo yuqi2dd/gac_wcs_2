@@ -11,6 +11,8 @@ import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
 import com.worldline.wcs.base.jpa.strawbuyer.StrawBuyer;
 import com.worldline.wcs.base.jpa.strawbuyer.StrawBuyerRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
@@ -57,7 +59,7 @@ public class CaseInfoTabService {
 
     @Transactional(readOnly = true)
     public CaseInfoTabDto detail(String caseId, String taskId, String taskCategoryId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "CASE_INFO_BAD_REQUEST", "caseId 不能为空");
         CaseSumNew caseSum = caseSumNewRepository.findById(normalizedCaseId)
                 .orElseThrow(() -> new WcsException("CASE_INFO_NOT_FOUND", "案件不存在"));
         GacContract contract = caseSum.getContractId() == null
@@ -95,8 +97,8 @@ public class CaseInfoTabService {
                 """, params().addValue("contractId", caseSum.getContractId()));
         return new CaseInfoTabDto.HeaderInfo(
                 caseSum.getCaseId(),
-                stringValue(caseSum.getContractId()),
-                firstNonBlank(caseSum.getContractNo(), contract == null ? null : contract.getExternalContractNbr()),
+                WcsStrings.asString(caseSum.getContractId()),
+                WcsStrings.firstNonBlank(caseSum.getContractNo(), contract == null ? null : contract.getExternalContractNbr()),
                 contract == null ? null : contract.getProposalNbr(),
                 contractSum == null ? null : contractSum.getFpGroupNme(),
                 caseSum.getJlFlag(),
@@ -383,8 +385,8 @@ public class CaseInfoTabService {
                 .subtract(nullToZero(unallocatedAmt));
         return List.of(
                 item("逾期日期", displayFlagAware(caseSum, loadOverdueDate(caseSum.getContractId()), "")),
-                item("本次逾期天数", displayFlagAware(caseSum, stringValue(caseSum.getOverdueDD()), "0")),
-                item("本期逾期天数", displayFlagAware(caseSum, stringValue(loadCurrentTermOverdueDays(caseSum)), "0")),
+                item("本次逾期天数", displayFlagAware(caseSum, WcsStrings.asString(caseSum.getOverdueDD()), "0")),
+                item("本期逾期天数", displayFlagAware(caseSum, WcsStrings.asString(loadCurrentTermOverdueDays(caseSum)), "0")),
                 item("最近一次还款日期", format(caseSum.getLastPaidDate())),
                 item("最近一次还款金额", caseSum.getLastPaidAmt()),
                 item("逾期应收款总计", writeOffAware(caseSum, caseSum.getTotalOdAmt()), null, true),
@@ -412,7 +414,7 @@ public class CaseInfoTabService {
         if (contractId == null) {
             return "";
         }
-        return firstNonBlank(loadScalar("""
+        return WcsStrings.firstNonBlank(loadScalar("""
                 select min(to_char(due_dte, 'yyyy-MM-dd')) as overdueDate
                   from REPAYMENT_PLAN t
                  where t.CONTRACT_ID = :contractId
@@ -517,7 +519,7 @@ public class CaseInfoTabService {
     }
 
     private String loadBusinessDay() {
-        return firstNonBlank(
+        return WcsStrings.firstNonBlank(
                 loadScalar("select to_char(CURR_DATE, 'DD') from SM_CUTOVER where CASE_TYPE_ID = '0001'", null),
                 new SimpleDateFormat("dd").format(new Date()));
     }
@@ -553,11 +555,11 @@ public class CaseInfoTabService {
                 item("核销状态", resolveWriteOff(caseSum.getWriteOffFlag())),
                 item("百灵尾款", caseSum.getResidualAmt()),
                 item("CMS合同欺诈标识", "wait cms to provide"),
-                item("百灵展期状态", firstNonBlank(
+                item("百灵展期状态", WcsStrings.firstNonBlank(
                         contractSum == null ? null : contractSum.getBalloonRestructureStatus(),
                         caseSum.getBalloonRestructureStatus())),
                 item("ABS标识",
-                        firstNonBlank(loadScalar("select ABS_PROJECT from CONTRACT where CONTRACT_ID = :contractId", caseSum.getContractId()), caseSum.getAbsFlag()),
+                        WcsStrings.firstNonBlank(loadScalar("select ABS_PROJECT from CONTRACT where CONTRACT_ID = :contractId", caseSum.getContractId()), caseSum.getAbsFlag()),
                         null,
                         true),
                 item("GAP标识", caseSum.getGapInsuranceFlag(), null, true));
@@ -692,7 +694,7 @@ public class CaseInfoTabService {
                   from PM_OUTSOURCE_CASE
                  where CASE_ID = :value
                 """, caseId);
-        return firstNonBlank(flag, "N");
+        return WcsStrings.firstNonBlank(flag, "N");
     }
 
     private String loadFraudNames(String fraudCode) {
@@ -784,24 +786,24 @@ public class CaseInfoTabService {
     }
 
     private CaseInfoTabDto.LabelValue item(String label, Object value, String sensitiveType, boolean highlight) {
-        return new CaseInfoTabDto.LabelValue(label, stringValue(value), sensitiveType, highlight);
+        return new CaseInfoTabDto.LabelValue(label, WcsStrings.asString(value), sensitiveType, highlight);
     }
 
     private String writeOffAware(CaseSumNew caseSum, Object value) {
         if ("Y".equals(caseSum.getWriteOffFlag())) {
-            return stringValue(value) == null ? null : stringValue(value) + "（已核销）";
+            return WcsStrings.asString(value) == null ? null : WcsStrings.asString(value) + "（已核销）";
         }
         if ("24".equals(caseSum.getRequestStatusCde()) || "25".equals(caseSum.getRequestStatusCde())) {
             return "0";
         }
-        return stringValue(value);
+        return WcsStrings.asString(value);
     }
 
     private String writeOffSuffix(CaseSumNew caseSum, Object value) {
         if ("Y".equals(caseSum.getWriteOffFlag())) {
-            return stringValue(value) == null ? null : stringValue(value) + "（已核销）";
+            return WcsStrings.asString(value) == null ? null : WcsStrings.asString(value) + "（已核销）";
         }
-        return stringValue(value);
+        return WcsStrings.asString(value);
     }
 
     private String displayFlagAware(CaseSumNew caseSum, String value, String hiddenValue) {
@@ -921,19 +923,13 @@ public class CaseInfoTabService {
         return value ? "Y" : "N";
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("CASE_INFO_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
     private MapSqlParameterSource params() {
         return new MapSqlParameterSource();
     }
 
     private String get(Map<String, Object> row, String key) {
-        return stringValue(rawValue(row, key));
+        return WcsStrings.asString(rawValue(row, key));
     }
 
     private Object rawValue(Map<String, Object> row, String key) {
@@ -950,14 +946,6 @@ public class CaseInfoTabService {
         return value;
     }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value;
-            }
-        }
-        return null;
-    }
 
     private String format(java.util.Date date) {
         return date == null ? null : new SimpleDateFormat(DATE_FORMAT).format(date);
@@ -967,15 +955,6 @@ public class CaseInfoTabService {
         return value instanceof Date date ? date : null;
     }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal decimal) {
-            return decimal.stripTrailingZeros().toPlainString();
-        }
-        return String.valueOf(value);
-    }
 
     private String blank(String value) {
         return value == null ? "" : value.trim();

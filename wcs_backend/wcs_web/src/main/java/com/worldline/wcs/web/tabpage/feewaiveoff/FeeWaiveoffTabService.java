@@ -27,6 +27,10 @@ import com.worldline.wcs.base.jpa.writeoff.WriteoffsHis;
 import com.worldline.wcs.base.jpa.writeoff.WriteoffsHisRepository;
 import com.worldline.wcs.base.jpa.writeoff.WriteoffsRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsIds;
+import com.worldline.wcs.base.util.WcsDates;
 import com.worldline.wcs.web.tabpage.feewaiveoff.FeeWaiveoffTabDto.ApproverOption;
 import com.worldline.wcs.web.tabpage.feewaiveoff.FeeWaiveoffTabDto.ChargeRow;
 import com.worldline.wcs.web.tabpage.feewaiveoff.FeeWaiveoffTabDto.HistoryGroup;
@@ -124,19 +128,19 @@ public class FeeWaiveoffTabService {
 
     @Transactional(readOnly = true)
     public FeeWaiveoffTabDto detail(String taskId, String caseId, String contractId) {
-        String normalizedTaskId = requireText(taskId, "taskId 不能为空");
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
-        String normalizedContractId = requireText(contractId, "contractId 不能为空");
+        String normalizedTaskId = WcsValidation.requireText(taskId, "FEE_WAIVEOFF_BAD_REQUEST", "taskId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "FEE_WAIVEOFF_BAD_REQUEST", "caseId 不能为空");
+        String normalizedContractId = WcsValidation.requireText(contractId, "FEE_WAIVEOFF_BAD_REQUEST", "contractId 不能为空");
         CaseSumNew caseSum = loadCaseSum(normalizedCaseId);
         ContractSum contractSum = loadContractSum(caseSum.getContractId());
-        boolean writeoffCase = "Y".equalsIgnoreCase(blankToNull(caseSum.getWriteOffFlag()));
+        boolean writeoffCase = "Y".equalsIgnoreCase(WcsStrings.blankToNull(caseSum.getWriteOffFlag()));
         List<FeeWaiveoff> feeWaiveoffs = feeWaiveoffRepository.findAll(byCaseId(normalizedCaseId), Sort.by(Sort.Direction.DESC, "createDt", "procInstId", "id"));
         Map<String, WriteoffsHis> writeoffHisByWaiveoffId = writeoffsHisRepository.findAll().stream()
-                .filter(item -> Objects.equals(blankToNull(item.getCaseId()), normalizedCaseId))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getCaseId()), normalizedCaseId))
                 .filter(item -> StringUtils.hasText(item.getWaiveoffId()))
                 .collect(Collectors.toMap(WriteoffsHis::getWaiveoffId, Function.identity(), (left, right) -> left, LinkedHashMap::new));
         Map<String, WaiveOffCancel> cancelByWaiveoffId = waiveOffCancelRepository.findAll().stream()
-                .filter(item -> Objects.equals(blankToNull(item.getCaseId()), normalizedCaseId))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getCaseId()), normalizedCaseId))
                 .filter(item -> StringUtils.hasText(item.getWaiveoffId()))
                 .collect(Collectors.toMap(WaiveOffCancel::getWaiveoffId, Function.identity(), (left, right) -> left, LinkedHashMap::new));
         List<ApproverOption> approverOptions = loadApprovers(normalizedTaskId, caseSum);
@@ -147,10 +151,10 @@ public class FeeWaiveoffTabService {
                 normalizedTaskId,
                 normalizedCaseId,
                 normalizedContractId,
-                firstNonBlank(caseSum.getContractNo(), contractSum == null ? null : contractSum.getContractNo()),
-                firstNonBlank(caseSum.getBusinessPartnerName(), contractSum == null ? null : contractSum.getBusinessPartnerName()),
+                WcsStrings.firstNonBlank(caseSum.getContractNo(), contractSum == null ? null : contractSum.getContractNo()),
+                WcsStrings.firstNonBlank(caseSum.getBusinessPartnerName(), contractSum == null ? null : contractSum.getBusinessPartnerName()),
                 writeoffCase,
-                "Y".equalsIgnoreCase(blankToNull(caseSum.getAbsFlag())),
+                "Y".equalsIgnoreCase(WcsStrings.blankToNull(caseSum.getAbsFlag())),
                 true,
                 approverOptions,
                 pendingHandles,
@@ -164,23 +168,23 @@ public class FeeWaiveoffTabService {
 
     @Transactional
     public void apply(String userId, String positionId, ApplyRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
-        String caseId = requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        String taskId = requireText(request == null ? null : request.taskId(), "taskId 不能为空");
-        String contractId = requireText(request == null ? null : request.contractId(), "contractId 不能为空");
-        String approverUserId = requireText(request == null ? null : request.approverUserId(), "审批人不能为空");
-        String approverPositionId = requireText(request == null ? null : request.approverPositionId(), "审批岗位不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "FEE_WAIVEOFF_BAD_REQUEST", "X-User-Id 不能为空");
+        String normalizedPositionId = WcsValidation.requireText(positionId, "FEE_WAIVEOFF_BAD_REQUEST", "X-Position-Id 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "FEE_WAIVEOFF_BAD_REQUEST", "caseId 不能为空");
+        String taskId = WcsValidation.requireText(request == null ? null : request.taskId(), "FEE_WAIVEOFF_BAD_REQUEST", "taskId 不能为空");
+        String contractId = WcsValidation.requireText(request == null ? null : request.contractId(), "FEE_WAIVEOFF_BAD_REQUEST", "contractId 不能为空");
+        String approverUserId = WcsValidation.requireText(request == null ? null : request.approverUserId(), "FEE_WAIVEOFF_BAD_REQUEST", "审批人不能为空");
+        String approverPositionId = WcsValidation.requireText(request == null ? null : request.approverPositionId(), "FEE_WAIVEOFF_BAD_REQUEST", "审批岗位不能为空");
         List<ApplyItem> items = request == null || request.items() == null ? List.of() : request.items();
         if (items.isEmpty()) {
             throw new WcsException("FEE_WAIVEOFF_EMPTY_ITEMS", "请至少选择一条费用记录");
         }
         CaseSumNew caseSum = loadCaseSum(caseId);
-        if ("Y".equalsIgnoreCase(blankToNull(caseSum.getAbsFlag())) && !Boolean.TRUE.equals(request.confirmAbs())) {
+        if ("Y".equalsIgnoreCase(WcsStrings.blankToNull(caseSum.getAbsFlag())) && !Boolean.TRUE.equals(request.confirmAbs())) {
             throw new WcsException("FEE_WAIVEOFF_ABS_CONFIRM_REQUIRED", "ABS 案件提交前请确认");
         }
         NodeDef startNode = resolveStartNode(items);
-        String procInstId = newId();
+        String procInstId = WcsIds.newUuidHex();
         Date now = new Date();
         WfProcInst procInst = new WfProcInst();
         procInst.setProcInstId(procInstId);
@@ -188,35 +192,35 @@ public class FeeWaiveoffTabService {
         procInst.setCurrNodeDefKey(startNode.getNodeDefKey());
         procInst.setTitle(buildProcessTitle(caseSum, items));
         procInst.setCaseId(caseId);
-        procInst.setContractNo(firstNonBlank(caseSum.getContractNo(), contractId));
+        procInst.setContractNo(WcsStrings.firstNonBlank(caseSum.getContractNo(), contractId));
         procInst.setCurrentUser(approverUserId);
         procInst.setStatus("0");
         procInst.setCreateDate(now);
         procInst.setApplyMan(normalizedUserId);
         procInst.setCurrentPosition(approverPositionId);
-        procInst.setMemo(blankToNull(request.reason()));
+        procInst.setMemo(WcsStrings.blankToNull(request.reason()));
         wfProcInstRepository.save(procInst);
 
         for (ApplyItem item : items) {
-            createWaiveoffRecord(procInstId, normalizedUserId, normalizedPositionId, taskId, caseSum, contractId, blankToNull(request.reason()), item, now);
+            createWaiveoffRecord(procInstId, normalizedUserId, normalizedPositionId, taskId, caseSum, contractId, WcsStrings.blankToNull(request.reason()), item, now);
         }
     }
 
     @Transactional
     public void cancel(String userId, CancelRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String procInstId = requireText(request == null ? null : request.procInstId(), "procInstId 不能为空");
-        String caseId = requireText(request == null ? null : request.caseId(), "caseId 不能为空");
-        String reason = requireText(request == null ? null : request.reason(), "取消原因不能为空");
+        String normalizedUserId = WcsValidation.requireText(userId, "FEE_WAIVEOFF_BAD_REQUEST", "X-User-Id 不能为空");
+        String procInstId = WcsValidation.requireText(request == null ? null : request.procInstId(), "FEE_WAIVEOFF_BAD_REQUEST", "procInstId 不能为空");
+        String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), "FEE_WAIVEOFF_BAD_REQUEST", "caseId 不能为空");
+        String reason = WcsValidation.requireText(request == null ? null : request.reason(), "FEE_WAIVEOFF_BAD_REQUEST", "取消原因不能为空");
         List<FeeWaiveoff> waiveoffs = feeWaiveoffRepository.findAll(byProcInstId(procInstId), Sort.by("id"));
         if (waiveoffs.isEmpty()) {
             throw new WcsException("FEE_WAIVEOFF_NOT_FOUND", "未找到减免申请");
         }
         for (FeeWaiveoff waiveoff : waiveoffs) {
-            if ("Y".equalsIgnoreCase(blankToNull(waiveoff.getCancelStatus()))) {
+            if ("Y".equalsIgnoreCase(WcsStrings.blankToNull(waiveoff.getCancelStatus()))) {
                 throw new WcsException("FEE_WAIVEOFF_ALREADY_CANCELLED", "该减免申请已取消");
             }
-            if ("Y".equalsIgnoreCase(blankToNull(waiveoff.getIsSyn())) || Set.of("0", "1").contains(blankToNull(waiveoff.getIsApprove()))) {
+            if ("Y".equalsIgnoreCase(WcsStrings.blankToNull(waiveoff.getIsSyn())) || Set.of("0", "1").contains(WcsStrings.blankToNull(waiveoff.getIsApprove()))) {
                 throw new WcsException("FEE_WAIVEOFF_CANCEL_FORBIDDEN", "费用减免已经审批、拒绝或同步，不能取消申请");
             }
         }
@@ -225,7 +229,7 @@ public class FeeWaiveoffTabService {
             waiveoff.setCancelStatus("Y");
             feeWaiveoffRepository.save(waiveoff);
             WaiveOffCancel cancel = new WaiveOffCancel();
-            cancel.setId(newId());
+            cancel.setId(WcsIds.newUuidHex());
             cancel.setWaiveoffId(waiveoff.getId());
             cancel.setProcInstId(procInstId);
             cancel.setCaseId(caseId);
@@ -244,28 +248,28 @@ public class FeeWaiveoffTabService {
 
     @Transactional(readOnly = true)
     public CancelDetailDto cancelDetail(String waiveoffId) {
-        String normalizedWaiveoffId = requireText(waiveoffId, "waiveoffId 不能为空");
+        String normalizedWaiveoffId = WcsValidation.requireText(waiveoffId, "FEE_WAIVEOFF_BAD_REQUEST", "waiveoffId 不能为空");
         WaiveOffCancel cancel = waiveOffCancelRepository.findAll().stream()
-                .filter(item -> Objects.equals(blankToNull(item.getWaiveoffId()), normalizedWaiveoffId))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getWaiveoffId()), normalizedWaiveoffId))
                 .max(Comparator.comparing(WaiveOffCancel::getCancelTime, Comparator.nullsLast(Comparator.naturalOrder())))
                 .orElseThrow(() -> new WcsException("FEE_WAIVEOFF_CANCEL_NOT_FOUND", "未找到取消申请信息"));
         return new CancelDetailDto(
-                blankToNull(cancel.getWaiveoffId()),
-                blankToNull(cancel.getProcInstId()),
-                blankToNull(cancel.getCancelUser()),
-                formatDateTime(cancel.getCancelTime()),
-                blankToNull(cancel.getCancelReason()));
+                WcsStrings.blankToNull(cancel.getWaiveoffId()),
+                WcsStrings.blankToNull(cancel.getProcInstId()),
+                WcsStrings.blankToNull(cancel.getCancelUser()),
+                WcsDates.formatDateTime(cancel.getCancelTime()),
+                WcsStrings.blankToNull(cancel.getCancelReason()));
     }
 
     @Transactional
     public void resync(String userId, String waiveoffId) {
-        requireText(userId, "X-User-Id 不能为空");
-        FeeWaiveoff waiveoff = feeWaiveoffRepository.findById(requireText(waiveoffId, "waiveoffId 不能为空"))
+        WcsValidation.requireText(userId, "FEE_WAIVEOFF_BAD_REQUEST", "X-User-Id 不能为空");
+        FeeWaiveoff waiveoff = feeWaiveoffRepository.findById(WcsValidation.requireText(waiveoffId, "FEE_WAIVEOFF_BAD_REQUEST", "waiveoffId 不能为空"))
                 .orElseThrow(() -> new WcsException("FEE_WAIVEOFF_NOT_FOUND", "减免记录不存在"));
-        if ("Y".equalsIgnoreCase(blankToNull(waiveoff.getCancelStatus()))) {
+        if ("Y".equalsIgnoreCase(WcsStrings.blankToNull(waiveoff.getCancelStatus()))) {
             throw new WcsException("FEE_WAIVEOFF_RESYNC_FORBIDDEN", "已取消记录不能重发同步");
         }
-        if (!Set.of("0", "2").contains(blankToNull(waiveoff.getIsApprove()))) {
+        if (!Set.of("0", "2").contains(WcsStrings.blankToNull(waiveoff.getIsApprove()))) {
             throw new WcsException("FEE_WAIVEOFF_RESYNC_FORBIDDEN", "当前状态不允许重发同步");
         }
         waiveoff.setIsSyn("Y");
@@ -306,9 +310,9 @@ public class FeeWaiveoffTabService {
                 disabledReason = "当前费用今日已成功同步";
             }
             result.add(new ChargeRow(
-                    "CHARGE_" + stringValue(rawValue(row, "chargeCode")) + "_" + chargeSeq,
-                    stringValue(rawValue(row, "chargeCode")),
-                    stringValue(rawValue(row, "chargeTypeName")),
+                    "CHARGE_" + WcsStrings.asString(rawValue(row, "chargeCode")) + "_" + chargeSeq,
+                    WcsStrings.asString(rawValue(row, "chargeCode")),
+                    WcsStrings.asString(rawValue(row, "chargeTypeName")),
                     chargeSeq,
                     formatDecimal(rawValue(row, "chargeAmt")),
                     formatDecimal(rawValue(row, "waivedAmt")),
@@ -348,8 +352,8 @@ public class FeeWaiveoffTabService {
                     rentalId,
                     overdueSeq,
                     formatDecimal(rawValue(row, "overdueAmt")),
-                    stringValue(rawValue(row, "fromDate")),
-                    stringValue(rawValue(row, "toDate")),
+                    WcsStrings.asString(rawValue(row, "fromDate")),
+                    WcsStrings.asString(rawValue(row, "toDate")),
                     formatDecimal(rawValue(row, "waivedAmt")),
                     formatDecimal(rawValue(row, "overdueAmt")),
                     disabledReason != null,
@@ -427,7 +431,7 @@ public class FeeWaiveoffTabService {
             Map<String, WaiveOffCancel> cancelByWaiveoffId) {
         Map<String, List<FeeWaiveoff>> grouped = waiveoffs.stream()
                 .collect(Collectors.groupingBy(
-                        item -> firstNonBlank(blankToNull(item.getProcInstId()), item.getId()),
+                        item -> WcsStrings.firstNonBlank(WcsStrings.blankToNull(item.getProcInstId()), item.getId()),
                         LinkedHashMap::new,
                         Collectors.toList()));
         List<HistoryGroup> groups = new ArrayList<>();
@@ -440,7 +444,7 @@ public class FeeWaiveoffTabService {
                     .map(BigDecimal::valueOf)
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
             BigDecimal approvedWaiveAmt = items.stream()
-                    .filter(item -> Objects.equals(blankToNull(item.getIsApprove()), "0"))
+                    .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getIsApprove()), "0"))
                     .map(FeeWaiveoff::getWaiveAmt)
                     .filter(Objects::nonNull)
                     .map(BigDecimal::valueOf)
@@ -451,15 +455,15 @@ public class FeeWaiveoffTabService {
                     .map(item -> toHistoryItem(item, writeoffHisByWaiveoffId.get(item.getId()), cancelByWaiveoffId.get(item.getId())))
                     .toList();
             boolean canCancel = items.stream().anyMatch(item ->
-                    !"Y".equalsIgnoreCase(blankToNull(item.getIsSyn()))
-                            && !"Y".equalsIgnoreCase(blankToNull(item.getCancelStatus()))
-                            && !"1".equals(blankToNull(item.getIsApprove())));
+                    !"Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsSyn()))
+                            && !"Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getCancelStatus()))
+                            && !"1".equals(WcsStrings.blankToNull(item.getIsApprove())));
             groups.add(new HistoryGroup(
                     entry.getKey(),
-                    blankToNull(main.getProposer()),
+                    WcsStrings.blankToNull(main.getProposer()),
                     formatDecimal(totalWaiveAmt),
                     formatDecimal(approvedWaiveAmt),
-                    formatDateTime(main.getCreateDt()),
+                    WcsDates.formatDateTime(main.getCreateDt()),
                     statusLabel(main),
                     canCancel,
                     detailItems));
@@ -468,34 +472,34 @@ public class FeeWaiveoffTabService {
     }
 
     private HistoryItem toHistoryItem(FeeWaiveoff item, WriteoffsHis writeoffsHis, WaiveOffCancel cancel) {
-        boolean canResync = Set.of("0", "2").contains(blankToNull(item.getIsApprove()))
-                && "N".equalsIgnoreCase(blankToNull(item.getIsSyn()))
-                && !"Y".equalsIgnoreCase(blankToNull(item.getCancelStatus()));
+        boolean canResync = Set.of("0", "2").contains(WcsStrings.blankToNull(item.getIsApprove()))
+                && "N".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsSyn()))
+                && !"Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getCancelStatus()));
         return new HistoryItem(
                 item.getId(),
-                blankToNull(item.getWaiveType()),
+                WcsStrings.blankToNull(item.getWaiveType()),
                 waiveTypeLabel(item.getWaiveType()),
                 formatDecimal(item.getWaiveAmt()),
                 formatPercent(item.getWaivePercent()),
-                blankToNull(item.getProposer()),
+                WcsStrings.blankToNull(item.getProposer()),
                 formatDate(item.getCreateDt()),
                 item.getWaiveRental() == null ? null : String.valueOf(item.getWaiveRental()),
-                blankToNull(item.getChargeCode()),
+                WcsStrings.blankToNull(item.getChargeCode()),
                 statusLabel(item),
                 syncStatusLabel(item),
-                blankToNull(item.getSynMsg()),
+                WcsStrings.blankToNull(item.getSynMsg()),
                 canResync,
-                cancel != null || "Y".equalsIgnoreCase(blankToNull(item.getCancelStatus())),
-                writeoffsHis == null ? null : blankToNull(writeoffsHis.getGobackUser()),
-                writeoffsHis == null ? null : formatDateTime(writeoffsHis.getGobackTime()));
+                cancel != null || "Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getCancelStatus())),
+                writeoffsHis == null ? null : WcsStrings.blankToNull(writeoffsHis.getGobackUser()),
+                writeoffsHis == null ? null : WcsDates.formatDateTime(writeoffsHis.getGobackTime()));
     }
 
     private List<ApproverOption> loadApprovers(String taskId, CaseSumNew caseSum) {
-        String effectiveCaseType = firstNonBlank(loadTaskCaseTypeId(taskId), blankToNull(caseSum.getSmeFlag()), "CAR_REPOSSESS");
+        String effectiveCaseType = WcsStrings.firstNonBlank(loadTaskCaseTypeId(taskId), WcsStrings.blankToNull(caseSum.getSmeFlag()), "CAR_REPOSSESS");
         List<CtWaiveOff> rules = ctWaiveOffRepository.findAll().stream()
-                .filter(item -> "Y".equalsIgnoreCase(blankToNull(item.getIsvalid())))
-                .filter(item -> Objects.equals(blankToNull(item.getCaseTypeId()), effectiveCaseType))
-                .filter(item -> Objects.equals(blankToNull(item.getUserType()), WAIVE_CHECK_USER_TYPE))
+                .filter(item -> "Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsvalid())))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getCaseTypeId()), effectiveCaseType))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getUserType()), WAIVE_CHECK_USER_TYPE))
                 .sorted(Comparator.comparing(CtWaiveOff::getPositionId, Comparator.nullsLast(String::compareTo)))
                 .toList();
         LinkedHashMap<String, ApproverOption> options = new LinkedHashMap<>();
@@ -504,7 +508,7 @@ public class FeeWaiveoffTabService {
                 .stream()
                 .collect(Collectors.toMap(Position::getPositionId, Function.identity(), (left, right) -> left));
         for (CtWaiveOff rule : rules) {
-            String positionId = blankToNull(rule.getPositionId());
+            String positionId = WcsStrings.blankToNull(rule.getPositionId());
             if (positionId == null) {
                 continue;
             }
@@ -515,10 +519,10 @@ public class FeeWaiveoffTabService {
                     continue;
                 }
                 ApproverOption option = new ApproverOption(
-                        blankToNull(user.getUserId()),
-                        firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
+                        WcsStrings.blankToNull(user.getUserId()),
+                        WcsStrings.firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
                         positionId,
-                        position == null ? positionId : firstNonBlank(position.getPositionName(), position.getPositionNameEn(), positionId));
+                        position == null ? positionId : WcsStrings.firstNonBlank(position.getPositionName(), position.getPositionNameEn(), positionId));
                 options.putIfAbsent(option.userId() + "@" + option.positionId(), option);
             }
         }
@@ -543,10 +547,10 @@ public class FeeWaiveoffTabService {
         }
         enforceDuplicateCheck(caseSum.getCaseId(), item, waiveType);
         FeeWaiveoff record = new FeeWaiveoff();
-        record.setId(newId());
+        record.setId(WcsIds.newUuidHex());
         record.setCaseId(caseSum.getCaseId());
         record.setContractId(contractId);
-        record.setChargeCode(blankToNull(item.chargeCode()));
+        record.setChargeCode(WcsStrings.blankToNull(item.chargeCode()));
         record.setWaiveType(waiveType);
         record.setWaiveAmt(waiveAmount.doubleValue());
         record.setWaivePercent(baseAmount.compareTo(BigDecimal.ZERO) == 0
@@ -568,18 +572,18 @@ public class FeeWaiveoffTabService {
         record.setAmtWhenWaive(baseAmount.doubleValue());
         record.setSggstWaivePercent(record.getWaivePercent());
         record.setSynMsg("待同步");
-        record.setWaiveReason(firstNonBlank(reason, "费用减免申请"));
+        record.setWaiveReason(WcsStrings.firstNonBlank(reason, "费用减免申请"));
         feeWaiveoffRepository.save(record);
     }
 
     private void enforceDuplicateCheck(String caseId, ApplyItem item, String waiveType) {
         boolean exists = feeWaiveoffRepository.findAll().stream()
-                .filter(current -> Objects.equals(blankToNull(current.getCaseId()), caseId))
-                .filter(current -> !"Y".equalsIgnoreCase(blankToNull(current.getCancelStatus())))
-                .filter(current -> !"Y".equalsIgnoreCase(blankToNull(current.getIsSyn())))
-                .filter(current -> Objects.equals(blankToNull(current.getWaiveType()), waiveType))
+                .filter(current -> Objects.equals(WcsStrings.blankToNull(current.getCaseId()), caseId))
+                .filter(current -> !"Y".equalsIgnoreCase(WcsStrings.blankToNull(current.getCancelStatus())))
+                .filter(current -> !"Y".equalsIgnoreCase(WcsStrings.blankToNull(current.getIsSyn())))
+                .filter(current -> Objects.equals(WcsStrings.blankToNull(current.getWaiveType()), waiveType))
                 .anyMatch(current ->
-                        Objects.equals(blankToNull(current.getChargeCode()), blankToNull(item.chargeCode()))
+                        Objects.equals(WcsStrings.blankToNull(current.getChargeCode()), WcsStrings.blankToNull(item.chargeCode()))
                                 && Objects.equals(current.getChargeSeq(), item.chargeSeq())
                                 && Objects.equals(current.getWaiveRental(), item.rentalId()));
         if (exists) {
@@ -612,7 +616,7 @@ public class FeeWaiveoffTabService {
     }
 
     private String buildProcessTitle(CaseSumNew caseSum, Collection<ApplyItem> items) {
-        String customer = firstNonBlank(caseSum.getBusinessPartnerName(), caseSum.getContractNo(), caseSum.getCaseId());
+        String customer = WcsStrings.firstNonBlank(caseSum.getBusinessPartnerName(), caseSum.getContractNo(), caseSum.getCaseId());
         String suffix = items.size() > 1 ? "批量费用减免申请" : waiveTypeLabel(resolveWaiveType(items.iterator().next())) + "申请";
         return "案件[" + customer + "]" + suffix;
     }
@@ -621,17 +625,17 @@ public class FeeWaiveoffTabService {
         if (StringUtils.hasText(item.waiveType())) {
             return item.waiveType().trim();
         }
-        if ("charge".equalsIgnoreCase(blankToNull(item.itemType()))) {
+        if ("charge".equalsIgnoreCase(WcsStrings.blankToNull(item.itemType()))) {
             return "1";
         }
-        if ("overdue".equalsIgnoreCase(blankToNull(item.itemType()))) {
+        if ("overdue".equalsIgnoreCase(WcsStrings.blankToNull(item.itemType()))) {
             return "2";
         }
-        if ("rental".equalsIgnoreCase(blankToNull(item.itemType()))) {
+        if ("rental".equalsIgnoreCase(WcsStrings.blankToNull(item.itemType()))) {
             return "3";
         }
-        if ("writeoff".equalsIgnoreCase(blankToNull(item.itemType()))) {
-            return requireText(item.waiveType(), "核销后减免类型不能为空");
+        if ("writeoff".equalsIgnoreCase(WcsStrings.blankToNull(item.itemType()))) {
+            return WcsValidation.requireText(item.waiveType(), "FEE_WAIVEOFF_BAD_REQUEST", "核销后减免类型不能为空");
         }
         throw new WcsException("FEE_WAIVEOFF_BAD_ITEM_TYPE", "不支持的减免类型");
     }
@@ -659,7 +663,7 @@ public class FeeWaiveoffTabService {
                     on category.TASK_CATEGORY_ID = task.TASK_CATEGORY_ID
                  where task.TASK_ID = :taskId
                 """, params("taskId", taskId.trim()));
-        return rows.isEmpty() ? null : stringValue(rawValue(rows.get(0), "caseTypeId"));
+        return rows.isEmpty() ? null : WcsStrings.asString(rawValue(rows.get(0), "caseTypeId"));
     }
 
     private Specification<FeeWaiveoff> byCaseId(String caseId) {
@@ -673,9 +677,9 @@ public class FeeWaiveoffTabService {
     private List<String> loadPendingHandleTokens(List<FeeWaiveoff> waiveoffs) {
         return waiveoffs.stream()
                 .filter(item -> item.getWaiveAmt() != null && item.getWaiveAmt() > 0)
-                .filter(item -> blankToNull(item.getCancelStatus()) == null)
-                .filter(item -> !"Y".equalsIgnoreCase(blankToNull(item.getIsSyn())))
-                .filter(item -> !"1".equals(blankToNull(item.getIsApprove())))
+                .filter(item -> WcsStrings.blankToNull(item.getCancelStatus()) == null)
+                .filter(item -> !"Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsSyn())))
+                .filter(item -> !"1".equals(WcsStrings.blankToNull(item.getIsApprove())))
                 .map(this::buildPendingHandleToken)
                 .filter(StringUtils::hasText)
                 .distinct()
@@ -689,9 +693,9 @@ public class FeeWaiveoffTabService {
         LocalDate today = LocalDate.now();
         return waiveoffs.stream()
                 .filter(item -> item.getWaiveAmt() != null && item.getWaiveAmt() > 0)
-                .filter(item -> blankToNull(item.getCancelStatus()) == null)
-                .filter(item -> "Y".equalsIgnoreCase(blankToNull(item.getIsSyn())))
-                .filter(item -> Objects.equals(blankToNull(item.getContractId()), String.valueOf(contractId)))
+                .filter(item -> WcsStrings.blankToNull(item.getCancelStatus()) == null)
+                .filter(item -> "Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsSyn())))
+                .filter(item -> Objects.equals(WcsStrings.blankToNull(item.getContractId()), String.valueOf(contractId)))
                 .filter(item -> item.getSynSuccessDt() != null)
                 .filter(item -> LocalDate.ofInstant(item.getSynSuccessDt().toInstant(), java.time.ZoneId.systemDefault()).isEqual(today))
                 .map(this::buildSameDayHandleToken)
@@ -701,7 +705,7 @@ public class FeeWaiveoffTabService {
     }
 
     private String buildPendingHandleToken(FeeWaiveoff item) {
-        String waiveType = blankToNull(item.getWaiveType());
+        String waiveType = WcsStrings.blankToNull(item.getWaiveType());
         if (waiveType == null) {
             return null;
         }
@@ -721,7 +725,7 @@ public class FeeWaiveoffTabService {
     }
 
     private String buildSameDayHandleToken(FeeWaiveoff item) {
-        String waiveType = blankToNull(item.getWaiveType());
+        String waiveType = WcsStrings.blankToNull(item.getWaiveType());
         if (!"1".equals(waiveType) || item.getChargeSeq() == null) {
             return null;
         }
@@ -729,10 +733,10 @@ public class FeeWaiveoffTabService {
     }
 
     private String statusLabel(FeeWaiveoff item) {
-        if ("Y".equalsIgnoreCase(blankToNull(item.getCancelStatus()))) {
+        if ("Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getCancelStatus()))) {
             return "已取消申请";
         }
-        return switch (blankToNull(item.getIsApprove())) {
+        return switch (WcsStrings.blankToNull(item.getIsApprove())) {
             case "0" -> "已审批";
             case "1" -> "已拒绝";
             case "2" -> "未审批";
@@ -742,11 +746,11 @@ public class FeeWaiveoffTabService {
     }
 
     private String syncStatusLabel(FeeWaiveoff item) {
-        return "Y".equalsIgnoreCase(blankToNull(item.getIsSyn())) ? "已同步" : "未同步";
+        return "Y".equalsIgnoreCase(WcsStrings.blankToNull(item.getIsSyn())) ? "已同步" : "未同步";
     }
 
     private String waiveTypeLabel(String waiveType) {
-        return switch (blankToNull(waiveType)) {
+        return switch (WcsStrings.blankToNull(waiveType)) {
             case "1" -> "费用减免";
             case "2" -> "逾期利息减免";
             case "3" -> "月供利息减免";
@@ -763,12 +767,6 @@ public class FeeWaiveoffTabService {
         return new MapSqlParameterSource().addValue(key, value);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("FEE_WAIVEOFF_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
     private BigDecimal requirePositive(String value, String message) {
         BigDecimal amount = decimalValue(value);
@@ -778,22 +776,8 @@ public class FeeWaiveoffTabService {
         return amount;
     }
 
-    private String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 
     private Date parseDate(String value) {
         if (!StringUtils.hasText(value)) {
@@ -820,9 +804,6 @@ public class FeeWaiveoffTabService {
         return value;
     }
 
-    private String stringValue(Object value) {
-        return value == null ? null : String.valueOf(value);
-    }
 
     private Integer integerValue(Object value) {
         if (value == null) {
@@ -863,9 +844,6 @@ public class FeeWaiveoffTabService {
         return value == null ? null : new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(value);
     }
 
-    private String formatDateTime(Date value) {
-        return value == null ? null : DATE_TIME_FORMAT.format(value);
-    }
 
     public record CancelDetailDto(
             String waiveoffId,

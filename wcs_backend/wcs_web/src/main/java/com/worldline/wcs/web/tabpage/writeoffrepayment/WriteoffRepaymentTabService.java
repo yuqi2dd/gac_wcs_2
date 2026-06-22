@@ -13,6 +13,8 @@ import com.worldline.wcs.base.jpa.writeoff.WriteoffsHis;
 import com.worldline.wcs.base.jpa.writeoff.WriteoffsHisRepository;
 import com.worldline.wcs.base.jpa.writeoff.WriteoffsRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
@@ -81,7 +83,7 @@ public class WriteoffRepaymentTabService {
      * @throws WcsException 当 caseId 为空时抛出业务异常
      */
     public WriteoffRepaymentTabDto detail(String caseId, String taskId, String taskCategoryId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "WRITEOFF_REPAYMENT_BAD_REQUEST", "caseId 不能为空");
         Writeoffs writeoffs = writeoffsRepository.findFirstByCaseIdOrderByApprovedDateDesc(normalizedCaseId).orElse(null);
         List<RepayEntryWriteOff> entries = repayEntryWriteOffRepository.findByCaseIdOrderByEntryTimeDesc(normalizedCaseId);
         Map<String, List<RepayEntryDetail>> detailsByEntryId = loadRepayDetails(entries);
@@ -128,7 +130,7 @@ public class WriteoffRepaymentTabService {
             maxAmount = BigDecimal.ZERO;
         }
         return new WriteoffRepaymentTabDto.BasicInfo(
-                blankToNull(writeoffs.getContractno()),
+                WcsStrings.blankToNull(writeoffs.getContractno()),
                 formatAmount(writeoffs.getApplyPricipal()),
                 formatAmount(writeoffs.getApplyInterest()),
                 formatAmount(writeoffs.getApplyCharge()),
@@ -144,13 +146,13 @@ public class WriteoffRepaymentTabService {
                 formatAmount(writeoffs.getPackageCharge()),
                 formatAmount(writeoffs.getWcsInterest()),
                 formatAmount(writeoffs.getWcsCharge()),
-                blankToNull(writeoffs.getNcaWriteoffFlag()),
+                WcsStrings.blankToNull(writeoffs.getNcaWriteoffFlag()),
                 formatDate(writeoffs.getApplyDate(), DATE_FORMAT),
                 formatDate(writeoffs.getApprovedDate(), DATE_FORMAT),
                 loadInterestRate(writeoffs.getContractId()),
                 resolveWriteoffStatus(writeoffs.getStatus()),
-                blankToNull(writeoffs.getRemark()),
-                blankToNull(writeoffs.getCmsremark()),
+                WcsStrings.blankToNull(writeoffs.getRemark()),
+                WcsStrings.blankToNull(writeoffs.getCmsremark()),
                 formatAmount(litigationFee),
                 formatAmount(writeoffs.getParkingFee()),
                 formatAmount(maxAmount));
@@ -181,7 +183,7 @@ public class WriteoffRepaymentTabService {
         }
         Map<String, WriteoffsHis> result = new LinkedHashMap<>();
         for (WriteoffsHis item : writeoffsHisRepository.findByWaiveoffIdIn(entryIds)) {
-            String waiveoffId = blankToNull(item.getWaiveoffId());
+            String waiveoffId = WcsStrings.blankToNull(item.getWaiveoffId());
             // 同一入账记录只取第一条冲回历史，保持与旧页面“按 entryId 判断是否高亮”的展示语义一致。
             if (waiveoffId == null || result.containsKey(waiveoffId)) {
                 continue;
@@ -201,7 +203,7 @@ public class WriteoffRepaymentTabService {
         for (RepayEntryWriteOff entry : entries) {
             totalRepayment = totalRepayment.add(amount(entry.getRepaymentAmt()));
             for (RepayEntryDetail detail : detailsByEntryId.getOrDefault(entry.getEntryId(), List.of())) {
-                String type = blankToNull(detail.getRepaymentType());
+                String type = WcsStrings.blankToNull(detail.getRepaymentType());
                 BigDecimal repayAmount = amount(detail.getRepaymentAmt());
                 if (Objects.equals(type, "1")) {
                     totalPrincipal = totalPrincipal.add(repayAmount);
@@ -225,27 +227,27 @@ public class WriteoffRepaymentTabService {
             WriteoffsHis writeoffsHis) {
         Map<String, BigDecimal> detailAmounts = new LinkedHashMap<>();
         for (RepayEntryDetail detail : details == null ? List.<RepayEntryDetail>of() : details) {
-            String type = blankToNull(detail.getRepaymentType());
+            String type = WcsStrings.blankToNull(detail.getRepaymentType());
             // 旧页签按 repaymentType=1/2/3 分别展示抵扣本金、包利息、核销利息，其余类型不进当前表格列。
             if (type != null && !detailAmounts.containsKey(type)) {
                 detailAmounts.put(type, amount(detail.getRepaymentAmt()));
             }
         }
         // 冲回状态为 Y 的记录需要高亮，并回填冲回人/时间/状态三列。
-        boolean highlighted = writeoffsHis != null && Objects.equals(blankToNull(writeoffsHis.getStatus()), "Y");
+        boolean highlighted = writeoffsHis != null && Objects.equals(WcsStrings.blankToNull(writeoffsHis.getStatus()), "Y");
         return new WriteoffRepaymentTabDto.RepaymentRecord(
                 entry.getEntryId(),
                 formatAmount(entry.getRepaymentAmt()),
                 formatAmount(detailAmounts.get("1")),
                 formatAmount(detailAmounts.get("2")),
                 formatAmount(detailAmounts.get("3")),
-                blankToNull(entry.getRepaymentPnme()),
+                WcsStrings.blankToNull(entry.getRepaymentPnme()),
                 formatDate(entry.getEntryTime(), DATE_TIME_FORMAT),
-                blankToNull(entry.getUserId()),
+                WcsStrings.blankToNull(entry.getUserId()),
                 resolvePostedFlag(entry.getEntryFlag()),
-                highlighted ? blankToNull(writeoffsHis.getGobackUser()) : null,
+                highlighted ? WcsStrings.blankToNull(writeoffsHis.getGobackUser()) : null,
                 highlighted ? formatDate(writeoffsHis.getGobackTime(), DATE_TIME_FORMAT) : null,
-                highlighted ? blankToNull(writeoffsHis.getStatus()) : "N",
+                highlighted ? WcsStrings.blankToNull(writeoffsHis.getStatus()) : "N",
                 highlighted);
     }
 
@@ -260,7 +262,7 @@ public class WriteoffRepaymentTabService {
 
     private BigDecimal loadLitigationFee(String caseId) {
         return litigaFeeRepository.findByCaseIdOrderByEnterTimeAscFeeIdAsc(caseId).stream()
-                .filter(item -> LITIGATION_FEE_TYPES.contains(blankToNull(item.getFeeType())))
+                .filter(item -> LITIGATION_FEE_TYPES.contains(WcsStrings.blankToNull(item.getFeeType())))
                 .map(LitigaFee::getFeeAmount)
                 .filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -291,7 +293,7 @@ public class WriteoffRepaymentTabService {
 
     private String resolveWriteoffStatus(String status) {
         // 这里直接返回最终展示文案，避免前端再维护一套旧状态码翻译。
-        return switch (blankToNull(status)) {
+        return switch (WcsStrings.blankToNull(status)) {
             case "1" -> "诉讼类-诉讼已终结执行。无论逾期时间长短";
             case "2" -> "诉讼类-诉讼未终结执行。逾期未满3年";
             case "3" -> "非诉讼类-逾期满3年，无论车辆是否处置完毕";
@@ -302,7 +304,7 @@ public class WriteoffRepaymentTabService {
 
     private String resolvePostedFlag(String entryFlag) {
         // 入账状态文案保持旧页面语义，前端只负责展示，不再感知底层状态码。
-        return switch (blankToNull(entryFlag)) {
+        return switch (WcsStrings.blankToNull(entryFlag)) {
             case "N" -> "No Check";
             case "P" -> "Has Check";
             case "Y" -> "Has Entry";
@@ -310,16 +312,7 @@ public class WriteoffRepaymentTabService {
         };
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("WRITEOFF_REPAYMENT_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
     private MapSqlParameterSource params() {
         return new MapSqlParameterSource();

@@ -5,7 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.worldline.wcs.base.exception.GlobalExceptionHandler;
+import com.worldline.wcs.web.config.GlobalExceptionHandler;
 import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabController;
 import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabDto;
 import com.worldline.wcs.web.tabpage.writeoffrepayment.WriteoffRepaymentTabService;

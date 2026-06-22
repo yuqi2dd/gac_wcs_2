@@ -7,6 +7,9 @@ import com.worldline.wcs.base.jpa.proc.NodeDefRepository;
 import com.worldline.wcs.base.jpa.proc.WfProcInst;
 import com.worldline.wcs.base.jpa.proc.WfProcInstRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
+import com.worldline.wcs.base.util.WcsDates;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -26,7 +29,6 @@ public class ApproveProgressTabService {
     private static final int DEFAULT_PAGE = 1;
     private static final int DEFAULT_SIZE = 7;
     private static final int MAX_SIZE = 100;
-    private static final String DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
 
     private final CaseSumNewRepository caseSumNewRepository;
     private final WfProcInstRepository wfProcInstRepository;
@@ -43,19 +45,19 @@ public class ApproveProgressTabService {
 
     @Transactional(readOnly = true)
     public ApproveProgressTabDto detail(String caseId, Integer page, Integer size) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "APPROVE_PROGRESS_BAD_REQUEST", "caseId 不能为空");
         int normalizedPage = page == null || page < 1 ? DEFAULT_PAGE : page;
         int normalizedSize = size == null || size < 1 ? DEFAULT_SIZE : Math.min(size, MAX_SIZE);
         CaseSumNew caseSum = loadCaseSum(normalizedCaseId);
         long total = queryTotal(normalizedCaseId);
         List<ApproveProgressRowDto> rows = queryRows(
                 normalizedCaseId,
-                blankToNull(caseSum.getBusinessPartnerName()),
-                blankToNull(caseSum.getContractNo()),
+                WcsStrings.blankToNull(caseSum.getBusinessPartnerName()),
+                WcsStrings.blankToNull(caseSum.getContractNo()),
                 normalizedPage,
                 normalizedSize);
         return new ApproveProgressTabDto(
-                blankToNull(caseSum.getBusinessPartnerName()),
+                WcsStrings.blankToNull(caseSum.getBusinessPartnerName()),
                 normalizedPage,
                 normalizedSize,
                 total,
@@ -116,15 +118,15 @@ public class ApproveProgressTabService {
             String fallbackContractNo) {
         return new ApproveProgressRowDto(
                 borrowerName,
-                firstNonBlank(blankToNull(instance.getContractNo()), fallbackContractNo),
-                nodeDef == null ? null : blankToNull(nodeDef.getNodeDefNameCn()),
-                blankToNull(instance.getApplyMan()),
-                formatDateTime(instance.getCreateDate()),
-                blankToNull(instance.getTitle()),
-                mapStatus(blankToNull(instance.getStatus())),
-                blankToNull(instance.getCurrentUser()),
-                formatDateTime(instance.getLastApproveDate()),
-                mapInstResult(blankToNull(instance.getInstResult())));
+                WcsStrings.firstNonBlank(WcsStrings.blankToNull(instance.getContractNo()), fallbackContractNo),
+                nodeDef == null ? null : WcsStrings.blankToNull(nodeDef.getNodeDefNameCn()),
+                WcsStrings.blankToNull(instance.getApplyMan()),
+                WcsDates.formatObject(instance.getCreateDate()),
+                WcsStrings.blankToNull(instance.getTitle()),
+                mapStatus(WcsStrings.blankToNull(instance.getStatus())),
+                WcsStrings.blankToNull(instance.getCurrentUser()),
+                WcsDates.formatObject(instance.getLastApproveDate()),
+                mapInstResult(WcsStrings.blankToNull(instance.getInstResult())));
     }
 
     private CaseSumNew loadCaseSum(String caseId) {
@@ -157,30 +159,7 @@ public class ApproveProgressTabService {
         return value;
     }
 
-    private String formatDateTime(Object value) {
-        if (value instanceof Date date) {
-            return new SimpleDateFormat(DATE_TIME_PATTERN).format(date);
-        }
-        return value == null ? null : String.valueOf(value);
-    }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("APPROVE_PROGRESS_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
-    private String blankToNull(String value) {
-        return StringUtils.hasText(value) ? value.trim() : null;
-    }
 
-    private String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (StringUtils.hasText(value)) {
-                return value.trim();
-            }
-        }
-        return null;
-    }
 }

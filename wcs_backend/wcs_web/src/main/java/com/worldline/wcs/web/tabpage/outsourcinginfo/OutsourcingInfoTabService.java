@@ -3,6 +3,8 @@ package com.worldline.wcs.web.tabpage.outsourcinginfo;
 import com.worldline.wcs.base.jpa.system.Position;
 import com.worldline.wcs.base.jpa.system.PositionRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.util.WcsValidation;
+import com.worldline.wcs.base.util.WcsStrings;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
@@ -33,8 +35,8 @@ public class OutsourcingInfoTabService {
 
     @Transactional(readOnly = true)
     public OutsourcingInfoTabDto detail(String caseId, String positionId) {
-        String normalizedCaseId = requireText(caseId, "caseId 不能为空");
-        String normalizedPositionId = requireText(positionId, "positionId 不能为空");
+        String normalizedCaseId = WcsValidation.requireText(caseId, "OUTSOURCING_INFO_BAD_REQUEST", "caseId 不能为空");
+        String normalizedPositionId = WcsValidation.requireText(positionId, "OUTSOURCING_INFO_BAD_REQUEST", "positionId 不能为空");
 
         OutsourcingInfoCurrentDto current = loadCurrentOutsourcing(normalizedCaseId);
         boolean historyVisible = canViewHistory(normalizedPositionId);
@@ -73,7 +75,7 @@ public class OutsourcingInfoTabService {
                 get(row, "currentHand"),
                 formatDate(rawValue(row, "placDate")),
                 formatDate(rawValue(row, "dueDate")),
-                stringValue(rawValue(row, "placAmount")),
+                WcsStrings.asString(rawValue(row, "placAmount")),
                 get(row, "outsourcingRepresentative"),
                 get(row, "contactPhone"),
                 get(row, "assignOverdueDd"),
@@ -107,7 +109,7 @@ public class OutsourcingInfoTabService {
                 get(row, "hand"),
                 formatDate(rawValue(row, "placDate")),
                 formatDate(rawValue(row, "dueDate")),
-                stringValue(rawValue(row, "placAmount")),
+                WcsStrings.asString(rawValue(row, "placAmount")),
                 get(row, "assignOverdueDd"),
                 get(row, "assignPerson"));
     }
@@ -121,19 +123,13 @@ public class OutsourcingInfoTabService {
         return new OutsourcingInfoCurrentDto(null, null, null, null, null, null, null, null, null, null);
     }
 
-    private String requireText(String value, String message) {
-        if (!StringUtils.hasText(value)) {
-            throw new WcsException("OUTSOURCING_INFO_BAD_REQUEST", message);
-        }
-        return value.trim();
-    }
 
     private MapSqlParameterSource params() {
         return new MapSqlParameterSource();
     }
 
     private String get(Map<String, Object> row, String key) {
-        return stringValue(rawValue(row, key));
+        return WcsStrings.asString(rawValue(row, key));
     }
 
     private Object rawValue(Map<String, Object> row, String key) {
@@ -160,15 +156,6 @@ public class OutsourcingInfoTabService {
         return value == null ? null : String.valueOf(value);
     }
 
-    private String stringValue(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal decimal) {
-            return decimal.stripTrailingZeros().toPlainString();
-        }
-        return String.valueOf(value);
-    }
 
     private String blank(String value) {
         return value == null ? "" : value.trim();
