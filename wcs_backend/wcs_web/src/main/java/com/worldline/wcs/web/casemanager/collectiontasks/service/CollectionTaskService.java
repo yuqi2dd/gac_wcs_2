@@ -25,6 +25,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTabPa
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionDto;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionsResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
+import com.worldline.wcs.web.context.CurrentRequestContextService;
 import com.worldline.wcs.base.jpa.categoryposition.CategoryPositionRepository;
 import com.worldline.wcs.base.jpa.system.Position;
 import com.worldline.wcs.base.jpa.system.User;
@@ -91,6 +92,7 @@ public class CollectionTaskService {
     private final OperationLinkRepository operationLinkRepository;
     private final OperationDefinitionRepository operationDefinitionRepository;
     private final TabPageResolveService tabPageResolveService;
+    private final CurrentRequestContextService currentRequestContextService;
 
     public CollectionTaskService(
             NamedParameterJdbcTemplate jdbcTemplate,
@@ -102,7 +104,8 @@ public class CollectionTaskService {
             CategoryPositionRepository categoryPositionRepository,
             OperationLinkRepository operationLinkRepository,
             OperationDefinitionRepository operationDefinitionRepository,
-            TabPageResolveService tabPageResolveService) {
+            TabPageResolveService tabPageResolveService,
+            CurrentRequestContextService currentRequestContextService) {
         this.jdbcTemplate = jdbcTemplate;
         this.taskCategoryRepository = taskCategoryRepository;
         this.positionRepository = positionRepository;
@@ -113,19 +116,20 @@ public class CollectionTaskService {
         this.operationLinkRepository = operationLinkRepository;
         this.operationDefinitionRepository = operationDefinitionRepository;
         this.tabPageResolveService = tabPageResolveService;
+        this.currentRequestContextService = currentRequestContextService;
     }
 
     @Transactional(readOnly = true)
-    public List<CollectionTaskCategoryDto> categories(String userId, String positionId) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+    public List<CollectionTaskCategoryDto> categories() {
+        String normalizedUserId = currentRequestContextService.currentUserId();
+        String normalizedPositionId = currentRequestContextService.currentPositionId();
         return queryCategories(normalizedUserId, normalizedPositionId);
     }
 
     @Transactional(readOnly = true)
-    public CollectionTaskQueryResponse query(String userId, String positionId, CollectionTaskQueryRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+    public CollectionTaskQueryResponse query(CollectionTaskQueryRequest request) {
+        String normalizedUserId = currentRequestContextService.currentUserId();
+        String normalizedPositionId = currentRequestContextService.currentPositionId();
         CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
         List<CollectionTaskCategoryDto> categories = queryCategories(normalizedUserId, normalizedPositionId);
         if (categories.isEmpty()) {
@@ -154,8 +158,8 @@ public class CollectionTaskService {
     }
 
     @Transactional(readOnly = true)
-    public CollectionTaskDetailDto detail(String userId, String positionId, String taskId, String taskCategoryId, String type) {
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+    public CollectionTaskDetailDto detail(String taskId, String taskCategoryId, String type) {
+        String normalizedPositionId = currentRequestContextService.currentPositionId();
         TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
         String resolvedType = StringUtils.hasText(type) ? type.trim().toUpperCase(Locale.ROOT) : (task.userId() == null ? "GROUP" : "USER");
         List<CollectionTaskOperationDto> operations = resolveOperations(
@@ -220,9 +224,9 @@ public class CollectionTaskService {
     }
 
     @Transactional(readOnly = true)
-    public CollectionTaskNextTaskResponse nextTask(String userId, String positionId, String currentTaskId, CollectionTaskQueryRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        String normalizedPositionId = requireText(positionId, "X-Position-Id 不能为空");
+    public CollectionTaskNextTaskResponse nextTask(String currentTaskId, CollectionTaskQueryRequest request) {
+        String normalizedUserId = currentRequestContextService.currentUserId();
+        String normalizedPositionId = currentRequestContextService.currentPositionId();
         CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
         QueryParts queryParts = buildTaskListQuery(normalizedUserId, normalizedPositionId, payload, true);
         List<String> taskIds = queryTaskIds(queryParts.baseSql(), queryParts.orderBy(), queryParts.params());
@@ -239,13 +243,10 @@ public class CollectionTaskService {
 
     @Transactional(readOnly = true)
     public CollectionTaskTransferOptionsResponse transferOptions(
-            String userId,
-            String positionId,
             String taskId,
             String targetTaskCategoryId,
             String targetPositionId) {
-        requireText(userId, "X-User-Id 不能为空");
-        requireText(positionId, "X-Position-Id 不能为空");
+        currentRequestContextService.current();
         TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
         String selectedTaskCategoryId = blankToNull(targetTaskCategoryId);
         if (selectedTaskCategoryId == null) {
@@ -275,9 +276,9 @@ public class CollectionTaskService {
     }
 
     @Transactional
-    public void transfer(String userId, String positionId, CollectionTaskTransferRequest request) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        requireText(positionId, "X-Position-Id 不能为空");
+    public void transfer(CollectionTaskTransferRequest request) {
+        String operator = currentRequestContextService.currentUserId();
+        currentRequestContextService.currentPositionId();
         String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
         String targetTaskCategoryId = requireText(request == null ? null : request.getTargetTaskCategoryId(), "目标任务队列不能为空");
         String targetPositionId = requireText(request == null ? null : request.getTargetPositionId(), "目标岗位不能为空");
@@ -311,9 +312,9 @@ public class CollectionTaskService {
     }
 
     @Transactional
-    public void closeManual(String userId, String positionId, CollectionTaskCloseRequest request) {
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        requireText(positionId, "X-Position-Id 不能为空");
+    public void closeManual(CollectionTaskCloseRequest request) {
+        String operator = currentRequestContextService.currentUserId();
+        currentRequestContextService.currentPositionId();
         int updated = jdbcTemplate.update("""
                 update TH_RU_TASK
                    set CLOSED_TIME = :closedTime,
@@ -330,10 +331,10 @@ public class CollectionTaskService {
     }
 
     @Transactional
-    public void closeClosing(String userId, String positionId, CollectionTaskCloseRequest request) {
+    public void closeClosing(CollectionTaskCloseRequest request) {
         String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
-        String operator = requireText(userId, "X-User-Id 不能为空");
-        requireText(positionId, "X-Position-Id 不能为空");
+        String operator = currentRequestContextService.currentUserId();
+        currentRequestContextService.currentPositionId();
         TaskSnapshot snapshot = loadTaskSnapshot(taskId);
         if (!CLOSE_CLOSING_CATEGORIES.contains(snapshot.taskCategoryId())) {
             throw new WcsException("COLLECTION_TASK_CLOSE_FORBIDDEN", "当前任务队列不支持关闭关闭队列任务");
@@ -355,11 +356,9 @@ public class CollectionTaskService {
 
     @Transactional
     public CollectionTaskBatchDesensitizationResponse batchDesensitization(
-            String userId,
-            String positionId,
             CollectionTaskBatchDesensitizationRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
-        requireText(positionId, "X-Position-Id 不能为空");
+        String normalizedUserId = currentRequestContextService.currentUserId();
+        currentRequestContextService.currentPositionId();
         List<String> contractNos = request == null || request.getContractNos() == null
                 ? List.of()
                 : request.getContractNos().stream()

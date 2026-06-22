@@ -1,5 +1,6 @@
 package com.worldline.wcs.web.system.base.service;
 
+import com.worldline.wcs.web.context.CurrentRequestContextService;
 import com.worldline.wcs.web.system.base.dto.HomeDataDto;
 import com.worldline.wcs.web.system.base.dto.HomePositionDto;
 import com.worldline.wcs.web.system.base.dto.MenuItemDto;
@@ -34,21 +35,26 @@ public class HomeService {
     private final RoleModelRepository roleModelRepository;
     private final ModelRepository modelRepository;
     private final ModelTypeRepository modelTypeRepository;
+    private final CurrentRequestContextService currentRequestContextService;
 
     public HomeService(
             PositionRepository positionRepository,
             RolePositionRepository rolePositionRepository,
             RoleModelRepository roleModelRepository,
             ModelRepository modelRepository,
-            ModelTypeRepository modelTypeRepository) {
+            ModelTypeRepository modelTypeRepository,
+            CurrentRequestContextService currentRequestContextService) {
         this.positionRepository = positionRepository;
         this.rolePositionRepository = rolePositionRepository;
         this.roleModelRepository = roleModelRepository;
         this.modelRepository = modelRepository;
         this.modelTypeRepository = modelTypeRepository;
+        this.currentRequestContextService = currentRequestContextService;
     }
 
-    public HomeDataDto getHomeData(String userId, String positionId) {
+    public HomeDataDto getHomeData() {
+        String userId = currentRequestContextService.currentUserId();
+        String positionId = currentRequestContextService.currentPositionId();
         if (!StringUtils.hasText(userId)) {
             return new HomeDataDto(null, List.of(), Map.of(), LocalDate.now().toString());
         }

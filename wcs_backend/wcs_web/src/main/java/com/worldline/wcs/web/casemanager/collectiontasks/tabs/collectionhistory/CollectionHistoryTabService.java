@@ -15,6 +15,7 @@ import com.worldline.wcs.base.jpa.system.UserRepository;
 import com.worldline.wcs.base.jpa.task.RuTask;
 import com.worldline.wcs.base.jpa.task.RuTaskRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.web.context.CurrentRequestContextService;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -48,6 +49,7 @@ public class CollectionHistoryTabService {
     private final PositionRepository positionRepository;
     private final UserRepository userRepository;
     private final CaseMemoRepository caseMemoRepository;
+    private final CurrentRequestContextService currentRequestContextService;
 
     public CollectionHistoryTabService(
             CustCollectionRepository custCollectionRepository,
@@ -56,7 +58,8 @@ public class CollectionHistoryTabService {
             CaseEntrustmentRepository caseEntrustmentRepository,
             PositionRepository positionRepository,
             UserRepository userRepository,
-            CaseMemoRepository caseMemoRepository) {
+            CaseMemoRepository caseMemoRepository,
+            CurrentRequestContextService currentRequestContextService) {
         this.custCollectionRepository = custCollectionRepository;
         this.sysCollectionRepository = sysCollectionRepository;
         this.ruTaskRepository = ruTaskRepository;
@@ -64,17 +67,18 @@ public class CollectionHistoryTabService {
         this.positionRepository = positionRepository;
         this.userRepository = userRepository;
         this.caseMemoRepository = caseMemoRepository;
+        this.currentRequestContextService = currentRequestContextService;
     }
 
     @Transactional(readOnly = true)
     public CollectionHistoryTabDto detail(
-            String positionId,
             String caseId,
             String userIdKeyword,
             String actionCodeKeyword,
             String memoKeyword,
             String collectionDateFrom,
             String collectionDateTo) {
+        String positionId = currentRequestContextService.currentPositionId();
         String normalizedCaseId = requireText(caseId, "caseId 不能为空");
         String normalizedFrom = parseDate(collectionDateFrom, "collectionDateFrom");
         String normalizedTo = parseDate(collectionDateTo, "collectionDateTo");
@@ -101,10 +105,8 @@ public class CollectionHistoryTabService {
     }
 
     @Transactional
-    public CollectionHistoryTabDto.CollectionHistoryMemoDto saveMemo(
-            String userId,
-            CollectionHistoryMemoSaveRequest request) {
-        String normalizedUserId = requireText(userId, "X-User-Id 不能为空");
+    public CollectionHistoryTabDto.CollectionHistoryMemoDto saveMemo(CollectionHistoryMemoSaveRequest request) {
+        String normalizedUserId = currentRequestContextService.currentUserId();
         String caseId = requireText(request == null ? null : request.getCaseId(), "caseId 不能为空");
         String memoContent = requireText(request == null ? null : request.getMemoContent(), "memoContent 不能为空");
 
@@ -122,11 +124,7 @@ public class CollectionHistoryTabService {
     }
 
     private boolean canViewTaskTrace(String positionId) {
-        String normalizedPositionId = blankToNull(positionId);
-        if (normalizedPositionId == null) {
-            return false;
-        }
-        Position position = positionRepository.findById(normalizedPositionId).orElse(null);
+        Position position = positionRepository.findById(positionId).orElse(null);
         return position != null && !"Y".equalsIgnoreCase(blank(position.getIsOutsource()));
     }
 
