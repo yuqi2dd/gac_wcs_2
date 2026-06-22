@@ -5,7 +5,7 @@ export const useTabPageStyles = createStyles(({ css, token }) => ({
   root: css`
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
   `,
   section: css`
     border: 1px solid ${token.colorBorderSecondary};
@@ -18,7 +18,7 @@ export const useTabPageStyles = createStyles(({ css, token }) => ({
     justify-content: space-between;
     align-items: center;
     padding: 10px 12px;
-    font-weight: 600;
+    font-weight: 800;
     background: ${token.colorFillAlter};
     border-bottom: 1px solid ${token.colorBorderSecondary};
   `,

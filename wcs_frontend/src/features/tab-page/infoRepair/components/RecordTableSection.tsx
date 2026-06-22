@@ -3,6 +3,7 @@ import { Button } from 'antd';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { TabPageSection } from '@/features/tab-page/components/TabPageSection';
+import {DownOutlined, UpOutlined} from "@ant-design/icons";
 
 type RecordTableSectionProps<T extends { id: string }> = {
   title: string;
@@ -34,7 +35,7 @@ export function RecordTableSection<T extends { id: string }>({
           <Button type="primary" onClick={onAdd}>
             {t('添加')}
           </Button>
-          <Button type="link" onClick={onToggle}>
+          <Button type="link" icon={expanded ? <UpOutlined /> : <DownOutlined />} onClick={onToggle}>
             {expanded ? t('收起') : t('展开')}
           </Button>
         </>

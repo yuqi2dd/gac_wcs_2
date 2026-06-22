@@ -26,7 +26,7 @@ export const TabPageSection: React.FC<TabPageSectionProps> = ({
         ) : null}
       </div>
       {toolbar ? <div className={styles.sectionToolbar}>{toolbar}</div> : null}
-      {children}
+      <div className={styles.sectionBody}>{children}</div>
     </section>
   );
 };
