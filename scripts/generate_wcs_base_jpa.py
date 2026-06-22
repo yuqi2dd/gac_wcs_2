@@ -17,7 +17,7 @@ HBM_ROOTS = (
 )
 TARGET_ROOT = ROOT / "wcs_backend" / "wcs_base" / "src" / "main" / "java"
 TARGET_PACKAGE_ROOT = "com.worldline.wcs.base.jpa"
-LEDGER_PATH = ROOT / "docs_for_ai" / "wcs_base_hbm_migration_ledger.csv"
+LEDGER_PATH = ROOT / "docs" / "wcs_base_hbm_migration_ledger.csv"
 
 ENTITY_ANNOTATION = "@Entity"
 

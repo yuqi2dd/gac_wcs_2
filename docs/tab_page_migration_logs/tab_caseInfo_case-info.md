@@ -44,7 +44,7 @@
 
 ## 国际化字段
 
-字段标题以 `docs_for_ai/skills/wcs-tab-page-migration/references/workbench_strings_zh.properties` 为准，前端使用中文 key 走 `t(label)`。
+字段标题以 `docs/skills/wcs-tab-page-migration/references/workbench_strings_zh.properties` 为准，前端使用中文 key 走 `t(label)`。
 
 - `CustContactInfo` -> 客户联系信息
 - `contractNo` -> 合同号

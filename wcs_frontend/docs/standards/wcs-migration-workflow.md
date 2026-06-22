@@ -6,8 +6,8 @@
 
 默认先阅读以下内容：
 
-1. `docs_for_ai/README.md`
-2. `docs_for_ai/frontend-development-standards.md`
+1. `docs/README.md`
+2. `docs/frontend-development-standards.md`
 3. `src/services/auth/**`
 4. `src/requestErrorConfig.ts`
 5. 目标业务域下现有 `src/features/**` 实现

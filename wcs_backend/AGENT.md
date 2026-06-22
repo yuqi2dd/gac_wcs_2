@@ -6,9 +6,9 @@ This backend is intentionally a migration framework, not a greenfield rewrite.
 
 Before changing backend code, read these references when they exist:
 
-1. `docs_for_ai/README.md`
-2. `wcs_backend/docs_for_ai/README.md`
-3. Relevant `docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
+1. `docs/README.md`
+2. `wcs_backend/docs/README.md`
+3. Relevant `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
 4. Target Controller, Service, DTO, entity, repository, and SQL/script files
 
 ## Working Principles
@@ -22,7 +22,7 @@ Before changing backend code, read these references when they exist:
 - Treat code comments as required deliverables, not optional polish.
 - New or modified backend classes, public methods, transaction methods, and high-risk logic must include Chinese comments that explain responsibility, business intent, and side effects.
 - Key branches, state transitions, calculations, and non-obvious data handling must include inline Chinese comments that explain why the logic is written this way.
-- Keep migration history and old-menu context in `docs_for_ai/menu_migration_logs/`, not in code comments.
+- Keep migration history and old-menu context in `docs/menu_migration_logs/`, not in code comments.
 
 ## Module Ownership
 

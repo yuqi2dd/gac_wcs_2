@@ -12,7 +12,7 @@
 
 ## Visibility rules
 
-- 来源页签定义: `docs_for_ai/skills/wcs-tab-page-migration/references/old_tab_page.md`
+- 来源页签定义: `docs/skills/wcs-tab-page-migration/references/old_tab_page.md`
 - 任务处理工作台挂载入口:
   - `WCS/war/base/task/taskview.jsp`
   - `WCS/war/base/collectionCaseQuery/caseview.jsp`

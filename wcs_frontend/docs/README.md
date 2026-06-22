@@ -2,18 +2,18 @@
 
 开始修改 `wcs_frontend_react` 前，默认按这个顺序阅读：
 
-1. `docs_for_ai/README.md`
-2. `docs_for_ai/frontend-development-standards.md`
+1. `docs/README.md`
+2. `docs/frontend-development-standards.md`
 3. `src/services/auth/**`
 4. `src/requestErrorConfig.ts`
 5. 目标页面对应的业务实现与服务层
 
 ## 优先文档
 
-- `docs_for_ai/frontend-development-standards.md`
+- `docs/frontend-development-standards.md`
   - React 项目的通用开发规范入口
   - 包含页面组件、Hook、服务层、复杂副作用的注释硬规则
-- `docs_for_ai/standards/wcs-migration-workflow.md`
+- `docs/standards/wcs-migration-workflow.md`
   - 页面迁移前后的默认执行顺序与检查项
 - `src/services/auth/**`
   - 登录、会话恢复、岗位切换、修改密码、登出

@@ -6,21 +6,21 @@
 
 ## 必读顺序
 
-1. `docs_for_ai/README.md`
-2. `docs_for_ai/skills/wcs-menu-migration/SKILL.md`
+1. `docs/README.md`
+2. `docs/skills/wcs-menu-migration/SKILL.md`
 3. `WCS/README.md`
-4. `docs_for_ai/standards/api-contract.md`
-5. `docs_for_ai/standards/backend-data-access.md`
-6. `docs_for_ai/standards/menu-routing.md`
-7. `docs_for_ai/standards/commenting.md`
-8. 后端或前端工程内的 `docs_for_ai/README.md`
-9. 目标菜单对应的 `docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
+4. `docs/standards/api-contract.md`
+5. `docs/standards/backend-data-access.md`
+6. `docs/standards/menu-routing.md`
+7. `docs/standards/commenting.md`
+8. 后端或前端工程内的 `docs/README.md`
+9. 目标菜单对应的 `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
 
 ## 标准流程
 
 1. 确认菜单信息：从 `旧系统菜单l.sql` 读取 `MODEL_ID`、菜单名称、旧 `MODEL_URL`、`objectName`、`objectEvent`，并确定新 Angular 路由。
 2. 检查 `db_script/init_sm_model_new_menu.sql` 是否已有新菜单数据；若新增菜单，`MODEL_ID`、菜单名称、菜单分类从旧菜单继承，`MODEL_URL` 写新路由。
-3. 检查 `docs_for_ai/menu_migration_logs/` 是否已有菜单日志；没有则创建，已有则先读取历史问题和验证清单。
+3. 检查 `docs/menu_migration_logs/` 是否已有菜单日志；没有则创建，已有则先读取历史问题和验证清单。
 4. 阅读旧入口 JSP，追踪 include、form action、a href、button onclick、window.open、弹窗、AJAX、导入导出、分页、结果页和详情页。
 5. 用 `objectName` 在 `WCS/config/spring_web*.xml` 中定位 Spring Bean，用 `objectEvent` 追到 `*WebAction.actXxx` 方法。
 6. 阅读旧 WebAction、Handler、Helper、Service、Command、Entity、`*.hbm.xml`、SQL、HQL、`JdbcTemplateEx`、`HibernateTemplateEx`、存储过程和配置文件，确认旧业务边界。

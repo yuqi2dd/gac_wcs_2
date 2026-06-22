@@ -5,20 +5,20 @@ description: Migrate legacy WCS dynamic tab pages from CT_TAB_PAGE / CT_TAB_PAGE
 
 # WCS Tab Page Migration
 
-Use this skill for one legacy tab page at a time. Treat `WCS/` as read-only source evidence and implement only in `wcs_frontend`, `wcs_backend`, `db_script`, and `docs_for_ai`.
+Use this skill for one legacy tab page at a time. Treat `WCS/` as read-only source evidence and implement only in `wcs_frontend`, `wcs_backend`, `db_script`, and `docs`.
 
 ## Required Reading
 
 Read in this order before changing code:
 
-1. `docs_for_ai/README.md`
-2. `docs_for_ai/standards/wcs-migration-workflow.md`
+1. `docs/README.md`
+2. `docs/standards/wcs-migration-workflow.md`
 3. `WCS/README.md`
-4. `docs_for_ai/standards/api-contract.md`
-5. `docs_for_ai/standards/backend-data-access.md`
-6. `docs_for_ai/standards/commenting.md`
+4. `docs/standards/api-contract.md`
+5. `docs/standards/backend-data-access.md`
+6. `docs/standards/commenting.md`
 7. `references/old_tab_page.md`
-8. `docs_for_ai/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
+8. `docs/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
 9. Existing tab migration log, if present.
 
 ## Commenting Requirement
@@ -42,7 +42,7 @@ Start from `references/old_tab_page.md` or the database tables `CT_TAB_PAGE` and
 Useful commands:
 
 ```powershell
-rg -n "TAB_PAGE_CODE|tab_caseInfo|objectName|objectEvent" docs_for_ai\skills\wcs-tab-page-migration\references\old_tab_page.md WCS\war WCS\src WCS\config
+rg -n "TAB_PAGE_CODE|tab_caseInfo|objectName|objectEvent" docs\skills\wcs-tab-page-migration\references\old_tab_page.md WCS\war WCS\src WCS\config
 rg -n "CT_TAB_PAGE|CT_TAB_PAGE_LINK|TabPageResolveService|tabPages" wcs_backend wcs_frontend db_script
 rg -n "tabPageCode|tabPageUrl|isSupportedTab|Tabs" wcs_frontend\src\features\case-manager\collection-tasks
 ```
@@ -141,7 +141,7 @@ UPDATE CT_TAB_PAGE_NEW
 Create or update a tab migration log under:
 
 ```text
-docs_for_ai/tab_page_migration_logs/{tab_page_code}_{tab_slug}.md
+docs/tab_page_migration_logs/{tab_page_code}_{tab_slug}.md
 ```
 
 Include:

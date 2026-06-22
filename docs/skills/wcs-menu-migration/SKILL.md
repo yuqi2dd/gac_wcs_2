@@ -5,20 +5,20 @@ description: Migrate one legacy WCS menu from the old JSP/Spring WebAction syste
 
 # WCS Menu Migration
 
-Use this skill for one menu at a time. Treat `WCS/` as read-only source evidence and implement only in `wcs_frontend`, `wcs_backend`, `db_script`, and `docs_for_ai/menu_migration_logs`.
+Use this skill for one menu at a time. Treat `WCS/` as read-only source evidence and implement only in `wcs_frontend`, `wcs_backend`, `db_script`, and `docs/menu_migration_logs`.
 
 ## Required Reading
 
 Read in this order before changing code:
 
-1. `docs_for_ai/README.md`
-2. `docs_for_ai/standards/wcs-migration-workflow.md`
+1. `docs/README.md`
+2. `docs/standards/wcs-migration-workflow.md`
 3. `WCS/README.md`
-4. `docs_for_ai/standards/api-contract.md`
-5. `docs_for_ai/standards/backend-data-access.md`
-6. `docs_for_ai/standards/menu-routing.md`
-7. `docs_for_ai/standards/commenting.md`
-8. Target frontend/backend `docs_for_ai/README.md` when editing that side.
+4. `docs/standards/api-contract.md`
+5. `docs/standards/backend-data-access.md`
+6. `docs/standards/menu-routing.md`
+7. `docs/standards/commenting.md`
+8. Target frontend/backend `docs/README.md` when editing that side.
 9. Existing menu migration log, if present.
 
 ## Commenting Requirement
@@ -108,7 +108,7 @@ Map the old JSP page set to a new Angular feature.
 Create or update:
 
 ```text
-docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md
+docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md
 ```
 
 Include:

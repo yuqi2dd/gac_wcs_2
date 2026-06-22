@@ -4,15 +4,15 @@
 
 ## 默认读取顺序
 
-1. `docs_for_ai/standards/wcs-migration-workflow.md`
-2. 菜单迁移任务读取 `docs_for_ai/skills/wcs-menu-migration/SKILL.md`
+1. `docs/standards/wcs-migration-workflow.md`
+2. 菜单迁移任务读取 `docs/skills/wcs-menu-migration/SKILL.md`
 3. `WCS/README.md`
-4. `docs_for_ai/standards/api-contract.md`
-5. `docs_for_ai/standards/backend-data-access.md`
-6. `docs_for_ai/standards/menu-routing.md`
-7. `docs_for_ai/standards/commenting.md`
-8. 目标菜单对应的 `docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
-9. 后端或前端工程内的 `docs_for_ai/README.md`
+4. `docs/standards/api-contract.md`
+5. `docs/standards/backend-data-access.md`
+6. `docs/standards/menu-routing.md`
+7. `docs/standards/commenting.md`
+8. 目标菜单对应的 `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
+9. 后端或前端工程内的 `docs/README.md`
 
 ## 目录说明
 

@@ -1,6 +1,6 @@
 # 旧系统 WCS 只读分析指南
 
-本目录是旧 WCS 系统源码，只作为菜单迁移的事实来源。迁移时不要直接修改本目录，所有新实现应落到 `wcs_frontend`、`wcs_backend`、`db_script` 和 `docs_for_ai/menu_migration_logs/`。
+本目录是旧 WCS 系统源码，只作为菜单迁移的事实来源。迁移时不要直接修改本目录，所有新实现应落到 `wcs_frontend`、`wcs_backend`、`db_script` 和 `docs/menu_migration_logs/`。
 
 ## 菜单入口
 
@@ -77,6 +77,6 @@ rg -n "objectEvent=|onclick=|window.open|showModalDialog|Ajax|\$\.get|\$\.post|a
 - 新菜单 SQL: `db_script/init_sm_model_new_menu.sql`
 - 新前端: `wcs_frontend/src/app/pages/<domain>/<feature>/`
 - 新后端: `wcs_backend/wcs_web/src/main/java/com/worldline/wcs/web/...`
-- 迁移日志: `docs_for_ai/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
+- 迁移日志: `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
 
-迁移前先读取 `docs_for_ai/README.md` 和 `docs_for_ai/standards/wcs-migration-workflow.md`。
+迁移前先读取 `docs/README.md` 和 `docs/standards/wcs-migration-workflow.md`。
