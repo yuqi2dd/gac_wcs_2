@@ -13,6 +13,7 @@ public final class InfoRepairTabRequests {
 
     public record PhoneSaveRequest(
             String caseId,
+            String contractNo,
             String role,
             String businessName,
             String phoneType,
@@ -24,6 +25,7 @@ public final class InfoRepairTabRequests {
 
     public record AddressSaveRequest(
             String caseId,
+            String contractNo,
             String role,
             String businessName,
             String addressType,
@@ -35,6 +37,7 @@ public final class InfoRepairTabRequests {
 
     public record OutsocSaveRequest(
             String caseId,
+            String contractNo,
             String outsocName,
             String isValid,
             String remark) {

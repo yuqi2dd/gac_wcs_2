@@ -28,3 +28,18 @@
 - 通用文案如 `查询`、`重置`、`请输入`、`请选择` 使用统一 i18n。
 - 页面结构清晰分层，避免把查询、表格、弹窗、请求混写在同一块。
 - 全局能力如主题、语言、页头状态、页脚、岗位切换复用现有基座实现。
+
+## 任务详情 Tab 页迁移
+
+Tab 页不在菜单迁移日志中单独闭环时，额外阅读：
+
+1. `docs/skills/wcs-tab-page-migration/SKILL.md`
+2. `docs/standards/tab-page-development.md`
+3. `docs/tab_page_migration_logs/` 下对应 Tab 日志
+
+完成后检查：
+
+- 已在 `registry.tsx` 注册 `tabPageCode`。
+- 缺参 Empty、首屏 Skeleton、保存后 Modal 状态清理。
+- 枚举经 `use<Tab>Labels` 与 `locales/index.ts` 支持中英文。
+- `db_script/update_tab_page.sql` 已更新（如需改路由）。

@@ -21,6 +21,7 @@
 - `WcsException.message` 必须是面向用户的简体中文，可直接返回前端展示。
 - 前端默认直接展示后端返回的中文 `message`，不要在页面层重复写英文再翻译。
 - 新增异常时，禁止提交英文用户提示或中英混用提示。
+- **Tab 页模块**使用独立前缀（如 `INFO_REPAIR_BAD_REQUEST`），与 `docs/standards/tab-page-development.md` 保持一致。
 - 数据库异常由全局异常处理转换为统一响应，外层返回文案使用中文。
 - 未预期异常返回统一错误结构并带 `traceId`。
 - 前端报错排查时，优先使用 `traceId` 关联后端日志。

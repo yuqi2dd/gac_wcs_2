@@ -15,6 +15,19 @@
 - `repository`: 放 JPA repository 或明确的只读查询。
 - `config`: 放框架配置，配置类应说明影响范围。
 
+## Tab 页包（`tabpage`）
+
+任务详情动态 Tab 位于 `wcs_web/.../tabpage/<tabSlug>/`：
+
+| 类 | 职责 |
+|----|------|
+| `*TabController` | `/case-manager/tabs/<slug>` 路由，无业务逻辑 |
+| `*TabService` | 事务、校验、Entity→DTO、`CurrentRequestContextService` |
+| `*TabDto` | 嵌套 record 分区返回 |
+| `*TabRequests` | 写请求 record 容器 |
+
+完整约定见 `docs/standards/tab-page-development.md`；参考 `tabpage/inforepair`。
+
 ## 依赖方向
 
 - Controller 依赖 Service。

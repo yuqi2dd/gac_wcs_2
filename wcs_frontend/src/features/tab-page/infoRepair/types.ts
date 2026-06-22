@@ -100,6 +100,7 @@ export type InfoRepairFeedbackHistoryRow = {
 
 export type PhoneSavePayload = {
   caseId: string;
+  contractNo?: string;
   role: string;
   businessName: string;
   phoneType: string;
@@ -111,6 +112,7 @@ export type PhoneSavePayload = {
 
 export type AddressSavePayload = {
   caseId: string;
+  contractNo?: string;
   role: string;
   businessName: string;
   addressType: string;
@@ -122,6 +124,7 @@ export type AddressSavePayload = {
 
 export type OutsocSavePayload = {
   caseId: string;
+  contractNo?: string;
   outsocName: string;
   isValid: string;
   remark?: string;

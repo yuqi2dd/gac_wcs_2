@@ -29,6 +29,15 @@
 - 关系查询：`GET /module/{id}/relations`
 - 关系覆盖：`PUT /module/{id}/relations`
 
+## 任务详情 Tab API
+
+- 路径前缀：`/case-manager/tabs/<tab-slug>/`
+- 读：`GET .../detail?caseId=&contractNo=`（按 Tab 实际契约传参）
+- 写：常见 `POST|PUT` 分资源路径；多数写操作返回完整 Tab DTO 供前端刷新
+- 用户上下文：Tab Service 使用 `CurrentRequestContextService`，Controller 不传 `X-User-Id`
+- 业务错误码：模块前缀，如 `INFO_REPAIR_BAD_REQUEST`、`INFO_REPAIR_CASE_NOT_FOUND`
+- 详细约定：`docs/standards/tab-page-development.md`
+
 ## 方法注释
 
 public API 方法建议写 Javadoc，说明：

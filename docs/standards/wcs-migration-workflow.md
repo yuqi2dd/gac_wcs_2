@@ -16,6 +16,12 @@
 8. 后端或前端工程内的 `docs/README.md`
 9. 目标菜单对应的 `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
 
+任务详情 **Tab 页**迁移另读：
+
+10. `docs/skills/wcs-tab-page-migration/SKILL.md`
+11. `docs/standards/tab-page-development.md`
+12. `docs/tab_page_migration_logs/{tab_page_code}_{tab_slug}.md`
+
 ## 标准流程
 
 1. 确认菜单信息：从 `旧系统菜单l.sql` 读取 `MODEL_ID`、菜单名称、旧 `MODEL_URL`、`objectName`、`objectEvent`，并确定新 Angular 路由。

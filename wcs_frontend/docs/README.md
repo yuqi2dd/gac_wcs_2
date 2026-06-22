@@ -4,7 +4,8 @@
 
 1. `docs/README.md`
 2. `docs/frontend-development-standards.md`
-3. `src/services/auth/**`
+3. 任务详情 Tab：`docs/standards/tab-page-development.md`（仓库根目录）
+4. `src/services/auth/**`
 4. `src/requestErrorConfig.ts`
 5. 目标页面对应的业务实现与服务层
 
@@ -13,8 +14,13 @@
 - `docs/frontend-development-standards.md`
   - React 项目的通用开发规范入口
   - 包含页面组件、Hook、服务层、复杂副作用的注释硬规则
+  - 任务详情 Tab 页
+- `docs/standards/tab-page-development.md`
+  - 本工程 Tab 页速查（链接至仓库根目录完整规范）
 - `docs/standards/wcs-migration-workflow.md`
   - 页面迁移前后的默认执行顺序与检查项
+- `docs/standards/tab-page-development.md`（仓库根目录）
+  - 任务详情 Tab 页前后端目录与硬规则
 - `src/services/auth/**`
   - 登录、会话恢复、岗位切换、修改密码、登出
 - `src/requestErrorConfig.ts`
@@ -35,6 +41,15 @@
 - 操作列如果超出列宽，优先去掉 icon，默认使用文本按钮
 - 新增页面、组件、Hook、服务函数和复杂逻辑时必须补齐中文注释
 
+## 任务详情 Tab 页
+
+- 规范全文：`docs/standards/tab-page-development.md`（仓库根目录）
+- 迁移技能：`docs/skills/wcs-tab-page-migration/SKILL.md`
+- **复杂可编辑 Tab 参考**：`src/features/tab-page/infoRepair/`（index → hook → panel → modals）
+- 公共样式：`src/features/tab-page/styles.ts`
+- 注册表：`src/features/tab-page/registry.tsx`
+- 枚举 i18n：`constants.ts`（code→key）+ `use<Tab>Labels.ts`；表格审计列分为 `updateUser`、`updateTime`
+
 ## 当前参考实现
 
 - `src/features/system-admin/model-type`
@@ -42,3 +57,4 @@
 - `src/features/system/user`
 - `src/features/system/position`
 - `src/features/system/role`
+- `src/features/tab-page/infoRepair`（任务详情 Tab 模板）

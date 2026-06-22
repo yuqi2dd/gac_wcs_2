@@ -1,18 +1,13 @@
 import { type ProColumns, ProTable } from '@ant-design/pro-components';
-import { Form, Input, Modal, Select } from 'antd';
 import type { FormInstance } from 'antd';
+import { Form, Input, Modal, Select, Spin } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  OUTSOC_VALID_LABELS,
-  OUTSOC_VALID_OPTIONS,
-  VALID_LABELS,
-  VALID_OPTIONS,
-} from '@/features/tab-page/infoRepair/constants';
 import type {
   FeedbackTarget,
   InfoRepairFeedbackDetail,
 } from '@/features/tab-page/infoRepair/types';
+import { useInfoRepairLabels } from '@/features/tab-page/infoRepair/useInfoRepairLabels';
 
 const formatLabel = (
   value?: string | null,
@@ -29,8 +24,8 @@ export type FeedbackModalProps = {
   target?: FeedbackTarget;
   detail?: InfoRepairFeedbackDetail;
   form: FormInstance<{ isValid: string; remark?: string }>;
+  loading: boolean;
   saving: boolean;
-  compactTableLocale: { emptyText: string };
   onClose: () => void;
   onSubmit: () => void | Promise<void>;
 };
@@ -43,12 +38,13 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   target,
   detail,
   form,
+  loading,
   saving,
-  compactTableLocale,
   onClose,
   onSubmit,
 }) => {
   const { t } = useTranslation();
+  const labels = useInfoRepairLabels();
 
   const historyColumns = useMemo(
     () => [
@@ -58,14 +54,16 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         render: (_: unknown, row: { isValid?: string | null }) =>
           formatLabel(
             row.isValid ?? undefined,
-            target?.feedbackType === 'O' ? OUTSOC_VALID_LABELS : VALID_LABELS,
+            target?.feedbackType === 'O'
+              ? labels.outsocValidLabels
+              : labels.validLabels,
           ),
       },
       { title: t('备注'), dataIndex: 'remark' },
       { title: t('操作用户'), dataIndex: 'updateUser' },
       { title: t('操作时间'), dataIndex: 'updateTime' },
     ],
-    [t, target?.feedbackType],
+    [t, target?.feedbackType, labels.outsocValidLabels, labels.validLabels],
   );
 
   return (
@@ -78,33 +76,42 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
       confirmLoading={saving}
       destroyOnClose
     >
-      <Form form={form} layout="horizontal" labelCol={{ span: 4 }} wrapperCol={{ span: 24 }}>
-        <Form.Item
-          name="isValid"
-          label={t('是否有效')}
-          rules={[{ required: true }]}
+      <Spin spinning={loading}>
+        <Form
+          form={form}
+          layout="horizontal"
+          labelCol={{ span: 4 }}
+          wrapperCol={{ span: 24 }}
         >
-          <Select
-            options={
-              target?.feedbackType === 'O' ? OUTSOC_VALID_OPTIONS : VALID_OPTIONS
-            }
-          />
-        </Form.Item>
-        <Form.Item name="remark" label={t('备注')}>
-          <Input.TextArea rows={3} />
-        </Form.Item>
-      </Form>
-      <ProTable
-        rowKey={(row, index) => `${row.updateTime}-${index}`}
-        search={false}
-        options={false}
-        pagination={false}
-        size="small"
-        locale={compactTableLocale}
-        style={{ marginTop: 16 }}
-        columns={historyColumns as ProColumns[]}
-        dataSource={detail?.history ?? []}
-      />
+          <Form.Item
+            name="isValid"
+            label={t('是否有效')}
+            rules={[{ required: true }]}
+          >
+            <Select
+              options={
+                target?.feedbackType === 'O'
+                  ? labels.outsocValidOptions
+                  : labels.validOptions
+              }
+            />
+          </Form.Item>
+          <Form.Item name="remark" label={t('备注')}>
+            <Input.TextArea rows={3} />
+          </Form.Item>
+        </Form>
+        <ProTable
+          rowKey={(row, index) => `${row.updateTime}-${index}`}
+          search={false}
+          options={false}
+          pagination={false}
+          size="small"
+          locale={{ emptyText: t('暂无数据') }}
+          style={{ marginTop: 16 }}
+          columns={historyColumns as ProColumns[]}
+          dataSource={detail?.history ?? []}
+        />
+      </Spin>
     </Modal>
   );
 };

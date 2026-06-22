@@ -28,10 +28,7 @@ const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
     <>
       <InfoRepairPanel tab={tab} />
       <RecordFormModal {...tab.recordModal} />
-      <FeedbackModal
-        {...tab.feedbackModal}
-        compactTableLocale={tab.compactTableLocale}
-      />
+      <FeedbackModal {...tab.feedbackModal} />
     </>
   );
 };

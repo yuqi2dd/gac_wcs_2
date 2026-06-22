@@ -1,5 +1,5 @@
-import { Form, message } from 'antd';
 import type { FormInstance } from 'antd';
+import { Form, message } from 'antd';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
@@ -65,6 +65,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
   const [feedbackTarget, setFeedbackTarget] = useState<FeedbackTarget>();
   const [feedbackDetail, setFeedbackDetail] =
     useState<InfoRepairFeedbackDetail>();
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
   const [feedbackSaving, setFeedbackSaving] = useState(false);
   const [feedbackForm] = Form.useForm<{ isValid: string; remark?: string }>();
   const [provinces, setProvinces] = useState<InfoRepairRegionOption[]>([]);
@@ -166,6 +167,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
         const phone = record as InfoRepairPhoneRow;
         recordForm.setFieldsValue({
           caseId,
+          contractNo,
           role: phone.role ?? 'A',
           businessName: phone.businessName ?? '',
           phoneType: phone.phoneType ?? '',
@@ -178,6 +180,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
         const address = record as InfoRepairAddressRow;
         recordForm.setFieldsValue({
           caseId,
+          contractNo,
           role: address.role ?? 'A',
           businessName: address.businessName ?? '',
           addressType: address.addressType ?? '',
@@ -190,6 +193,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
         const outsoc = record as InfoRepairOutsocRow;
         recordForm.setFieldsValue({
           caseId,
+          contractNo,
           outsocName: outsoc.outsocName ?? '',
           isValid: outsoc.isValid ?? 'OSTP-Y',
           remark: outsoc.remark ?? '',
@@ -198,6 +202,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
     } else {
       recordForm.setFieldsValue({
         caseId,
+        contractNo,
         role: 'A',
         isValid: kind === 'outsoc' ? 'OSTP-Y' : 'Y',
       });
@@ -219,21 +224,33 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
     setRecordSaving(true);
     try {
       if (recordKind === 'phone') {
-        const payload = values as PhoneSavePayload;
+        const payload: PhoneSavePayload = {
+          ...(values as PhoneSavePayload),
+          caseId,
+          contractNo,
+        };
         if (editingRecord) {
           await updateInfoRepairPhone(editingRecord.id, payload);
         } else {
           await createInfoRepairPhone(payload);
         }
       } else if (recordKind === 'address') {
-        const payload = values as AddressSavePayload;
+        const payload: AddressSavePayload = {
+          ...(values as AddressSavePayload),
+          caseId,
+          contractNo,
+        };
         if (editingRecord) {
           await updateInfoRepairAddress(editingRecord.id, payload);
         } else {
           await createInfoRepairAddress(payload);
         }
       } else {
-        const payload = values as OutsocSavePayload;
+        const payload: OutsocSavePayload = {
+          ...(values as OutsocSavePayload),
+          caseId,
+          contractNo,
+        };
         if (editingRecord) {
           await updateInfoRepairOutsoc(editingRecord.id, payload);
         } else {
@@ -241,7 +258,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
         }
       }
       message.success(t('保存成功'));
-      setRecordModalOpen(false);
+      closeRecordModal();
       await loadData();
     } finally {
       setRecordSaving(false);
@@ -253,17 +270,25 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
       return;
     }
     setFeedbackTarget(target);
+    setFeedbackDetail(undefined);
+    feedbackForm.resetFields();
     setFeedbackModalOpen(true);
-    const result = await getInfoRepairFeedback(
-      caseId,
-      target.feedbackId,
-      target.feedbackType,
-    );
-    setFeedbackDetail(result);
-    feedbackForm.setFieldsValue({
-      isValid: result.isValid ?? (target.feedbackType === 'O' ? 'OSTP-Y' : 'Y'),
-      remark: result.remark ?? '',
-    });
+    setFeedbackLoading(true);
+    try {
+      const result = await getInfoRepairFeedback(
+        caseId,
+        target.feedbackId,
+        target.feedbackType,
+      );
+      setFeedbackDetail(result);
+      feedbackForm.setFieldsValue({
+        isValid:
+          result.isValid ?? (target.feedbackType === 'O' ? 'OSTP-Y' : 'Y'),
+        remark: result.remark ?? '',
+      });
+    } finally {
+      setFeedbackLoading(false);
+    }
   };
 
   const closeFeedbackModal = () => {
@@ -288,7 +313,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
         remark: values.remark,
       });
       message.success(t('保存成功'));
-      setFeedbackModalOpen(false);
+      closeFeedbackModal();
       await loadData();
     } finally {
       setFeedbackSaving(false);
@@ -373,6 +398,7 @@ export function useInfoRepairTab(detail: CollectionTaskDetailDto) {
       target: feedbackTarget,
       detail: feedbackDetail,
       form: feedbackForm as FormInstance,
+      loading: feedbackLoading,
       saving: feedbackSaving,
       onClose: closeFeedbackModal,
       onSubmit: handleFeedbackSubmit,

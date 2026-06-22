@@ -1,15 +1,12 @@
-import { type ProColumns, ProDescriptions, ProTable } from '@ant-design/pro-components';
+import {
+  type ProColumns,
+  ProDescriptions,
+  ProTable,
+} from '@ant-design/pro-components';
 import { Button, Card, Input, Select, Space } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTabPageStyles } from '@/features/tab-page/styles';
-import {
-  OUTSOC_VALID_LABELS,
-  REPAIR_STATUS_OPTIONS,
-  ROLE_LABELS,
-  SECURITY_TYPE_LABELS,
-  VALID_LABELS,
-} from '@/features/tab-page/infoRepair/constants';
+import { RecordTableSection } from '@/features/tab-page/infoRepair/components/RecordTableSection';
 import type {
   InfoRepairAddressRow,
   InfoRepairAdminAreaRow,
@@ -17,7 +14,9 @@ import type {
   InfoRepairPhoneRow,
   InfoRepairSecurityRow,
 } from '@/features/tab-page/infoRepair/types';
+import { useInfoRepairLabels } from '@/features/tab-page/infoRepair/useInfoRepairLabels';
 import type { InfoRepairTabState } from '@/features/tab-page/infoRepair/useInfoRepairTab';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 
 const formatLabel = (
   value?: string | null,
@@ -39,6 +38,7 @@ type InfoRepairPanelProps = {
 export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
   const { t } = useTranslation();
   const { styles } = useTabPageStyles();
+  const labels = useInfoRepairLabels();
   const {
     data,
     compactTableLocale,
@@ -98,7 +98,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('角色'),
         dataIndex: 'role',
-        render: (_, row) => formatLabel(row.role, ROLE_LABELS),
+        render: (_, row) => formatLabel(row.role, labels.roleLabels),
       },
       { title: t('名称'), dataIndex: 'businessName' },
       { title: t('电话类型'), dataIndex: 'phoneType' },
@@ -107,21 +107,18 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, VALID_LABELS),
+        render: (_, row) => formatLabel(row.isValid, labels.validLabels),
       },
-      { title: t('备注'), dataIndex: 'remark', ellipsis: true },
-      {
-        title: t('操作用户/时间'),
-        render: (_, row) =>
-          `${row.updateUser ?? '-'} ${row.updateTime ?? ''}`.trim(),
-      },
+      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300 },
+      { title: t('操作用户'), dataIndex: 'updateUser' },
+      { title: t('操作时间'), dataIndex: 'updateTime' },
       {
         title: t('操作'),
         render: (_, row) =>
           renderRecordActions(row.id, 'P', () => openRecordModal('phone', row)),
       },
     ],
-    [t, openFeedbackModal, openRecordModal],
+    [t, labels, openFeedbackModal, openRecordModal],
   );
 
   const addressColumns = useMemo<ProColumns<InfoRepairAddressRow>[]>(
@@ -129,7 +126,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('角色'),
         dataIndex: 'role',
-        render: (_, row) => formatLabel(row.role, ROLE_LABELS),
+        render: (_, row) => formatLabel(row.role, labels.roleLabels),
       },
       { title: t('名称'), dataIndex: 'businessName' },
       { title: t('地址类型'), dataIndex: 'addressType' },
@@ -138,14 +135,11 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, VALID_LABELS),
+        render: (_, row) => formatLabel(row.isValid, labels.validLabels),
       },
-      { title: t('备注'), dataIndex: 'remark', ellipsis: true },
-      {
-        title: t('操作用户/时间'),
-        render: (_, row) =>
-          `${row.updateUser ?? '-'} ${row.updateTime ?? ''}`.trim(),
-      },
+      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300  },
+      { title: t('操作用户'), dataIndex: 'updateUser' },
+      { title: t('操作时间'), dataIndex: 'updateTime' },
       {
         title: t('操作'),
         render: (_, row) =>
@@ -154,23 +148,20 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
           ),
       },
     ],
-    [t, openFeedbackModal, openRecordModal],
+    [t, labels, openFeedbackModal, openRecordModal],
   );
 
   const outsocColumns = useMemo<ProColumns<InfoRepairOutsocRow>[]>(
     () => [
       { title: t('外包公司'), dataIndex: 'outsocName' },
-      { title: t('备注'), dataIndex: 'remark', ellipsis: true },
+      { title: t('备注'), dataIndex: 'remark', ellipsis: true, width: 300  },
       {
         title: t('是否有效'),
         dataIndex: 'isValid',
-        render: (_, row) => formatLabel(row.isValid, OUTSOC_VALID_LABELS),
+        render: (_, row) => formatLabel(row.isValid, labels.outsocValidLabels),
       },
-      {
-        title: t('操作用户/时间'),
-        render: (_, row) =>
-          `${row.updateUser ?? '-'} ${row.updateTime ?? ''}`.trim(),
-      },
+      { title: t('操作用户'), dataIndex: 'updateUser' },
+      { title: t('操作时间'), dataIndex: 'updateTime' },
       {
         title: t('操作'),
         render: (_, row) =>
@@ -179,7 +170,7 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
           ),
       },
     ],
-    [t, openFeedbackModal, openRecordModal],
+    [t, labels, openFeedbackModal, openRecordModal],
   );
 
   const adminColumns = useMemo<ProColumns<InfoRepairAdminAreaRow>[]>(
@@ -199,13 +190,13 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
         title: t('类型'),
         dataIndex: 'dataType',
         render: (_, row) =>
-          formatLabel(row.dataType ?? undefined, SECURITY_TYPE_LABELS),
+          formatLabel(row.dataType ?? undefined, labels.securityTypeLabels),
       },
       { title: t('省份'), dataIndex: 'stateName' },
       { title: t('城市'), dataIndex: 'cityName' },
       { title: t('网页'), dataIndex: 'data', ellipsis: true },
     ],
-    [t],
+    [t, labels.securityTypeLabels],
   );
 
   const loanInfo = data?.loanInfo;
@@ -227,10 +218,10 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
             cityName: loanInfo?.cityName,
           }}
           columns={[
-            { title: t('姓名'), dataIndex: 'businessPartnerName' },
+            { title: t('客户名称'), dataIndex: 'businessPartnerName' },
             { title: t('合同号'), dataIndex: 'contractNo' },
-            { title: t('身份证'), dataIndex: 'nidNbr' },
-            { title: t('申请编号'), dataIndex: 'proposalNbr' },
+            { title: t('证件号'), dataIndex: 'nidNbr' },
+            { title: t('申请号'), dataIndex: 'proposalNbr' },
             { title: t('城市'), dataIndex: 'cityName' },
           ]}
         />
@@ -275,92 +266,35 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
         </Card>
       ) : null}
 
-      <Card>
-        <div className={styles.sectionHeader}>
-          <span>{t('电话栏')}</span>
-          <div className={styles.sectionActions}>
-            <Button type="primary" onClick={() => openRecordModal('phone')}>
-              {t('添加')}
-            </Button>
-            <Button
-              type="link"
-              onClick={() => setPhoneExpanded((value) => !value)}
-            >
-              {phoneExpanded ? t('收起') : t('展开')}
-            </Button>
-          </div>
-        </div>
-        {phoneExpanded ? (
-          <ProTable<InfoRepairPhoneRow>
-            rowKey="id"
-            search={false}
-            options={false}
-            pagination={false}
-            size="small"
-            locale={compactTableLocale}
-            columns={phoneColumns}
-            dataSource={data?.phones ?? []}
-          />
-        ) : null}
-      </Card>
+      <RecordTableSection
+        title={t('电话栏')}
+        expanded={phoneExpanded}
+        onToggle={() => setPhoneExpanded((value) => !value)}
+        onAdd={() => openRecordModal('phone')}
+        columns={phoneColumns}
+        dataSource={data?.phones ?? []}
+        locale={compactTableLocale}
+      />
 
-      <Card>
-        <div className={styles.sectionHeader}>
-          <span>{t('地址栏')}</span>
-          <div className={styles.sectionActions}>
-            <Button type="primary" onClick={() => openRecordModal('address')}>
-              {t('添加')}
-            </Button>
-            <Button
-              type="link"
-              onClick={() => setAddressExpanded((value) => !value)}
-            >
-              {addressExpanded ? t('收起') : t('展开')}
-            </Button>
-          </div>
-        </div>
-        {addressExpanded ? (
-          <ProTable<InfoRepairAddressRow>
-            rowKey="id"
-            search={false}
-            options={false}
-            pagination={false}
-            size="small"
-            locale={compactTableLocale}
-            columns={addressColumns}
-            dataSource={data?.addresses ?? []}
-          />
-        ) : null}
-      </Card>
+      <RecordTableSection
+        title={t('地址栏')}
+        expanded={addressExpanded}
+        onToggle={() => setAddressExpanded((value) => !value)}
+        onAdd={() => openRecordModal('address')}
+        columns={addressColumns}
+        dataSource={data?.addresses ?? []}
+        locale={compactTableLocale}
+      />
 
-      <Card>
-        <div className={styles.sectionHeader}>
-          <span>{t('外包栏')}</span>
-          <div className={styles.sectionActions}>
-            <Button type="primary" onClick={() => openRecordModal('outsoc')}>
-              {t('添加')}
-            </Button>
-            <Button
-              type="link"
-              onClick={() => setOutsocExpanded((value) => !value)}
-            >
-              {outsocExpanded ? t('收起') : t('展开')}
-            </Button>
-          </div>
-        </div>
-        {outsocExpanded ? (
-          <ProTable<InfoRepairOutsocRow>
-            rowKey="id"
-            search={false}
-            options={false}
-            pagination={false}
-            size="small"
-            locale={compactTableLocale}
-            columns={outsocColumns}
-            dataSource={data?.outsocs ?? []}
-          />
-        ) : null}
-      </Card>
+      <RecordTableSection
+        title={t('外包栏')}
+        expanded={outsocExpanded}
+        onToggle={() => setOutsocExpanded((value) => !value)}
+        onAdd={() => openRecordModal('outsoc')}
+        columns={outsocColumns}
+        dataSource={data?.outsocs ?? []}
+        locale={compactTableLocale}
+      />
 
       <Card>
         <div className={styles.sectionHeader}>{t('行政区域')}</div>
@@ -370,33 +304,33 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
             placeholder={t('省份')}
             allowClear
             value={selectedState}
+            onChange={(value) => void handleStateChange(value)}
             options={provinces.map((item) => ({
               value: item.code,
               label: item.name ?? item.code,
             }))}
-            onChange={(value) => void handleStateChange(value)}
           />
           <Select
             style={{ width: 140 }}
             placeholder={t('城市')}
             allowClear
             value={selectedCity}
+            onChange={(value) => void handleCityChange(value)}
             options={cities.map((item) => ({
               value: item.code,
               label: item.name ?? item.code,
             }))}
-            onChange={(value) => void handleCityChange(value)}
           />
           <Select
             style={{ width: 140 }}
             placeholder={t('区/镇')}
             allowClear
             value={selectedTown}
+            onChange={setSelectedTown}
             options={towns.map((item) => ({
               value: item.code,
               label: item.name ?? item.code,
             }))}
-            onChange={setSelectedTown}
           />
           <Input
             style={{ width: 180 }}
@@ -413,8 +347,8 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
           </Button>
         </Space>
         <ProTable<InfoRepairAdminAreaRow>
-          rowKey={(row) =>
-            `${row.stateName}-${row.cityName}-${row.townArea}-${row.villageStreet}`
+          rowKey={(row, index) =>
+            `${row.stateName}-${row.townArea}-${row.villageStreet}-${index}`
           }
           search={false}
           options={false}
@@ -428,10 +362,8 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
 
       <Card>
         <div className={styles.sectionHeader}>{t('社保、公积金')}</div>
-        <ProTable
-          rowKey={(row) =>
-            `${row.dataType}-${row.stateName}-${row.cityName}-${row.data}`
-          }
+        <ProTable<InfoRepairSecurityRow>
+          rowKey={(row, index) => `${row.dataType}-${row.data}-${index}`}
           search={false}
           options={false}
           pagination={false}
@@ -447,10 +379,10 @@ export const InfoRepairPanel: React.FC<InfoRepairPanelProps> = ({ tab }) => {
         <Space>
           <Select
             style={{ width: 220 }}
-            placeholder={t('请选择')}
+            placeholder={t('请选择信息修复状态')}
             value={repairStatus}
-            options={REPAIR_STATUS_OPTIONS}
             onChange={setRepairStatus}
+            options={labels.repairStatusOptions}
           />
           <Button
             type="primary"

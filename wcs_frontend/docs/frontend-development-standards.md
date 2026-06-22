@@ -80,3 +80,13 @@
 - `antd` 与 `ProComponents` 的通用国际化文案由应用根层统一接管。
 - `401` 时统一清会话并跳登录页。
 - 岗位切换属于统一会话能力，不允许页面内各自管理岗位状态。
+
+## 9. 任务详情 Tab 页
+
+任务详情壳内的动态 Tab 落在 `src/features/tab-page/<tabSlug>/`，规范见仓库根目录 `docs/standards/tab-page-development.md`。
+
+- **简单只读 Tab**：`index.tsx + api.ts + types.ts` 即可。
+- **复杂可编辑 Tab**（参考 `infoRepair`）：`index` → `use<Tab>Tab` → `<Tab>Panel` → `components/*Modal`；`constants.ts` + `use<Tab>Labels.ts` 处理枚举 i18n。
+- 复用 `src/features/tab-page/styles.ts`；弹窗分组 props（如 `recordModal` / `feedbackModal`）由 Hook 返回、入口 spread 挂载。
+- 列表审计列：`操作用户`、`操作时间` 分两列；不在 Tab 内单独建 `utils.ts` 放列构造器。
+- Tab 专用 API 放在同目录 `api.ts`；不要写入 `src/services/ant-design-pro/`。

@@ -61,3 +61,12 @@
 6. 在 `config/routes.ts` 加静态路由
 7. 在 auth 权限推导里补 URL 到权限 key 的映射
 8. 跑 `npm run tsc` 和 `npm run build`
+
+## 任务详情 Tab 页
+
+任务处理等工作台内的动态 Tab 见 `docs/standards/tab-page-development.md`。
+
+- 注册：`src/features/tab-page/registry.tsx`
+- 复杂 Tab 目录：`index` + `use<Tab>Tab` + `<Tab>Panel` + `components/`
+- 公共样式：`src/features/tab-page/styles.ts`
+- 参考：`src/features/tab-page/infoRepair/`
