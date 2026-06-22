@@ -74,7 +74,6 @@ const CarInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
 
   /**
    * 顶部历史记录点击“查看”后，直接用该行数据覆盖表单。
-   * 这样可以保持与旧页签 `showDetail(...)` 一致的交互，不需要重新请求后端。
    */
   const handleViewRow = (row: CarInfoRow) => {
     if (!caseId) {
