@@ -231,7 +231,7 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
         />
       </Section>
 
-      <Section title={`${t('其他')} ${t('联系电话')}`}>
+      <Section title={t('其他联系电话')}>
         <Table<CaseInfoOtherPhone>
           size="small"
           rowKey={(record, index) => `${record.role}-${record.name}-${record.phoneNo}-${index}`}
