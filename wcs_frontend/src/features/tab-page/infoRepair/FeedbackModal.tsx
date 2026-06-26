@@ -1,13 +1,24 @@
-import { type ProColumns, ProTable } from '@ant-design/pro-components';
+import {
+  type ProColumns,
+  ProForm,
+  ProFormSelect,
+  ProFormTextArea,
+  ProTable,
+} from '@ant-design/pro-components';
 import type { FormInstance } from 'antd';
-import { Form, Input, Modal, Select, Spin } from 'antd';
+import { Modal, Spin } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+  OUTSOC_VALID_LABEL_KEYS,
+  toLabelMap,
+  toSelectOptions,
+  VALID_LABEL_KEYS,
+} from '@/features/tab-page/infoRepair/constants';
 import type {
   FeedbackTarget,
   InfoRepairFeedbackDetail,
 } from '@/features/tab-page/infoRepair/types';
-import { useInfoRepairLabels } from '@/features/tab-page/infoRepair/useInfoRepairLabels';
 import { displayCodeLabel } from '@/utils';
 
 export type FeedbackModalProps = {
@@ -21,9 +32,7 @@ export type FeedbackModalProps = {
   onSubmit: () => void | Promise<void>;
 };
 
-/**
- * 电话/地址/外包记录的使用反馈弹窗，含历史反馈列表。
- */
+/** 电话/地址/外包记录的使用反馈弹窗，含历史反馈列表 */
 export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   open,
   target,
@@ -35,7 +44,16 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   onSubmit,
 }) => {
   const { t } = useTranslation();
-  const labels = useInfoRepairLabels();
+  const validLabels = useMemo(() => toLabelMap(VALID_LABEL_KEYS, t), [t]);
+  const outsocValidLabels = useMemo(
+    () => toLabelMap(OUTSOC_VALID_LABEL_KEYS, t),
+    [t],
+  );
+  const validOptions = useMemo(() => toSelectOptions(VALID_LABEL_KEYS, t), [t]);
+  const outsocValidOptions = useMemo(
+    () => toSelectOptions(OUTSOC_VALID_LABEL_KEYS, t),
+    [t],
+  );
 
   const historyColumns = useMemo(
     () => [
@@ -45,16 +63,14 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         render: (_: unknown, row: { isValid?: string | null }) =>
           displayCodeLabel(
             row.isValid ?? undefined,
-            target?.feedbackType === 'O'
-              ? labels.outsocValidLabels
-              : labels.validLabels,
+            target?.feedbackType === 'O' ? outsocValidLabels : validLabels,
           ),
       },
       { title: t('备注'), dataIndex: 'remark' },
       { title: t('操作用户'), dataIndex: 'updateUser' },
       { title: t('操作时间'), dataIndex: 'updateTime' },
     ],
-    [t, target?.feedbackType, labels.outsocValidLabels, labels.validLabels],
+    [t, target?.feedbackType, outsocValidLabels, validLabels],
   );
 
   return (
@@ -65,32 +81,30 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
       onCancel={onClose}
       onOk={() => void onSubmit()}
       confirmLoading={saving}
-      destroyOnClose
+      destroyOnHidden
     >
       <Spin spinning={loading}>
-        <Form
+        <ProForm
           form={form}
+          submitter={false}
           layout="horizontal"
           labelCol={{ span: 4 }}
-          wrapperCol={{ span: 24 }}
+          grid={false}
         >
-          <Form.Item
+          <ProFormSelect
             name="isValid"
             label={t('是否有效')}
             rules={[{ required: true }]}
-          >
-            <Select
-              options={
-                target?.feedbackType === 'O'
-                  ? labels.outsocValidOptions
-                  : labels.validOptions
-              }
-            />
-          </Form.Item>
-          <Form.Item name="remark" label={t('备注')}>
-            <Input.TextArea rows={3} />
-          </Form.Item>
-        </Form>
+            options={
+              target?.feedbackType === 'O' ? outsocValidOptions : validOptions
+            }
+          />
+          <ProFormTextArea
+            name="remark"
+            label={t('备注')}
+            fieldProps={{ rows: 3 }}
+          />
+        </ProForm>
         <ProTable
           rowKey={(row, index) => `${row.updateTime}-${index}`}
           search={false}

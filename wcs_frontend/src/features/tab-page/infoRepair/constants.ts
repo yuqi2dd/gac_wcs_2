@@ -36,3 +36,20 @@ export const SECURITY_TYPE_LABEL_KEYS: Record<string, string> = {
   SS: '社保',
   AF: '公积金',
 };
+
+export const toLabelMap = (
+  keys: Record<string, string>,
+  t: (key: string) => string,
+) =>
+  Object.fromEntries(
+    Object.entries(keys).map(([code, labelKey]) => [code, t(labelKey)]),
+  );
+
+export const toSelectOptions = (
+  keys: Record<string, string>,
+  t: (key: string) => string,
+) =>
+  Object.entries(keys).map(([value, labelKey]) => ({
+    value,
+    label: t(labelKey),
+  }));
