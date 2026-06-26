@@ -1,11 +1,10 @@
 import {
-  ProForm,
+  ModalForm,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
 } from '@ant-design/pro-components';
 import type { FormInstance } from 'antd';
-import { Modal } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -69,79 +68,86 @@ export const RecordFormModal: React.FC<RecordFormModalProps> = ({
           : t('添加外包公司栏信息');
 
   return (
-    <Modal
+    <ModalForm<PhoneSavePayload | AddressSavePayload | OutsocSavePayload>
+      form={form}
       open={open}
       title={title}
-      onCancel={onClose}
-      onOk={() => void onSubmit()}
-      confirmLoading={saving}
-      destroyOnHidden
+      modalProps={{
+        destroyOnHidden: true,
+        maskClosable: false,
+      }}
+      submitter={{
+        submitButtonProps: {
+          loading: saving,
+        },
+      }}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
+          onClose();
+        }
+      }}
+      onFinish={async () => {
+        await onSubmit();
+        return true;
+      }}
     >
-      <ProForm
-        form={form}
-        submitter={false}
-        layout="horizontal"
-        labelCol={{ span: 4 }}
-        grid={false}
-      >
-        <ProFormText name="caseId" hidden />
-        <ProFormText name="contractNo" hidden />
-        {kind === 'phone' || kind === 'address' ? (
-          <>
-            <ProFormSelect
-              name="role"
-              label={t('角色')}
-              rules={[{ required: true }]}
-              options={roleOptions}
-            />
-            <ProFormText
-              name="businessName"
-              label={t('名称')}
-              rules={[{ required: true }]}
-            />
-            <ProFormText
-              name={kind === 'phone' ? 'phoneType' : 'addressType'}
-              label={kind === 'phone' ? t('电话类型') : t('地址类型')}
-              rules={[{ required: true }]}
-            />
-            <ProFormText
-              name={kind === 'phone' ? 'phoneNbr' : 'addressDetail'}
-              label={kind === 'phone' ? t('电话号码') : t('联系地址')}
-              rules={[{ required: true }]}
-            />
-            <ProFormText
-              name="source"
-              label={t('来源')}
-              rules={[{ required: true }]}
-            />
-            <ProFormSelect
-              name="isValid"
-              label={t('是否有效')}
-              rules={[{ required: true }]}
-              options={validOptions}
-            />
-          </>
-        ) : (
-          <>
-            <ProFormText
-              name="outsocName"
-              label={t('外包公司')}
-              rules={[{ required: true }]}
-            />
-            <ProFormSelect
-              name="isValid"
-              label={t('是否有效')}
-              rules={[{ required: true }]}
-              options={outsocValidOptions}
-            />
-          </>
-        )}
-        <ProFormTextArea
-          name="remark"
-          label={t('备注')}
-          fieldProps={{ rows: 3 }}
-        />
-      </ProForm>
-    </Modal>
+      <ProFormText name="caseId" hidden />
+      <ProFormText name="contractNo" hidden />
+      {kind === 'phone' || kind === 'address' ? (
+        <>
+          <ProFormSelect
+            name="role"
+            label={t('角色')}
+            rules={[{ required: true }]}
+            options={roleOptions}
+          />
+          <ProFormText
+            name="businessName"
+            label={t('名称')}
+            rules={[{ required: true }]}
+          />
+          <ProFormText
+            name={kind === 'phone' ? 'phoneType' : 'addressType'}
+            label={kind === 'phone' ? t('电话类型') : t('地址类型')}
+            rules={[{ required: true }]}
+          />
+          <ProFormText
+            name={kind === 'phone' ? 'phoneNbr' : 'addressDetail'}
+            label={kind === 'phone' ? t('电话号码') : t('联系地址')}
+            rules={[{ required: true }]}
+          />
+          <ProFormText
+            name="source"
+            label={t('来源')}
+            rules={[{ required: true }]}
+          />
+          <ProFormSelect
+            name="isValid"
+            label={t('是否有效')}
+            rules={[{ required: true }]}
+            options={validOptions}
+          />
+        </>
+      ) : (
+        <>
+          <ProFormText
+            name="outsocName"
+            label={t('外包公司')}
+            rules={[{ required: true }]}
+          />
+          <ProFormSelect
+            name="isValid"
+            label={t('是否有效')}
+            rules={[{ required: true }]}
+            options={outsocValidOptions}
+          />
+        </>
+      )}
+      <ProFormTextArea
+        name="remark"
+        label={t('备注')}
+        fieldProps={{ rows: 3 }}
+      />
+    </ModalForm>
   );
 };

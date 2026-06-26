@@ -1,12 +1,12 @@
 import {
+  ModalForm,
   type ProColumns,
-  ProForm,
   ProFormSelect,
   ProFormTextArea,
   ProTable,
 } from '@ant-design/pro-components';
 import type { FormInstance } from 'antd';
-import { Modal, Spin } from 'antd';
+import { Spin } from 'antd';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -74,37 +74,44 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   );
 
   return (
-    <Modal
+    <ModalForm<{ isValid: string; remark?: string }>
+      form={form}
       open={open}
       title={t('使用反馈')}
-      width={900}
-      onCancel={onClose}
-      onOk={() => void onSubmit()}
-      confirmLoading={saving}
-      destroyOnHidden
+      modalProps={{
+        destroyOnHidden: true,
+        maskClosable: false,
+        width: 900,
+      }}
+      submitter={{
+        submitButtonProps: {
+          loading: saving,
+        },
+      }}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
+          onClose();
+        }
+      }}
+      onFinish={async () => {
+        await onSubmit();
+        return true;
+      }}
     >
       <Spin spinning={loading}>
-        <ProForm
-          form={form}
-          submitter={false}
-          layout="horizontal"
-          labelCol={{ span: 4 }}
-          grid={false}
-        >
-          <ProFormSelect
-            name="isValid"
-            label={t('是否有效')}
-            rules={[{ required: true }]}
-            options={
-              target?.feedbackType === 'O' ? outsocValidOptions : validOptions
-            }
-          />
-          <ProFormTextArea
-            name="remark"
-            label={t('备注')}
-            fieldProps={{ rows: 3 }}
-          />
-        </ProForm>
+        <ProFormSelect
+          name="isValid"
+          label={t('是否有效')}
+          rules={[{ required: true }]}
+          options={
+            target?.feedbackType === 'O' ? outsocValidOptions : validOptions
+          }
+        />
+        <ProFormTextArea
+          name="remark"
+          label={t('备注')}
+          fieldProps={{ rows: 3 }}
+        />
         <ProTable
           rowKey={(row, index) => `${row.updateTime}-${index}`}
           search={false}
@@ -117,6 +124,6 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           dataSource={detail?.history ?? []}
         />
       </Spin>
-    </Modal>
+    </ModalForm>
   );
 };

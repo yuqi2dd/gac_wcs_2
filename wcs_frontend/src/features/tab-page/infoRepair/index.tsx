@@ -54,12 +54,14 @@ import type {
   InfoRepairTabDto,
   RecordKind,
 } from '@/features/tab-page/infoRepair/types';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 import { displayCodeLabel } from '@/utils';
 
 const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
   detail,
 }) => {
   const { t } = useTranslation();
+  const { styles } = useTabPageStyles();
   const [form] = Form.useForm();
   const [feedbackForm] = Form.useForm<{ isValid: string; remark?: string }>();
 
@@ -527,7 +529,7 @@ const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
 
   return (
     <>
-      <Space direction="vertical" size={16} style={{ display: 'flex' }}>
+      <div className={styles.root}>
         <Card title={t('贷款信息')} size="small">
           <FieldGrid
             fields={[
@@ -734,7 +736,7 @@ const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
             </Button>
           </Space>
         </Card>
-      </Space>
+      </div>
 
       <RecordFormModal
         open={recordModalOpen}

@@ -285,10 +285,11 @@ public class InfoRepairTabService {
         String caseId = WcsValidation.requireText(request == null ? null : request.caseId(), BAD_REQUEST, "caseId 不能为空");
         String feedbackId = WcsValidation.requireText(request.feedbackId(), BAD_REQUEST, "feedbackId 不能为空");
         String feedbackType = WcsValidation.requireText(request.feedbackType(), BAD_REQUEST, "feedbackType 不能为空");
+        String isValid = WcsValidation.requireText(request.isValid(), BAD_REQUEST, "isValid 不能为空");
         requireFeedbackType(feedbackType);
         CaseSumNew caseSum = loadCaseSum(caseId);
-        syncSourceRecord(feedbackType, feedbackId, request.isValid(), request.remark());
-        appendFeedbackHistory(caseSum, feedbackId, feedbackType, request.isValid(), request.remark());
+        syncSourceRecord(feedbackType, feedbackId, isValid, request.remark());
+        appendFeedbackHistory(caseSum, feedbackId, feedbackType, isValid, request.remark());
         return feedbackDetail(caseId, feedbackId, feedbackType);
     }
 
