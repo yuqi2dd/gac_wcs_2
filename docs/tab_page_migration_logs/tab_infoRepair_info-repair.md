@@ -78,24 +78,16 @@
 
 ## New implementation
 
-- 前端（**复杂可编辑 tab 参考模板**）
+- 前端
   - 注册表: `wcs_frontend/src/features/tab-page/registry.tsx`
-  - 入口: `wcs_frontend/src/features/tab-page/infoRepair/index.tsx`（Empty + Skeleton + 组装）
-  - Hook: `useInfoRepairTab.ts`（状态、API、弹窗逻辑）
-  - 视图: `InfoRepairPanel.tsx`（主面板）
-  - 弹窗: `components/RecordFormModal.tsx`、`components/FeedbackModal.tsx`
-  - 共用区块: `components/RecordTableSection.tsx`
-  - 枚举 i18n: `constants.ts`（code → i18n key）+ `useInfoRepairLabels.ts`
-  - 展示辅助: `formatLabel` 等放在 Panel / Modal 内；表格审计列分为 `updateUser`、`updateTime`
-  - API / 类型: `api.ts`、`types.ts`
-  - 公共样式: `wcs_frontend/src/features/tab-page/styles.ts`（`useTabPageStyles`）
+  - 组件: `wcs_frontend/src/features/tab-page/infoRepair/index.tsx`
+  - API: `wcs_frontend/src/features/tab-page/infoRepair/api.ts`
+  - 类型: `wcs_frontend/src/features/tab-page/infoRepair/types.ts`
 - 后端
   - Controller: `InfoRepairTabController`
   - Service: `InfoRepairTabService`
   - DTO: `InfoRepairTabDto`
   - Requests: `InfoRepairTabRequests`
-  - 写操作用户上下文: Service 内 `CurrentRequestContextService.currentUserId()`（Controller 不传 header）
-  - 错误码前缀: `INFO_REPAIR_*`（校验 `INFO_REPAIR_BAD_REQUEST`，案件 `INFO_REPAIR_CASE_NOT_FOUND`）
 - 接口
   - `GET /case-manager/tabs/info-repair/detail`
   - `PUT /case-manager/tabs/info-repair/car-remark`
@@ -125,19 +117,7 @@
 
 ## Verification checklist
 
-- 后端单元测试: `InfoRepairTabServiceTest`（）
+- 后端单元测试: `InfoRepairTabServiceTest`（本地 Maven 因既有 `wcs_base`/`wcs_web` 编译环境问题未能完整执行）
 - 前端 Biome: `infoRepair` 目录与 `registry.tsx` 已通过
 - 前端 tsc: 仓库内存在与本次改动无关的既有 TS 报错（`repossHandleInfo`、`process-definition`）
 - 人工联调: 待执行
-
-## 后续 tab 复制清单
-
-1. **前端结构**: `index`（薄入口）→ `useXxxTab` hook → `XxxPanel` → `components/*Modal`；`api.ts` + `types.ts` 分离
-2. **样式**: 复用 `tab-page/styles.ts` 的 `sectionHeader` / `sectionActions` / `rootDense`
-3. **枚举 i18n**: `constants.ts` 存 code→key，`useXxxLabels` hook 内 `t()` 生成 options
-4. **表格审计列**: `操作用户`、`操作时间` 分列，不合并为一列
-5. **后端分层**: `XxxTabController` / `XxxTabService` / `XxxTabDto` + `XxxTabRequests`
-6. **写操作**: `validate* → apply* → save → return detail()`；用户 ID 用 `CurrentRequestContextService`
-7. **错误码**: 模块前缀统一（如 `INFO_REPAIR_BAD_REQUEST`），避免通用 `VALIDATION_ERROR`
-8. **SME 多合同**: 读/写 API 均传递 `contractNo`，Service 内 `resolveContractNo` fail-fast
-9. **单测**: 至少覆盖 detail、create、update mismatch、模块特有分支

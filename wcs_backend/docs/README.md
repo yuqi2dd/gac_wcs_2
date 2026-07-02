@@ -7,25 +7,19 @@
 1. `docs/README.md`
 2. `wcs_backend/AGENT.md`
 3. `wcs_backend/docs/standards/backend-layering.md`
-4. **任务详情 Tab 页**：仓库根目录 `docs/standards/tab-page-development.md`
-5. `wcs_backend/docs/standards/tool-migration.md`
-6. `wcs_backend/docs/standards/rest-api.md`
-7. `wcs_backend/docs/standards/persistence-oracle.md`
-8. `wcs_backend/docs/standards/security-logging-exception.md`
-9. `wcs_backend/docs/standards/commenting.md`
-10. `wcs_backend/docs/standards/testing.md`
-11. 目标菜单迁移日志、Tab 迁移日志和目标代码目录。
+4. `wcs_backend/docs/standards/tool-migration.md`
+5. `wcs_backend/docs/standards/rest-api.md`
+6. `wcs_backend/docs/standards/persistence-oracle.md`
+7. `wcs_backend/docs/standards/security-logging-exception.md`
+8. `wcs_backend/docs/standards/commenting.md`
+9. `wcs_backend/docs/standards/testing.md`
+10. 目标菜单迁移日志和目标代码目录。
 
 ## 工程边界
 
 - `wcs_base`: 公共模型、异常、数据库访问、迁移复用代码。
-- `wcs_web`: REST Controller、DTO、Security、Swagger、Filter、Web 配置；任务详情 Tab 在 `tabpage/` 包。
+- `wcs_web`: REST Controller、DTO、Security、Swagger、Filter、Web 配置。
 - `wcs_batch`: 批处理启动和未来批任务能力。
-
-## 规范索引
-
-- Tab 页（速查）：`docs/standards/tab-page-development.md`
-- Tab 页（完整）：仓库根目录 `docs/standards/tab-page-development.md`
 
 ## 常用验证
 

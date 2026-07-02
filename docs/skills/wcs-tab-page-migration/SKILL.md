@@ -12,15 +12,14 @@ Use this skill for one legacy tab page at a time. Treat `WCS/` as read-only sour
 Read in this order before changing code:
 
 1. `docs/README.md`
-2. `docs/standards/tab-page-development.md`
-3. `docs/standards/wcs-migration-workflow.md`
-4. `WCS/README.md`
-5. `docs/standards/api-contract.md`
-6. `docs/standards/backend-data-access.md`
-7. `docs/standards/commenting.md`
-8. `references/old_tab_page.md`
-9. `docs/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
-10. Existing tab migration log, if present.
+2. `docs/standards/wcs-migration-workflow.md`
+3. `WCS/README.md`
+4. `docs/standards/api-contract.md`
+5. `docs/standards/backend-data-access.md`
+6. `docs/standards/commenting.md`
+7. `references/old_tab_page.md`
+8. `docs/menu_migration_logs/0000000201_任务处理_default-case-manager-collection-tasks.md` when migrating task handling tabs.
+9. Existing tab migration log, if present.
 
 ## Commenting Requirement
 
@@ -118,27 +117,6 @@ Map the old JSP tab to a new React tab component, not to an iframe.
 - Keep unregistered tabs visible but disabled or rendered as a clear "recognized but not migrated" placeholder.
 - Reuse Ant Design Pro patterns already present in `wcs_frontend/src/features/case-manager/collection-tasks/`.
 - Add frontend types and API functions beside the target feature unless a shared case-detail module already exists.
-
-### Complex Editable Tab Structure (reference: `infoRepair`)
-
-For tabs with CRUD, modals, and multiple sections, prefer the `infoRepair` layout over a single large `index.tsx`:
-
-```text
-features/tab-page/<tabSlug>/
-  index.tsx              # Empty + Skeleton + compose Panel + Modals
-  use<Tab>Tab.ts         # state, API calls, modal handlers
-  <Tab>Panel.tsx         # main view (tables, forms, read-only blocks)
-  components/            # RecordFormModal, FeedbackModal, RecordTableSection, ...
-  api.ts / types.ts
-  constants.ts           # enum code -> i18n key
-  use<Tab>Labels.ts      # hook: t() -> labels / Select options
-```
-
-小型展示辅助（如 `formatLabel`）放在 `Panel` / `Modal` 内即可，不必单独抽 `utils.ts`。表格审计列按字段分列（如 `updateUser`、`updateTime`），与 `FeedbackModal` 历史表保持一致。
-
-Also reuse `features/tab-page/styles.ts` (`useTabPageStyles`) for section headers and layout.
-
-Backend write operations: `CurrentRequestContextService` in Service (not `X-User-Id` in Controller); error codes with module prefix (`INFO_REPAIR_*`); 
 
 ## SQL Update Rules
 
