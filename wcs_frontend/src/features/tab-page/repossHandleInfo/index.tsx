@@ -1,4 +1,16 @@
+import {
+  type ProColumns,
+  ProForm,
+  ProFormDatePicker,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea,
+  ProTable,
+} from '@ant-design/pro-components';
+import { FieldGrid } from '@/components/FieldGrid';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
+import { BuyerPriceFormModal } from '@/features/tab-page/repossHandleInfo/BuyerPriceFormModal';
+import { EstimateFormModal } from '@/features/tab-page/repossHandleInfo/EstimateFormModal';
 import {
   createBuyerPrice,
   createEstimate,
@@ -19,109 +31,44 @@ import type {
   AttachmentRow,
   BuyerPriceRow,
   EstimateRow,
+  MemoRow,
   RepossEntryForm,
   RepossHandleInfoOption,
   RepossHandleInfoTabDto,
   RepossProcessForm,
   RepossPutForm,
+  SaveBuyerPriceRequest,
+  SaveEstimateRequest,
 } from '@/features/tab-page/repossHandleInfo/types';
+import { useTabPageStyles } from '@/features/tab-page/styles';
+import { saveBlob } from '@/utils/file';
+import type { UploadFile } from 'antd/es/upload/interface';
 import {
   Button,
   Card,
-  Descriptions,
   Empty,
   Form,
   Input,
-  List,
-  Modal,
   Select,
   Skeleton,
   Space,
-  Table,
   Tag,
   Upload,
   message,
 } from 'antd';
-import type { UploadFile } from 'antd/es/upload/interface';
-import { createStyles } from 'antd-style';
-import dayjs from 'dayjs';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const { TextArea } = Input;
-
-const useStyles = createStyles(({ token, css }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  cardBody: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  formGrid: css`
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0 16px;
-  `,
-  wideItem: css`
-    grid-column: 1 / -1;
-  `,
-  toolbar: css`
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  `,
-  summaryGrid: css`
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-  `,
-  summaryBlock: css`
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid ${token.colorBorderSecondary};
-    background: ${token.colorFillAlter};
-  `,
-  summaryLabel: css`
-    color: ${token.colorTextSecondary};
-    margin-bottom: 6px;
-  `,
-  summaryValue: css`
-    font-size: 18px;
-    font-weight: 600;
-  `,
-  uploadBar: css`
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-  `,
-  readonlyBox: css`
-    padding: 8px 12px;
-    border-radius: 6px;
-    background: ${token.colorFillQuaternary};
-    color: ${token.colorTextSecondary};
-  `,
-}));
-
-type EstimateModalValues = {
-  assessCompany?: string;
-  assessPrice?: string;
-  estimateDate?: string;
-  assessRecord?: string;
-  assessMode?: string;
-};
-
-type BuyerPriceModalValues = {
-  buyerName?: string;
-  buyerPrice?: string;
-  buyerPhone?: string;
-  buyerPriceDate?: string;
-  buyerPriceMode?: string;
+const EMPTY_OPTIONS = {
+  carSourceOptions: [],
+  idTypeOptions: [],
+  parkingStationProOptions: [],
+  carHandleModeOptions: [],
+  assessModeOptions: [],
+  buyerPriceModeOptions: [],
+  assessCompanyOptions: [],
+  attachmentTypeOptions: [],
+  booleanOptions: [],
 };
 
 const optionItems = (options?: RepossHandleInfoOption[]) =>
@@ -130,26 +77,18 @@ const optionItems = (options?: RepossHandleInfoOption[]) =>
     label: option.label,
   }));
 
-const saveBlob = (blob: Blob, fileName: string) => {
-  const url = window.URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = fileName;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.URL.revokeObjectURL(url);
-};
-
-const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
+const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
+  detail,
+}) => {
   const { t } = useTranslation();
-  const { styles, cx } = useStyles();
+  const { styles } = useTabPageStyles();
   const [entryForm] = Form.useForm<RepossEntryForm>();
   const [processForm] = Form.useForm<RepossProcessForm>();
   const [putForm] = Form.useForm<RepossPutForm>();
-  const [estimateForm] = Form.useForm<EstimateModalValues>();
-  const [buyerPriceForm] = Form.useForm<BuyerPriceModalValues>();
+  const [estimateForm] = Form.useForm<SaveEstimateRequest>();
+  const [buyerPriceForm] = Form.useForm<SaveBuyerPriceRequest>();
   const [memoForm] = Form.useForm<{ repossMemo: string }>();
+
   const [data, setData] = useState<RepossHandleInfoTabDto>();
   const [loading, setLoading] = useState(false);
   const [savingSection, setSavingSection] = useState<string>();
@@ -161,10 +100,11 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
   const [selectedAtmtType, setSelectedAtmtType] = useState<string>();
   const [uploadFiles, setUploadFiles] = useState<UploadFile[]>([]);
 
-  const caseId = detail.caseId;
+  const caseId = detail.caseId ?? undefined;
   const positionId = detail.positionId ?? undefined;
+  const tableLocale = useMemo(() => ({ emptyText: t('暂无数据') }), [t]);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!caseId) {
       return;
     }
@@ -181,49 +121,38 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
     } finally {
       setLoading(false);
     }
-  };
+  }, [caseId, positionId]);
 
   useEffect(() => {
     void loadData();
-  }, [caseId, positionId]);
+  }, [loadData]);
 
   const editable = data?.editable ?? false;
-
-  const basicItems = useMemo(
-    () => [
-      { key: 'customerName', label: t('客户姓名'), children: data?.basicInfo.customerName || '-' },
-      { key: 'contractNo', label: t('合同号'), children: data?.basicInfo.contractNo || '-' },
-      { key: 'occupation', label: t('职业'), children: data?.basicInfo.occupation || '-' },
-      { key: 'financedAmt', label: t('融资额'), children: data?.basicInfo.financedAmt || '-' },
-      { key: 'cashDepositAmt', label: t('首付款'), children: data?.basicInfo.cashDepositAmt || '-' },
-      { key: 'cashDepositPct', label: t('首付比例'), children: data?.basicInfo.cashDepositPct || '-' },
-      { key: 'rentalTerms', label: t('租赁期数'), children: data?.basicInfo.rentalTerms || '-' },
-      { key: 'paidTerms', label: t('已还期数'), children: data?.basicInfo.paidTerms || '-' },
-      { key: 'totalPrincipalOut', label: t('剩余本金'), children: data?.basicInfo.totalPrincipalOut || '-' },
-      { key: 'debtInt', label: t('拖欠利息'), children: data?.basicInfo.debtInt || '-' },
-      { key: 'etPenaltyEt', label: t('罚息'), children: data?.basicInfo.etPenaltyEt || '-' },
-      { key: 'earlyPayoutCharges', label: t('提前结清费用'), children: data?.basicInfo.earlyPayoutCharges || '-' },
-      { key: 'chargeAmt', label: t('催收费'), children: data?.basicInfo.chargeAmt || '-' },
-      { key: 'litigationFee', label: t('诉讼费'), children: data?.basicInfo.litigationFee || '-' },
-      { key: 'residueTotalAmt', label: t('剩余总欠款'), children: data?.basicInfo.residueTotalAmt || '-' },
-    ],
-    [data?.basicInfo, t],
-  );
+  const options = data?.options ?? EMPTY_OPTIONS;
 
   const openEstimateModal = (row?: EstimateRow) => {
     setEditingEstimate(row);
+    estimateForm.resetFields();
     estimateForm.setFieldsValue({
       assessCompany: row?.assessCompany ?? undefined,
       assessPrice: row?.assessPrice ?? undefined,
       estimateDate: row?.estimateDate ?? undefined,
-      assessRecord: row?.assessRecord === '是' ? 'Y' : row?.assessRecord === '否' ? 'N' : undefined,
+      assessRecord:
+        row?.assessRecord === '是' ? 'Y' : row?.assessRecord === '否' ? 'N' : undefined,
       assessMode: row?.assessMode ?? undefined,
     });
     setEstimateModalOpen(true);
   };
 
+  const closeEstimateModal = () => {
+    setEstimateModalOpen(false);
+    setEditingEstimate(undefined);
+    estimateForm.resetFields();
+  };
+
   const openBuyerPriceModal = (row?: BuyerPriceRow) => {
     setEditingBuyerPrice(row);
+    buyerPriceForm.resetFields();
     buyerPriceForm.setFieldsValue({
       buyerName: row?.buyerName ?? undefined,
       buyerPrice: row?.buyerPrice ?? undefined,
@@ -232,6 +161,12 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
       buyerPriceMode: row?.buyerPriceMode ?? undefined,
     });
     setBuyerPriceModalOpen(true);
+  };
+
+  const closeBuyerPriceModal = () => {
+    setBuyerPriceModalOpen(false);
+    setEditingBuyerPrice(undefined);
+    buyerPriceForm.resetFields();
   };
 
   const handleSaveEntry = async () => {
@@ -278,17 +213,23 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
     if (!caseId) {
       return;
     }
+    const payload: SaveEstimateRequest = {
+      caseId,
+      assessCompany: values.assessCompany,
+      assessPrice: values.assessPrice,
+      estimateDate: values.estimateDate,
+      assessRecord: values.assessRecord,
+      assessMode: values.assessMode,
+    };
     setSavingSection('estimate');
     try {
       if (editingEstimate?.estimateId) {
-        await updateEstimate(editingEstimate.estimateId, { caseId, ...values });
+        await updateEstimate(editingEstimate.estimateId, payload);
       } else {
-        await createEstimate({ caseId, ...values });
+        await createEstimate(payload);
       }
       message.success(t('评估记录已保存'));
-      setEstimateModalOpen(false);
-      estimateForm.resetFields();
-      setEditingEstimate(undefined);
+      closeEstimateModal();
       await loadData();
     } finally {
       setSavingSection(undefined);
@@ -306,17 +247,23 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
     if (!caseId) {
       return;
     }
+    const payload: SaveBuyerPriceRequest = {
+      caseId,
+      buyerName: values.buyerName,
+      buyerPrice: values.buyerPrice,
+      buyerPhone: values.buyerPhone,
+      buyerPriceDate: values.buyerPriceDate,
+      buyerPriceMode: values.buyerPriceMode,
+    };
     setSavingSection('buyerPrice');
     try {
       if (editingBuyerPrice?.buyerPriceId) {
-        await updateBuyerPrice(editingBuyerPrice.buyerPriceId, { caseId, ...values });
+        await updateBuyerPrice(editingBuyerPrice.buyerPriceId, payload);
       } else {
-        await createBuyerPrice({ caseId, ...values });
+        await createBuyerPrice(payload);
       }
       message.success(t('报价记录已保存'));
-      setBuyerPriceModalOpen(false);
-      buyerPriceForm.resetFields();
-      setEditingBuyerPrice(undefined);
+      closeBuyerPriceModal();
       await loadData();
     } finally {
       setSavingSection(undefined);
@@ -381,233 +328,480 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
     await loadData();
   };
 
+  const estimateColumns = useMemo<ProColumns<EstimateRow>[]>(
+    () => [
+      { title: t('评估公司'), dataIndex: 'assessCompany' },
+      { title: t('评估价格'), dataIndex: 'assessPrice' },
+      { title: t('评估日期'), dataIndex: 'estimateDate' },
+      { title: t('有无评估报告'), dataIndex: 'assessRecord' },
+      { title: t('评估方式'), dataIndex: 'assessMode' },
+      {
+        title: t('操作'),
+        render: (_, row) =>
+          editable ? (
+            <Space size={4}>
+              <Button type="link" size="small" onClick={() => openEstimateModal(row)}>
+                {t('编辑')}
+              </Button>
+              <Button
+                type="link"
+                size="small"
+                danger
+                onClick={() => void handleDeleteEstimate(row)}
+              >
+                {t('删除')}
+              </Button>
+            </Space>
+          ) : null,
+      },
+    ],
+    [editable, t],
+  );
+
+  const buyerPriceColumns = useMemo<ProColumns<BuyerPriceRow>[]>(
+    () => [
+      { title: t('报价人'), dataIndex: 'buyerName' },
+      { title: t('报价'), dataIndex: 'buyerPrice' },
+      { title: t('联系电话'), dataIndex: 'buyerPhone' },
+      { title: t('报价日期'), dataIndex: 'buyerPriceDate' },
+      { title: t('报价模式'), dataIndex: 'buyerPriceModeLabel' },
+      {
+        title: t('操作'),
+        render: (_, row) =>
+          editable ? (
+            <Space size={4}>
+              <Button type="link" size="small" onClick={() => openBuyerPriceModal(row)}>
+                {t('编辑')}
+              </Button>
+              <Button
+                type="link"
+                size="small"
+                danger
+                onClick={() => void handleDeleteBuyerPrice(row)}
+              >
+                {t('删除')}
+              </Button>
+            </Space>
+          ) : null,
+      },
+    ],
+    [editable, t],
+  );
+
+  const memoColumns = useMemo<ProColumns<MemoRow>[]>(
+    () => [
+      { title: t('操作用户'), dataIndex: 'operator', width: 160 },
+      { title: t('操作时间'), dataIndex: 'createTime', width: 180 },
+      { title: t('备注内容'), dataIndex: 'memoContent', ellipsis: true },
+    ],
+    [t],
+  );
+
+  const attachmentColumns = useMemo<ProColumns<AttachmentRow>[]>(
+    () => [
+      { title: t('附件类型'), dataIndex: 'atmtTypeName' },
+      { title: t('文件名'), dataIndex: 'realName', ellipsis: true },
+      { title: t('上传人'), dataIndex: 'uploadUserId' },
+      { title: t('岗位'), dataIndex: 'uploadPosition' },
+      { title: t('上传时间'), dataIndex: 'uploadTime', width: 180 },
+      {
+        title: t('操作'),
+        render: (_, row) => (
+          <Space size={4}>
+            <Button
+              type="link"
+              size="small"
+              onClick={() => void handleDownloadAttachment(row)}
+            >
+              {t('下载')}
+            </Button>
+            {editable ? (
+              <Button
+                type="link"
+                size="small"
+                danger
+                onClick={() => void handleDeleteAttachment(row)}
+              >
+                {t('删除')}
+              </Button>
+            ) : null}
+          </Space>
+        ),
+      },
+    ],
+    [editable, t],
+  );
+
   if (!caseId) {
     return <Empty description={t('当前任务缺少案件ID，无法加载车辆处置。')} />;
   }
 
   if (loading && !data) {
-    return <Skeleton active paragraph={{ rows: 12 }} />;
+    return <Skeleton active paragraph={{ rows: 8 }} />;
   }
 
   return (
-    <div className={styles.root}>
-      <Card
-        title={t('基本信息')}
-        extra={editable ? <Tag color="processing">{t('可编辑')}</Tag> : <Tag>{t('只读')}</Tag>}
-      >
-        <Descriptions column={3} items={basicItems} />
-      </Card>
-
-      <Card title={t('汇总信息')}>
-        <div className={styles.summaryGrid}>
-          <div className={styles.summaryBlock}>
-            <div className={styles.summaryLabel}>{t('红皮书价格')}</div>
-            <div className={styles.summaryValue}>{data?.summary.redBookPrice || '-'}</div>
-          </div>
-          <div className={styles.summaryBlock}>
-            <div className={styles.summaryLabel}>{t('平均评估价')}</div>
-            <div className={styles.summaryValue}>{data?.summary.averageEstimate || '-'}</div>
-          </div>
-          <div className={styles.summaryBlock}>
-            <div className={styles.summaryLabel}>{t('成交价差额')}</div>
-            <div className={styles.summaryValue}>{data?.summary.distanceAmt || '-'}</div>
-          </div>
-          <div className={styles.summaryBlock}>
-            <div className={styles.summaryLabel}>{t('价差比例')}</div>
-            <div className={styles.summaryValue}>{data?.summary.distancePercent || '-'}</div>
-          </div>
-        </div>
-      </Card>
-
-      <Card title={t('收车信息')} extra={editable ? <Button type="primary" loading={savingSection === 'entry'} onClick={() => void handleSaveEntry()}>{t('保存')}</Button> : null}>
-        <div className={styles.cardBody}>
-          <Form form={entryForm} layout="vertical" disabled={!editable}>
-            <div className={styles.formGrid}>
-              <Form.Item name="vehicleRegNbr" label={t('车牌号')}><Input /></Form.Item>
-              <Form.Item name="carStyle" label={t('车型')}><Input /></Form.Item>
-              <Form.Item name="vinNbr" label={t('车架号')}><Input /></Form.Item>
-              <Form.Item name="color" label={t('颜色')}><Input /></Form.Item>
-              <Form.Item name="carEngineNbr" label={t('发动机号')}><Input /></Form.Item>
-              <Form.Item name="carSource" label={t('车辆来源')}><Select allowClear options={optionItems(data?.options.carSourceOptions)} /></Form.Item>
-              <Form.Item name="signDate" label={t('签收日期')}><Input placeholder="YYYY-MM-DD" /></Form.Item>
-              <Form.Item name="keliometer" label={t('公里数')}><Input /></Form.Item>
-              <Form.Item name="carPrice" label={t('车辆价格')}><Input /></Form.Item>
-              <Form.Item name="idType" label={t('证件类型')}><Select allowClear options={optionItems(data?.options.idTypeOptions)} /></Form.Item>
-              <Form.Item name="quantityKey" label={t('钥匙数量')}><Input /></Form.Item>
-              <Form.Item name="keyManager" label={t('钥匙保管人')}><Input /></Form.Item>
-              <Form.Item name="keyManagerPhone" label={t('保管人电话')}><Input /></Form.Item>
-              <Form.Item name="parkingFees" label={t('停车费')}><Input /></Form.Item>
-              <Form.Item name="repossPerson" label={t('收车人')}><Input /></Form.Item>
-              <Form.Item name="parkingLocation" label={t('停放地点')}><Input /></Form.Item>
-              <Form.Item name="parkingCity" label={t('停放城市')}><Input /></Form.Item>
-              <Form.Item name="parkingStationPro" label={t('停放属性')}><Select allowClear options={optionItems(data?.options.parkingStationProOptions)} /></Form.Item>
-              <Form.Item name="parkingStationInfo" label={t('停放点说明')}><Input /></Form.Item>
-              <Form.Item name="repossDate" label={t('收车日期')}><Input placeholder="YYYY-MM-DD" /></Form.Item>
-              <Form.Item name="repossDays" label={t('收车天数')}><Input /></Form.Item>
-              <Form.Item name="carSituation" label={t('车辆状况')} className={styles.wideItem}><TextArea rows={3} /></Form.Item>
-              <Form.Item name="custRemainGoods" label={t('客户遗留物品')} className={styles.wideItem}><TextArea rows={3} /></Form.Item>
-            </div>
-          </Form>
-        </div>
-      </Card>
-
-      <Card title={t('车辆处置信息')} extra={editable ? <Button type="primary" loading={savingSection === 'process'} onClick={() => void handleSaveProcess()}>{t('保存')}</Button> : null}>
-        <div className={styles.cardBody}>
-          <Form form={processForm} layout="vertical" disabled={!editable}>
-            <div className={styles.formGrid}>
-              <Form.Item name="collectionPart" label={t('收车部位')}><Input /></Form.Item>
-              <Form.Item name="collectionPartInfo" label={t('收车部位说明')}><Input /></Form.Item>
-              <Form.Item name="repossInfoOperator" label={t('经办人')}><Input /></Form.Item>
-              <Form.Item name="clinchPrice" label={t('成交价')}><Input /></Form.Item>
-              <Form.Item label={t('最高报价')}><Input value={processForm.getFieldValue('highestPrice') || ''} disabled /></Form.Item>
-              <Form.Item name="carSellTime" label={t('卖车时间')}><Input placeholder="YYYY-MM-DD" /></Form.Item>
-              <Form.Item label={t('卖车天数')}><Input value={processForm.getFieldValue('sellVehicleDays') || ''} disabled /></Form.Item>
-              <Form.Item label={t('偏离标准卖车天数')}><Input value={processForm.getFieldValue('daysFromStandardSell') || ''} disabled /></Form.Item>
-              <Form.Item name="carHandleMode" label={t('处置方式')}><Select allowClear options={optionItems(data?.options.carHandleModeOptions)} /></Form.Item>
-              <Form.Item name="carPutTime" label={t('车辆停放时间')}><Input placeholder="YYYY-MM-DD" /></Form.Item>
-              <Form.Item name="dischargeMode" label={t('清偿方式')}><Input /></Form.Item>
-              <Form.Item name="buyerName" label={t('买方姓名')}><Input /></Form.Item>
-              <Form.Item name="buyerPhone" label={t('买方电话')}><Input /></Form.Item>
-              <Form.Item name="buyerId" label={t('买方证件号')}><Input /></Form.Item>
-              <Form.Item name="buyerWorkUnit" label={t('买方工作单位')}><Input /></Form.Item>
-              <Form.Item name="reduceFees" label={t('减免费用')}><Input /></Form.Item>
-              <Form.Item name="reduceInt" label={t('减免利息')}><Input /></Form.Item>
-              <Form.Item name="writeOffInt" label={t('核销利息')}><Input /></Form.Item>
-              <Form.Item name="writeOffBalance" label={t('核销本金')}><Input /></Form.Item>
-              <Form.Item label={t('成交价差额')}><Input value={processForm.getFieldValue('distanceAmt') || ''} disabled /></Form.Item>
-              <Form.Item name="isSeal" label={t('是否封存')}><Select allowClear options={optionItems(data?.options.booleanOptions)} /></Form.Item>
-              <Form.Item name="handoverWish" label={t('是否愿意交车')}><Select allowClear options={optionItems(data?.options.booleanOptions)} /></Form.Item>
-              <Form.Item name="signContract" label={t('是否签约')}><Input /></Form.Item>
-              <Form.Item name="debtExpect" label={t('债务预期')}><Input /></Form.Item>
-              <Form.Item name="sellDebtAgio" label={t('卖车债务折让')}><Input /></Form.Item>
-              <Form.Item name="estimateValue" label={t('评估结论')}><Input /></Form.Item>
-              <Form.Item name="sealPartInfo" label={t('封存说明')} className={styles.wideItem}><TextArea rows={3} /></Form.Item>
-              <Form.Item name="violateRegulationInfo" label={t('违章信息')} className={styles.wideItem}><TextArea rows={3} /></Form.Item>
-            </div>
-          </Form>
-        </div>
-      </Card>
-
-      <Card title={t('停放信息')} extra={editable ? <Button type="primary" loading={savingSection === 'put'} onClick={() => void handleSavePut()}>{t('保存')}</Button> : null}>
-        <div className={styles.cardBody}>
-          <Form form={putForm} layout="vertical" disabled={!editable}>
-            <div className={styles.formGrid}>
-              <Form.Item name="takerName" label={t('接收人')}><Input /></Form.Item>
-              <Form.Item name="takerId" label={t('接收人工号')}><Input /></Form.Item>
-              <Form.Item name="takerPhone" label={t('接收人电话')}><Input /></Form.Item>
-              <Form.Item name="approver" label={t('审批人')}><Input /></Form.Item>
-              <Form.Item name="stopStation" label={t('停放站点')}><Input /></Form.Item>
-              <Form.Item name="vehicleKeyQuantity" label={t('车辆钥匙数量')}><Input /></Form.Item>
-              <Form.Item name="keyStation" label={t('钥匙停放地点')}><Input /></Form.Item>
-              <Form.Item name="vehicleColor" label={t('车辆颜色')}><Input /></Form.Item>
-              <Form.Item name="kilometer" label={t('里程')}><Input /></Form.Item>
-              <Form.Item name="vehicleSituation" label={t('车辆情况')} className={styles.wideItem}><TextArea rows={3} /></Form.Item>
-            </div>
-          </Form>
-          <div className={styles.readonlyBox}>
-            {t('签约情况')}: {data?.repossPut.signContract || '-'} | {t('违章信息')}: {data?.repossPut.violateRegulationInfo || '-'}
-          </div>
-        </div>
-      </Card>
-
-      <Card
-        title={t('第三方评估')}
-        extra={editable ? <Button type="primary" onClick={() => openEstimateModal()}>{t('新增评估')}</Button> : null}
-      >
-        <Table<EstimateRow>
+    <>
+      <div className={styles.root}>
+        <Card
+          title={t('基本信息')}
           size="small"
-          pagination={false}
-          rowKey="estimateId"
-          dataSource={data?.estimates ?? []}
-          locale={{ emptyText: t('暂无评估记录') }}
-          columns={[
-            { title: t('评估公司'), dataIndex: 'assessCompany' },
-            { title: t('评估价格'), dataIndex: 'assessPrice' },
-            { title: t('评估日期'), dataIndex: 'estimateDate' },
-            { title: t('有无评估报告'), dataIndex: 'assessRecord' },
-            { title: t('评估方式'), dataIndex: 'assessMode' },
-            {
-              title: t('操作'),
-              render: (_, row) =>
-                editable ? (
-                  <Space>
-                    <Button type="link" onClick={() => openEstimateModal(row)}>{t('编辑')}</Button>
-                    <Button type="link" danger onClick={() => void handleDeleteEstimate(row)}>{t('删除')}</Button>
-                  </Space>
-                ) : '-',
-            },
-          ]}
-        />
-      </Card>
+          extra={
+            editable ? (
+              <Tag color="processing">{t('可编辑')}</Tag>
+            ) : (
+              <Tag>{t('只读')}</Tag>
+            )
+          }
+        >
+          <FieldGrid
+            fields={[
+              { label: '客户姓名', value: data?.basicInfo.customerName },
+              { label: '合同号', value: data?.basicInfo.contractNo },
+              { label: '职业', value: data?.basicInfo.occupation },
+              { label: '融资额', value: data?.basicInfo.financedAmt },
+              { label: '首付款', value: data?.basicInfo.cashDepositAmt },
+              { label: '首付比例', value: data?.basicInfo.cashDepositPct },
+              { label: '租赁期数', value: data?.basicInfo.rentalTerms },
+              { label: '已还期数', value: data?.basicInfo.paidTerms },
+              { label: '剩余本金', value: data?.basicInfo.totalPrincipalOut },
+              { label: '拖欠利息', value: data?.basicInfo.debtInt },
+              { label: '罚息', value: data?.basicInfo.etPenaltyEt },
+              { label: '提前结清费用', value: data?.basicInfo.earlyPayoutCharges },
+              { label: '催收费', value: data?.basicInfo.chargeAmt },
+              { label: '诉讼费', value: data?.basicInfo.litigationFee },
+              { label: '剩余总欠款', value: data?.basicInfo.residueTotalAmt },
+            ]}
+          />
+        </Card>
 
-      <Card
-        title={t('买家报价')}
-        extra={editable ? <Button type="primary" onClick={() => openBuyerPriceModal()}>{t('新增报价')}</Button> : null}
-      >
-        <Table<BuyerPriceRow>
+        <Card title={t('汇总信息')} size="small">
+          <FieldGrid
+            fields={[
+              { label: '红皮书价格', value: data?.summary.redBookPrice },
+              { label: '平均评估价', value: data?.summary.averageEstimate },
+              { label: '成交价差额', value: data?.summary.distanceAmt },
+              { label: '价差比例', value: data?.summary.distancePercent },
+            ]}
+          />
+        </Card>
+
+        <Card
+          title={t('收车信息')}
           size="small"
-          pagination={false}
-          rowKey="buyerPriceId"
-          dataSource={data?.buyerPrices ?? []}
-          locale={{ emptyText: t('暂无买家报价') }}
-          columns={[
-            { title: t('报价人'), dataIndex: 'buyerName' },
-            { title: t('报价'), dataIndex: 'buyerPrice' },
-            { title: t('联系电话'), dataIndex: 'buyerPhone' },
-            { title: t('报价日期'), dataIndex: 'buyerPriceDate' },
-            { title: t('报价模式'), dataIndex: 'buyerPriceModeLabel' },
-            {
-              title: t('操作'),
-              render: (_, row) =>
-                editable ? (
-                  <Space>
-                    <Button type="link" onClick={() => openBuyerPriceModal(row)}>{t('编辑')}</Button>
-                    <Button type="link" danger onClick={() => void handleDeleteBuyerPrice(row)}>{t('删除')}</Button>
-                  </Space>
-                ) : '-',
-            },
-          ]}
-        />
-      </Card>
+          extra={
+            editable ? (
+              <Button
+                type="primary"
+                size="small"
+                loading={savingSection === 'entry'}
+                onClick={() => void handleSaveEntry()}
+              >
+                {t('保存')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProForm<RepossEntryForm>
+            form={entryForm}
+            submitter={false}
+            disabled={!editable}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={{ xs: 12, md: 8, xl: 4 }}
+          >
+            <ProFormText name="vehicleRegNbr" label={t('车牌号')} />
+            <ProFormText name="carStyle" label={t('车型')} />
+            <ProFormText name="vinNbr" label={t('车架号')} />
+            <ProFormText name="color" label={t('颜色')} />
+            <ProFormText name="carEngineNbr" label={t('发动机号')} />
+            <ProFormSelect
+              name="carSource"
+              label={t('车辆来源')}
+              options={optionItems(options.carSourceOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormDatePicker name="signDate" label={t('签收日期')} />
+            <ProFormText name="keliometer" label={t('公里数')} />
+            <ProFormText name="carPrice" label={t('车辆价格')} />
+            <ProFormSelect
+              name="idType"
+              label={t('证件类型')}
+              options={optionItems(options.idTypeOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormText name="quantityKey" label={t('钥匙数量')} />
+            <ProFormText name="keyManager" label={t('钥匙保管人')} />
+            <ProFormText name="keyManagerPhone" label={t('保管人电话')} />
+            <ProFormText name="parkingFees" label={t('停车费')} />
+            <ProFormText name="repossPerson" label={t('收车人')} />
+            <ProFormText name="parkingLocation" label={t('停放地点')} />
+            <ProFormText name="parkingCity" label={t('停放城市')} />
+            <ProFormSelect
+              name="parkingStationPro"
+              label={t('停放属性')}
+              options={optionItems(options.parkingStationProOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormText name="parkingStationInfo" label={t('停放点说明')} />
+            <ProFormDatePicker name="repossDate" label={t('收车日期')} />
+            <ProFormText name="repossDays" label={t('收车天数')} />
+            <ProFormTextArea
+              name="carSituation"
+              label={t('车辆状况')}
+              colProps={{ xs: 24, md: 8, xl: 8 }}
+              fieldProps={{ rows: 3 }}
+            />
+            <ProFormTextArea
+              name="custRemainGoods"
+              label={t('客户遗留物品')}
+              colProps={{ xs: 24, md: 8, xl: 8 }}
+              fieldProps={{ rows: 3 }}
+            />
+          </ProForm>
+        </Card>
 
-      <Card title={t('备注')}>
-        <div className={styles.cardBody}>
+        <Card
+          title={t('车辆处置信息')}
+          size="small"
+          extra={
+            editable ? (
+              <Button
+                type="primary"
+                size="small"
+                loading={savingSection === 'process'}
+                onClick={() => void handleSaveProcess()}
+              >
+                {t('保存')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProForm<RepossProcessForm>
+            form={processForm}
+            submitter={false}
+            disabled={!editable}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={{ xs: 12, md: 8, xl: 4 }}
+          >
+            <ProFormText name="collectionPart" label={t('收车部位')} />
+            <ProFormText name="collectionPartInfo" label={t('收车部位说明')} />
+            <ProFormText name="repossInfoOperator" label={t('经办人')} />
+            <ProFormText name="clinchPrice" label={t('成交价')} />
+            <ProFormText
+              name="highestPrice"
+              label={t('最高报价')}
+              fieldProps={{ disabled: true }}
+            />
+            <ProFormDatePicker name="carSellTime" label={t('卖车时间')} />
+            <ProFormText
+              name="sellVehicleDays"
+              label={t('卖车天数')}
+              fieldProps={{ disabled: true }}
+            />
+            <ProFormText
+              name="daysFromStandardSell"
+              label={t('偏离标准卖车天数')}
+              fieldProps={{ disabled: true }}
+            />
+            <ProFormSelect
+              name="carHandleMode"
+              label={t('处置方式')}
+              options={optionItems(options.carHandleModeOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormDatePicker name="carPutTime" label={t('车辆停放时间')} />
+            <ProFormText name="dischargeMode" label={t('清偿方式')} />
+            <ProFormText name="buyerName" label={t('买方姓名')} />
+            <ProFormText name="buyerPhone" label={t('买方电话')} />
+            <ProFormText name="buyerId" label={t('买方证件号')} />
+            <ProFormText name="buyerWorkUnit" label={t('买方工作单位')} />
+            <ProFormText name="reduceFees" label={t('减免费用')} />
+            <ProFormText name="reduceInt" label={t('减免利息')} />
+            <ProFormText name="writeOffInt" label={t('核销利息')} />
+            <ProFormText name="writeOffBalance" label={t('核销本金')} />
+            <ProFormText
+              name="distanceAmt"
+              label={t('成交价差额')}
+              fieldProps={{ disabled: true }}
+            />
+            <ProFormSelect
+              name="isSeal"
+              label={t('是否封存')}
+              options={optionItems(options.booleanOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormSelect
+              name="handoverWish"
+              label={t('是否愿意交车')}
+              options={optionItems(options.booleanOptions)}
+              fieldProps={{ allowClear: true }}
+            />
+            <ProFormText name="signContract" label={t('是否签约')} />
+            <ProFormText name="debtExpect" label={t('债务预期')} />
+            <ProFormText name="sellDebtAgio" label={t('卖车债务折让')} />
+            <ProFormText name="estimateValue" label={t('评估结论')} />
+            <ProFormTextArea
+              name="sealPartInfo"
+              label={t('封存说明')}
+              colProps={{ xs: 24, md: 8, xl: 8 }}
+              fieldProps={{ rows: 3 }}
+            />
+            <ProFormTextArea
+              name="violateRegulationInfo"
+              label={t('违章信息')}
+              colProps={{ xs: 24, md: 8, xl: 8 }}
+              fieldProps={{ rows: 3 }}
+            />
+          </ProForm>
+        </Card>
+
+        <Card
+          title={t('停放信息')}
+          size="small"
+          extra={
+            editable ? (
+              <Button
+                type="primary"
+                size="small"
+                loading={savingSection === 'put'}
+                onClick={() => void handleSavePut()}
+              >
+                {t('保存')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProForm<RepossPutForm>
+            form={putForm}
+            submitter={false}
+            disabled={!editable}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={{ xs: 12, md: 8, xl: 4 }}
+          >
+            <ProFormText name="takerName" label={t('接收人')} />
+            <ProFormText name="takerId" label={t('接收人工号')} />
+            <ProFormText name="takerPhone" label={t('接收人电话')} />
+            <ProFormText name="approver" label={t('审批人')} />
+            <ProFormText name="stopStation" label={t('停放站点')} />
+            <ProFormText name="vehicleKeyQuantity" label={t('车辆钥匙数量')} />
+            <ProFormText name="keyStation" label={t('钥匙停放地点')} />
+            <ProFormText name="vehicleColor" label={t('车辆颜色')} />
+            <ProFormText name="kilometer" label={t('里程')} />
+            <ProFormTextArea
+              name="vehicleSituation"
+              label={t('车辆情况')}
+              colProps={{ xs: 24, md: 8, xl: 8 }}
+              fieldProps={{ rows: 3 }}
+            />
+          </ProForm>
+          <div
+            style={{
+              marginTop: 12,
+              padding: '8px 12px',
+              color: 'rgba(0,0,0,0.45)',
+              background: 'rgba(0,0,0,0.02)',
+              borderRadius: 6,
+            }}
+          >
+            {t('签约情况')}: {data?.repossPut.signContract || '-'} | {t('违章信息')}:{' '}
+            {data?.repossPut.violateRegulationInfo || '-'}
+          </div>
+        </Card>
+
+        <Card
+          title={t('第三方评估')}
+          size="small"
+          extra={
+            editable ? (
+              <Button type="primary" size="small" onClick={() => openEstimateModal()}>
+                {t('新增评估')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProTable<EstimateRow>
+            rowKey="estimateId"
+            search={false}
+            options={false}
+            pagination={false}
+            size="small"
+            locale={{ ...tableLocale, emptyText: t('暂无评估记录') }}
+            columns={estimateColumns}
+            dataSource={data?.estimates ?? []}
+          />
+        </Card>
+
+        <Card
+          title={t('买家报价')}
+          size="small"
+          extra={
+            editable ? (
+              <Button type="primary" size="small" onClick={() => openBuyerPriceModal()}>
+                {t('新增报价')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProTable<BuyerPriceRow>
+            rowKey="buyerPriceId"
+            search={false}
+            options={false}
+            pagination={false}
+            size="small"
+            locale={{ ...tableLocale, emptyText: t('暂无买家报价') }}
+            columns={buyerPriceColumns}
+            dataSource={data?.buyerPrices ?? []}
+          />
+        </Card>
+
+        <Card title={t('备注')} size="small">
           {editable ? (
-            <Form form={memoForm} layout="vertical">
-              <Form.Item name="repossMemo" label={t('新增备注')} rules={[{ required: true, message: t('请输入备注内容') }]}>
-                <TextArea rows={4} maxLength={500} showCount />
+            <Form form={memoForm} layout="vertical" style={{ marginBottom: 16 }}>
+              <Form.Item
+                name="repossMemo"
+                label={t('新增备注')}
+                rules={[{ required: true, message: t('请输入备注内容') }]}
+              >
+                <Input.TextArea rows={4} maxLength={500} showCount />
               </Form.Item>
-              <Button type="primary" loading={savingSection === 'memo'} onClick={() => void handleCreateMemo()}>
+              <Button
+                type="primary"
+                size="small"
+                loading={savingSection === 'memo'}
+                onClick={() => void handleCreateMemo()}
+              >
                 {t('提交备注')}
               </Button>
             </Form>
           ) : null}
-          <List
+          <ProTable<MemoRow>
+            rowKey="repossMemoId"
+            search={false}
+            options={false}
+            pagination={false}
+            size="small"
+            locale={{ ...tableLocale, emptyText: t('暂无备注') }}
+            columns={memoColumns}
             dataSource={data?.memos ?? []}
-            locale={{ emptyText: t('暂无备注') }}
-            renderItem={(item) => (
-              <List.Item>
-                <List.Item.Meta
-                  title={`${item.operator || '-'} · ${item.createTime || '-'}`}
-                  description={item.memoContent || '-'}
-                />
-              </List.Item>
-            )}
           />
-        </div>
-      </Card>
+        </Card>
 
-      <Card title={t('附件')}>
-        <div className={styles.cardBody}>
+        <Card title={t('附件')} size="small">
           {editable ? (
-            <div className={styles.uploadBar}>
+            <Space wrap style={{ marginBottom: 12 }}>
               <Select
                 allowClear
                 style={{ width: 240 }}
                 value={selectedAtmtType}
                 onChange={setSelectedAtmtType}
                 placeholder={t('请选择附件类型')}
-                options={optionItems(data?.options.attachmentTypeOptions)}
+                options={optionItems(options.attachmentTypeOptions)}
               />
               <Upload
                 beforeUpload={() => false}
@@ -615,99 +809,51 @@ const RepossHandleInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ de
                 maxCount={1}
                 onChange={(info) => setUploadFiles(info.fileList)}
               >
-                <Button>{t('选择文件')}</Button>
+                <Button size="small">{t('选择文件')}</Button>
               </Upload>
-              <Button type="primary" loading={uploading} onClick={() => void handleUploadAttachment()}>
+              <Button
+                type="primary"
+                size="small"
+                loading={uploading}
+                onClick={() => void handleUploadAttachment()}
+              >
                 {t('上传附件')}
               </Button>
-            </div>
+            </Space>
           ) : null}
-          <Table<AttachmentRow>
-            size="small"
-            pagination={false}
+          <ProTable<AttachmentRow>
             rowKey="atmtId"
+            search={false}
+            options={false}
+            pagination={false}
+            size="small"
+            locale={{ ...tableLocale, emptyText: t('暂无附件') }}
+            columns={attachmentColumns}
             dataSource={data?.attachments ?? []}
-            locale={{ emptyText: t('暂无附件') }}
-            columns={[
-              { title: t('附件类型'), dataIndex: 'atmtTypeName' },
-              { title: t('文件名'), dataIndex: 'realName' },
-              { title: t('上传人'), dataIndex: 'uploadUserId' },
-              { title: t('岗位'), dataIndex: 'uploadPosition' },
-              { title: t('上传时间'), dataIndex: 'uploadTime' },
-              {
-                title: t('操作'),
-                render: (_, row) => (
-                  <Space>
-                    <Button type="link" onClick={() => void handleDownloadAttachment(row)}>{t('下载')}</Button>
-                    {editable ? <Button type="link" danger onClick={() => void handleDeleteAttachment(row)}>{t('删除')}</Button> : null}
-                  </Space>
-                ),
-              },
-            ]}
           />
-        </div>
-      </Card>
+        </Card>
+      </div>
 
-      <Modal
+      <EstimateFormModal
         open={estimateModalOpen}
-        title={editingEstimate ? t('编辑评估') : t('新增评估')}
-        onCancel={() => {
-          setEstimateModalOpen(false);
-          setEditingEstimate(undefined);
-          estimateForm.resetFields();
-        }}
-        onOk={() => void handleSubmitEstimate()}
-        confirmLoading={savingSection === 'estimate'}
-      >
-        <Form form={estimateForm} layout="vertical">
-          <Form.Item name="assessCompany" label={t('评估公司')} rules={[{ required: true, message: t('请选择评估公司') }]}>
-            <Select showSearch options={optionItems(data?.options.assessCompanyOptions)} />
-          </Form.Item>
-          <Form.Item name="assessPrice" label={t('评估价格')}>
-            <Input />
-          </Form.Item>
-          <Form.Item name="estimateDate" label={t('评估日期')}>
-            <Input placeholder="YYYY-MM-DD" />
-          </Form.Item>
-          <Form.Item name="assessRecord" label={t('有无评估报告')}>
-            <Select allowClear options={optionItems(data?.options.booleanOptions)} />
-          </Form.Item>
-          <Form.Item name="assessMode" label={t('评估方式')}>
-            <Select allowClear options={optionItems(data?.options.assessModeOptions)} />
-          </Form.Item>
-        </Form>
-      </Modal>
+        editingRecord={editingEstimate}
+        form={estimateForm}
+        saving={savingSection === 'estimate'}
+        options={options}
+        onClose={closeEstimateModal}
+        onSubmit={handleSubmitEstimate}
+      />
 
-      <Modal
+      <BuyerPriceFormModal
         open={buyerPriceModalOpen}
-        title={editingBuyerPrice ? t('编辑报价') : t('新增报价')}
-        onCancel={() => {
-          setBuyerPriceModalOpen(false);
-          setEditingBuyerPrice(undefined);
-          buyerPriceForm.resetFields();
-        }}
-        onOk={() => void handleSubmitBuyerPrice()}
-        confirmLoading={savingSection === 'buyerPrice'}
-      >
-        <Form form={buyerPriceForm} layout="vertical">
-          <Form.Item name="buyerName" label={t('报价人')} rules={[{ required: true, message: t('请输入报价人') }]}>
-            <Input />
-          </Form.Item>
-          <Form.Item name="buyerPrice" label={t('报价')}>
-            <Input />
-          </Form.Item>
-          <Form.Item name="buyerPhone" label={t('联系电话')}>
-            <Input />
-          </Form.Item>
-          <Form.Item name="buyerPriceDate" label={t('报价日期')}>
-            <Input placeholder="YYYY-MM-DD" />
-          </Form.Item>
-          <Form.Item name="buyerPriceMode" label={t('报价模式')}>
-            <Select allowClear options={optionItems(data?.options.buyerPriceModeOptions)} />
-          </Form.Item>
-        </Form>
-      </Modal>
-    </div>
+        editingRecord={editingBuyerPrice}
+        form={buyerPriceForm}
+        saving={savingSection === 'buyerPrice'}
+        options={options}
+        onClose={closeBuyerPriceModal}
+        onSubmit={handleSubmitBuyerPrice}
+      />
+    </>
   );
 };
 

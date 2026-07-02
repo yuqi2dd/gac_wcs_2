@@ -1,4 +1,17 @@
+import {
+  type ProColumns,
+  ProForm,
+  ProFormDatePicker,
+  ProFormDateTimePicker,
+  ProFormDigit,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea,
+  ProTable,
+} from '@ant-design/pro-components';
+import { FieldGrid } from '@/components/FieldGrid';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
+import { CfvRecordFormModal } from '@/features/tab-page/cfvInfo/CfvRecordFormModal';
 import {
   createCfvInfoRecord,
   deleteCfvInfoRecord,
@@ -7,206 +20,38 @@ import {
   updateCfvInfoRecord,
 } from '@/features/tab-page/cfvInfo/api';
 import type {
-  CfvInfoFormData,
   CfvInfoOptionItem,
+  CfvInfoFormData,
   CfvInfoRecordRow,
   CfvInfoRecordSavePayload,
   CfvInfoSavePayload,
   CfvInfoTabDto,
 } from '@/features/tab-page/cfvInfo/types';
-import {
-  ProDescriptions,
-  ProTable,
-  type ProColumns,
-  type ProDescriptionsItemProps,
-} from '@ant-design/pro-components';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 import {
   Alert,
   Button,
   Card,
-  Col,
   Empty,
   Form,
-  Input,
-  InputNumber,
-  Modal,
-  Row,
-  Select,
   Skeleton,
+  Space,
+  Tag,
   message,
 } from 'antd';
-import { createStyles } from 'antd-style';
-import React, { useEffect, useMemo, useState } from 'react';
+import dayjs from 'dayjs';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-type FieldType = 'select' | 'text' | 'textarea' | 'number' | 'multi-select';
-
-type FieldConfig = {
-  name: keyof CfvInfoFormData;
-  label: string;
-  type: FieldType;
-  optionsKey?: string;
-  span?: number;
-};
-
-type SectionConfig = {
-  title: string;
-  fields: FieldConfig[];
-};
-
-const useStyles = createStyles(({ token, css }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  sectionTitle: css`
-    margin-bottom: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: ${token.colorTextHeading};
-  `,
-  actions: css`
-    display: flex;
-    justify-content: center;
-  `,
-}));
-
-const SECTION_CONFIGS: SectionConfig[] = [
-  {
-    title: '一般信息',
-    fields: [
-      { name: 'odAmountWhenAlloc', label: '分配时逾期金额', type: 'number' },
-      { name: 'odDaysWhenAlloc', label: '分配时逾期天数', type: 'number' },
-    ],
-  },
-  {
-    title: '电话号码信息',
-    fields: [
-      { name: 'custMobileVerifyRslt', label: '客户手机核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'custHmPhoneVerifyRslt', label: '客户家庭电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'custWkPhoneVerifyRslt', label: '客户单位电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'coAplcMobileVerifyRslt', label: '共申人手机核实结果', type: 'select', optionsKey: 'phoneVerifyMap1' },
-      { name: 'coAplcHmPhoneVerifyRslt', label: '共申人家庭电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap1' },
-      { name: 'coAplcWkPhoneVerifyRslt', label: '共申人单位电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap1' },
-      { name: 'guarantorMobileVerifyRslt', label: '担保人手机核实结果', type: 'select', optionsKey: 'phoneVerifyMap2' },
-      { name: 'guarantorHmPhoneVerifyRslt', label: '担保人家庭电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap2' },
-      { name: 'guarantorWkPhoneVerifyRslt', label: '担保人单位电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap2' },
-      { name: 'parentMobileVerifyRslt', label: '父母手机核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'parentHmPhoneVerifyRslt', label: '父母家庭电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'parentWkPhoneVerifyRslt', label: '父母单位电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'otherMobilesVerifyRslt', label: '其他联系人手机核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'otherHmPhoneVerifyRslt', label: '其他联系人家庭电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-      { name: 'otherWkPhoneVerifyRslt', label: '其他联系人单位电话核实结果', type: 'select', optionsKey: 'phoneVerifyMap0' },
-    ],
-  },
-  {
-    title: '地址状态',
-    fields: [
-      { name: 'addtnlStatusOnGmap', label: 'Google Map 是否可精确定位', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'custAddrConfirmedOnPhone', label: '电话确认借款人地址', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'custAddrConfirmedOnCfv', label: 'CFV 确认借款人地址', type: 'select', optionsKey: 'addrVerifyMap0' },
-      { name: 'custLivesInTheAddr', label: '借款人当前居住状态', type: 'select', optionsKey: 'livingAddrMap' },
-      { name: 'metCustAtTheAddr', label: '地址见人情况', type: 'select', optionsKey: 'meetingStatusMap' },
-      { name: 'custLivedInTheAddr', label: '申请时是否住在该地址', type: 'select', optionsKey: 'commonMap1' },
-      { name: 'aplcWkAddrConfirmedOnCfv', label: '借款人单位地址确认', type: 'select', optionsKey: 'addrVerifyMap1' },
-      { name: 'coAplcWkAddrCfmOnCfv', label: '共申人单位地址确认', type: 'select', optionsKey: 'addrVerifyMap3' },
-      { name: 'aplcParentHmAddrCollected', label: '借款人父母家庭地址获取', type: 'select', optionsKey: 'addrVerifyMap0' },
-      { name: 'aplcParentWkAddrCollected', label: '借款人父母单位地址获取', type: 'select', optionsKey: 'addrVerifyMap1' },
-      { name: 'coAplcParentHmAddrClct', label: '共申人父母家庭地址获取', type: 'select', optionsKey: 'addrVerifyMap2' },
-      { name: 'coAplcParentWkAddrClct', label: '共申人父母单位地址获取', type: 'select', optionsKey: 'addrVerifyMap3' },
-      { name: 'guarantorWkAddrConfirmed', label: '担保人单位地址确认', type: 'select', optionsKey: 'addrVerifyMap5' },
-      { name: 'guarantorHmAddrConfirmed', label: '担保人家庭地址确认', type: 'select', optionsKey: 'addrVerifyMap4' },
-      { name: 'guarantorContacted', label: '是否联系到担保人', type: 'select', optionsKey: 'commonMap2' },
-      { name: 'otherContactsHmAddrClct', label: '其他联系人家庭地址确认/获取', type: 'select', optionsKey: 'addrSureMap' },
-      { name: 'otherContactsWkAddrClct', label: '其他联系人单位地址确认/获取', type: 'select', optionsKey: 'addrSureMap' },
-      { name: 'addrOtherInfo', label: '地址其他信息', type: 'textarea', span: 24 },
-    ],
-  },
-  {
-    title: '家庭状况',
-    fields: [
-      { name: 'maritalStatus', label: '婚姻状况', type: 'select', optionsKey: 'maritalStatusMap' },
-      { name: 'peopleInFamily', label: '家庭人数', type: 'number' },
-      { name: 'customerSituation', label: '客户当前情况', type: 'select', optionsKey: 'customerStatusMap' },
-    ],
-  },
-  {
-    title: '财务状况',
-    fields: [
-      { name: 'aplcSalary', label: '借款人月收入', type: 'number' },
-      { name: 'coAplcSalary', label: '共申人月收入', type: 'number' },
-      { name: 'housingStatus', label: '借款人住房状况', type: 'select', optionsKey: 'housingStatusMap' },
-      { name: 'monthlyOutgo4OtherLoan', label: '其他贷款月供金额', type: 'number' },
-      { name: 'monthlyAvaiIncome', label: '可支配月收入', type: 'number' },
-      { name: 'monthlyOutgo4Gsafc', label: '我司贷款月供金额', type: 'number' },
-    ],
-  },
-  {
-    title: 'PTP承诺还款',
-    fields: [
-      { name: 'custType4PhPtp', label: '电话承诺还款当事人类型', type: 'select', optionsKey: 'customerTypeMap' },
-      { name: 'custPtpOnPhone', label: '电话承诺还款', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'custType4CfvPtp', label: '实地承诺还款当事人类型', type: 'select', optionsKey: 'customerTypeMap' },
-      { name: 'custPtpOnCfv', label: '实地承诺还款', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'custRefusedToPay', label: '是否明确拒绝还款', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'ptpDueDate', label: '承诺还款日期', type: 'text' },
-      { name: 'ptpAmount', label: '承诺还款金额', type: 'number' },
-    ],
-  },
-  {
-    title: '车辆情况',
-    fields: [
-      { name: 'carAtHmAddr', label: '车辆是否在住宅地址', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'carAtWkAddr', label: '车辆是否在单位地址', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'carIsInHandOfDebtor', label: '车辆是否在贷款人手上', type: 'select', optionsKey: 'commonMap1' },
-      { name: 'carSituation', label: '车辆现状', type: 'select', optionsKey: 'carStatusMap' },
-      { name: 'days3rdPartyCtrlCar', label: '被第三方控制天数', type: 'number' },
-      { name: 'cfvLocatedCar', label: '是否确认车辆位置', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'cfvCfmStickGps', label: '是否确认已贴 GPS', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'cfvConfirmedCarLctn', label: '确认车辆确切位置', type: 'text' },
-      { name: 'cfvConfirmedCarKcode', label: '确认车辆 K 码', type: 'text' },
-      { name: 'timeLocatedCar', label: '确认车辆位置时间', type: 'text' },
-      { name: 'custCarEvaluation', label: '客户目测车辆状况', type: 'select', optionsKey: 'carEvalMarkMap' },
-      { name: 'cfvCarEvaluation', label: 'CFV目测车辆状况', type: 'select', optionsKey: 'carEvalMarkMap' },
-    ],
-  },
-  {
-    title: '逾期原因',
-    fields: [
-      { name: 'custReasonOfNotPay', label: '客户自身逾期原因', type: 'select', optionsKey: 'reasonNotPayMap' },
-      { name: 'cfvReasonOfNotPay', label: 'CFV判断逾期原因', type: 'select', optionsKey: 'reasonNotPayMap' },
-      { name: 'detailOfNotPay', label: 'CFV具体逾期原因', type: 'textarea', span: 24 },
-    ],
-  },
-  {
-    title: '地方仲裁',
-    fields: [{ name: 'signedAgrChgJrdtn', label: '是否已签署异地诉讼/仲裁协议', type: 'select', optionsKey: 'commonMap0' }],
-  },
-  {
-    title: '欺诈',
-    fields: [
-      { name: 'fraudFlag', label: '是否欺诈', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'fraudType', label: '欺诈类型', type: 'select', optionsKey: 'fraudTypeMap' },
-      { name: 'fraudObjects', label: '欺诈主体', type: 'multi-select', optionsKey: 'fraudObjMap', span: 24 },
-      { name: 'borrowerWkUnitFake', label: '申请人工作单位虚假', type: 'select', optionsKey: 'commonMap0' },
-      { name: 'fakeAddrInAplcnForm', label: '申请时填写地址虚假', type: 'select', optionsKey: 'commonMap0' },
-    ],
-  },
-  {
-    title: '紧急程度',
-    fields: [
-      { name: 'confidenceLevel', label: '还款信心程度', type: 'select', optionsKey: 'confidenceLvlMap' },
-      { name: 'emergencyLevel', label: '案件紧急程度', type: 'select', optionsKey: 'emergencyLvlMap' },
-    ],
-  },
-];
+const FORM_COL_PROPS = { xs: 12, md: 8, xl: 4 };
+const WIDE_COL_PROPS = { xs: 24, md: 12, xl: 8 };
 
 const CfvInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles } = useTabPageStyles();
   const [form] = Form.useForm<CfvInfoFormData>();
   const [recordForm] = Form.useForm<CfvInfoRecordSavePayload>();
+
   const [data, setData] = useState<CfvInfoTabDto>();
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -214,148 +59,97 @@ const CfvInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
   const [recordModalOpen, setRecordModalOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<CfvInfoRecordRow>();
 
-  const loadData = async () => {
-    if (!detail.caseId) {
+  const caseId = detail.caseId ?? undefined;
+  const taskId = detail.taskId;
+  const taskCategoryId = detail.taskCategoryId;
+  const tableLocale = useMemo(() => ({ emptyText: t('暂无数据') }), [t]);
+
+  const loadData = useCallback(async () => {
+    if (!caseId) {
       return;
     }
     setLoading(true);
     try {
-      const next = await getCfvInfoTab(detail.caseId, detail.taskId, detail.taskCategoryId);
+      const next = await getCfvInfoTab(caseId, taskId, taskCategoryId);
       setData(next);
-      form.setFieldsValue(next.form ?? {});
+      form.setFieldsValue(
+        {
+          ...(next.form ?? {}),
+          ptpDueDate: next.form?.ptpDueDate ? dayjs(next.form.ptpDueDate) : undefined,
+          timeLocatedCar: next.form?.timeLocatedCar ? dayjs(next.form.timeLocatedCar) : undefined,
+        } as unknown as Partial<CfvInfoFormData>,
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, [caseId, taskCategoryId, taskId]);
 
   useEffect(() => {
     void loadData();
-  }, [detail.caseId, detail.taskCategoryId, detail.taskId]);
+  }, [loadData]);
 
-  const summaryColumns = useMemo<ProDescriptionsItemProps<Record<string, unknown>>[]>(
-    () => [
-      { title: t('CFV人员'), dataIndex: 'cfvUserName' },
-      { title: t('借款人'), dataIndex: 'borrowerName' },
-      { title: t('合同号'), dataIndex: 'contractNo' },
-      {
-        title: t('是否有共申人'),
-        dataIndex: 'hasCoApplicant',
-        renderText: (value) => ((value as boolean) ? t('是') : t('否')),
-      },
-      {
-        title: t('是否有担保人'),
-        dataIndex: 'hasGuarantor',
-        renderText: (value) => ((value as boolean) ? t('是') : t('否')),
-      },
-      { title: t('CFV分配时间'), dataIndex: 'allocationDate' },
-    ],
-    [t],
+  const readonly = data?.readonly ?? true;
+
+  const getOptions = useCallback(
+    (key?: string) => data?.options?.[key ?? ''] ?? [],
+    [data?.options],
+  );
+  const selectOptions = useCallback(
+    (key: string): CfvInfoOptionItem[] =>
+      getOptions(key).map((item) => ({ value: item.value, label: item.label })),
+    [getOptions],
   );
 
-  const getOptions = (key?: string) => data?.options?.[key ?? ''] ?? [];
-
-  const recordColumns = useMemo<ProColumns<CfvInfoRecordRow>[]>(
-    () => [
-      { title: t('家访前已联系'), dataIndex: 'contactedBfVisitLabel' },
-      { title: t('家访时间'), dataIndex: 'visitDate' },
-      { title: t('家访地址类型'), dataIndex: 'visitTypeLabel' },
-      { title: t('家访日逾期金额'), dataIndex: 'odAmountWhenVisit' },
-      { title: t('下一步行动建议'), dataIndex: 'nextActionLabel' },
-      { title: t('详细行动方案'), dataIndex: 'detailOfNextAction', ellipsis: true },
-      { title: t('行动效果检验日期'), dataIndex: 'nextReviewDate' },
-      {
-        title: t('操作'),
-        valueType: 'option',
-        render: (_, record) =>
-          data?.readonly
-            ? []
-            : [
-                <a
-                  key="edit"
-                  onClick={() => {
-                    setEditingRecord(record);
-                    recordForm.setFieldsValue({
-                      caseId: detail.caseId!,
-                      contactedBfVisit: record.contactedBfVisit ?? '',
-                      visitDate: record.visitDate ?? '',
-                      visitType: record.visitType ?? '',
-                      odAmountWhenVisit: record.odAmountWhenVisit ?? undefined,
-                      nextAction: record.nextAction ?? '',
-                      detailOfNextAction: record.detailOfNextAction ?? '',
-                      nextReviewDate: record.nextReviewDate ?? '',
-                    });
-                    setRecordModalOpen(true);
-                  }}
-                >
-                  {t('编辑')}
-                </a>,
-                <a
-                  key="delete"
-                  onClick={async () => {
-                    await deleteCfvInfoRecord(detail.caseId!, record.cfvRecordId);
-                    message.success(t('删除成功'));
-                    await loadData();
-                  }}
-                >
-                  {t('删除')}
-                </a>,
-              ],
-      },
-    ],
-    [data?.readonly, detail.caseId, recordForm, t],
-  );
-
-  const renderField = (field: FieldConfig) => {
-    switch (field.type) {
-      case 'select':
-        return (
-          <Select
-            allowClear
-            disabled={data?.readonly}
-            options={getOptions(field.optionsKey).map((item: CfvInfoOptionItem) => ({
-              label: item.label,
-              value: item.value,
-            }))}
-          />
-        );
-      case 'multi-select':
-        return (
-          <Select
-            mode="multiple"
-            allowClear
-            disabled={data?.readonly}
-            options={getOptions(field.optionsKey).map((item: CfvInfoOptionItem) => ({
-              label: item.label,
-              value: item.value,
-            }))}
-          />
-        );
-      case 'textarea':
-        return <Input.TextArea rows={4} disabled={data?.readonly} />;
-      case 'number':
-        return <InputNumber style={{ width: '100%' }} disabled={data?.readonly} />;
-      default:
-        return <Input disabled={data?.readonly} />;
+  const openRecordModal = (record?: CfvInfoRecordRow) => {
+    setEditingRecord(record);
+    recordForm.resetFields();
+    if (record) {
+      recordForm.setFieldsValue(
+        {
+          caseId: caseId!,
+          contactedBfVisit: record.contactedBfVisit ?? '',
+          visitDate: record.visitDate ? dayjs(record.visitDate) : undefined,
+          visitType: record.visitType ?? '',
+          odAmountWhenVisit: record.odAmountWhenVisit ?? undefined,
+          nextAction: record.nextAction ?? '',
+          detailOfNextAction: record.detailOfNextAction ?? '',
+          nextReviewDate: record.nextReviewDate ? dayjs(record.nextReviewDate) : undefined,
+        } as unknown as Partial<CfvInfoRecordSavePayload>,
+      );
+    } else {
+      recordForm.setFieldsValue({ caseId });
     }
+    setRecordModalOpen(true);
+  };
+
+  const closeRecordModal = () => {
+    setRecordModalOpen(false);
+    setEditingRecord(undefined);
+    recordForm.resetFields();
   };
 
   const handleSave = async () => {
-    if (!detail.caseId) {
+    if (!caseId) {
       return;
     }
     const values = await form.validateFields();
+    const payload: CfvInfoSavePayload = {
+      ...values,
+      caseId,
+      ptpDueDate: values.ptpDueDate ? dayjs(values.ptpDueDate).format('YYYY-MM-DD') : undefined,
+      timeLocatedCar: values.timeLocatedCar ? dayjs(values.timeLocatedCar).format('YYYY-MM-DD HH:mm') : undefined,
+    };
     setSaving(true);
     try {
-      const next = await saveCfvInfoTab(
-        {
-          caseId: detail.caseId,
-          ...values,
-        } as CfvInfoSavePayload,
-        detail.taskId,
-        detail.taskCategoryId,
-      );
+      const next = await saveCfvInfoTab(payload, taskId, taskCategoryId);
       setData(next);
-      form.setFieldsValue(next.form ?? {});
+      form.setFieldsValue(
+        {
+          ...(next.form ?? {}),
+          ptpDueDate: next.form?.ptpDueDate ? dayjs(next.form.ptpDueDate) : undefined,
+          timeLocatedCar: next.form?.timeLocatedCar ? dayjs(next.form.timeLocatedCar) : undefined,
+        } as unknown as Partial<CfvInfoFormData>,
+      );
       message.success(t('保存成功'));
     } finally {
       setSaving(false);
@@ -364,155 +158,407 @@ const CfvInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) =
 
   const handleRecordSubmit = async () => {
     const values = await recordForm.validateFields();
+    const payload: CfvInfoRecordSavePayload = {
+      ...values,
+      visitDate: dayjs(values.visitDate).format('YYYY-MM-DD HH:mm'),
+      nextReviewDate: dayjs(values.nextReviewDate).format('YYYY-MM-DD'),
+    };
     setRecordSaving(true);
     try {
       if (editingRecord?.cfvRecordId) {
-        await updateCfvInfoRecord(editingRecord.cfvRecordId, values);
+        await updateCfvInfoRecord(editingRecord.cfvRecordId, payload);
         message.success(t('家访记录更新成功'));
       } else {
-        await createCfvInfoRecord(values);
+        await createCfvInfoRecord(payload);
         message.success(t('家访记录新增成功'));
       }
-      setRecordModalOpen(false);
-      setEditingRecord(undefined);
-      recordForm.resetFields();
+      closeRecordModal();
       await loadData();
     } finally {
       setRecordSaving(false);
     }
   };
 
-  if (!detail.caseId) {
+  const handleDeleteRecord = async (record: CfvInfoRecordRow) => {
+    if (!caseId) {
+      return;
+    }
+    await deleteCfvInfoRecord(caseId, record.cfvRecordId);
+    message.success(t('删除成功'));
+    await loadData();
+  };
+
+  const recordColumns = useMemo<ProColumns<CfvInfoRecordRow>[]>(
+    () => [
+      { title: t('家访前已联系'), dataIndex: 'contactedBfVisitLabel' },
+      { title: t('家访时间'), dataIndex: 'visitDate' },
+      { title: t('家访地址类型'), dataIndex: 'visitTypeLabel' },
+      { title: t('家访日逾期金额'), dataIndex: 'odAmountWhenVisit' },
+      { title: t('下一步行动建议'), dataIndex: 'nextActionLabel' },
+      {
+        title: t('详细行动方案'),
+        dataIndex: 'detailOfNextAction',
+        ellipsis: true,
+        width: 300,
+      },
+      { title: t('行动效果检验日期'), dataIndex: 'nextReviewDate' },
+      {
+        title: t('操作'),
+        render: (_, record) =>
+          readonly ? null : (
+            <Space size={4}>
+              <Button
+                type="link"
+                size="small"
+                onClick={() => openRecordModal(record)}
+              >
+                {t('编辑')}
+              </Button>
+              <Button
+                type="link"
+                size="small"
+                danger
+                onClick={() => void handleDeleteRecord(record)}
+              >
+                {t('删除')}
+              </Button>
+            </Space>
+          ),
+      },
+    ],
+    [readonly, t],
+  );
+
+  if (!caseId) {
     return <Empty description={t('当前任务缺少案件ID，无法加载实地信息。')} />;
   }
 
   if (loading && !data) {
-    return <Skeleton active paragraph={{ rows: 10 }} />;
+    return <Skeleton active paragraph={{ rows: 8 }} />;
   }
 
   return (
-    <div className={styles.root}>
-      {data?.warningMessage ? <Alert type="warning" showIcon message={t(data.warningMessage)} /> : null}
+    <>
+      <div className={styles.root}>
+        {data?.warningMessage ? (
+          <Alert type="warning" showIcon message={t(data.warningMessage)} />
+        ) : null}
 
-      <Card>
-        <ProDescriptions
-          column={3}
-          bordered
+        <Card
+          title={t('基本信息')}
           size="small"
-          columns={summaryColumns}
-          dataSource={data?.summary ?? {}}
-        />
-      </Card>
-
-      <Form form={form} layout="vertical">
-        {SECTION_CONFIGS.map((section) => (
-          <Card key={section.title}>
-            <div className={styles.sectionTitle}>{t(section.title)}</div>
-            <Row gutter={16}>
-              {section.fields.map((field) => (
-                <Col span={field.span ?? 8} key={String(field.name)}>
-                  <Form.Item name={field.name} label={t(field.label)}>
-                    {renderField(field)}
-                  </Form.Item>
-                </Col>
-              ))}
-            </Row>
-          </Card>
-        ))}
-      </Form>
-
-      <Card>
-        <div className={styles.sectionTitle}>{t('家访情况')}</div>
-        <ProTable<CfvInfoRecordRow>
-          rowKey="cfvRecordId"
-          search={false}
-          options={false}
-          pagination={false}
-          columns={recordColumns}
-          dataSource={data?.records ?? []}
-          toolBarRender={() =>
-            data?.readonly
-              ? []
-              : [
-                  <Button
-                    key="add"
-                    type="primary"
-                    onClick={() => {
-                      setEditingRecord(undefined);
-                      recordForm.setFieldsValue({ caseId: detail.caseId ?? undefined });
-                      setRecordModalOpen(true);
-                    }}
-                  >
-                    {t('新增家访记录')}
-                  </Button>,
-                ]
+          extra={
+            readonly ? (
+              <Tag>{t('只读')}</Tag>
+            ) : (
+              <Tag color="processing">{t('可编辑')}</Tag>
+            )
           }
-        />
-      </Card>
+        >
+          <FieldGrid
+            fields={[
+              { label: 'CFV人员', value: data?.summary?.cfvUserName },
+              { label: '借款人', value: data?.summary?.borrowerName },
+              { label: '合同号', value: data?.summary?.contractNo },
+              {
+                label: '是否有共申人',
+                value:
+                  data?.summary?.hasCoApplicant === null ||
+                  data?.summary?.hasCoApplicant === undefined
+                    ? undefined
+                    : data.summary.hasCoApplicant
+                      ? t('是')
+                      : t('否'),
+              },
+              {
+                label: '是否有担保人',
+                value:
+                  data?.summary?.hasGuarantor === null ||
+                  data?.summary?.hasGuarantor === undefined
+                    ? undefined
+                    : data.summary.hasGuarantor
+                      ? t('是')
+                      : t('否'),
+              },
+              { label: 'CFV分配时间', value: data?.summary?.allocationDate },
+            ]}
+          />
+        </Card>
 
-      {!data?.readonly ? (
-        <div className={styles.actions}>
-          <Button type="primary" loading={saving} onClick={() => void handleSave()}>
-            {t('保存')}
-          </Button>
-        </div>
-      ) : null}
+        <Card title={t('一般信息')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormDigit name="odAmountWhenAlloc" label={t('分配时逾期金额')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormDigit name="odDaysWhenAlloc" label={t('分配时逾期天数')} fieldProps={{ style: { width: '100%' } }} />
+          </ProForm>
+        </Card>
 
-      <Modal
+        <Card title={t('电话号码信息')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="custMobileVerifyRslt" label={t('客户手机核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custHmPhoneVerifyRslt" label={t('客户家庭电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custWkPhoneVerifyRslt" label={t('客户单位电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcMobileVerifyRslt" label={t('共申人手机核实结果')} options={selectOptions('phoneVerifyMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcHmPhoneVerifyRslt" label={t('共申人家庭电话核实结果')} options={selectOptions('phoneVerifyMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcWkPhoneVerifyRslt" label={t('共申人单位电话核实结果')} options={selectOptions('phoneVerifyMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorMobileVerifyRslt" label={t('担保人手机核实结果')} options={selectOptions('phoneVerifyMap2')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorHmPhoneVerifyRslt" label={t('担保人家庭电话核实结果')} options={selectOptions('phoneVerifyMap2')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorWkPhoneVerifyRslt" label={t('担保人单位电话核实结果')} options={selectOptions('phoneVerifyMap2')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="parentMobileVerifyRslt" label={t('父母手机核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="parentHmPhoneVerifyRslt" label={t('父母家庭电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="parentWkPhoneVerifyRslt" label={t('父母单位电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="otherMobilesVerifyRslt" label={t('其他联系人手机核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="otherHmPhoneVerifyRslt" label={t('其他联系人家庭电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="otherWkPhoneVerifyRslt" label={t('其他联系人单位电话核实结果')} options={selectOptions('phoneVerifyMap0')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('地址状态')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="addtnlStatusOnGmap" label={t('Google Map 是否可精确定位')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custAddrConfirmedOnPhone" label={t('电话确认借款人地址')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custAddrConfirmedOnCfv" label={t('CFV 确认借款人地址')} options={selectOptions('addrVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custLivesInTheAddr" label={t('借款人当前居住状态')} options={selectOptions('livingAddrMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="metCustAtTheAddr" label={t('地址见人情况')} options={selectOptions('meetingStatusMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custLivedInTheAddr" label={t('申请时是否住在该地址')} options={selectOptions('commonMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="aplcWkAddrConfirmedOnCfv" label={t('借款人单位地址确认')} options={selectOptions('addrVerifyMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcWkAddrCfmOnCfv" label={t('共申人单位地址确认')} options={selectOptions('addrVerifyMap3')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="aplcParentHmAddrCollected" label={t('借款人父母家庭地址获取')} options={selectOptions('addrVerifyMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="aplcParentWkAddrCollected" label={t('借款人父母单位地址获取')} options={selectOptions('addrVerifyMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcParentHmAddrClct" label={t('共申人父母家庭地址获取')} options={selectOptions('addrVerifyMap2')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="coAplcParentWkAddrClct" label={t('共申人父母单位地址获取')} options={selectOptions('addrVerifyMap3')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorWkAddrConfirmed" label={t('担保人单位地址确认')} options={selectOptions('addrVerifyMap5')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorHmAddrConfirmed" label={t('担保人家庭地址确认')} options={selectOptions('addrVerifyMap4')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="guarantorContacted" label={t('是否联系到担保人')} options={selectOptions('commonMap2')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="otherContactsHmAddrClct" label={t('其他联系人家庭地址确认/获取')} options={selectOptions('addrSureMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="otherContactsWkAddrClct" label={t('其他联系人单位地址确认/获取')} options={selectOptions('addrSureMap')} fieldProps={{ allowClear: true }} />
+            <ProFormTextArea name="addrOtherInfo" label={t('地址其他信息')} colProps={WIDE_COL_PROPS} fieldProps={{ rows: 3 }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('家庭状况')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="maritalStatus" label={t('婚姻状况')} options={selectOptions('maritalStatusMap')} fieldProps={{ allowClear: true }} />
+            <ProFormDigit name="peopleInFamily" label={t('家庭人数')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormSelect name="customerSituation" label={t('客户当前情况')} options={selectOptions('customerStatusMap')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('财务状况')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormDigit name="aplcSalary" label={t('借款人月收入')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormDigit name="coAplcSalary" label={t('共申人月收入')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormSelect name="housingStatus" label={t('借款人住房状况')} options={selectOptions('housingStatusMap')} fieldProps={{ allowClear: true }} />
+            <ProFormDigit name="monthlyOutgo4OtherLoan" label={t('其他贷款月供金额')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormDigit name="monthlyAvaiIncome" label={t('可支配月收入')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormDigit name="monthlyOutgo4Gsafc" label={t('我司贷款月供金额')} fieldProps={{ style: { width: '100%' } }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('PTP承诺还款')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="custType4PhPtp" label={t('电话承诺还款当事人类型')} options={selectOptions('customerTypeMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custPtpOnPhone" label={t('电话承诺还款')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custType4CfvPtp" label={t('实地承诺还款当事人类型')} options={selectOptions('customerTypeMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custPtpOnCfv" label={t('实地承诺还款')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="custRefusedToPay" label={t('是否明确拒绝还款')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormDatePicker name="ptpDueDate" label={t('承诺还款日期')} />
+            <ProFormDigit name="ptpAmount" label={t('承诺还款金额')} fieldProps={{ style: { width: '100%' } }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('车辆情况')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="carAtHmAddr" label={t('车辆是否在住宅地址')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="carAtWkAddr" label={t('车辆是否在单位地址')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="carIsInHandOfDebtor" label={t('车辆是否在贷款人手上')} options={selectOptions('commonMap1')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="carSituation" label={t('车辆现状')} options={selectOptions('carStatusMap')} fieldProps={{ allowClear: true }} />
+            <ProFormDigit name="days3rdPartyCtrlCar" label={t('被第三方控制天数')} fieldProps={{ style: { width: '100%' } }} />
+            <ProFormSelect name="cfvLocatedCar" label={t('是否确认车辆位置')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="cfvCfmStickGps" label={t('是否确认已贴 GPS')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormText name="cfvConfirmedCarLctn" label={t('确认车辆确切位置')} />
+            <ProFormText name="cfvConfirmedCarKcode" label={t('确认车辆 K 码')} />
+            <ProFormDateTimePicker
+              name="timeLocatedCar"
+              label={t('确认车辆位置时间')}
+              fieldProps={{ format: 'YYYY-MM-DD HH:mm' }}
+            />
+            <ProFormSelect name="custCarEvaluation" label={t('客户目测车辆状况')} options={selectOptions('carEvalMarkMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="cfvCarEvaluation" label={t('CFV目测车辆状况')} options={selectOptions('carEvalMarkMap')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('逾期原因')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="custReasonOfNotPay" label={t('客户自身逾期原因')} options={selectOptions('reasonNotPayMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="cfvReasonOfNotPay" label={t('CFV判断逾期原因')} options={selectOptions('reasonNotPayMap')} fieldProps={{ allowClear: true }} />
+            <ProFormTextArea name="detailOfNotPay" label={t('CFV具体逾期原因')} colProps={WIDE_COL_PROPS} fieldProps={{ rows: 4 }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('地方仲裁')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="signedAgrChgJrdtn" label={t('是否已签署异地诉讼/仲裁协议')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card title={t('欺诈')} size="small">
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="fraudFlag" label={t('是否欺诈')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="fraudType" label={t('欺诈类型')} options={selectOptions('fraudTypeMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="fraudObjects" label={t('欺诈主体')} options={selectOptions('fraudObjMap')} fieldProps={{ allowClear: true, mode: 'multiple' }} />
+            <ProFormSelect name="borrowerWkUnitFake" label={t('申请人工作单位虚假')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="fakeAddrInAplcnForm" label={t('申请时填写地址虚假')} options={selectOptions('commonMap0')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card
+          title={t('紧急程度')}
+          size="small"
+          extra={
+            !readonly ? (
+              <Button
+                type="primary"
+                size="small"
+                loading={saving}
+                onClick={() => void handleSave()}
+              >
+                {t('保存')}
+              </Button>
+            ) : null
+          }
+        >
+          <ProForm<CfvInfoFormData>
+            form={form}
+            submitter={false}
+            disabled={readonly}
+            layout="vertical"
+            grid
+            rowProps={{ gutter: 16 }}
+            colProps={FORM_COL_PROPS}
+          >
+            <ProFormSelect name="confidenceLevel" label={t('还款信心程度')} options={selectOptions('confidenceLvlMap')} fieldProps={{ allowClear: true }} />
+            <ProFormSelect name="emergencyLevel" label={t('案件紧急程度')} options={selectOptions('emergencyLvlMap')} fieldProps={{ allowClear: true }} />
+          </ProForm>
+        </Card>
+
+        <Card
+          title={t('家访情况')}
+          size="small"
+          extra={
+            readonly ? null : (
+              <Button
+                type="primary"
+                size="small"
+                onClick={() => openRecordModal()}
+              >
+                {t('新增家访记录')}
+              </Button>
+            )
+          }
+        >
+          <ProTable<CfvInfoRecordRow>
+            rowKey="cfvRecordId"
+            search={false}
+            options={false}
+            pagination={false}
+            size="small"
+            locale={tableLocale}
+            columns={recordColumns}
+            dataSource={data?.records ?? []}
+          />
+        </Card>
+      </div>
+
+      <CfvRecordFormModal
         open={recordModalOpen}
-        title={editingRecord ? t('编辑家访记录') : t('新增家访记录')}
-        onCancel={() => {
-          setRecordModalOpen(false);
-          setEditingRecord(undefined);
-          recordForm.resetFields();
-        }}
-        onOk={() => void handleRecordSubmit()}
-        confirmLoading={recordSaving}
-        destroyOnClose
-      >
-        <Form form={recordForm} layout="vertical">
-          <Form.Item name="caseId" hidden>
-            <Input />
-          </Form.Item>
-          <Form.Item name="contactedBfVisit" label={t('家访前已联系')} rules={[{ required: true }]}>
-            <Select
-              options={getOptions('commonMap0').map((item: CfvInfoOptionItem) => ({
-                label: item.label,
-                value: item.value,
-              }))}
-            />
-          </Form.Item>
-          <Form.Item name="visitDate" label={t('家访时间')} rules={[{ required: true }]}>
-            <Input placeholder="YYYY-MM-DD HH:mm" />
-          </Form.Item>
-          <Form.Item name="visitType" label={t('家访地址类型')} rules={[{ required: true }]}>
-            <Select
-              options={getOptions('visitAddrTypeMap').map((item: CfvInfoOptionItem) => ({
-                label: item.label,
-                value: item.value,
-              }))}
-            />
-          </Form.Item>
-          <Form.Item name="odAmountWhenVisit" label={t('家访日逾期金额')}>
-            <InputNumber style={{ width: '100%' }} />
-          </Form.Item>
-          <Form.Item name="nextAction" label={t('下一步行动建议')} rules={[{ required: true }]}>
-            <Select
-              options={getOptions('cfvNextActionMap').map((item: CfvInfoOptionItem) => ({
-                label: item.label,
-                value: item.value,
-              }))}
-            />
-          </Form.Item>
-          <Form.Item name="detailOfNextAction" label={t('详细行动方案')}>
-            <Input.TextArea rows={4} />
-          </Form.Item>
-          <Form.Item name="nextReviewDate" label={t('行动效果检验日期')} rules={[{ required: true }]}>
-            <Input placeholder="YYYY-MM-DD" />
-          </Form.Item>
-        </Form>
-      </Modal>
-    </div>
+        editingRecord={editingRecord}
+        form={recordForm}
+        saving={recordSaving}
+        getOptions={getOptions}
+        onClose={closeRecordModal}
+        onSubmit={handleRecordSubmit}
+      />
+    </>
   );
 };
 

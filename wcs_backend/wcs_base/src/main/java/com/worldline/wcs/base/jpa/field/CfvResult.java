@@ -19,7 +19,7 @@ public class CfvResult {
     @Column(name = "CFV_USER_ID", length = 32)
     private String cfvUserId;
 
-@Column(name = "OD_AMOUNT_WHEN_ALLOC")
+    @Column(name = "OD_AMOUNT_WHEN_ALLOC")
     private Double odAmountWhenAlloc;
 
     @Column(name = "OD_DAYS_WHEN_ALLOC")
@@ -133,22 +133,22 @@ public class CfvResult {
     @Column(name = "CUSTOMER_SITUATION", length = 512)
     private String customerSituation;
 
-@Column(name = "APLC_SALARY")
+    @Column(name = "APLC_SALARY")
     private Double aplcSalary;
 
-@Column(name = "CO_APLC_SALARY")
+    @Column(name = "CO_APLC_SALARY")
     private Double coAplcSalary;
 
     @Column(name = "HOUSING_STATUS", length = 8)
     private String housingStatus;
 
-@Column(name = "MONTHLY_OUTGO_4_OTHER_LOAN")
+    @Column(name = "MONTHLY_OUTGO_4_OTHER_LOAN")
     private Double monthlyOutgo4OtherLoan;
 
-@Column(name = "MONTHLY_AVAI_INCOME")
+    @Column(name = "MONTHLY_AVAI_INCOME")
     private Double monthlyAvaiIncome;
 
-@Column(name = "MONTHLY_OUTGO_4_GSAFC")
+    @Column(name = "MONTHLY_OUTGO_4_GSAFC")
     private Double monthlyOutgo4Gsafc;
 
     @Column(name = "CUST_TYPE_4_PH_PTP", length = 8)
