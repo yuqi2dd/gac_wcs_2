@@ -1,15 +1,9 @@
+import { type ProDescriptionsItemProps, ProDescriptions } from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import { getCaseFlagTab } from '@/features/tab-page/caseFlag/api';
-import type {
-  CaseFlagAddressSection,
-  CaseFlagTabDto,
-} from '@/features/tab-page/caseFlag/types';
-import {
-  ProDescriptions,
-  type ProDescriptionsItemProps,
-} from '@ant-design/pro-components';
-import { Empty, Skeleton } from 'antd';
-import { createStyles } from 'antd-style';
+import type { CaseFlagAddressSection, CaseFlagTabDto } from '@/features/tab-page/caseFlag/types';
+import { useTabPageStyles } from '@/features/tab-page/styles';
+import { Card, Empty, Skeleton, Tag } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,37 +13,6 @@ type AddressRecord = {
   guarantor?: string | null;
 };
 
-const useStyles = createStyles(({ token, css }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  section: css`
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  `,
-  title: css`
-    font-size: 15px;
-    font-weight: 600;
-    color: ${token.colorTextHeading};
-  `,
-  subtitle: css`
-    font-size: 14px;
-    font-weight: 600;
-    color: ${token.colorText};
-  `,
-  highlight: css`
-    display: inline-block;
-    padding: 0 6px;
-    background: #ff4d4f;
-    color: #fff;
-    font-weight: 600;
-    border-radius: 4px;
-  `,
-}));
-
 const toAddressRecord = (section?: CaseFlagAddressSection | null): AddressRecord => ({
   party: section?.borrower,
   coborrower: section?.coborrower,
@@ -58,7 +21,7 @@ const toAddressRecord = (section?: CaseFlagAddressSection | null): AddressRecord
 
 const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles } = useTabPageStyles();
   const [data, setData] = useState<CaseFlagTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -178,13 +141,13 @@ const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
         dataIndex: 'mortageFlag',
         render: (_, record) =>
           record?.mortageFlag === 'Y' ? (
-            <span className={styles.highlight}>Y</span>
+            <Tag color="error">Y</Tag>
           ) : (
             renderValue(record?.mortageFlag)
           ),
       },
     ],
-    [styles.highlight, t],
+    [t],
   );
 
   if (!detail.caseId) {
@@ -197,39 +160,35 @@ const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
 
   return (
     <div className={styles.root}>
-      <div className={styles.section}>
-        <div className={styles.title}>{t('地址类标识')}</div>
-
-        <div className={styles.subtitle}>{t('家庭地址')}</div>
+      <Card title={t('地址类标识')} size="small">
         <ProDescriptions<AddressRecord>
+          title={t('家庭地址')}
           column={3}
           bordered
           size="small"
           columns={addressColumns}
           dataSource={homeAddress}
         />
-
-        <div className={styles.subtitle}>{t('单位地址')}</div>
         <ProDescriptions<AddressRecord>
+          title={t('单位地址')}
           column={3}
           bordered
           size="small"
           columns={addressColumns}
           dataSource={unitAddress}
         />
-      </div>
+      </Card>
 
-      <div className={styles.section}>
-        <div className={styles.title}>{t('案件标识')}</div>
+      <Card title={t('案件标识')} size="small">
         <ProDescriptions<CaseFlagTabDto>
           column={5}
           bordered
           size="small"
           columns={caseFlagColumns}
           dataSource={data}
-          emptyText={t('无')}
+          emptyText={'-'}
         />
-      </div>
+      </Card>
     </div>
   );
 };

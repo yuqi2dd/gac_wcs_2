@@ -529,7 +529,7 @@ const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
 
   return (
     <>
-      <div className={styles.root}>
+    <div className={styles.root}>
         <Card title={t('贷款信息')} size="small">
           <FieldGrid
             fields={[
@@ -736,7 +736,7 @@ const InfoRepairTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
             </Button>
           </Space>
         </Card>
-      </div>
+    </div>
 
       <RecordFormModal
         open={recordModalOpen}
