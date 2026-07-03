@@ -4,7 +4,7 @@ import { useTabPageStyles } from '@/features/tab-page/styles';
 
 export type TabPageField = {
   label: string;
-  value?: string | null;
+  value?: React.ReactNode;
   span?: number;
 };
 

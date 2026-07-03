@@ -20,6 +20,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -93,7 +94,7 @@ public class CaseFlagTabService {
         if (caseFlag == null) {
             return List.of();
         }
-        return List.of(
+        return Stream.of(
                         caseFlag.getHomeAddr1Flag(),
                         caseFlag.getHomeAddr2Flag(),
                         caseFlag.getHomeAddr3Flag(),
@@ -103,7 +104,6 @@ public class CaseFlagTabService {
                         caseFlag.getFieldFlag(),
                         caseFlag.getStrawBuyer(),
                         caseFlag.getVehicleFlag())
-                .stream()
                 .map(WcsStrings::blankToNull)
                 .filter(StringUtils::hasText)
                 .distinct()

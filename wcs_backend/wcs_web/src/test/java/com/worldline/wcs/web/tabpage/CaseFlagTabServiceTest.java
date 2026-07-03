@@ -144,6 +144,26 @@ class CaseFlagTabServiceTest {
     }
 
     @Test
+    void detailHandlesCaseFlagWithNullFields() {
+        CaseSumNew caseSum = new CaseSumNew();
+        caseSum.setCaseId("CASE-3");
+        when(caseSumNewRepository.findById("CASE-3")).thenReturn(Optional.of(caseSum));
+
+        CaseFlag caseFlag = new CaseFlag();
+        caseFlag.setCaseId("CASE-3");
+        when(caseFlagRepository.findFirstByCaseId("CASE-3")).thenReturn(Optional.of(caseFlag));
+        when(writeoffsRepository.findFirstByCaseIdAndWriteOffFlag("CASE-3", "Y")).thenReturn(Optional.empty());
+
+        CaseFlagTabDto dto = service.detail("CASE-3", null, null, null);
+
+        assertThat(dto.homeAddress().borrower()).isNull();
+        assertThat(dto.unitAddress().borrower()).isNull();
+        assertThat(dto.fieldFlag()).isNull();
+        assertThat(dto.strawBuyer()).isNull();
+        assertThat(dto.vehicleFlag()).isNull();
+    }
+
+    @Test
     void detailReturnsEmptyDisplayValuesWhenCaseFlagDoesNotExist() {
         CaseSumNew caseSum = new CaseSumNew();
         caseSum.setCaseId("CASE-2");
