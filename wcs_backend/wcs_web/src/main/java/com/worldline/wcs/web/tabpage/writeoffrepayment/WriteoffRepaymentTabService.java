@@ -271,7 +271,11 @@ public class WriteoffRepaymentTabService {
     }
 
     private String resolveWriteoffStatus(String status) {
-        return switch (WcsStrings.blankToNull(status)) {
+        String normalized = WcsStrings.blankToNull(status);
+        if (normalized == null) {
+            return null;
+        }
+        return switch (normalized) {
             case "1" -> "诉讼类-诉讼已终结执行。无论逾期时间长短";
             case "2" -> "诉讼类-诉讼未终结执行。逾期未满3年";
             case "3" -> "非诉讼类-逾期满3年，无论车辆是否处置完毕";
@@ -281,7 +285,11 @@ public class WriteoffRepaymentTabService {
     }
 
     private String resolvePostedFlag(String entryFlag) {
-        return switch (WcsStrings.blankToNull(entryFlag)) {
+        String normalized = WcsStrings.blankToNull(entryFlag);
+        if (normalized == null) {
+            return null;
+        }
+        return switch (normalized) {
             case "N" -> "No Check";
             case "P" -> "Has Check";
             case "Y" -> "Has Entry";

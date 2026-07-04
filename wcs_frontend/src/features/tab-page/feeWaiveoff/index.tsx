@@ -1,35 +1,47 @@
+import {
+  type ProColumns,
+  type ProDescriptionsItemProps,
+  ProDescriptions,
+  ProTable,
+} from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import {
-  applyFeeWaiveoff,
+  ApplyFormModal,
+  type ApplyModalValues,
+  type SelectedItem,
+} from '@/features/tab-page/feeWaiveoff/ApplyFormModal';
+import {
   cancelFeeWaiveoff,
+  applyFeeWaiveoff,
   getFeeWaiveoffCancelDetail,
   getFeeWaiveoffTab,
   resyncFeeWaiveoff,
 } from '@/features/tab-page/feeWaiveoff/api';
+import { CancelDetailModal } from '@/features/tab-page/feeWaiveoff/CancelDetailModal';
+import {
+  CancelFormModal,
+  type CancelModalValues,
+} from '@/features/tab-page/feeWaiveoff/CancelFormModal';
 import type {
-  FeeWaiveoffApplyItem,
   FeeWaiveoffApproverOption,
   FeeWaiveoffCancelDetail,
   FeeWaiveoffChargeRow,
   FeeWaiveoffHistoryGroup,
+  FeeWaiveoffHistoryItem,
   FeeWaiveoffOverdueRow,
   FeeWaiveoffRentalInterestRow,
   FeeWaiveoffTabDto,
   FeeWaiveoffWriteoffRow,
 } from '@/features/tab-page/feeWaiveoff/types';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 import {
   Alert,
   Button,
   Card,
   Collapse,
-  Descriptions,
   Empty,
   Form,
-  Input,
-  Modal,
-  Select,
   Space,
-  Table,
   Tag,
   message,
 } from 'antd';
@@ -37,21 +49,7 @@ import { createStyles } from 'antd-style';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const { TextArea } = Input;
-
-const useStyles = createStyles(({ token, css }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  toolbar: css`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  `,
+const useLocalStyles = createStyles(({ token, css }) => ({
   summary: css`
     padding: 12px 16px;
     border-radius: 8px;
@@ -63,33 +61,25 @@ const useStyles = createStyles(({ token, css }) => ({
     flex-direction: column;
     gap: 16px;
   `,
-  amountInput: css`
-    width: 140px;
+  toolbar: css`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   `,
 }));
 
-type SelectedItem = FeeWaiveoffApplyItem & {
-  itemKey: string;
-  label: string;
-};
-
-type ApplyModalValues = {
-  approverKey?: string;
-  reason?: string;
-};
-
-type CancelModalValues = {
-  reason?: string;
+type SummaryInfo = {
+  borrowerName?: string;
+  contractNo?: string;
+  writeoffCase?: string;
+  selectedAmt?: string;
 };
 
 const parseNumber = (value?: string | null) => {
   const parsed = Number(value ?? 0);
   return Number.isFinite(parsed) ? parsed : 0;
-};
-
-const formatAmount = (value?: string | null) => {
-  const amount = parseNumber(value);
-  return amount.toString();
 };
 
 const buildApproverOptions = (items: FeeWaiveoffApproverOption[]) =>
@@ -100,7 +90,8 @@ const buildApproverOptions = (items: FeeWaiveoffApproverOption[]) =>
 
 const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles: tabStyles } = useTabPageStyles();
+  const { styles } = useLocalStyles();
   const [data, setData] = useState<FeeWaiveoffTabDto>();
   const [loading, setLoading] = useState(false);
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
@@ -258,22 +249,140 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
     [data?.approverOptions],
   );
 
-  const openCancelModal = (group: FeeWaiveoffHistoryGroup) => {
-    setCurrentGroup(group);
-    cancelForm.resetFields();
-    setCancelOpen(true);
-  };
+  const summaryInfo = useMemo<SummaryInfo>(
+    () => ({
+      borrowerName: data?.borrowerName || '-',
+      contractNo: data?.contractNo || '-',
+      writeoffCase: data?.writeoffCase ? t('已核销') : t('未核销'),
+      selectedAmt: totalSelectedAmount,
+    }),
+    [data?.borrowerName, data?.contractNo, data?.writeoffCase, t, totalSelectedAmount],
+  );
+
+  const summaryColumns = useMemo<ProDescriptionsItemProps<SummaryInfo>[]>(
+    () => [
+      { title: t('客户'), dataIndex: 'borrowerName' },
+      { title: t('合同号'), dataIndex: 'contractNo' },
+      { title: t('案件状态'), dataIndex: 'writeoffCase' },
+      { title: t('已选减免金额'), dataIndex: 'selectedAmt' },
+    ],
+    [t],
+  );
+
+  const writeoffColumns = useMemo<ProColumns<FeeWaiveoffWriteoffRow>[]>(
+    () => [
+      { title: t('减免类型'), dataIndex: 'label' },
+      { title: t('可减免金额'), dataIndex: 'availableAmt' },
+      {
+        title: t('状态'),
+        render: (_, record) =>
+          record.disabled ? (
+            <Tag color="warning">{record.disabledReason || t('不可选')}</Tag>
+          ) : (
+            <Tag color="success">{t('可选')}</Tag>
+          ),
+      },
+    ],
+    [t],
+  );
+
+  const chargeColumns = useMemo<ProColumns<FeeWaiveoffChargeRow>[]>(
+    () => [
+      { title: t('费用类型'), dataIndex: 'chargeTypeName' },
+      { title: t('费用金额'), dataIndex: 'chargeAmt' },
+      { title: t('顺序'), dataIndex: 'chargeSeq' },
+      { title: t('已减免'), dataIndex: 'waivedAmt' },
+      { title: t('已入账'), dataIndex: 'settleAmt' },
+      { title: t('已调整'), dataIndex: 'adjustedAmt' },
+      { title: t('可减免'), dataIndex: 'availableAmt' },
+    ],
+    [t],
+  );
+
+  const overdueColumns = useMemo<ProColumns<FeeWaiveoffOverdueRow>[]>(
+    () => [
+      { title: t('月供ID'), dataIndex: 'rentalId' },
+      { title: t('顺序'), dataIndex: 'overdueSeq' },
+      { title: t('逾期利息'), dataIndex: 'overdueAmt' },
+      { title: t('开始日期'), dataIndex: 'fromDate' },
+      { title: t('结束日期'), dataIndex: 'toDate' },
+      { title: t('已减免'), dataIndex: 'waivedAmt' },
+    ],
+    [t],
+  );
+
+  const rentalColumns = useMemo<ProColumns<FeeWaiveoffRentalInterestRow>[]>(
+    () => [
+      { title: t('月供ID'), dataIndex: 'rentalId' },
+      { title: t('利息金额'), dataIndex: 'interestAmt' },
+      { title: t('可减免'), dataIndex: 'availableAmt' },
+    ],
+    [t],
+  );
 
   const handleOpenCancelDetail = async (waiveoffId: string) => {
     const response = await getFeeWaiveoffCancelDetail(waiveoffId);
     setCancelDetail(response);
   };
 
-  const handleSubmitApply = async () => {
-    if (!data) {
-      return;
+  const handleResync = async (waiveoffId: string) => {
+    await resyncFeeWaiveoff(waiveoffId);
+    message.success(t('重发同步已完成'));
+    await loadData();
+  };
+
+  const historyItemColumns = useMemo<ProColumns<FeeWaiveoffHistoryItem>[]>(
+    () => [
+      { title: t('类型'), dataIndex: 'waiveTypeLabel' },
+      { title: t('减免金额'), dataIndex: 'waiveAmt' },
+      { title: t('百分比'), dataIndex: 'waivePercent' },
+      { title: t('月供ID'), dataIndex: 'waiveRental' },
+      { title: t('费用代码'), dataIndex: 'chargeCode' },
+      { title: t('审批状态'), dataIndex: 'approveStatus' },
+      { title: t('同步状态'), dataIndex: 'syncStatus' },
+      { title: t('同步信息'), dataIndex: 'syncMessage' },
+      {
+        title: t('操作'),
+        render: (_, row) => (
+          <Space>
+            {row.canResync ? (
+              <Button type="link" onClick={() => void handleResync(row.waiveoffId)}>
+                {t('重发同步')}
+              </Button>
+            ) : null}
+            {row.canViewCancel ? (
+              <Button type="link" onClick={() => void handleOpenCancelDetail(row.waiveoffId)}>
+                {t('查看取消')}
+              </Button>
+            ) : null}
+          </Space>
+        ),
+      },
+    ],
+    [t],
+  );
+
+  const handleCloseApplyModal = () => {
+    setApplyOpen(false);
+    applyForm.resetFields();
+  };
+
+  const handleCloseCancelModal = () => {
+    setCancelOpen(false);
+    cancelForm.resetFields();
+    setCurrentGroup(undefined);
+  };
+
+  const openCancelModal = (group: FeeWaiveoffHistoryGroup) => {
+    setCurrentGroup(group);
+    cancelForm.resetFields();
+    setCancelOpen(true);
+  };
+
+  const handleSubmitApply = async (values: ApplyModalValues) => {
+    if (!data || !values.approverKey) {
+      return false;
     }
-    const values = await applyForm.validateFields();
     const [approverUserId, approverPositionId] = String(values.approverKey).split('@');
     setSaving(true);
     try {
@@ -288,19 +397,18 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
         items: selectedItems.map(({ itemKey: _itemKey, label: _label, ...rest }) => rest),
       });
       message.success(t('费用减免申请已提交'));
-      setApplyOpen(false);
-      applyForm.resetFields();
+      handleCloseApplyModal();
       await loadData();
+      return true;
     } finally {
       setSaving(false);
     }
   };
 
-  const handleSubmitCancel = async () => {
+  const handleSubmitCancel = async (values: CancelModalValues) => {
     if (!data || !currentGroup) {
-      return;
+      return false;
     }
-    const values = await cancelForm.validateFields();
     setSaving(true);
     try {
       await cancelFeeWaiveoff({
@@ -309,19 +417,12 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
         reason: values.reason || '',
       });
       message.success(t('取消申请已提交'));
-      setCancelOpen(false);
-      cancelForm.resetFields();
-      setCurrentGroup(undefined);
+      handleCloseCancelModal();
       await loadData();
+      return true;
     } finally {
       setSaving(false);
     }
-  };
-
-  const handleResync = async (waiveoffId: string) => {
-    await resyncFeeWaiveoff(waiveoffId);
-    message.success(t('重发同步已完成'));
-    await loadData();
   };
 
   if (!taskId || !caseId || !contractId) {
@@ -329,27 +430,31 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
   }
 
   return (
-    <div className={styles.root}>
-      {data?.absCase ? <Alert showIcon type="warning" message={t('当前案件为 ABS 案件，提交前请谨慎确认。')} /> : null}
+    <div className={tabStyles.root}>
+      {data?.absCase ? (
+        <Alert showIcon type="warning" message={t('当前案件为 ABS 案件，提交前请谨慎确认。')} />
+      ) : null}
+
       <Card
         title={t('费用减免')}
+        size="small"
         loading={loading}
         extra={data?.editable ? <Tag color="processing">{t('可申请')}</Tag> : <Tag>{t('只读')}</Tag>}
       >
         <div className={styles.sectionGap}>
-          <Descriptions
-            size="small"
+          <ProDescriptions<SummaryInfo>
             column={4}
-            items={[
-              { key: 'borrowerName', label: t('客户'), children: data?.borrowerName || '-' },
-              { key: 'contractNo', label: t('合同号'), children: data?.contractNo || '-' },
-              { key: 'writeoffCase', label: t('案件状态'), children: data?.writeoffCase ? t('已核销') : t('未核销') },
-              { key: 'selectedAmt', label: t('已选减免金额'), children: totalSelectedAmount },
-            ]}
+            size="small"
+            columns={summaryColumns}
+            dataSource={summaryInfo}
           />
+
           <div className={styles.toolbar}>
             <div className={styles.summary}>
-              {t('已选择 {{count}} 项，合计 {{amount}}', { count: selectedItems.length, amount: totalSelectedAmount })}
+              {t('已选择 {{count}} 项，合计 {{amount}}', {
+                count: selectedItems.length,
+                amount: totalSelectedAmount,
+              })}
             </div>
             <Button type="primary" disabled={!selectedItems.length} onClick={() => setApplyOpen(true)}>
               {t('发起减免申请')}
@@ -357,72 +462,56 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
           </div>
 
           {data?.writeoffCase ? (
-            <Table
+            <ProTable<FeeWaiveoffWriteoffRow>
               size="small"
+              search={false}
+              options={false}
               rowKey="itemKey"
               pagination={false}
               rowSelection={writeoffSelection}
               dataSource={data.writeoffAmounts}
               locale={{ emptyText: t('暂无核销后费用') }}
-              columns={[
-                { title: t('减免类型'), dataIndex: 'label' },
-                { title: t('可减免金额'), dataIndex: 'availableAmt' },
-                {
-                  title: t('状态'),
-                  render: (_, record: FeeWaiveoffWriteoffRow) =>
-                    record.disabled ? <Tag color="warning">{record.disabledReason || t('不可选')}</Tag> : <Tag color="success">{t('可选')}</Tag>,
-                },
-              ]}
+              columns={writeoffColumns}
             />
           ) : (
             <>
               <Card size="small" title={t('费用减免')}>
-                <Table
+                <ProTable<FeeWaiveoffChargeRow>
                   size="small"
+                  search={false}
+                  options={false}
                   rowKey="itemKey"
                   pagination={false}
                   rowSelection={chargeSelection}
                   dataSource={data?.chargeReceivable ?? []}
-                  columns={[
-                    { title: t('费用类型'), dataIndex: 'chargeTypeName' },
-                    { title: t('费用金额'), dataIndex: 'chargeAmt' },
-                    { title: t('顺序'), dataIndex: 'chargeSeq' },
-                    { title: t('已减免'), dataIndex: 'waivedAmt' },
-                    { title: t('已入账'), dataIndex: 'settleAmt' },
-                    { title: t('已调整'), dataIndex: 'adjustedAmt' },
-                    { title: t('可减免'), dataIndex: 'availableAmt' },
-                  ]}
+                  locale={{ emptyText: t('暂无费用') }}
+                  columns={chargeColumns}
                 />
               </Card>
               <Card size="small" title={t('逾期利息减免')}>
-                <Table
+                <ProTable<FeeWaiveoffOverdueRow>
                   size="small"
+                  search={false}
+                  options={false}
                   rowKey="itemKey"
                   pagination={false}
                   rowSelection={overdueSelection}
                   dataSource={data?.rentalOverdue ?? []}
-                  columns={[
-                    { title: t('月供ID'), dataIndex: 'rentalId' },
-                    { title: t('顺序'), dataIndex: 'overdueSeq' },
-                    { title: t('逾期利息'), dataIndex: 'overdueAmt' },
-                    { title: t('开始日期'), dataIndex: 'fromDate' },
-                    { title: t('结束日期'), dataIndex: 'toDate' },
-                    { title: t('已减免'), dataIndex: 'waivedAmt' },
-                  ]}
+                  locale={{ emptyText: t('暂无逾期利息') }}
+                  columns={overdueColumns}
                 />
               </Card>
               <Card size="small" title={t('月供利息减免')}>
-                <Table
+                <ProTable<FeeWaiveoffRentalInterestRow>
                   size="small"
+                  search={false}
+                  options={false}
                   rowKey="itemKey"
                   pagination={false}
                   rowSelection={rentalSelection}
                   dataSource={data?.repaymentPlan ?? []}
-                  columns={[
-                    { title: t('月供ID'), dataIndex: 'rentalId' },
-                    { title: t('利息金额'), dataIndex: 'interestAmt' },
-                    { title: t('可减免'), dataIndex: 'availableAmt' },
-                  ]}
+                  locale={{ emptyText: t('暂无月供利息') }}
+                  columns={rentalColumns}
                 />
               </Card>
             </>
@@ -430,139 +519,61 @@ const FeeWaiveoffTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail 
         </div>
       </Card>
 
-      <Card title={t('减免历史')} loading={loading}>
+      <Card title={t('减免历史')} size="small" loading={loading}>
         <Collapse
           items={(data?.historyGroups ?? []).map((group) => ({
             key: group.procInstId,
             label: `${group.proposer || '-'} / ${group.status || '-'} / ${group.totalWaiveAmt || '0'}`,
             extra: group.canCancel ? (
-              <Button size="small" onClick={(event) => {
-                event.stopPropagation();
-                openCancelModal(group);
-              }}>
+              <Button
+                size="small"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  openCancelModal(group);
+                }}
+              >
                 {t('取消申请')}
               </Button>
             ) : null,
             children: (
-              <Table
+              <ProTable<FeeWaiveoffHistoryItem>
                 size="small"
+                search={false}
+                options={false}
                 pagination={false}
                 rowKey="waiveoffId"
                 dataSource={group.items}
-                columns={[
-                  { title: t('类型'), dataIndex: 'waiveTypeLabel' },
-                  { title: t('减免金额'), dataIndex: 'waiveAmt' },
-                  { title: t('百分比'), dataIndex: 'waivePercent' },
-                  { title: t('月供ID'), dataIndex: 'waiveRental' },
-                  { title: t('费用代码'), dataIndex: 'chargeCode' },
-                  { title: t('审批状态'), dataIndex: 'approveStatus' },
-                  { title: t('同步状态'), dataIndex: 'syncStatus' },
-                  { title: t('同步信息'), dataIndex: 'syncMessage' },
-                  {
-                    title: t('操作'),
-                    render: (_, row) => (
-                      <Space>
-                        {row.canResync ? (
-                          <Button type="link" onClick={() => void handleResync(row.waiveoffId)}>
-                            {t('重发同步')}
-                          </Button>
-                        ) : null}
-                        {row.canViewCancel ? (
-                          <Button type="link" onClick={() => void handleOpenCancelDetail(row.waiveoffId)}>
-                            {t('查看取消')}
-                          </Button>
-                        ) : null}
-                      </Space>
-                    ),
-                  },
-                ]}
+                columns={historyItemColumns}
               />
             ),
           }))}
         />
       </Card>
 
-      <Modal
+      <ApplyFormModal
         open={applyOpen}
-        title={t('发起费用减免申请')}
-        onCancel={() => {
-          setApplyOpen(false);
-          applyForm.resetFields();
-        }}
-        onOk={() => void handleSubmitApply()}
-        confirmLoading={saving}
-        width={920}
-      >
-        <Form form={applyForm} layout="vertical">
-          <Form.Item name="approverKey" label={t('审批人')} rules={[{ required: true, message: t('请选择审批人') }]}>
-            <Select showSearch options={approverOptions} />
-          </Form.Item>
-          <Form.Item name="reason" label={t('减免原因')} rules={[{ required: true, message: t('请输入减免原因') }]}>
-            <TextArea rows={3} maxLength={500} showCount />
-          </Form.Item>
-        </Form>
-        <Table
-          size="small"
-          rowKey="itemKey"
-          pagination={false}
-          dataSource={selectedItems}
-          columns={[
-            { title: t('项目'), dataIndex: 'label' },
-            { title: t('可减免金额'), dataIndex: 'baseAmount' },
-            {
-              title: t('申请金额'),
-              render: (_, row) => (
-                <Input
-                  className={styles.amountInput}
-                  value={row.waiveAmount}
-                  onChange={(event) =>
-                    setSelectedItems((current) =>
-                      current.map((item) =>
-                        item.itemKey === row.itemKey ? { ...item, waiveAmount: event.target.value } : item,
-                      ),
-                    )
-                  }
-                />
-              ),
-            },
-          ]}
-        />
-      </Modal>
+        form={applyForm}
+        saving={saving}
+        approverOptions={approverOptions}
+        selectedItems={selectedItems}
+        onClose={handleCloseApplyModal}
+        onSubmit={handleSubmitApply}
+        onWaiveAmountChange={(itemKey, waiveAmount) =>
+          setSelectedItems((current) =>
+            current.map((item) => (item.itemKey === itemKey ? { ...item, waiveAmount } : item)),
+          )
+        }
+      />
 
-      <Modal
+      <CancelFormModal
         open={cancelOpen}
-        title={t('取消减免申请')}
-        onCancel={() => {
-          setCancelOpen(false);
-          cancelForm.resetFields();
-          setCurrentGroup(undefined);
-        }}
-        onOk={() => void handleSubmitCancel()}
-        confirmLoading={saving}
-      >
-        <Form form={cancelForm} layout="vertical">
-          <Form.Item name="reason" label={t('取消原因')} rules={[{ required: true, message: t('请输入取消原因') }]}>
-            <TextArea rows={4} maxLength={500} showCount />
-          </Form.Item>
-        </Form>
-      </Modal>
+        form={cancelForm}
+        saving={saving}
+        onClose={handleCloseCancelModal}
+        onSubmit={handleSubmitCancel}
+      />
 
-      <Modal
-        open={!!cancelDetail}
-        title={t('取消申请详情')}
-        footer={null}
-        onCancel={() => setCancelDetail(undefined)}
-      >
-        <Descriptions
-          size="small"
-          column={1}
-          items={[
-            { key: 'cancelUser', label: t('取消人'), children: cancelDetail?.cancelUser || '-' },
-            { key: 'cancelTime', label: t('取消时间'), children: cancelDetail?.cancelTime || '-' },
-            { key: 'cancelReason', label: t('取消原因'), children: cancelDetail?.cancelReason || '-' },
-          ]}
-        />
-      </Modal>
+      <CancelDetailModal detail={cancelDetail} onClose={() => setCancelDetail(undefined)} />
     </div>
   );
 };

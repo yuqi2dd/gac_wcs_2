@@ -1,14 +1,5 @@
-import {
-  Button,
-  Empty,
-  Skeleton,
-  Space,
-  Table,
-  Tooltip,
-  Typography,
-} from 'antd';
-import React, { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { type ProColumns, ProTable } from '@ant-design/pro-components';
+import { FieldGrid, type TabPageField } from '@/components/FieldGrid';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import { getCaseInfoTab } from '@/features/tab-page/caseInfo/api';
 import type {
@@ -22,8 +13,10 @@ import type {
   CaseInfoScriptTemplate,
   CaseInfoTabDto,
 } from '@/features/tab-page/caseInfo/types';
-import { TabPageSection } from '@/features/tab-page/components/TabPageSection';
 import { useTabPageStyles } from '@/features/tab-page/styles';
+import { Button, Card, Empty, Skeleton, Space, Tooltip, Typography } from 'antd';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const { Text } = Typography;
 
@@ -43,24 +36,18 @@ const maskValue = (value?: string | null, sensitiveType?: string | null) => {
   return `${value.slice(0, 3)}${'*'.repeat(Math.max(value.length - 6, 3))}${value.slice(-3)}`;
 };
 
-const FieldGrid: React.FC<{ fields: CaseInfoLabelValue[] }> = ({ fields }) => {
-  const { t } = useTranslation();
-  const { styles } = useTabPageStyles();
-  return (
-    <div className={styles.grid}>
-      {fields.map((field, index) => (
-        <div className={styles.cell} key={`${field.label}-${index}`}>
-          <div className={styles.label}>{t(field.label)}</div>
-          <div
-            className={`${styles.value} ${field.highlight ? styles.valueHighlight : ''}`}
-          >
-            {maskValue(field.value, field.sensitiveType)}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
+const toGridFields = (
+  fields: CaseInfoLabelValue[],
+  valueHighlightClass?: string,
+): TabPageField[] =>
+  fields.map((field) => ({
+    label: field.label,
+    value: field.highlight ? (
+      <span className={valueHighlightClass}>{maskValue(field.value, field.sensitiveType)}</span>
+    ) : (
+      maskValue(field.value, field.sensitiveType)
+    ),
+  }));
 
 const renderDisabledActions = (actions: CaseInfoDisabledAction[]) => {
   if (!actions.length) {
@@ -79,9 +66,7 @@ const renderDisabledActions = (actions: CaseInfoDisabledAction[]) => {
   );
 };
 
-const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
-  detail,
-}) => {
+const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
   const { styles } = useTabPageStyles();
   const [data, setData] = useState<CaseInfoTabDto>();
@@ -97,16 +82,136 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
       .finally(() => setLoading(false));
   }, [detail.caseId, detail.taskCategoryId, detail.taskId]);
 
-  // 字段顺序按旧 ViewCollectionInfo.jsp 顶部汇总区和 workbench_strings_zh.properties 保持。
-  const headerFields = useMemo<CaseInfoLabelValue[]>(
+  const headerFields = useMemo(
+    () =>
+      toGridFields(
+        [
+          { label: '合同号', value: data?.header?.contractNo, highlight: false },
+          { label: '申请号', value: data?.header?.applicationNo, highlight: false },
+          { label: '产品组', value: data?.header?.productGroup, highlight: false },
+          { label: '联合贷', value: data?.header?.jointLoanFlag, highlight: false },
+          { label: '合作银行', value: data?.header?.partnerBank, highlight: false },
+        ],
+        styles.valueHighlight,
+      ),
+    [data?.header, styles.valueHighlight],
+  );
+
+  const contactGroupColumns = useMemo<ProColumns<CaseInfoContactGroup>[]>(
     () => [
-      { label: '合同号', value: data?.header?.contractNo, highlight: false },
-      { label: '申请号', value: data?.header?.applicationNo, highlight: false },
-      { label: '产品组', value: data?.header?.productGroup, highlight: false },
-      { label: '联合贷', value: data?.header?.jointLoanFlag, highlight: false },
-      { label: '合作银行', value: data?.header?.partnerBank, highlight: false },
+      { title: t('角色'), dataIndex: 'role', width: 120 },
+      {
+        title: t('客户姓名'),
+        dataIndex: 'customerName',
+        width: 160,
+        render: (dom) => maskValue(dom as string, 'name'),
+      },
+      { title: t('性别'), dataIndex: 'gender', width: 80 },
+      {
+        title: t('联系信息'),
+        render: (_, record) => (
+          <Space direction="vertical" size={2}>
+            {(record.contacts ?? []).map((item, index) => (
+              <Text key={`${item.kind}-${item.value}-${index}`}>
+                {item.contactType || '-'}: {maskValue(item.value, item.sensitiveType)}
+                {item.memo ? ` (${item.memo})` : ''}
+              </Text>
+            ))}
+          </Space>
+        ),
+      },
     ],
-    [data],
+    [t],
+  );
+
+  const customerColumns = useMemo<ProColumns<CaseInfoCustomer>[]>(
+    () => [
+      {
+        title: t('客户姓名'),
+        dataIndex: 'customerName',
+        render: (dom) => maskValue(dom as string, 'name'),
+      },
+      { title: t('证件类型'), dataIndex: 'idType' },
+      {
+        title: t('证件号码'),
+        dataIndex: 'idNo',
+        render: (dom) => maskValue(dom as string, 'idCard'),
+      },
+      { title: t('职业'), dataIndex: 'occupation', ellipsis: true },
+      { title: t('单位'), dataIndex: 'unit', ellipsis: true },
+      { title: t('五级分类'), dataIndex: 'fiveLevel' },
+    ],
+    [t],
+  );
+
+  const otherPhoneColumns = useMemo<ProColumns<CaseInfoOtherPhone>[]>(
+    () => [
+      { title: `${t('角色')}/${t('关系')}`, dataIndex: 'role' },
+      {
+        title: t('名称'),
+        dataIndex: 'name',
+        render: (dom) => maskValue(dom as string, 'name'),
+      },
+      { title: t('电话类型'), dataIndex: 'phoneType' },
+      { title: t('区号'), dataIndex: 'areaNo' },
+      {
+        title: t('电话号码'),
+        dataIndex: 'phoneNo',
+        render: (dom) => maskValue(dom as string, 'phone'),
+      },
+    ],
+    [t],
+  );
+
+  const bankAccountColumns = useMemo<ProColumns<CaseInfoBankAccount>[]>(
+    () => [
+      {
+        title: t('客户姓名'),
+        dataIndex: 'customerName',
+        render: (dom) => maskValue(dom as string, 'name'),
+      },
+      { title: t('银行账号'), dataIndex: 'accountNo' },
+      { title: t('银行名称'), dataIndex: 'bankName' },
+      { title: t('支行名称'), dataIndex: 'branchName' },
+    ],
+    [t],
+  );
+
+  const parallelTaskColumns = useMemo<ProColumns<CaseInfoParallelTask>[]>(
+    () => [
+      { title: t('任务队列名称'), dataIndex: 'taskCategoryName' },
+      { title: t('岗位名称'), dataIndex: 'positionName' },
+      { title: t('用户ID'), dataIndex: 'userId' },
+    ],
+    [t],
+  );
+
+  const scriptColumns = useMemo<ProColumns<CaseInfoScriptTemplate>[]>(
+    () => [
+      { title: t('话术模板'), dataIndex: 'templateName', width: 220 },
+      { title: t('话术内容'), dataIndex: 'content' },
+    ],
+    [t],
+  );
+
+  const overdueFields = useMemo(
+    () => toGridFields(data?.overdueInfo ?? [], styles.valueHighlight),
+    [data?.overdueInfo, styles.valueHighlight],
+  );
+
+  const strawBuyerFields = useMemo(
+    () => toGridFields(data?.strawBuyerInfo ?? [], styles.valueHighlight),
+    [data?.strawBuyerInfo, styles.valueHighlight],
+  );
+
+  const contractFields = useMemo(
+    () => toGridFields(data?.contractInfo ?? [], styles.valueHighlight),
+    [data?.contractInfo, styles.valueHighlight],
+  );
+
+  const assetFields = useMemo(
+    () => toGridFields(data?.assetInfo ?? [], styles.valueHighlight),
+    [data?.assetInfo, styles.valueHighlight],
   );
 
   if (!detail.caseId) {
@@ -121,162 +226,99 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({
 
   return (
     <div className={styles.root}>
-      <TabPageSection
+      <Card
         title={t('客户联系信息')}
-        toolbar={renderDisabledActions(disabledActions)}
+        size="small"
+        extra={renderDisabledActions(disabledActions)}
       >
         <FieldGrid fields={headerFields} />
-        <Table<CaseInfoContactGroup>
+        <ProTable<CaseInfoContactGroup>
           size="small"
-          rowKey={(record, index) =>
-            `${record.role}-${record.customerName}-${index}`
-          }
+          search={false}
+          options={false}
+          rowKey={(record, index) => `${record.role}-${record.customerName}-${index}`}
           pagination={false}
           dataSource={data?.contactGroups ?? []}
-          columns={[
-            { title: t('角色'), dataIndex: 'role', width: 120 },
-            {
-              title: t('客户姓名'),
-              dataIndex: 'customerName',
-              width: 160,
-              render: (value) => maskValue(value as string, 'name'),
-            },
-            { title: t('性别'), dataIndex: 'gender', width: 80 },
-            {
-              title: t('联系信息'),
-              render: (_, record) => (
-                <Space direction="vertical" size={2}>
-                  {(record.contacts ?? []).map((item, index) => (
-                    <Text key={`${item.kind}-${item.value}-${index}`}>
-                      {item.contactType || '-'}:{' '}
-                      {maskValue(item.value, item.sensitiveType)}
-                      {item.memo ? ` (${item.memo})` : ''}
-                    </Text>
-                  ))}
-                </Space>
-              ),
-            },
-          ]}
+          columns={contactGroupColumns}
         />
-      </TabPageSection>
+      </Card>
 
-      <TabPageSection title={t('客户信息')}>
-        <Table<CaseInfoCustomer>
+      <Card title={t('客户信息')} size="small">
+        <ProTable<CaseInfoCustomer>
           size="small"
-          rowKey={(record, index) =>
-            `${record.customerName}-${record.idNo}-${index}`
-          }
+          search={false}
+          options={false}
+          rowKey={(record, index) => `${record.customerName}-${record.idNo}-${index}`}
           pagination={false}
           dataSource={data?.customers ?? []}
-          columns={[
-            {
-              title: t('客户姓名'),
-              dataIndex: 'customerName',
-              render: (value) => maskValue(value as string, 'name'),
-            },
-            { title: t('证件类型'), dataIndex: 'idType' },
-            {
-              title: t('证件号码'),
-              dataIndex: 'idNo',
-              render: (value) => maskValue(value as string, 'idCard'),
-            },
-            { title: t('职业'), dataIndex: 'occupation', ellipsis: true },
-            { title: t('单位'), dataIndex: 'unit', ellipsis: true },
-            { title: t('五级分类'), dataIndex: 'fiveLevel' },
-          ]}
+          columns={customerColumns}
         />
-      </TabPageSection>
+      </Card>
 
-      <TabPageSection title={t('其他联系电话')}>
-        <Table<CaseInfoOtherPhone>
+      <Card title={t('其他联系电话')} size="small">
+        <ProTable<CaseInfoOtherPhone>
           size="small"
-          rowKey={(record, index) =>
-            `${record.role}-${record.name}-${record.phoneNo}-${index}`
-          }
+          search={false}
+          options={false}
+          rowKey={(record, index) => `${record.role}-${record.name}-${record.phoneNo}-${index}`}
           pagination={false}
           dataSource={data?.otherPhones ?? []}
-          columns={[
-            { title: `${t('角色')}/${t('关系')}`, dataIndex: 'role' },
-            {
-              title: t('名称'),
-              dataIndex: 'name',
-              render: (value) => maskValue(value as string, 'name'),
-            },
-            { title: t('电话类型'), dataIndex: 'phoneType' },
-            { title: t('区号'), dataIndex: 'areaNo' },
-            {
-              title: t('电话号码'),
-              dataIndex: 'phoneNo',
-              render: (value) => maskValue(value as string, 'phone'),
-            },
-          ]}
+          columns={otherPhoneColumns}
         />
-      </TabPageSection>
+      </Card>
 
-      <TabPageSection title={t('逾期信息')}>
-        <FieldGrid fields={data?.overdueInfo ?? []} />
-      </TabPageSection>
+      <Card title={t('逾期信息')} size="small">
+        <FieldGrid fields={overdueFields} />
+      </Card>
 
-      <TabPageSection title={t('代购信息')}>
-        <FieldGrid fields={data?.strawBuyerInfo ?? []} />
-      </TabPageSection>
+      <Card title={t('代购信息')} size="small">
+        <FieldGrid fields={strawBuyerFields} />
+      </Card>
 
-      <TabPageSection title={t('合同信息')}>
-        <FieldGrid fields={data?.contractInfo ?? []} />
-      </TabPageSection>
+      <Card title={t('合同信息')} size="small">
+        <FieldGrid fields={contractFields} />
+      </Card>
 
-      <TabPageSection title={t('资产信息')}>
-        <FieldGrid fields={data?.assetInfo ?? []} />
-      </TabPageSection>
+      <Card title={t('资产信息')} size="small">
+        <FieldGrid fields={assetFields} />
+      </Card>
 
-      <TabPageSection title={t('银行账号')}>
-        <Table<CaseInfoBankAccount>
+      <Card title={t('银行账号')} size="small">
+        <ProTable<CaseInfoBankAccount>
           size="small"
+          search={false}
+          options={false}
           rowKey={(record, index) => `${record.accountNo}-${index}`}
           pagination={false}
           dataSource={data?.bankAccounts ?? []}
-          columns={[
-            {
-              title: t('客户姓名'),
-              dataIndex: 'customerName',
-              render: (value) => maskValue(value as string, 'name'),
-            },
-            { title: t('银行账号'), dataIndex: 'accountNo' },
-            { title: t('银行名称'), dataIndex: 'bankName' },
-            { title: t('支行名称'), dataIndex: 'branchName' },
-          ]}
+          columns={bankAccountColumns}
         />
-      </TabPageSection>
+      </Card>
 
-      <TabPageSection title={t('并行任务')}>
-        <Table<CaseInfoParallelTask>
+      <Card title={t('并行任务')} size="small">
+        <ProTable<CaseInfoParallelTask>
           size="small"
-          rowKey={(record, index) =>
-            `${record.taskCategoryName}-${record.userId}-${index}`
-          }
+          search={false}
+          options={false}
+          rowKey={(record, index) => `${record.taskCategoryName}-${record.userId}-${index}`}
           pagination={false}
           dataSource={data?.parallelTasks ?? []}
           locale={{ emptyText: t('不存在并行任务') }}
-          columns={[
-            { title: t('任务队列名称'), dataIndex: 'taskCategoryName' },
-            { title: t('岗位名称'), dataIndex: 'positionName' },
-            { title: t('用户ID'), dataIndex: 'userId' },
-          ]}
+          columns={parallelTaskColumns}
         />
-      </TabPageSection>
+      </Card>
 
-      <TabPageSection title={t('话术模板')}>
-        <Table<CaseInfoScriptTemplate>
+      <Card title={t('话术模板')} size="small">
+        <ProTable<CaseInfoScriptTemplate>
           size="small"
+          search={false}
+          options={false}
           rowKey={(record, index) => `${record.templateName}-${index}`}
           pagination={false}
           dataSource={data?.scripts ?? []}
-          columns={[
-            { title: t('话术模板'), dataIndex: 'templateName', width: 220 },
-            { title: t('话术内容'), dataIndex: 'content' },
-          ]}
+          columns={scriptColumns}
         />
-      </TabPageSection>
+      </Card>
     </div>
   );
 };

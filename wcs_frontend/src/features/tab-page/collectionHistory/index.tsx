@@ -1,3 +1,10 @@
+import {
+  type ProColumns,
+  ProForm,
+  ProFormText,
+  ProFormTextArea,
+  ProTable,
+} from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import {
   getCollectionHistoryTab,
@@ -11,45 +18,26 @@ import type {
   CollectionHistoryTabDto,
   CollectionHistoryTaskTraceRow,
 } from '@/features/tab-page/collectionHistory/types';
+import { useTabPageStyles } from '@/features/tab-page/styles';
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Empty, Form, Input, Skeleton, Table, message } from 'antd';
+import { Button, Card, DatePicker, Empty, Form, Skeleton, message } from 'antd';
 import { createStyles } from 'antd-style';
 import dayjs from 'dayjs';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const { RangePicker } = DatePicker;
-const { TextArea } = Input;
+
 type ExpandSectionKey = 'taskTrace' | 'actionCodes' | 'collectionHistory';
 
-const useStyles = createStyles(({ token, css }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  section: css`
-    border: 1px solid ${token.colorBorderSecondary};
-    border-radius: 6px;
-    overflow: hidden;
-    background: ${token.colorBgContainer};
-  `,
-  sectionTitle: css`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    font-weight: 600;
-    background: ${token.colorFillAlter};
-    border-bottom: 1px solid ${token.colorBorderSecondary};
-  `,
-  sectionAction: css`
-    padding: 0;
-    font-weight: 400;
-  `,
-  sectionBody: css`
-    padding: 12px;
-  `,
+type QueryFormValues = {
+  userIdKeyword?: string;
+  actionCodeKeyword?: string;
+  memoKeyword?: string;
+  collectionDateRange?: [dayjs.Dayjs, dayjs.Dayjs];
+};
+
+const useLocalStyles = createStyles(({ token, css }) => ({
   memoMeta: css`
     margin-top: 8px;
     color: ${token.colorTextSecondary};
@@ -59,23 +47,12 @@ const useStyles = createStyles(({ token, css }) => ({
   `,
 }));
 
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
-  const { styles } = useStyles();
-  return (
-    <section className={styles.section}>
-      <div className={styles.sectionTitle}>
-        <span>{title}</span>
-      </div>
-      <div className={styles.sectionBody}>{children}</div>
-    </section>
-  );
-};
-
 const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
-  const [queryForm] = Form.useForm();
-  const [memoForm] = Form.useForm();
+  const { styles: tabStyles } = useTabPageStyles();
+  const { styles } = useLocalStyles();
+  const [queryForm] = Form.useForm<QueryFormValues>();
+  const [memoForm] = Form.useForm<{ memoContent?: string }>();
   const [data, setData] = useState<CollectionHistoryTabDto>();
   const [loading, setLoading] = useState(false);
   const [savingMemo, setSavingMemo] = useState(false);
@@ -97,7 +74,6 @@ const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ d
   const renderToggle = (key: ExpandSectionKey) => (
     <Button
       type="link"
-      className={styles.sectionAction}
       icon={expandedSections[key] ? <UpOutlined /> : <DownOutlined />}
       onClick={() => toggleSection(key)}
     >
@@ -135,19 +111,51 @@ const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ d
     void loadData();
   }, [caseId]);
 
-  if (!caseId) {
-    return <Empty description={t('当前任务缺少案件ID，无法加载催收历史。')} />;
-  }
+  const taskTraceColumns = useMemo<ProColumns<CollectionHistoryTaskTraceRow>[]>(
+    () => [
+      { title: t('用户ID'), dataIndex: 'userId' },
+      { title: t('实际处理人'), dataIndex: 'actualHandler' },
+      { title: t('代管人'), dataIndex: 'entrustmentUser' },
+      { title: t('任务队列ID'), dataIndex: 'taskCategoryId' },
+      { title: t('队列名称'), dataIndex: 'taskCategoryName' },
+      { title: t('岗位'), dataIndex: 'positionName' },
+      { title: t('任务类型'), dataIndex: 'taskType' },
+      { title: t('创建时间'), dataIndex: 'createTime' },
+      { title: t('关闭日期'), dataIndex: 'closedTime' },
+    ],
+    [t],
+  );
 
-  if (loading && !data) {
-    return <Skeleton active paragraph={{ rows: 10 }} />;
-  }
+  const actionCodeColumns = useMemo<ProColumns<CollectionHistoryActionCodeRow>[]>(
+    () => [
+      { title: t('用户ID'), dataIndex: 'collectionUser' },
+      { title: t('催收代码'), dataIndex: 'collectionCodeName' },
+      { title: t('催收备注'), dataIndex: 'collectionCodeComment' },
+      { title: t('录入日期'), dataIndex: 'commitDate' },
+    ],
+    [t],
+  );
 
-  const memo = data?.memo;
+  const collectionHistoryColumns = useMemo<ProColumns<CollectionHistoryRow>[]>(
+    () => [
+      { title: t('催收日期'), dataIndex: 'collectionDate', width: 170 },
+      { title: t('联系方式'), dataIndex: 'contactType', width: 120 },
+      { title: t('联系人'), dataIndex: 'contactPerson', width: 120 },
+      { title: t('催收代码'), dataIndex: 'collectionCode', width: 140 },
+      { title: t('催收结果'), dataIndex: 'collectionResult', width: 120 },
+      { title: t('催收备注'), dataIndex: 'collectionCodeComment', width: 180 },
+      { title: t('约会时间'), dataIndex: 'notifyTime', width: 170 },
+      { title: t('承诺金额'), dataIndex: 'commitAmount', width: 120 },
+      { title: t('承诺日期'), dataIndex: 'commitDate', width: 170 },
+      { title: t('合同号'), dataIndex: 'contractNo', width: 140 },
+      { title: t('用户ID'), dataIndex: 'collectionUser', width: 120 },
+    ],
+    [t],
+  );
 
   const handleQuery = async () => {
     const values = queryForm.getFieldsValue();
-    const range = values.collectionDateRange as [dayjs.Dayjs, dayjs.Dayjs] | undefined;
+    const range = values.collectionDateRange;
     await loadData({
       userIdKeyword: values.userIdKeyword || undefined,
       actionCodeKeyword: values.actionCodeKeyword || undefined,
@@ -171,7 +179,7 @@ const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ d
     setSavingMemo(true);
     try {
       const saved = await saveCollectionHistoryMemo({
-        caseId,
+        caseId: caseId!,
         memoContent,
       });
       memoForm.setFieldsValue({ memoContent: saved.memoContent ?? '' });
@@ -189,115 +197,107 @@ const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ d
     }
   };
 
+  if (!caseId) {
+    return <Empty description={t('当前任务缺少案件ID，无法加载催收历史。')} />;
+  }
+
+  if (loading && !data) {
+    return <Skeleton active paragraph={{ rows: 10 }} />;
+  }
+
+  const memo = data?.memo;
+
   return (
-    <div className={styles.root}>
+    <div className={tabStyles.root}>
       {contextHolder}
-      <Section title={t('备注内容')}>
-        <Form form={memoForm} layout="vertical">
-          <Form.Item name="memoContent" label={t('备注内容')}>
-            <TextArea rows={4} maxLength={300} showCount />
-          </Form.Item>
+
+      <Card title={t('备注内容')} size="small">
+        <ProForm form={memoForm} submitter={false} layout="vertical">
+          <ProFormTextArea
+            name="memoContent"
+            label={t('备注内容')}
+            fieldProps={{ rows: 4, maxLength: 300, showCount: true }}
+          />
           <Button type="primary" loading={savingMemo} onClick={() => void handleSaveMemo()}>
             {t('保存')}
           </Button>
-        </Form>
+        </ProForm>
         {memo ? (
           <div className={styles.memoMeta}>
             {t('最后备注人')}: {memo.userName || memo.userId || '-'} | {t('最后备注时间')}:{' '}
             {memo.createTime || '-'}
           </div>
         ) : null}
-      </Section>
+      </Card>
 
       {data?.taskTraceVisible ? (
-        <section className={styles.section}>
-          <div className={styles.sectionTitle}>
-            <span>{t('任务轨迹')}</span>
-            {renderToggle('taskTrace')}
-          </div>
-          <div className={styles.sectionBody}>
+        <Card title={t('任务轨迹')} size="small" extra={renderToggle('taskTrace')}>
           {expandedSections.taskTrace ? (
-            <Table<CollectionHistoryTaskTraceRow>
+            <ProTable<CollectionHistoryTaskTraceRow>
               size="small"
+              search={false}
+              options={false}
               rowKey={(record, index) => `${record.userId}-${record.taskCategoryId}-${index}`}
               pagination={false}
               dataSource={data?.taskTrace ?? []}
               locale={{ emptyText: t('暂无任务轨迹') }}
-              columns={[
-                { title: t('用户ID'), dataIndex: 'userId' },
-                { title: t('实际处理人'), dataIndex: 'actualHandler' },
-                { title: t('代管人'), dataIndex: 'entrustmentUser' },
-                { title: t('任务队列ID'), dataIndex: 'taskCategoryId' },
-                { title: t('队列名称'), dataIndex: 'taskCategoryName' },
-                { title: t('岗位'), dataIndex: 'positionName' },
-                { title: t('任务类型'), dataIndex: 'taskType' },
-                { title: t('创建时间'), dataIndex: 'createTime' },
-                { title: t('关闭日期'), dataIndex: 'closedTime' },
-              ]}
+              columns={taskTraceColumns}
             />
           ) : null}
-          </div>
-        </section>
+        </Card>
       ) : null}
 
-      <section className={styles.section}>
-        <div className={styles.sectionTitle}>
-          <span>{t('行动代码历史')}</span>
-          {renderToggle('actionCodes')}
-        </div>
-        <div className={styles.sectionBody}>
+      <Card title={t('行动代码历史')} size="small" extra={renderToggle('actionCodes')}>
         {expandedSections.actionCodes ? (
-          <Table<CollectionHistoryActionCodeRow>
+          <ProTable<CollectionHistoryActionCodeRow>
             size="small"
+            search={false}
+            options={false}
             rowKey={(record, index) => `${record.collectionUser}-${record.commitDate}-${index}`}
             pagination={false}
             dataSource={data?.actionCodes ?? []}
             locale={{ emptyText: t('暂无行动代码历史') }}
-            columns={[
-              { title: t('用户ID'), dataIndex: 'collectionUser' },
-              { title: t('催收代码'), dataIndex: 'collectionCodeName' },
-              { title: t('催收备注'), dataIndex: 'collectionCodeComment' },
-              { title: t('录入日期'), dataIndex: 'commitDate' },
-            ]}
+            columns={actionCodeColumns}
           />
         ) : null}
-        </div>
-      </section>
+      </Card>
 
-      <section className={styles.section}>
-        <div className={styles.sectionTitle}>
-          <span>{t('催收历史')}</span>
-          {renderToggle('collectionHistory')}
-        </div>
-        <div className={styles.sectionBody}>
+      <Card title={t('催收历史')} size="small" extra={renderToggle('collectionHistory')}>
         {expandedSections.collectionHistory ? (
           <>
-            <Form form={queryForm} layout="inline" className={styles.filterRow}>
-              <Form.Item name="userIdKeyword" label={t('用户ID')}>
-                <Input allowClear />
-              </Form.Item>
-              <Form.Item name="actionCodeKeyword" label={t('催收代码')}>
-                <Input allowClear />
-              </Form.Item>
-              <Form.Item name="memoKeyword" label={t('备注')}>
-                <Input allowClear />
-              </Form.Item>
-              <Form.Item name="collectionDateRange" label={t('催收日期')}>
+            <ProForm
+              form={queryForm}
+              layout="inline"
+              submitter={false}
+              className={styles.filterRow}
+            >
+              <ProFormText name="userIdKeyword" label={t('用户ID')} fieldProps={{ allowClear: true }} />
+              <ProFormText
+                name="actionCodeKeyword"
+                label={t('催收代码')}
+                fieldProps={{ allowClear: true }}
+              />
+              <ProFormText name="memoKeyword" label={t('备注')} fieldProps={{ allowClear: true }} />
+              <ProForm.Item name="collectionDateRange" label={t('催收日期')}>
                 <RangePicker />
-              </Form.Item>
-              <Form.Item>
+              </ProForm.Item>
+              <ProForm.Item>
                 <Button type="primary" loading={loading} onClick={() => void handleQuery()}>
                   {t('查询')}
                 </Button>
-              </Form.Item>
-              <Form.Item>
+              </ProForm.Item>
+              <ProForm.Item>
                 <Button onClick={() => void handleReset()}>{t('重置')}</Button>
-              </Form.Item>
-            </Form>
+              </ProForm.Item>
+            </ProForm>
 
-            <Table<CollectionHistoryRow>
+            <ProTable<CollectionHistoryRow>
               size="small"
-              rowKey={(record, index) => `${record.collectionDate}-${record.collectionUser}-${index}`}
+              search={false}
+              options={false}
+              rowKey={(record, index) =>
+                `${record.collectionDate}-${record.collectionUser}-${index}`
+              }
               pagination={false}
               loading={loading}
               dataSource={data?.collectionHistory ?? []}
@@ -309,24 +309,11 @@ const CollectionHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ d
                 expandIcon: () => null,
                 showExpandColumn: false,
               }}
-              columns={[
-                { title: t('催收日期'), dataIndex: 'collectionDate', width: 170 },
-                { title: t('联系方式'), dataIndex: 'contactType', width: 120 },
-                { title: t('联系人'), dataIndex: 'contactPerson', width: 120 },
-                { title: t('催收代码'), dataIndex: 'collectionCode', width: 140 },
-                { title: t('催收结果'), dataIndex: 'collectionResult', width: 120 },
-                { title: t('催收备注'), dataIndex: 'collectionCodeComment', width: 180 },
-                { title: t('约会时间'), dataIndex: 'notifyTime', width: 170 },
-                { title: t('承诺金额'), dataIndex: 'commitAmount', width: 120 },
-                { title: t('承诺日期'), dataIndex: 'commitDate', width: 170 },
-                { title: t('合同号'), dataIndex: 'contractNo', width: 140 },
-                { title: t('用户ID'), dataIndex: 'collectionUser', width: 120 },
-              ]}
+              columns={collectionHistoryColumns}
             />
           </>
         ) : null}
-        </div>
-      </section>
+      </Card>
     </div>
   );
 };

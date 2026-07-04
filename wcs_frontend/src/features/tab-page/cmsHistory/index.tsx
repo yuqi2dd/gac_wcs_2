@@ -1,29 +1,14 @@
+import { type ProColumns, ProTable } from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import { getCmsHistoryTab } from '@/features/tab-page/cmsHistory/api';
 import type {
   CmsHistorySection,
   CmsHistoryTabDto,
 } from '@/features/tab-page/cmsHistory/types';
-import { Alert, Card, Empty, Skeleton, Table } from 'antd';
-import type { TableProps } from 'antd';
-import { createStyles } from 'antd-style';
+import { useTabPageStyles } from '@/features/tab-page/styles';
+import { Alert, Card, Empty, Skeleton } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const useStyles = createStyles(({ css, token }) => ({
-  root: css`
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  `,
-  summary: css`
-    color: ${token.colorTextSecondary};
-    font-size: 12px;
-  `,
-  warning: css`
-    margin-bottom: 12px;
-  `,
-}));
 
 const formatAmount = (value?: string | null) => {
   if (!value) {
@@ -33,14 +18,24 @@ const formatAmount = (value?: string | null) => {
   return Number.isFinite(amount) ? amount.toFixed(2) : value;
 };
 
-const renderText = (value?: string | null) => value || '-';
+const renderText: ProColumns<any>['render'] = (dom) => {
+  if (dom === undefined || dom === null || dom === '') {
+    return '-';
+  }
+  return String(dom);
+};
 
-const renderAmount = (value?: string | null) => formatAmount(value);
+const renderAmount: ProColumns<any>['render'] = (dom) => {
+  if (dom === undefined || dom === null || dom === '') {
+    return '-';
+  }
+  return formatAmount(String(dom));
+};
 
 type SectionConfig = {
   key: keyof CmsHistoryTabDto;
   title: string;
-  columns: TableProps<any>['columns'];
+  columns: ProColumns<any>[];
   rowKey: (record: any, index?: number) => React.Key;
   scrollX: number;
 };
@@ -48,26 +43,30 @@ type SectionConfig = {
 const SectionTable: React.FC<{
   title: string;
   section?: CmsHistorySection<any>;
-  columns: TableProps<any>['columns'];
+  columns: ProColumns<any>[];
   rowKey: (record: any, index?: number) => React.Key;
   scrollX: number;
 }> = ({ title, section, columns, rowKey, scrollX }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  if (section && section.visible === false) {
+    return null;
+  }
 
   return (
-    <Card title={title}>
+    <Card title={title} size="small">
       {section?.missingDependency ? (
         <Alert
-          className={styles.warning}
+          style={{ marginBottom: 12 }}
           type="warning"
           showIcon
           message={t('当前任务缺少页签所需参数，暂时无法加载该区块。')}
           description={`${t('缺少参数')}: ${section.missingDependency}`}
         />
       ) : null}
-      <Table
+      <ProTable<any>
         size="small"
+        search={false}
+        options={false}
         rowKey={rowKey}
         pagination={false}
         dataSource={section?.rows ?? []}
@@ -81,7 +80,7 @@ const SectionTable: React.FC<{
 
 const CmsHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles } = useTabPageStyles();
   const [data, setData] = useState<CmsHistoryTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -395,8 +394,8 @@ const CmsHistoryTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }
 
   return (
     <div className={styles.root}>
-      <Card>
-        <div className={styles.summary}>
+      <Card size="small">
+        <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>
           {t('案件ID')}: {data?.caseId || detail.caseId || '-'} | {t('合同ID')}: {data?.contractId || detail.contractId || '-'} |{' '}
           {t('合同号')}: {data?.contractNo || detail.contractNo || '-'}
         </div>

@@ -1,3 +1,4 @@
+import { type ProColumns, ProTable } from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
 import { getOutsourcingInfoTab } from '@/features/tab-page/outsourcingInfo/api';
 import type {
@@ -5,7 +6,8 @@ import type {
   OutsourcingInfoHistoryRow,
   OutsourcingInfoTabDto,
 } from '@/features/tab-page/outsourcingInfo/types';
-import { Card, Empty, Skeleton, Table } from 'antd';
+import { useTabPageStyles } from '@/features/tab-page/styles';
+import { Card, Empty, Skeleton } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -25,6 +27,7 @@ const hasCurrentData = (current?: OutsourcingInfoCurrent | null) =>
 
 const OutsourcingInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
+  const { styles } = useTabPageStyles();
   const [data, setData] = useState<OutsourcingInfoTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -38,9 +41,9 @@ const OutsourcingInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ det
       .finally(() => setLoading(false));
   }, [detail.caseId, detail.positionId]);
 
-  const currentColumns = useMemo(
+  const currentColumns = useMemo<ProColumns<OutsourcingInfoCurrent>[]>(
     () => [
-      { title: t('当前外包公司'), dataIndex: 'currentOutsourcingCompany'},
+      { title: t('当前外包公司'), dataIndex: 'currentOutsourcingCompany' },
       { title: t('委托事项'), dataIndex: 'commitment' },
       { title: t('当前手别'), dataIndex: 'currentHand' },
       { title: t('委案日期'), dataIndex: 'placDate' },
@@ -48,18 +51,18 @@ const OutsourcingInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ det
       {
         title: t('委案金额'),
         dataIndex: 'placAmount',
-        align: 'right' as const,
-        render: (value: string | null | undefined) => formatAmount(value),
+        align: 'right',
+        render: (dom) => formatAmount(dom as string | null | undefined),
       },
       { title: t('外包公司对接人'), dataIndex: 'outsourcingRepresentative' },
       { title: t('联系电话'), dataIndex: 'contactPhone' },
-      { title: t('委派逾期天数'), dataIndex: 'assignOverdueDd'},
+      { title: t('委派逾期天数'), dataIndex: 'assignOverdueDd' },
       { title: t('委派人'), dataIndex: 'assignPerson' },
     ],
     [t],
   );
 
-  const historyColumns = useMemo(
+  const historyColumns = useMemo<ProColumns<OutsourcingInfoHistoryRow>[]>(
     () => [
       { title: t('外包公司'), dataIndex: 'company' },
       { title: t('委托事项'), dataIndex: 'commitment' },
@@ -69,8 +72,8 @@ const OutsourcingInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ det
       {
         title: t('委案金额'),
         dataIndex: 'placAmount',
-        align: 'right' as const,
-        render: (value: string | null | undefined) => formatAmount(value),
+        align: 'right',
+        render: (dom) => formatAmount(dom as string | null | undefined),
       },
       { title: t('委派逾期天数'), dataIndex: 'assignOverdueDd' },
       { title: t('委派人'), dataIndex: 'assignPerson' },
@@ -94,39 +97,39 @@ const OutsourcingInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ det
   const showCurrent = hasCurrentData(currentData);
 
   return (
-    <>
-      <Card title={t('外包信息')} bordered={false} bodyStyle={{ padding: 0 }}>
-        {showCurrent ? (
-          <Table<OutsourcingInfoCurrent>
-            size="small"
-            pagination={false}
-            loading={loading}
-            rowKey={() => 'current'}
-            dataSource={currentData ? [currentData] : []}
-            locale={{ emptyText: t('暂无当前外包信息') }}
-            scroll={{ x: 1380 }}
-            columns={currentColumns}
-          />
-        ) : (
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('暂无当前外包信息')} />
-        )}
+    <div className={styles.root}>
+      <Card title={t('外包信息')} size="small">
+        <ProTable<OutsourcingInfoCurrent>
+          size="small"
+          search={false}
+          options={false}
+          pagination={false}
+          loading={loading}
+          rowKey={() => 'current'}
+          dataSource={showCurrent && currentData ? [currentData] : []}
+          locale={{ emptyText: t('暂无数据') }}
+          scroll={{ x: 1380 }}
+          columns={currentColumns}
+        />
       </Card>
 
       {data?.historyVisible ? (
-        <Card title={t('历史外包信息')} bordered={false} style={{ marginTop: 16 }} bodyStyle={{ padding: 0 }}>
-          <Table<OutsourcingInfoHistoryRow>
+        <Card title={t('历史外包信息')} size="small">
+          <ProTable<OutsourcingInfoHistoryRow>
             size="small"
+            search={false}
+            options={false}
             pagination={false}
             loading={loading}
             rowKey={(record, index) => `${record.company ?? 'history'}-${index}`}
             dataSource={data?.historyRecords ?? []}
-            locale={{ emptyText: t('暂无历史外包信息') }}
+            locale={{ emptyText: t('暂无数据') }}
             scroll={{ x: 1100 }}
             columns={historyColumns}
           />
         </Card>
       ) : null}
-    </>
+    </div>
   );
 };
 

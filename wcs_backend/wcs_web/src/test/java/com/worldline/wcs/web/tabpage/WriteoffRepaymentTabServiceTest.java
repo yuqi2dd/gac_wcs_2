@@ -206,4 +206,33 @@ class WriteoffRepaymentTabServiceTest {
         assertThat(dto.repaymentTotals().totalDeductWcsInterest()).isEqualTo("50.00");
         assertThat(dto.interestHistory()).hasSize(1);
     }
+
+    @Test
+    void detailHandlesNullWriteoffStatus() {
+        Writeoffs writeoffs = new Writeoffs();
+        writeoffs.setCaseId("CASE-NULL-STATUS");
+        writeoffs.setContractId(99L);
+        writeoffs.setContractno("CN-NULL");
+        writeoffs.setApplyPricipal(100d);
+        writeoffs.setApplyInterest(0d);
+        writeoffs.setApplyCharge(0d);
+        writeoffs.setApplyPenalty(0d);
+        writeoffs.setPackagePrincipal(100d);
+        writeoffs.setPackageInterest(0d);
+        writeoffs.setWcsInterest(0d);
+        writeoffs.setLimitInterest(100d);
+        writeoffs.setStatus(null);
+
+        when(writeoffsRepository.findFirstByCaseIdOrderByApprovedDateDesc("CASE-NULL-STATUS"))
+                .thenReturn(Optional.of(writeoffs));
+        when(repayEntryWriteOffRepository.findByCaseIdOrderByEntryTimeDesc("CASE-NULL-STATUS")).thenReturn(List.of());
+        when(interestRepository.findByCaseIdOrderByWcsDateDesc("CASE-NULL-STATUS")).thenReturn(List.of());
+        when(litigaFeeRepository.findByCaseIdOrderByEnterTimeAscFeeIdAsc("CASE-NULL-STATUS")).thenReturn(List.of());
+        when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
+
+        WriteoffRepaymentTabDto dto = service.detail("CASE-NULL-STATUS");
+
+        assertThat(dto.basicInfo().contractNo()).isEqualTo("CN-NULL");
+        assertThat(dto.basicInfo().writeoffStatus()).isNull();
+    }
 }
