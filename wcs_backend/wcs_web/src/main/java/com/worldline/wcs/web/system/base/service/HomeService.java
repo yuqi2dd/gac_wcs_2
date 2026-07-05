@@ -14,7 +14,7 @@ import com.worldline.wcs.base.jpa.system.ModelTypeRepository;
 import com.worldline.wcs.base.jpa.system.PositionRepository;
 import com.worldline.wcs.base.jpa.system.RoleModelRepository;
 import com.worldline.wcs.base.jpa.system.RolePositionRepository;
-import java.time.LocalDate;
+import com.worldline.wcs.base.service.time.SystemBusinessDateService;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -36,6 +36,7 @@ public class HomeService {
     private final ModelRepository modelRepository;
     private final ModelTypeRepository modelTypeRepository;
     private final CurrentRequestContextService currentRequestContextService;
+    private final SystemBusinessDateService businessDateService;
 
     public HomeService(
             PositionRepository positionRepository,
@@ -43,20 +44,22 @@ public class HomeService {
             RoleModelRepository roleModelRepository,
             ModelRepository modelRepository,
             ModelTypeRepository modelTypeRepository,
-            CurrentRequestContextService currentRequestContextService) {
+            CurrentRequestContextService currentRequestContextService,
+            SystemBusinessDateService businessDateService) {
         this.positionRepository = positionRepository;
         this.rolePositionRepository = rolePositionRepository;
         this.roleModelRepository = roleModelRepository;
         this.modelRepository = modelRepository;
         this.modelTypeRepository = modelTypeRepository;
         this.currentRequestContextService = currentRequestContextService;
+        this.businessDateService = businessDateService;
     }
 
     public HomeDataDto getHomeData() {
         String userId = currentRequestContextService.currentUserId();
         String positionId = currentRequestContextService.currentPositionId();
         if (!StringUtils.hasText(userId)) {
-            return new HomeDataDto(null, List.of(), Map.of(), LocalDate.now().toString());
+            return new HomeDataDto(null, List.of(), Map.of(), currentBusinessDateText());
         }
 
         List<HomePositionDto> positions = findPositionsByUser(userId);
@@ -67,7 +70,11 @@ public class HomeService {
         Map<String, MenuItemDto> menuMap = currentPosition == null
                 ? Map.of()
                 : getMenus(currentPosition.positionId());
-        return new HomeDataDto(currentPosition, positions, menuMap, LocalDate.now().toString());
+        return new HomeDataDto(currentPosition, positions, menuMap, currentBusinessDateText());
+    }
+
+    private String currentBusinessDateText() {
+        return businessDateService.businessDate().toString();
     }
 
     private List<HomePositionDto> findPositionsByUser(String userId) {

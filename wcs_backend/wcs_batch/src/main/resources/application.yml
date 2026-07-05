@@ -29,3 +29,8 @@ wcs:
       enabled: ${WCS_SYSTEM_PARAM_CACHE_ENABLED:true}
       ttl: ${WCS_SYSTEM_PARAM_CACHE_TTL:3m}
       maximum-size: ${WCS_SYSTEM_PARAM_CACHE_MAX_SIZE:10000}
+  business-date:
+    cache:
+      enabled: ${WCS_BUSINESS_DATE_CACHE_ENABLED:true}
+      ttl: ${WCS_BUSINESS_DATE_CACHE_TTL:60s}
+      maximum-size: ${WCS_BUSINESS_DATE_CACHE_MAX_SIZE:100}

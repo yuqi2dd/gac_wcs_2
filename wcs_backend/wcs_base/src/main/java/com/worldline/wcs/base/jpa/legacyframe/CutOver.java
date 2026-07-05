@@ -4,9 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "SM_CUTOVER")
@@ -16,25 +14,22 @@ public class CutOver {
     @Column(name = "CASE_TYPE_ID", length = 4)
     private String caseTypeId;
 
-    @Temporal(TemporalType.DATE)
     @Column(name = "CURR_DATE", nullable = false)
-    private Date currDate;
+    private LocalDate currDate;
 
-    @Temporal(TemporalType.DATE)
     @Column(name = "PRE_DATE", nullable = false)
-    private Date preDate;
+    private LocalDate preDate;
 
-    @Temporal(TemporalType.DATE)
-    @Column(name = "NEXT_DATE", nullable = true)
-    private Date nextDate;
+    @Column(name = "NEXT_DATE")
+    private LocalDate nextDate;
 
     @Column(name = "ISVALID", nullable = false, length = 1)
     private String isvalid;
 
-    @Column(name = "HOLIDAY_FLAG", nullable = true, length = 1)
+    @Column(name = "HOLIDAY_FLAG", length = 1)
     private String holidayFlag;
 
-    @Column(name = "DESCRIPTION", nullable = true, length = 100)
+    @Column(name = "DESCRIPTION", length = 100)
     private String description;
 
     public String getCaseTypeId() {
@@ -45,27 +40,27 @@ public class CutOver {
         this.caseTypeId = caseTypeId;
     }
 
-    public Date getCurrDate() {
+    public LocalDate getCurrDate() {
         return currDate;
     }
 
-    public void setCurrDate(Date currDate) {
+    public void setCurrDate(LocalDate currDate) {
         this.currDate = currDate;
     }
 
-    public Date getPreDate() {
+    public LocalDate getPreDate() {
         return preDate;
     }
 
-    public void setPreDate(Date preDate) {
+    public void setPreDate(LocalDate preDate) {
         this.preDate = preDate;
     }
 
-    public Date getNextDate() {
+    public LocalDate getNextDate() {
         return nextDate;
     }
 
-    public void setNextDate(Date nextDate) {
+    public void setNextDate(LocalDate nextDate) {
         this.nextDate = nextDate;
     }
 
