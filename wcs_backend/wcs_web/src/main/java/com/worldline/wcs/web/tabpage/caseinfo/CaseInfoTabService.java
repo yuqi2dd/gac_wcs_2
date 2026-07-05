@@ -11,6 +11,8 @@ import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
 import com.worldline.wcs.base.jpa.strawbuyer.StrawBuyer;
 import com.worldline.wcs.base.jpa.strawbuyer.StrawBuyerRepository;
 import com.worldline.wcs.base.model.WcsException;
+import com.worldline.wcs.base.service.system.SystemParamConstants;
+import com.worldline.wcs.base.service.system.SystemParamLookupService;
 import com.worldline.wcs.base.util.WcsValidation;
 import com.worldline.wcs.base.util.WcsStrings;
 import java.math.BigDecimal;
@@ -41,6 +43,7 @@ public class CaseInfoTabService {
     private final StrawBuyerRepository strawBuyerRepository;
     private final RepossEntryRepository repossEntryRepository;
     private final NamedParameterJdbcTemplate jdbcTemplate;
+    private final SystemParamLookupService systemParamLookupService;
 
     public CaseInfoTabService(
             CaseSumNewRepository caseSumNewRepository,
@@ -48,13 +51,15 @@ public class CaseInfoTabService {
             GacContractRepository gacContractRepository,
             StrawBuyerRepository strawBuyerRepository,
             RepossEntryRepository repossEntryRepository,
-            NamedParameterJdbcTemplate jdbcTemplate) {
+            NamedParameterJdbcTemplate jdbcTemplate,
+            SystemParamLookupService systemParamLookupService) {
         this.caseSumNewRepository = caseSumNewRepository;
         this.contractSumRepository = contractSumRepository;
         this.gacContractRepository = gacContractRepository;
         this.strawBuyerRepository = strawBuyerRepository;
         this.repossEntryRepository = repossEntryRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.systemParamLookupService = systemParamLookupService;
     }
 
     @Transactional(readOnly = true)
@@ -649,10 +654,7 @@ public class CaseInfoTabService {
         if (!StringUtils.hasText(positionId)) {
             return false;
         }
-        String cbisRoleIds = loadSystemParam("CBIS_ROLE");
-        if (!StringUtils.hasText(cbisRoleIds)) {
-            cbisRoleIds = loadSystemParam("SYS_PARAM_CBIS_ROLE");
-        }
+        String cbisRoleIds = systemParamLookupService.getParamValue(SystemParamConstants.CBIS_ROLE);
         if (!StringUtils.hasText(cbisRoleIds)) {
             return false;
         }
@@ -666,10 +668,6 @@ public class CaseInfoTabService {
             }
         }
         return false;
-    }
-
-    private String loadSystemParam(String paramId) {
-        return loadScalar("select PARAM_VALUE from SM_SYSTEM_PARAM where PARAM_NAME = :value", paramId);
     }
 
     private String loadVpsShow(CaseSumNew caseSum) {

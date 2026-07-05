@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -15,6 +16,8 @@ import com.worldline.wcs.base.jpa.cms.GacContract;
 import com.worldline.wcs.base.jpa.cms.GacContractRepository;
 import com.worldline.wcs.base.jpa.repossessionentry.RepossEntryRepository;
 import com.worldline.wcs.base.jpa.strawbuyer.StrawBuyerRepository;
+import com.worldline.wcs.base.service.system.SystemParamConstants;
+import com.worldline.wcs.base.service.system.SystemParamLookupService;
 import com.worldline.wcs.web.tabpage.caseinfo.CaseInfoTabDto;
 import com.worldline.wcs.web.tabpage.caseinfo.CaseInfoTabService;
 import java.math.BigDecimal;
@@ -44,6 +47,8 @@ class CaseInfoTabServiceTest {
     private RepossEntryRepository repossEntryRepository;
     @Mock
     private NamedParameterJdbcTemplate jdbcTemplate;
+    @Mock
+    private SystemParamLookupService systemParamLookupService;
 
     private CaseInfoTabService service;
 
@@ -55,7 +60,8 @@ class CaseInfoTabServiceTest {
                 gacContractRepository,
                 strawBuyerRepository,
                 repossEntryRepository,
-                jdbcTemplate);
+                jdbcTemplate,
+                systemParamLookupService);
         when(jdbcTemplate.queryForList(anyString(), any(MapSqlParameterSource.class))).thenReturn(List.of());
         when(jdbcTemplate.queryForObject(anyString(), any(MapSqlParameterSource.class), any(Class.class))).thenReturn(null);
         when(contractSumRepository.findFirstByContractId(any())).thenReturn(Optional.empty());
@@ -265,6 +271,24 @@ class CaseInfoTabServiceTest {
             assertThat(account.accountNo()).isEqualTo("62220001");
             assertThat(account.bankName()).isEqualTo("测试银行");
         });
+    }
+
+    @Test
+    void detailMarksCbisVisibleWhenPositionMatchesConfiguredRole() {
+        CaseSumNew caseSum = baseCase();
+        when(caseSumNewRepository.findById("CASE-1")).thenReturn(Optional.of(caseSum));
+        when(gacContractRepository.findById(100L)).thenReturn(Optional.empty());
+        when(strawBuyerRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
+        when(repossEntryRepository.findFirstByCaseId("CASE-1")).thenReturn(Optional.empty());
+        when(systemParamLookupService.getParamValue(SystemParamConstants.CBIS_ROLE)).thenReturn("ROLE001");
+        when(jdbcTemplate.queryForList(contains("SM_ROLE_POSITION"), any(MapSqlParameterSource.class)))
+                .thenReturn(List.of(Map.of("ROLEID", "ROLE001")));
+
+        CaseInfoTabDto dto = service.detail("CASE-1", null, null, "POS-1");
+
+        assertThat(dto.header().canViewCbis()).isEqualTo("Y");
+        assertThat(dto.customers()).singleElement().satisfies(customer ->
+                assertThat(customer.canViewCbis()).isEqualTo("Y"));
     }
 
     private CaseSumNew baseCase() {

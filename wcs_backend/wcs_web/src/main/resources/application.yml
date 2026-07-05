@@ -54,6 +54,11 @@ wcs:
       password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD:admin}
   attachments:
     base-path: ${WCS_ATTACHMENTS_BASE_PATH:./data/wcs_attachments}
+  system-param:
+    cache:
+      enabled: ${WCS_SYSTEM_PARAM_CACHE_ENABLED:true}
+      ttl: ${WCS_SYSTEM_PARAM_CACHE_TTL:3m}
+      maximum-size: ${WCS_SYSTEM_PARAM_CACHE_MAX_SIZE:10000}
 
 springdoc:
   swagger-ui:

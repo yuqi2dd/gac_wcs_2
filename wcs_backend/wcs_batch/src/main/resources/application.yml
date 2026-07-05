@@ -24,3 +24,8 @@ wcs:
     enabled: false
   batch:
     enabled: false
+  system-param:
+    cache:
+      enabled: ${WCS_SYSTEM_PARAM_CACHE_ENABLED:true}
+      ttl: ${WCS_SYSTEM_PARAM_CACHE_TTL:3m}
+      maximum-size: ${WCS_SYSTEM_PARAM_CACHE_MAX_SIZE:10000}
