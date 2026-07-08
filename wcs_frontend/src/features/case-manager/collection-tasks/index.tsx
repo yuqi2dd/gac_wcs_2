@@ -16,7 +16,7 @@ import {
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
 import { PageContainer, ProTable } from '@ant-design/pro-components';
 import { useNavigate } from '@umijs/max';
-import { App, Button, Popover, Space, Typography } from 'antd';
+import { App, Button, Card, Popover, Space, Typography } from 'antd';
 import { createStyles } from 'antd-style';
 import dayjs from 'dayjs';
 import React, { useMemo, useRef, useState } from 'react';
@@ -92,17 +92,6 @@ const normalizeFilterValues = (values?: Partial<FilterFormValues>): Partial<Coll
 });
 
 const useStyles = createStyles(({ token, css }) => ({
-  pageHeader: css`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-    padding: 10px 12px;
-    background: ${token.colorBgContainer};
-    border: 1px solid ${token.colorBorderSecondary};
-    border-radius: ${token.borderRadius}px;
-  `,
   queuePopover: css`
     width: 680px;
     max-width: calc(100vw - 80px);
@@ -127,38 +116,6 @@ const useStyles = createStyles(({ token, css }) => ({
 
     &:hover {
       background: transparent;
-    }
-  `,
-  table: css`
-    :global(.ant-pro-query-filter-row > .ant-col) {
-      flex: 0 0 20%;
-      max-width: 20%;
-    }
-
-    :global(.ant-pro-query-filter-row > .ant-col:last-child) {
-      flex: 0 0 20%;
-      max-width: 20%;
-    }
-
-    @media (max-width: 1399px) {
-      :global(.ant-pro-query-filter-row > .ant-col) {
-        flex: 0 0 25%;
-        max-width: 25%;
-      }
-    }
-
-    @media (max-width: 991px) {
-      :global(.ant-pro-query-filter-row > .ant-col) {
-        flex: 0 0 50%;
-        max-width: 50%;
-      }
-    }
-
-    @media (max-width: 575px) {
-      :global(.ant-pro-query-filter-row > .ant-col) {
-        flex: 0 0 100%;
-        max-width: 100%;
-      }
     }
   `,
 }));
@@ -211,15 +168,63 @@ const CollectionTasksPage: React.FC = () => {
       { title: t('合同号'), dataIndex: 'contractNo', valueType: 'text', hideInTable: true },
       { title: t('当事人'), dataIndex: 'bpName', valueType: 'text', hideInTable: true },
       { title: t('最后行动代码'), dataIndex: 'actionCode', valueType: 'text', hideInTable: true },
-      { title: t('逾期天数从'), dataIndex: 'overdueDD1', valueType: 'text', hideInTable: true },
-      { title: t('逾期天数到'), dataIndex: 'overdueDD2', valueType: 'text', hideInTable: true },
+      {
+        title: t('逾期天数'),
+        dataIndex: 'overdueDDRange',
+        valueType: 'digitRange',
+        hideInTable: true,
+        search: {
+          transform: (value) => {
+            if (!Array.isArray(value)) {
+              return {};
+            }
+            const [start, end] = value as [number | null | undefined, number | null | undefined];
+            return {
+              overdueDD1: start != null ? String(start) : undefined,
+              overdueDD2: end != null ? String(end) : undefined,
+            };
+          },
+        },
+      },
+      {
+        title: t('逾期金额'),
+        dataIndex: 'outstandingAmtRange',
+        valueType: 'digitRange',
+        hideInTable: true,
+        search: {
+          transform: (value) => {
+            if (!Array.isArray(value)) {
+              return {};
+            }
+            const [start, end] = value as [number | null | undefined, number | null | undefined];
+            return {
+              outstandingAmt1: start != null ? String(start) : undefined,
+              outstandingAmt2: end != null ? String(end) : undefined,
+            };
+          },
+        },
+      },
+      {
+        title: t('M1催收评分'),
+        dataIndex: 'scoreCardRange',
+        valueType: 'digitRange',
+        hideInTable: true,
+        search: {
+          transform: (value) => {
+            if (!Array.isArray(value)) {
+              return {};
+            }
+            const [start, end] = value as [number | null | undefined, number | null | undefined];
+            return {
+              scoreCard1: start != null ? String(start) : undefined,
+              scoreCard2: end != null ? String(end) : undefined,
+            };
+          },
+        },
+      },
       { title: t('派单日期'), dataIndex: 'createTime', valueType: 'date', hideInTable: true, hideInSearch: true },
-      { title: t('省份'), dataIndex: 'province', valueType: 'text', hideInTable: true, hideInSearch: true },
+      { title: t('省份'), dataIndex: 'province', valueType: 'text', hideInTable: true },
       { title: t('城市'), dataIndex: 'city', valueType: 'text', hideInTable: true, hideInSearch: true },
-      { title: t('逾期金额从'), dataIndex: 'outstandingAmt1', valueType: 'text', hideInTable: true, hideInSearch: true },
-      { title: t('逾期金额到'), dataIndex: 'outstandingAmt2', valueType: 'text', hideInTable: true, hideInSearch: true },
-      { title: t('M1催收评分从'), dataIndex: 'scoreCard1', valueType: 'text', hideInTable: true, hideInSearch: true },
-      { title: t('M1催收评分到'), dataIndex: 'scoreCard2', valueType: 'text', hideInTable: true, hideInSearch: true },
       {
         title: t('M2风险等级'),
         dataIndex: 'm2RiskLevel',
@@ -254,7 +259,6 @@ const CollectionTasksPage: React.FC = () => {
         dataIndex: 'firstOrderField',
         valueType: 'select',
         hideInTable: true,
-        hideInSearch: true,
         fieldProps: { options: orderOptions, allowClear: true },
       },
       {
@@ -262,8 +266,6 @@ const CollectionTasksPage: React.FC = () => {
         dataIndex: 'firstSort',
         valueType: 'select',
         hideInTable: true,
-        hideInSearch: true,
-        initialValue: 'DESC',
         valueEnum: { DESC: { text: 'DESC' }, ASC: { text: 'ASC' } },
       },
       {
@@ -271,7 +273,6 @@ const CollectionTasksPage: React.FC = () => {
         dataIndex: 'secondOrderField',
         valueType: 'select',
         hideInTable: true,
-        hideInSearch: true,
         fieldProps: { options: orderOptions, allowClear: true },
       },
       {
@@ -279,8 +280,6 @@ const CollectionTasksPage: React.FC = () => {
         dataIndex: 'secondSort',
         valueType: 'select',
         hideInTable: true,
-        hideInSearch: true,
-        initialValue: 'DESC',
         valueEnum: { DESC: { text: 'DESC' }, ASC: { text: 'ASC' } },
       },
     ],
@@ -312,8 +311,8 @@ const CollectionTasksPage: React.FC = () => {
           </Button>
         ),
       },
-      { title: t('当事人'), dataIndex: 'bpName', width: 130, ellipsis: true, search: false },
-      { title: t('合同号'), dataIndex: 'contractNo', width: 140, ellipsis: true, search: false },
+      { title: t('当事人'), dataIndex: 'bpName', width: 110, ellipsis: true, search: false },
+      { title: t('合同号'), dataIndex: 'contractNo', width: 100, ellipsis: true, search: false },
       { title: t('联合贷标识'), dataIndex: 'jlFlag', width: 110, search: false },
       { title: t('逾期天数'), dataIndex: 'totalOdDays', width: 100, search: false },
       { title: t('M1等级'), dataIndex: 'riskLevel', width: 90, search: false },
@@ -392,7 +391,7 @@ const CollectionTasksPage: React.FC = () => {
 
   return (
     <PageContainer title={t('任务处理')}>
-      <div className={styles.pageHeader}>
+      <Card size='small'>
         <Space>
           <ProfileOutlined />
           <Typography.Text strong>{getCategoryLabel(activeCategory)}</Typography.Text>
@@ -407,11 +406,10 @@ const CollectionTasksPage: React.FC = () => {
             {t('任务队列')} <DownOutlined />
           </Button>
         </Popover>
-      </div>
+      </Card>
 
       <ProTable<CollectionTaskListItem>
         actionRef={actionRef}
-        className={styles.table}
         rowKey="taskId"
         headerTitle={t('任务列表')}
         columns={[...searchColumns, ...listColumns]}
@@ -433,17 +431,18 @@ const CollectionTasksPage: React.FC = () => {
           };
         }}
         params={queueParams}
+        form={{ initialValues: defaultQueryValues }}
         search={{
           labelWidth: 100,
           span: 4,
-          defaultCollapsed: false,
-          collapseRender: false,
+          defaultCollapsed: true,
+          collapseRender: true,
           searchText: t('查询'),
           resetText: t('重置'),
         }}
         options={{ reload: true, density: true, setting: true }}
         scroll={{ x: 2200 }}
-        pagination={{ pageSize: 10 }}
+        pagination={{ pageSize: 100 }}
         rowSelection={{
           selectedRowKeys: selectedRows.map((item) => item.taskId),
           onChange: (_, rows) => setSelectedRows(rows),
