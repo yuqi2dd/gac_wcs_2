@@ -156,9 +156,9 @@ const AgentOutsourceCasesPage: React.FC = () => {
       hideInTable: true,
       valueType: 'select',
       valueEnum: {
-        Y: { text: t('已拖车') },
+        Y: { text: t('已收车') },
         P: { text: t('已放车') },
-        N: { text: t('未拖车') },
+        N: { text: t('未收车') },
       },
     },
     {

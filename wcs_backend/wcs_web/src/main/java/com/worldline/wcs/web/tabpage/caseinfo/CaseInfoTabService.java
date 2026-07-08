@@ -820,9 +820,9 @@ public class CaseInfoTabService {
 
     private String resolveReposs(String flag) {
         return switch (blank(flag)) {
-            case "Y" -> "已拖车";
+            case "Y" -> "已收车";
             case "P" -> "已放车";
-            default -> "未拖车";
+            default -> "未收车";
         };
     }
 

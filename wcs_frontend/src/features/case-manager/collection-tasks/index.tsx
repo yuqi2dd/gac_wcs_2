@@ -240,9 +240,9 @@ const CollectionTasksPage: React.FC = () => {
         hideInTable: true,
         hideInSearch: true,
         valueEnum: {
-          Y: { text: t('已拖车') },
+          Y: { text: t('已收车') },
           P: { text: t('已放车') },
-          N: { text: t('未拖车') },
+          N: { text: t('未收车') },
         },
       },
       {
@@ -291,7 +291,7 @@ const CollectionTasksPage: React.FC = () => {
       {
         title: t('处理'),
         key: 'action',
-        width: 90,
+        width: 70,
         fixed: 'left',
         search: false,
         render: (_, record) => (
@@ -311,22 +311,22 @@ const CollectionTasksPage: React.FC = () => {
           </Button>
         ),
       },
-      { title: t('当事人'), dataIndex: 'bpName', width: 110, ellipsis: true, search: false },
+      { title: t('当事人'), dataIndex: 'bpName', width: 100, ellipsis: true, search: false },
       { title: t('合同号'), dataIndex: 'contractNo', width: 100, ellipsis: true, search: false },
-      { title: t('联合贷标识'), dataIndex: 'jlFlag', width: 110, search: false },
-      { title: t('逾期天数'), dataIndex: 'totalOdDays', width: 100, search: false },
-      { title: t('M1等级'), dataIndex: 'riskLevel', width: 90, search: false },
-      { title: t('M1评分'), dataIndex: 'scoreCard', width: 90, search: false },
-      { title: t('M2等级'), dataIndex: 'm2RiskLevel', width: 90, search: false },
-      { title: t('M2评分'), dataIndex: 'm2ScoreCard', width: 90, search: false },
+      { title: t('联合贷标识'), dataIndex: 'jlFlag', width: 90, search: false },
+      { title: t('逾期天数'), dataIndex: 'totalOdDays', width: 80, search: false },
+      { title: t('M1等级'), dataIndex: 'riskLevel', width: 80, search: false },
+      { title: t('M1评分'), dataIndex: 'scoreCard', width: 80, search: false },
+      { title: t('M2等级'), dataIndex: 'm2RiskLevel', width: 80, search: false },
+      { title: t('M2评分'), dataIndex: 'm2ScoreCard', width: 80, search: false },
       { title: t('剩余金额'), dataIndex: 'totalOdAmt', width: 120, search: false },
-      { title: t('车型'), dataIndex: 'carStyle', width: 120, search: false },
-      { title: t('约会日期'), dataIndex: 'appointTime', width: 170, search: false },
+      { title: t('车型'), dataIndex: 'carStyle', width: 120, search: false, ellipsis: true },
+      { title: t('约会日期'), dataIndex: 'appointTime', width: 160, search: false },
       { title: t('区域'), dataIndex: 'regionName', width: 100, search: false },
       { title: t('省份'), dataIndex: 'provinceName', width: 100, search: false },
       { title: t('城市'), dataIndex: 'cityName', width: 100, search: false },
-      { title: t('行动代码'), dataIndex: 'lastActionName', width: 120, search: false },
-      { title: t('最近行动时间'), dataIndex: 'lastActionTime', width: 170, search: false },
+      { title: t('行动代码'), dataIndex: 'lastActionName', width: 80, search: false },
+      { title: t('最近行动时间'), dataIndex: 'lastActionTime', width: 160, search: false },
       {
         title: t('贷款金额'),
         dataIndex: 'loanAmount',
@@ -341,7 +341,7 @@ const CollectionTasksPage: React.FC = () => {
         search: false,
         render: (_, record) => readOptionalField(record, 'unpaidPrincipal'),
       },
-      { title: t('派单时间'), dataIndex: 'createTime', width: 170, search: false },
+      { title: t('派单时间'), dataIndex: 'createTime', width: 160, search: false },
       {
         title: t('PTP标识'),
         dataIndex: 'ptpFlag',
@@ -349,8 +349,8 @@ const CollectionTasksPage: React.FC = () => {
         search: false,
         render: (_, record) => readOptionalField(record, 'ptpFlag'),
       },
-      { title: t('收车状态'), dataIndex: 'repossStatus', width: 110, search: false },
-      { title: t('ABS标识'), dataIndex: 'absFlag', width: 90, search: false },
+      { title: t('收车状态'), dataIndex: 'repossStatus', width: 80, search: false },
+      { title: t('ABS标识'), dataIndex: 'absFlag', width: 80, search: false },
     ],
     [navigate, page?.selectedTaskCategoryId, page?.selectedType, t],
   );
@@ -410,6 +410,7 @@ const CollectionTasksPage: React.FC = () => {
 
       <ProTable<CollectionTaskListItem>
         actionRef={actionRef}
+        size="small"
         rowKey="taskId"
         headerTitle={t('任务列表')}
         columns={[...searchColumns, ...listColumns]}
@@ -434,7 +435,7 @@ const CollectionTasksPage: React.FC = () => {
         form={{ initialValues: defaultQueryValues }}
         search={{
           labelWidth: 100,
-          span: 4,
+          span: 6,
           defaultCollapsed: true,
           collapseRender: true,
           searchText: t('查询'),
