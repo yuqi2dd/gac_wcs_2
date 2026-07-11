@@ -218,6 +218,7 @@ const TaskReassignPage: React.FC = () => {
     >
       <ProTable<TaskReassignRecord, TaskReassignFilters>
         actionRef={actionRef}
+        size={"small"}
         rowKey="taskId"
         columns={columns}
         request={async (params) => {
@@ -225,7 +226,7 @@ const TaskReassignPage: React.FC = () => {
           latestFiltersRef.current = filters;
           const page = await queryTaskReassignList({
             pageIndex: params.current ?? 1,
-            pageSize: params.pageSize ?? 10,
+            pageSize: params.pageSize ?? 100,
             filters,
           });
           pageRowsRef.current = page.list;

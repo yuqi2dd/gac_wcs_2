@@ -101,10 +101,11 @@ const TaskReminderPage: React.FC = () => {
     >
       <ProTable<TaskReminderListItem>
         rowKey="remindId"
+        size={"small"}
         search={false}
         actionRef={actionRef}
         columns={columns}
-        pagination={{ showSizeChanger: true, defaultPageSize: 10 }}
+        pagination={{ showSizeChanger: true, defaultPageSize: 100 }}
         rowSelection={
           access.canHandleTaskReminder
             ? {

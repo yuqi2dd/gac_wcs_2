@@ -158,9 +158,10 @@ const ManageMandatoryCollPage: React.FC = () => {
     <PageContainer title={t('强制入催管理')} subTitle={t('维护已入催合同、修改入催阶段并查看操作历史。')}>
       <ProTable<MandatoryCollManageRow, MandatoryCollManageFilters>
         rowKey={(record) => record.contractNo ?? record.contractId ?? ''}
+        size={"small"}
         columns={columns}
         search={{ labelWidth: 100, defaultCollapsed: false }}
-        pagination={{ showSizeChanger: true, defaultPageSize: 10 }}
+        pagination={{ showSizeChanger: true, defaultPageSize: 100 }}
         actionRef={actionRef}
         rowSelection={{
           onChange: (_, rows) => setSelectedRows(rows),

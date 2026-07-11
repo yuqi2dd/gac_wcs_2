@@ -209,6 +209,7 @@ const CaseEntrustSettingPage: React.FC = () => {
     >
       <ProTable<CaseEntrustSettingListItem, CaseEntrustSettingQueryRequest>
         rowKey="taskId"
+        size={"small"}
         actionRef={actionRef}
         columns={columns}
         rowSelection={{
@@ -235,7 +236,7 @@ const CaseEntrustSettingPage: React.FC = () => {
             ...defaultFilters,
             ...params,
             page: params.current ?? 1,
-            size: params.pageSize ?? 10,
+            size: params.pageSize ?? 100,
           });
           return {
             data: response.list,

@@ -68,6 +68,7 @@ const MyCollectionTasksPage: React.FC = () => {
       <ProTable<MyCollectionTaskListItem, MyCollectionTaskQueryRequest>
         rowKey="taskId"
         columns={columns}
+        size={"small"}
         search={false}
         options={{ reload: true, density: true, setting: true }}
         pagination={{ defaultPageSize: 10, showSizeChanger: true }}

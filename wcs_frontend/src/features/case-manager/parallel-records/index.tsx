@@ -150,6 +150,7 @@ const ParallelRecordsPage: React.FC = () => {
         rowKey={(record) =>
           [record.caseId, record.procInstId, record.parallelTime].filter(Boolean).join('-')
         }
+        size={"small"}
         columns={columns}
         request={async (params) => {
           const page = await queryParallelRecords({
