@@ -37,7 +37,7 @@ Start from `旧系统菜单l.sql`.
 - Locate by `MODEL_ID` or menu name.
 - Record `MODEL_ID`, `MODEL_TYPE_ID`, `MODEL_NAME`, `MODEL_URL`, `MODEL_NAME_ENG`, `MODEL_KEY`.
 - Parse `MODEL_URL` into JSP path, `objectName`, `objectEvent`, and query parameters.
-- Decide the new route using existing route groups under `/default/<domain>/<feature>`.
+- Decide the new route using the active route groups in `db_script/init_sm_model_new_menu.sql`, for example `/<domain>/<feature>`.
 - Check `db_script/init_sm_model_new_menu.sql` for existing migrated menu data.
 
 Useful commands:

@@ -9,7 +9,7 @@
 
 ## 路由格式
 
-- 菜单 URL 使用完整业务路由，例如 `/default/system/user`。
+- 菜单 URL 使用 `SM_MODEL_NEW.MODEL_URL` 中的有效业务路由，例如 `/system/user`。
 - Angular 子路由保持业务域分组，例如 `system/user`、`system/position`。
 - 新菜单脚本和前端路由必须一一对应。
 

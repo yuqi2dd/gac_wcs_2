@@ -115,345 +115,190 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
           item.startsWith(`${pattern}?`),
       ),
     );
-  const hasExactUrl = (...patterns: string[]) =>
-    urls.some((item) => patterns.some((pattern) => item === pattern));
 
-  if (hasUrl('/collection-query/task-query', '/default/collection-query/task-query')) {
+  if (hasUrl('/collection-query/task-query')) {
     permissions.add('collection-query.task-query.view');
   }
 
-  if (hasUrl('/case-manager/task-reassign', '/default/case-manager/task-reassign')) {
+  if (hasUrl('/collection-query/contract-query')) {
+    permissions.add('collection-query.contract-query.view');
+  }
+
+  if (hasUrl('/collection-query/case-query')) {
+    permissions.add('collection-query.case-query.view');
+  }
+
+  if (hasUrl('/case-manager/task-reassign')) {
     permissions.add('case-manager.task-reassign.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/case-entrust-setting',
-      '/default/case-manager/case-entrust-setting',
-      'base/entrustment/entrustmentQuery.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/case-entrust-setting')) {
     permissions.add('case-manager.case-entrust-setting.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/agent-outsource-cases',
-      '/default/case-manager/agent-outsource-cases',
-      'collection/agent/cs/caselist.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/agent-outsource-cases')) {
     permissions.add('case-manager.agent-outsource-cases.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/collection-tasks',
-      '/default/case-manager/collection-tasks',
-      '/case-manager/case-entrust-handling',
-      '/default/case-manager/case-entrust-handling',
-      'base/task/tasklist.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/collection-tasks', '/case-manager/case-entrust-handling')) {
     permissions.add('case-manager.collection-tasks.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/task-reminder',
-      '/default/case-manager/task-reminder',
-      'collection/remind/remindInfoList.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/task-reminder')) {
     permissions.add('case-manager.task-reminder.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/parallel-records',
-      '/default/case-manager/parallel-records',
-      'base/task/parallelRecords.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/parallel-records')) {
     permissions.add('case-manager.parallel-records.view');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/mandatory-coll/create',
-      '/default/case-manager/mandatory-coll/create',
-      'base/mandatoryColl/contractquery.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/mandatory-coll/create')) {
     permissions.add('case-manager.mandatory-coll.create.execute');
   }
 
-  if (
-    hasUrl(
-      '/case-manager/mandatory-coll/manage',
-      '/default/case-manager/mandatory-coll/manage',
-      'base/mandatoryColl/mandatoryContractList.jsp',
-    )
-  ) {
+  if (hasUrl('/case-manager/mandatory-coll/manage')) {
     permissions.add('case-manager.mandatory-coll.manage.view');
     permissions.add('case-manager.mandatory-coll.manage.execute');
   }
 
-  if (hasUrl('/system/user', '/default/system/user')) {
+  if (hasUrl('/case-manager/sensitive-info-approval')) {
+    permissions.add('case-manager.sensitive-info-approval.view');
+    permissions.add('case-manager.sensitive-info-approval.manage');
+  }
+
+  if (hasUrl('/system/user')) {
     permissions.add('system.user.view');
     permissions.add('system.user.manage');
   }
 
-  if (hasUrl('/system/position', '/default/system/position')) {
+  if (hasUrl('/system/position')) {
     permissions.add('system.position.view');
     permissions.add('system.position.manage');
   }
 
-  if (hasUrl('/system/role-manager', '/default/system/role-manager')) {
+  if (hasUrl('/system/role-manager')) {
     permissions.add('system.role.view');
     permissions.add('system.role.manage');
   }
 
-  if (
-    hasUrl(
-      '/system/category-position',
-      '/default/system/category-position',
-      'base/categoryposition/categorylist.jsp',
-    )
-  ) {
+  if (hasUrl('/system/category-position')) {
     permissions.add('system.category-position.view');
     permissions.add('system.category-position.manage');
   }
 
-  if (hasUrl('/system-admin/model-type', '/default/system-admin/model-type')) {
+  if (hasUrl('/system-admin/model-type')) {
     permissions.add('system-admin.model-type.view');
     permissions.add('system-admin.model-type.manage');
   }
 
-  if (hasUrl('/system-admin/model', '/default/system-admin/model')) {
+  if (hasUrl('/system-admin/model')) {
     permissions.add('system-admin.model.view');
     permissions.add('system-admin.model.manage');
   }
 
-  if (hasUrl('/system-admin/system-param', '/default/system-admin/system-param')) {
+  if (hasUrl('/system-admin/system-param')) {
     permissions.add('system-admin.system-param.view');
     permissions.add('system-admin.system-param.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/portfolio-rate',
-      '/default/biz-parameters/portfolio-rate',
-      'base/portfolioReview/portfolioRate.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/portfolio-rate')) {
     permissions.add('biz-parameters.portfolio-rate.view');
     permissions.add('biz-parameters.portfolio-rate.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/agent-rate',
-      '/default/biz-parameters/agent-rate',
-      'base/agentrate/agentratelist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/agent-rate')) {
     permissions.add('biz-parameters.agent-rate.view');
     permissions.add('biz-parameters.agent-rate.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/prepayment-charge-percentage-rule',
-      '/default/biz-parameters/prepayment-charge-percentage-rule',
-      'base/etconfig/etconfiglist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/prepayment-charge-percentage-rule')) {
     permissions.add('biz-parameters.prepayment-charge-percentage-rule.view');
     permissions.add('biz-parameters.prepayment-charge-percentage-rule.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/cs-user-area',
-      '/default/biz-parameters/cs-user-area',
-      'base/csuserarea/csarealist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/cs-user-area')) {
     permissions.add('biz-parameters.cs-user-area.view');
     permissions.add('biz-parameters.cs-user-area.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/case-type',
-      '/default/biz-parameters/case-type',
-      'base/casetype/casetypelist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/case-type')) {
     permissions.add('biz-parameters.case-type.view');
     permissions.add('biz-parameters.case-type.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/collection-code',
-      '/default/biz-parameters/collection-code',
-      'base/collectioncode/collectioncodelist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/collection-code')) {
     permissions.add('biz-parameters.collection-code.view');
     permissions.add('biz-parameters.collection-code.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/outbound-phone',
-      '/default/biz-parameters/outbound-phone',
-      'base/agentPhone/agentPhonelists.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/outbound-phone')) {
     permissions.add('biz-parameters.outbound-phone.view');
     permissions.add('biz-parameters.outbound-phone.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/account-event-code',
-      '/default/biz-parameters/account-event-code',
-      'base/acoountEventCode/accEventCodelists.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/account-event-code')) {
     permissions.add('biz-parameters.account-event-code.view');
     permissions.add('biz-parameters.account-event-code.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/system-entity-manage',
-      '/default/biz-parameters/system-entity-manage',
-      'base/systemcode/syatem_entity_manage.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/system-entity-manage')) {
     permissions.add('biz-parameters.system-entity-manage.view');
     permissions.add('biz-parameters.system-entity-manage.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/collection-que-define',
-      '/default/biz-parameters/collection-que-define',
-      'base/taskcategory/taskcategorylist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/collection-que-define')) {
     permissions.add('biz-parameters.task-category.view');
     permissions.add('biz-parameters.task-category.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/operation-link',
-      '/default/biz-parameters/operation-link',
-      'base/operateTab/operatelinklist.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/operation-link')) {
     permissions.add('biz-parameters.operation-link.view');
     permissions.add('biz-parameters.operation-link.manage');
   }
 
-  if (
-    hasUrl(
-      '/biz-parameters/tab-page-link',
-      '/default/biz-parameters/tab-page-link',
-      'base/operateTab/tabPageLinkList.jsp',
-    )
-  ) {
+  if (hasUrl('/biz-parameters/tab-page-link')) {
     permissions.add('biz-parameters.tab-page-link.view');
     permissions.add('biz-parameters.tab-page-link.manage');
   }
 
-  if (
-    hasUrl(
-      '/template-management/channel-template-auth',
-      '/default/template-management/channel-template-auth',
-      'base/channel/tmptasktypeauthlist.jsp',
-    )
-  ) {
+  if (hasUrl('/template-management/channel-template-auth')) {
     permissions.add('template-management.channel-template-auth.view');
     permissions.add('template-management.channel-template-auth.manage');
   }
 
-  if (
-    hasUrl('/template-management/sms-template', '/default/template-management/sms-template') ||
-    hasExactUrl(
-      'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1003',
-    )
-  ) {
+  if (hasUrl('/template-management/sms-template')) {
     permissions.add('template-management.sms-template.view');
     permissions.add('template-management.sms-template.manage');
   }
 
-  if (
-    hasUrl(
-      '/template-management/script-management',
-      '/default/template-management/script-management',
-    ) ||
-    hasExactUrl(
-      'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1004',
-    )
-  ) {
+  if (hasUrl('/template-management/script-management')) {
     permissions.add('template-management.script-management.view');
     permissions.add('template-management.script-management.manage');
   }
 
-  if (
-    hasUrl(
-      '/system-admin/maintain-history',
-      '/default/system-admin/maintain-history',
-      'base/log/maintainHistory.jsp',
-    )
-  ) {
+  if (hasUrl('/system-admin/maintain-history')) {
     permissions.add('system-admin.maintain-history.view');
   }
 
-  if (
-    hasUrl('/system-admin/terminal-user', '/default/system-admin/terminal-user')
-  ) {
+  if (hasUrl('/system-admin/terminal-user')) {
     permissions.add('system-admin.terminal-user.view');
     permissions.add('system-admin.terminal-user.manage');
   }
 
-  if (
-    hasUrl(
-      '/system-admin/sensitive-operation',
-      '/default/system-admin/sensitive-operation',
-    )
-  ) {
+  if (hasUrl('/system-admin/sensitive-operation')) {
     permissions.add('system-admin.sensitive-operation.view');
   }
 
-  if (hasUrl('/system/logon-his', '/default/system/logon-his')) {
+  if (hasUrl('/system/logon-his')) {
     permissions.add('system.logon-his.view');
   }
 
-  if (
-    hasUrl(
-      '/system/field-city',
-      '/default/system/field-city',
-      'base/fieldcity/citylist.jsp',
-    )
-  ) {
+  if (hasUrl('/system/field-city')) {
     permissions.add('system.field-city.view');
     permissions.add('system.field-city.manage');
   }
 
-  if (
-    hasUrl(
-      '/system/controller-city',
-      '/default/system/controller-city',
-      'base/controllercity/citylist.jsp',
-    )
-  ) {
+  if (hasUrl('/system/controller-city')) {
     permissions.add('system.controller-city.view');
     permissions.add('system.controller-city.manage');
   }

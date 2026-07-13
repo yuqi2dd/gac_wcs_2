@@ -13,6 +13,13 @@ import type {
   CollectionTaskDetailDto,
   CollectionTaskQueryRequest,
 } from '@/features/case-manager/collection-tasks/types';
+import {
+  ContractDesensitizationActionButton,
+  ContractDesensitizationContext,
+  ContractDesensitizationCountdownTag,
+  ContractDesensitizationStatusAlert,
+  useContractDesensitization,
+} from '@/features/desensitization/contract-viewing';
 import { getTaskDetailTabComponent } from '@/features/tab-page/registry';
 import {
   FormOutlined,
@@ -20,7 +27,7 @@ import {
 } from '@ant-design/icons';
 import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
 import { useLocation, useNavigate, useParams } from '@umijs/max';
-import { Alert, Button, Tabs } from 'antd';
+import { Alert, Button, Space, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +69,7 @@ const buildTitle = (detail?: CollectionTaskDetailDto) => {
   return `任务详情-${borrowerContract || detail.contractNo || detail.taskId}`;
 };
 
+/** 任务态案件详情容器统一维护合同维度脱敏状态，保证多个页签共用同一次授权和查看时段。 */
 const CollectionTaskDetailPage: React.FC = () => {
   const { t } = useTranslation();
   const params = useParams();
@@ -225,6 +233,7 @@ const CollectionTaskDetailPage: React.FC = () => {
     ],
     [detail, t],
   );
+  const desensitization = useContractDesensitization(detail?.contractNo, t);
 
   const handleTabRefresh = useCallback((tabKey: string) => {
     setActiveTabKey(tabKey);
@@ -346,13 +355,22 @@ const CollectionTaskDetailPage: React.FC = () => {
       title={buildTitle(detail)}
       loading={loading}
       extra={
-        <Button onClick={() => navigate(backPath)}>
-          {t('返回列表')}
-        </Button>
+        <Space>
+          <ContractDesensitizationCountdownTag state={desensitization} />
+          <ContractDesensitizationActionButton state={desensitization} />
+          <Button onClick={() => navigate(backPath)}>
+            {t('返回列表')}
+          </Button>
+        </Space>
       }
     >
       {detail ? (
-        <Tabs activeKey={activeTabKey} items={taskTabs} onChange={setActiveTabKey} />
+        <Space direction="vertical" size={12} style={{ width: '100%' }}>
+          <ContractDesensitizationStatusAlert state={desensitization} />
+          <ContractDesensitizationContext.Provider value={desensitization}>
+            <Tabs activeKey={activeTabKey} items={taskTabs} onChange={setActiveTabKey} />
+          </ContractDesensitizationContext.Provider>
+        </Space>
       ) : (
         <Alert showIcon type="info" message={t('正在加载任务详情。')} />
       )}

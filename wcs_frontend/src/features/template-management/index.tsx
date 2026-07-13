@@ -32,9 +32,7 @@ const TemplateManagementPage: React.FC = () => {
   const outlet = useOutlet();
 
   const normalizedPath = location.pathname.replace(/\/$/, '');
-  const isRootPath =
-    normalizedPath === '/template-management' ||
-    normalizedPath === '/default/template-management';
+  const isRootPath = normalizedPath === '/template-management';
 
   useEffect(() => {
     if (!isRootPath) {

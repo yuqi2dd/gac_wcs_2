@@ -11,6 +11,8 @@ public interface PositionRepository extends JpaRepository<Position, String>, Jpa
 
     long countByParentPositionId(String positionId);
 
+    List<Position> findByParentPositionIdAndPositionIdNot(String parentPositionId, String positionId);
+
     @Query("""
             select p
             from UserPosition up

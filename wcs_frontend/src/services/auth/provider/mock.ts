@@ -27,12 +27,16 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
       roles: ['admin'],
       permissions: [
         'collection-query.task-query.view',
+        'collection-query.contract-query.view',
+        'collection-query.case-query.view',
         'case-manager.collection-tasks.execute',
         'case-manager.agent-outsource-cases.execute',
         'case-manager.parallel-records.view',
         'case-manager.mandatory-coll.create.execute',
         'case-manager.mandatory-coll.manage.view',
         'case-manager.mandatory-coll.manage.execute',
+        'case-manager.sensitive-info-approval.view',
+        'case-manager.sensitive-info-approval.manage',
         'case-manager.task-reassign.execute',
       ],
     },
@@ -57,7 +61,11 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
       username: 'collector',
       name: '催收专员',
       roles: ['collector'],
-      permissions: ['collection-query.task-query.view'],
+      permissions: [
+        'collection-query.task-query.view',
+        'collection-query.contract-query.view',
+        'collection-query.case-query.view',
+      ],
     },
     positions: [
       {
@@ -103,12 +111,16 @@ const getPermissionSet = (username: string) =>
   username === 'admin'
     ? [
         'collection-query.task-query.view',
+        'collection-query.contract-query.view',
+        'collection-query.case-query.view',
         'case-manager.collection-tasks.execute',
         'case-manager.agent-outsource-cases.execute',
         'case-manager.parallel-records.view',
         'case-manager.mandatory-coll.create.execute',
         'case-manager.mandatory-coll.manage.view',
         'case-manager.mandatory-coll.manage.execute',
+        'case-manager.sensitive-info-approval.view',
+        'case-manager.sensitive-info-approval.manage',
         'case-manager.task-reassign.execute',
         'system.user.view',
         'system.user.manage',
@@ -164,7 +176,11 @@ const getPermissionSet = (username: string) =>
         'system-admin.sensitive-operation.view',
         'system.logon-his.view',
       ]
-    : ['collection-query.task-query.view'];
+    : [
+        'collection-query.task-query.view',
+        'collection-query.contract-query.view',
+        'collection-query.case-query.view',
+      ];
 
 const toContext = (
   username: string,
@@ -271,7 +287,11 @@ const mockProvider: AuthProvider = {
 
     const permissions =
       positionId === 'P-OPS'
-        ? ['collection-query.task-query.view']
+        ? [
+            'collection-query.task-query.view',
+            'collection-query.contract-query.view',
+            'collection-query.case-query.view',
+          ]
         : context.permissions;
 
     return {

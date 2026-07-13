@@ -8,13 +8,15 @@ import type {
   MandatoryCollCreateRow,
   MandatoryCollStageOption,
 } from '@/features/case-manager/mandatory-coll/types';
+import { ReloadOutlined, SearchOutlined, UpOutlined } from '@ant-design/icons';
 import type { ProColumns } from '@ant-design/pro-components';
 import { PageContainer, ProTable } from '@ant-design/pro-components';
+import type { ActionType } from '@ant-design/pro-components';
 import { useNavigate } from '@umijs/max';
-import { App, Button, Select, Space, Tooltip } from 'antd';
+import { App, Button, Col, Form, Input, Row, Select, Space, Tooltip } from 'antd';
+import { createStyles } from 'antd-style';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ActionType } from '@ant-design/pro-components';
 
 const buildDetailUrl = (record: MandatoryCollCreateRow) => {
   const taskId = record.viewTaskId ?? '';
@@ -32,26 +34,123 @@ const buildDetailUrl = (record: MandatoryCollCreateRow) => {
   return `/case-manager/collection-tasks/detail/${encodeURIComponent(taskId)}?${params.toString()}`;
 };
 
-const operatorOptions = [
-  { label: '=', value: '=' },
-  { label: 'like', value: 'like' },
-  { label: 'in', value: 'in' },
+type CreateQueryFieldConfig = {
+  name: keyof MandatoryCollCreateFilters;
+  operatorName?: keyof MandatoryCollCreateFilters;
+  label: string;
+  operators?: string[];
+  defaultOperator?: string;
+  advanced?: boolean;
+};
+
+const createQueryFields: CreateQueryFieldConfig[] = [
+  {
+    name: 'contractNo',
+    operatorName: 'contractNoOperator',
+    label: '合同号',
+    operators: ['=', 'like', 'in'],
+    defaultOperator: '=',
+  },
+  {
+    name: 'customerName',
+    operatorName: 'customerNameOperator',
+    label: '借款人',
+    operators: ['=', 'like'],
+    defaultOperator: 'like',
+  },
+  {
+    name: 'phoneNo',
+    operatorName: 'phoneNoOperator',
+    label: '手机号',
+    operators: ['='],
+    defaultOperator: '=',
+  },
+  {
+    name: 'proposalNo',
+    operatorName: 'proposalNoOperator',
+    label: '合同申请号',
+    operators: ['=', 'like', 'in'],
+    defaultOperator: '=',
+    advanced: true,
+  },
+  { name: 'idType', label: '证件类型', advanced: true },
+  {
+    name: 'idNumber',
+    operatorName: 'idNumberOperator',
+    label: '证件号码',
+    operators: ['='],
+    defaultOperator: '=',
+    advanced: true,
+  },
+  {
+    name: 'plateNumber',
+    operatorName: 'plateNumberOperator',
+    label: '车牌号',
+    operators: ['=', 'like'],
+    defaultOperator: '=',
+    advanced: true,
+  },
+  { name: 'cityCode', label: '城市代码', advanced: true },
+  {
+    name: 'requestStatusCode',
+    operatorName: 'requestStatusOperator',
+    label: '合同状态',
+    operators: ['=', '>'],
+    defaultOperator: '=',
+    advanced: true,
+  },
 ];
 
-const exactOperatorOptions = [{ label: '=', value: '=' }];
-const requestStatusOperatorOptions = [
-  { label: '=', value: '=' },
-  { label: '>', value: '>' },
-];
+const initialOperatorValues = Object.fromEntries(
+  createQueryFields
+    .filter((field) => field.operatorName)
+    .map((field) => [field.operatorName, field.defaultOperator ?? '=']),
+);
+
+const cleanFilters = (values: Partial<MandatoryCollCreateFilters>): MandatoryCollCreateFilters => {
+  const filters: MandatoryCollCreateFilters = {};
+  Object.entries(values).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') {
+      return;
+    }
+    filters[key as keyof MandatoryCollCreateFilters] = value as never;
+  });
+  return filters;
+};
+
+const useStyles = createStyles(({ token, css }) => ({
+  queryBand: css`
+    margin-block-end: ${token.marginMD}px;
+    padding: ${token.paddingMD}px ${token.paddingLG}px ${token.paddingSM}px;
+    background: ${token.colorBgContainer};
+    border: 1px solid ${token.colorBorderSecondary};
+    border-radius: ${token.borderRadius}px;
+  `,
+  fieldInput: css`
+    width: 100%;
+  `,
+  operatorSelect: css`
+    width: 74px;
+  `,
+  actionRow: css`
+    display: flex;
+    justify-content: space-between;
+    gap: ${token.marginSM}px;
+    flex-wrap: wrap;
+  `,
+}));
 
 const CreateMandatoryCollPage: React.FC = () => {
   const { t } = useTranslation();
+  const { styles } = useStyles();
   const navigate = useNavigate();
   const { message } = App.useApp();
+  const [form] = Form.useForm<Partial<MandatoryCollCreateFilters>>();
   const actionRef = useRef<ActionType | undefined>(undefined);
   const [stageOptions, setStageOptions] = useState<MandatoryCollStageOption[]>([]);
   const [selectedStage, setSelectedStage] = useState<string>();
   const [selectedRows, setSelectedRows] = useState<MandatoryCollCreateRow[]>([]);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   useEffect(() => {
     void queryMandatoryCollStages().then((options) => {
@@ -60,84 +159,16 @@ const CreateMandatoryCollPage: React.FC = () => {
     });
   }, []);
 
+  const visibleFields = useMemo(
+    () => createQueryFields.filter((field) => advancedOpen || !field.advanced),
+    [advancedOpen],
+  );
+
   const columns = useMemo<ProColumns<MandatoryCollCreateRow>[]>(
     () => [
       {
-        title: t('合同号操作符'),
-        dataIndex: 'contractNoOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(operatorOptions.map((item) => [item.value, { text: item.label }])),
-      },
-      { title: t('合同号'), dataIndex: 'contractNo', hideInTable: true },
-      {
-        title: t('合同申请号操作符'),
-        dataIndex: 'proposalNoOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(operatorOptions.map((item) => [item.value, { text: item.label }])),
-      },
-      { title: t('合同申请号'), dataIndex: 'proposalNo', hideInTable: true },
-      {
-        title: t('客户名称操作符'),
-        dataIndex: 'customerNameOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(exactOperatorOptions.map((item) => [item.value, { text: item.label }])),
-      },
-      { title: t('客户名称'), dataIndex: 'customerName', hideInTable: true },
-      {
-        title: t('手机号操作符'),
-        dataIndex: 'phoneNoOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(exactOperatorOptions.map((item) => [item.value, { text: item.label }])),
-      },
-      { title: t('手机号'), dataIndex: 'phoneNo', hideInTable: true },
-      { title: t('证件类型'), dataIndex: 'idType', hideInTable: true },
-      {
-        title: t('证件号码操作符'),
-        dataIndex: 'idNumberOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(exactOperatorOptions.map((item) => [item.value, { text: item.label }])),
-      },
-      { title: t('证件号码'), dataIndex: 'idNumber', hideInTable: true },
-      {
-        title: t('车牌号操作符'),
-        dataIndex: 'plateNumberOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(
-          [
-            { label: '=', value: '=' },
-            { label: 'like', value: 'like' },
-          ].map((item) => [item.value, { text: item.label }]),
-        ),
-      },
-      { title: t('车牌号'), dataIndex: 'plateNumber', hideInTable: true },
-      { title: t('城市代码'), dataIndex: 'cityCode', hideInTable: true },
-      {
-        title: t('合同状态操作符'),
-        dataIndex: 'requestStatusOperator',
-        valueType: 'select',
-        hideInTable: true,
-        initialValue: '=',
-        valueEnum: Object.fromEntries(
-          requestStatusOperatorOptions.map((item) => [item.value, { text: item.label }]),
-        ),
-      },
-      { title: t('合同状态'), dataIndex: 'requestStatusCode', hideInTable: true },
-      {
         title: t('查看'),
         key: 'action',
-        search: false,
         width: 70,
         render: (_, record) => {
           const disabled = !record.viewable || !record.viewTaskId;
@@ -157,21 +188,91 @@ const CreateMandatoryCollPage: React.FC = () => {
           return disabled ? <Tooltip title={t('未找到可查看的当前任务')}><span>{button}</span></Tooltip> : button;
         },
       },
-      { title: t('合同号'), dataIndex: 'contractNo', search: false, width: 140 },
-      { title: t('客户名称'), dataIndex: 'businessPartnerName', search: false, width: 180 },
-      { title: t('合同状态'), dataIndex: 'requestStatusDesc', search: false, width: 140 },
-      { title: t('金融产品名称'), dataIndex: 'financialProductName', search: false, width: 180 },
+      { title: t('合同号'), dataIndex: 'contractNo', width: 140 },
+      { title: t('客户名称'), dataIndex: 'businessPartnerName', width: 180 },
+      { title: t('合同状态'), dataIndex: 'requestStatusDesc', width: 140 },
+      { title: t('金融产品名称'), dataIndex: 'financialProductName', width: 180 },
     ],
     [navigate, t],
   );
 
+  const renderFieldInput = (field: CreateQueryFieldConfig) => {
+    const addonBefore = field.operatorName ? (
+      <Form.Item name={field.operatorName} noStyle>
+        <Select
+          className={styles.operatorSelect}
+          options={(field.operators ?? ['=']).map((operator) => ({
+            label: operator,
+            value: operator,
+          }))}
+        />
+      </Form.Item>
+    ) : undefined;
+
+    return (
+      <Input
+        allowClear
+        className={styles.fieldInput}
+        addonBefore={addonBefore}
+        placeholder={`${t('请输入')}${t(field.label)}`}
+      />
+    );
+  };
+
+  const renderQueryField = (field: CreateQueryFieldConfig) => (
+    <Col key={field.name} xs={24} sm={12} lg={8} xl={6}>
+      <Form.Item name={field.name} label={t(field.label)}>
+        {renderFieldInput(field)}
+      </Form.Item>
+    </Col>
+  );
+
+  const handleSearch = () => {
+    actionRef.current?.reloadAndRest?.();
+  };
+
+  const handleReset = () => {
+    form.resetFields();
+    form.setFieldsValue(initialOperatorValues);
+    setSelectedRows([]);
+    actionRef.current?.reloadAndRest?.();
+  };
+
   return (
     <PageContainer title={t('新增强制入催')} subTitle={t('查询合同并批量发起强制入催。')}>
-      <ProTable<MandatoryCollCreateRow, MandatoryCollCreateFilters>
+      <div className={styles.queryBand}>
+        <Form<Partial<MandatoryCollCreateFilters>>
+          form={form}
+          layout="horizontal"
+          initialValues={initialOperatorValues}
+        >
+          <Row gutter={12}>{visibleFields.map(renderQueryField)}</Row>
+          <div className={styles.actionRow}>
+            <Space>
+              <Button type="primary" icon={<SearchOutlined />} onClick={handleSearch}>
+                {t('查询')}
+              </Button>
+              <Button icon={<ReloadOutlined />} onClick={handleReset}>
+                {t('重置')}
+              </Button>
+            </Space>
+            <Button
+              type="link"
+              icon={<UpOutlined rotate={advancedOpen ? 0 : 180} />}
+              onClick={() => setAdvancedOpen((open) => !open)}
+            >
+              {advancedOpen ? t('收起更多条件') : t('展开更多条件')}
+            </Button>
+          </div>
+        </Form>
+      </div>
+
+      <ProTable<MandatoryCollCreateRow>
         rowKey={(record) => record.contractNo ?? record.contractId ?? ''}
+        size="small"
         columns={columns}
-        search={{ labelWidth: 110, defaultCollapsed: false }}
-        pagination={{ showSizeChanger: true, defaultPageSize: 10 }}
+        search={false}
+        pagination={{ showSizeChanger: true, defaultPageSize: 100 }}
         actionRef={actionRef}
         rowSelection={{
           onChange: (_, rows) => setSelectedRows(rows),
@@ -213,26 +314,12 @@ const CreateMandatoryCollPage: React.FC = () => {
           </Space>,
         ]}
         request={async (params) => {
+          const filters = cleanFilters(form.getFieldsValue());
           const page = await queryMandatoryCollCreatePage({
             pageIndex: params.current ?? 1,
             pageSize: params.pageSize ?? 10,
             filters: {
-              contractNo: params.contractNo,
-              contractNoOperator: params.contractNoOperator,
-              proposalNo: params.proposalNo,
-              proposalNoOperator: params.proposalNoOperator,
-              customerName: params.customerName,
-              customerNameOperator: params.customerNameOperator,
-              phoneNo: params.phoneNo,
-              phoneNoOperator: params.phoneNoOperator,
-              idType: params.idType,
-              idNumber: params.idNumber,
-              idNumberOperator: params.idNumberOperator,
-              plateNumber: params.plateNumber,
-              plateNumberOperator: params.plateNumberOperator,
-              cityCode: params.cityCode,
-              requestStatusCode: params.requestStatusCode,
-              requestStatusOperator: params.requestStatusOperator,
+              ...filters,
               orderByField: 'contract.CONTRACT_ID',
               orderSort: 'ASC',
             },

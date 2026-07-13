@@ -1,4 +1,8 @@
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
+import {
+  getSensitiveDisplayValue,
+  useContractDesensitizationContext,
+} from '@/features/desensitization/contract-viewing';
 import { getViewLitigationInfoTab } from '@/features/tab-page/viewLitigationInfo/api';
 import type {
   ViewLitigationInfoCourtRow,
@@ -20,6 +24,7 @@ import { useTranslation } from 'react-i18next';
 type Field = {
   label: string;
   value?: string | null;
+  fieldKey?: string;
 };
 
 const useStyles = createStyles(({ token, css }) => ({
@@ -71,6 +76,7 @@ const useStyles = createStyles(({ token, css }) => ({
   `,
 }));
 
+/** 诉讼信息页签统一根据集中字段配置决定哪些字段默认脱敏。 */
 const Section: React.FC<{
   title: string;
   fields?: Field[];
@@ -78,6 +84,7 @@ const Section: React.FC<{
 }> = ({ title, fields, children }) => {
   const { t } = useTranslation();
   const { styles } = useStyles();
+  const { revealSensitive } = useContractDesensitizationContext();
   return (
     <section className={styles.section}>
       <div className={styles.title}>{t(title)}</div>
@@ -86,7 +93,14 @@ const Section: React.FC<{
           {fields.map((field, index) => (
             <div className={styles.cell} key={`${field.label}-${index}`}>
               <div className={styles.label}>{t(field.label)}</div>
-              <div className={styles.value}>{field.value || '-'}</div>
+              <div className={styles.value}>
+                {field.fieldKey
+                  ? getSensitiveDisplayValue(field.value, {
+                      fieldKey: field.fieldKey,
+                      revealSensitive,
+                    })
+                  : field.value || '-'}
+              </div>
             </div>
           ))}
         </div>
@@ -96,9 +110,11 @@ const Section: React.FC<{
   );
 };
 
+/** 查看诉讼信息页签在多个区块和表格里共享同一套合同维度脱敏状态。 */
 const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
   const { styles } = useStyles();
+  const { revealSensitive } = useContractDesensitizationContext();
   const [data, setData] = useState<ViewLitigationInfoTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -132,16 +148,40 @@ const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ 
 
   const basicInfoFields = useMemo<Field[]>(
     () => [
-      { label: '客户名称', value: data?.basicInfo?.customerName },
+      {
+        label: '客户名称',
+        value: data?.basicInfo?.customerName,
+        fieldKey: 'viewLitigationInfo.basicInfo.customerName',
+      },
       { label: '合同号', value: data?.basicInfo?.contractNo },
       { label: '诉讼编号', value: data?.basicInfo?.lawsuitSn },
-      { label: '客户证件号', value: data?.basicInfo?.customerIdNo },
-      { label: '共同借款人', value: data?.basicInfo?.coborrowerName },
+      {
+        label: '客户证件号',
+        value: data?.basicInfo?.customerIdNo,
+        fieldKey: 'viewLitigationInfo.basicInfo.customerIdNo',
+      },
+      {
+        label: '共同借款人',
+        value: data?.basicInfo?.coborrowerName,
+        fieldKey: 'viewLitigationInfo.basicInfo.coborrowerName',
+      },
       { label: '诉讼阶段', value: data?.basicInfo?.lawStep },
       { label: '内部合同号', value: data?.basicInfo?.internalContractNbr },
-      { label: '共同借款人证件号', value: data?.basicInfo?.coborrowerIdNo },
-      { label: '担保人', value: data?.basicInfo?.guaranteeName },
-      { label: '担保人证件号', value: data?.basicInfo?.guaranteeIdNo },
+      {
+        label: '共同借款人证件号',
+        value: data?.basicInfo?.coborrowerIdNo,
+        fieldKey: 'viewLitigationInfo.basicInfo.coborrowerIdNo',
+      },
+      {
+        label: '担保人',
+        value: data?.basicInfo?.guaranteeName,
+        fieldKey: 'viewLitigationInfo.basicInfo.guaranteeName',
+      },
+      {
+        label: '担保人证件号',
+        value: data?.basicInfo?.guaranteeIdNo,
+        fieldKey: 'viewLitigationInfo.basicInfo.guaranteeIdNo',
+      },
       { label: '省份', value: data?.basicInfo?.provinceName },
       { label: '区域', value: data?.basicInfo?.regionName },
       { label: '车牌号', value: data?.basicInfo?.vehicleRegNbr },
@@ -288,12 +328,36 @@ const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ 
 
   const operatorFields = useMemo<Field[]>(
     () => [
-      { label: '经办律师姓名', value: data?.operatorInfo?.operatorLawyerName },
-      { label: '经办律师电话', value: data?.operatorInfo?.operatorLawyerTel },
-      { label: '律师助理姓名', value: data?.operatorInfo?.operatorLawyerAssistantName },
-      { label: '律师助理电话', value: data?.operatorInfo?.operatorLawyerAssistantTel },
-      { label: '经办专员姓名', value: data?.operatorInfo?.operatorSpecialistName },
-      { label: '经办专员电话', value: data?.operatorInfo?.operatorSpecialistTel },
+      {
+        label: '经办律师姓名',
+        value: data?.operatorInfo?.operatorLawyerName,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorLawyerName',
+      },
+      {
+        label: '经办律师电话',
+        value: data?.operatorInfo?.operatorLawyerTel,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorLawyerTel',
+      },
+      {
+        label: '律师助理姓名',
+        value: data?.operatorInfo?.operatorLawyerAssistantName,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorLawyerAssistantName',
+      },
+      {
+        label: '律师助理电话',
+        value: data?.operatorInfo?.operatorLawyerAssistantTel,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorLawyerAssistantTel',
+      },
+      {
+        label: '经办专员姓名',
+        value: data?.operatorInfo?.operatorSpecialistName,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorSpecialistName',
+      },
+      {
+        label: '经办专员电话',
+        value: data?.operatorInfo?.operatorSpecialistTel,
+        fieldKey: 'viewLitigationInfo.operatorInfo.operatorSpecialistTel',
+      },
       { label: '备注', value: data?.operatorInfo?.operatorNote },
     ],
     [data],
@@ -331,7 +395,15 @@ const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ 
             { title: t('费用类型'), dataIndex: 'feeType' },
             { title: t('金额'), dataIndex: 'feeAmount', align: 'right' as const, render: (value) => formatAmountValue(value) || '-' },
             { title: t('费用日期'), dataIndex: 'feeDate', render: (value) => formatDate(value) || '-' },
-            { title: t('付款人'), dataIndex: 'paymentUser' },
+            {
+              title: t('付款人'),
+              dataIndex: 'paymentUser',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.fees.paymentUser',
+                  revealSensitive,
+                }),
+            },
             { title: t('发票报销状态'), dataIndex: 'invoiceReimbursementStatus' },
             { title: t('录入人'), dataIndex: 'enterUserId' },
           ]}
@@ -348,9 +420,33 @@ const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ 
           columns={[
             { title: t('机构名称'), dataIndex: 'orgName' },
             { title: t('机构属性'), dataIndex: 'agencyProperty' },
-            { title: t('地址'), dataIndex: 'orgAddress' },
-            { title: t('联系人'), dataIndex: 'linkman' },
-            { title: t('联系电话'), dataIndex: 'phone' },
+            {
+              title: t('地址'),
+              dataIndex: 'orgAddress',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.estimates.orgAddress',
+                  revealSensitive,
+                }),
+            },
+            {
+              title: t('联系人'),
+              dataIndex: 'linkman',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.estimates.linkman',
+                  revealSensitive,
+                }),
+            },
+            {
+              title: t('联系电话'),
+              dataIndex: 'phone',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.estimates.phone',
+                  revealSensitive,
+                }),
+            },
             { title: t('评估日期'), dataIndex: 'estimateTime', render: (value) => formatDateTime(value) || '-' },
             { title: t('评估金额'), dataIndex: 'estimateAmount', align: 'right' as const, render: (value) => formatAmountValue(value) || '-' },
             { title: t('录入人'), dataIndex: 'enterUserId' },
@@ -370,9 +466,33 @@ const ViewLitigationInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ 
           columns={[
             { title: t('法院名称'), dataIndex: 'courtName' },
             { title: t('法院类型'), dataIndex: 'courtType' },
-            { title: t('法官'), dataIndex: 'justice' },
-            { title: t('联系电话'), dataIndex: 'phone' },
-            { title: t('地址'), dataIndex: 'courtAddress' },
+            {
+              title: t('法官'),
+              dataIndex: 'justice',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.courts.justice',
+                  revealSensitive,
+                }),
+            },
+            {
+              title: t('联系电话'),
+              dataIndex: 'phone',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.courts.phone',
+                  revealSensitive,
+                }),
+            },
+            {
+              title: t('地址'),
+              dataIndex: 'courtAddress',
+              render: (value) =>
+                getSensitiveDisplayValue(value as string | null | undefined, {
+                  fieldKey: 'viewLitigationInfo.courts.courtAddress',
+                  revealSensitive,
+                }),
+            },
             { title: t('城市'), dataIndex: 'city' },
             { title: t('区域'), dataIndex: 'district' },
             { title: t('录入人'), dataIndex: 'enterUserId' },

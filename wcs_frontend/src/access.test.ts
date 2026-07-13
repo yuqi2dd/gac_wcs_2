@@ -17,6 +17,10 @@ describe('access', () => {
           'case-manager.mandatory-coll.create.execute',
           'case-manager.mandatory-coll.manage.view',
           'case-manager.mandatory-coll.manage.execute',
+          'case-manager.sensitive-info-approval.view',
+          'case-manager.sensitive-info-approval.manage',
+          'collection-query.contract-query.view',
+          'collection-query.case-query.view',
           'biz-parameters.portfolio-rate.view',
           'biz-parameters.portfolio-rate.manage',
           'biz-parameters.agent-rate.view',
@@ -49,6 +53,10 @@ describe('access', () => {
     expect(result.canCreateMandatoryColl).toBe(true);
     expect(result.canViewMandatoryCollManage).toBe(true);
     expect(result.canManageMandatoryColl).toBe(true);
+    expect(result.canViewSensitiveInfoApproval).toBe(true);
+    expect(result.canManageSensitiveInfoApproval).toBe(true);
+    expect(result.canViewContractQuery).toBe(true);
+    expect(result.canViewCaseQuery).toBe(true);
     expect(result.canViewPortfolioRates).toBe(true);
     expect(result.canManagePortfolioRates).toBe(true);
     expect(result.canViewAgentRates).toBe(true);
@@ -87,5 +95,14 @@ describe('access', () => {
     const result = access(undefined);
 
     expect(result.canAdmin).toBeFalsy();
+  });
+
+  it('should allow sensitive info approval menu visibility with manage permission only', () => {
+    const result = access({
+      permissions: ['case-manager.sensitive-info-approval.manage'],
+    });
+
+    expect(result.canViewSensitiveInfoApproval).toBe(true);
+    expect(result.canManageSensitiveInfoApproval).toBe(true);
   });
 });

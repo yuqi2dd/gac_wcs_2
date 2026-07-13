@@ -1,5 +1,9 @@
 import { type ProColumns, ProTable } from '@ant-design/pro-components';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
+import {
+  getSensitiveDisplayValue,
+  useContractDesensitizationContext,
+} from '@/features/desensitization/contract-viewing';
 import { exportDdPaymentTab, getDdPaymentTab } from '@/features/tab-page/ddPayment/api';
 import type {
   DdPaymentFilter,
@@ -34,22 +38,6 @@ const useRowStyles = createStyles(({ token, css }) => ({
   `,
 }));
 
-const maskValue = (value?: string | null, sensitiveType?: 'name' | 'bankAccount') => {
-  if (!value) {
-    return '-';
-  }
-  if (!sensitiveType) {
-    return value;
-  }
-  if (value.length <= 4) {
-    return '*'.repeat(value.length);
-  }
-  if (sensitiveType === 'name') {
-    return `${value.slice(0, 1)}${'*'.repeat(Math.max(value.length - 1, 1))}`;
-  }
-  return `${value.slice(0, 3)}${'*'.repeat(Math.max(value.length - 6, 3))}${value.slice(-3)}`;
-};
-
 const formatAmount = (value?: string | null) => {
   if (!value) {
     return '-';
@@ -58,10 +46,12 @@ const formatAmount = (value?: string | null) => {
   return Number.isFinite(amount) ? amount.toFixed(2) : value;
 };
 
+/** 还款信息页签只消费共享脱敏状态，避免和其他详情页签出现不同步的查看结果。 */
 const DdPaymentTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
   const { styles: tabStyles } = useTabPageStyles();
   const { styles, cx } = useRowStyles();
+  const { revealSensitive } = useContractDesensitizationContext();
   const [filter, setFilter] = useState<DdPaymentFilter>('success');
   const [data, setData] = useState<DdPaymentTabDto>();
   const [loading, setLoading] = useState(false);
@@ -107,14 +97,22 @@ const DdPaymentTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail })
         title: t('还款人'),
         dataIndex: 'payerName',
         width: 140,
-        render: (dom) => maskValue(dom as string | null | undefined, 'name'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'ddPayment.rows.payerName',
+            revealSensitive,
+          }),
       },
       { title: t('银行编号'), dataIndex: 'bankCode', width: 120 },
       {
         title: t('银行账号'),
         dataIndex: 'payerAccountNo',
         width: 180,
-        render: (dom) => maskValue(dom as string | null | undefined, 'bankAccount'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'ddPayment.rows.payerAccountNo',
+            revealSensitive,
+          }),
       },
       {
         title: t('扣款结果'),
@@ -138,7 +136,7 @@ const DdPaymentTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail })
         },
       },
     ],
-    [cx, styles.ellipsis, styles.memoHighlight, t],
+    [cx, revealSensitive, styles.ellipsis, styles.memoHighlight, t],
   );
 
   const handleExport = async () => {

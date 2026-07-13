@@ -1,6 +1,10 @@
 import { type ProColumns, ProTable } from '@ant-design/pro-components';
 import { FieldGrid, type TabPageField } from '@/components/FieldGrid';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
+import {
+  getSensitiveDisplayValue,
+  useContractDesensitizationContext,
+} from '@/features/desensitization/contract-viewing';
 import { getCaseInfoTab } from '@/features/tab-page/caseInfo/api';
 import type {
   CaseInfoBankAccount,
@@ -20,32 +24,29 @@ import { useTranslation } from 'react-i18next';
 
 const { Text } = Typography;
 
-const maskValue = (value?: string | null, sensitiveType?: string | null) => {
-  if (!value) {
-    return '-';
-  }
-  if (!sensitiveType) {
-    return value;
-  }
-  if (value.length <= 4) {
-    return '*'.repeat(value.length);
-  }
-  if (sensitiveType === 'name') {
-    return `${value.slice(0, 1)}${'*'.repeat(Math.max(value.length - 1, 1))}`;
-  }
-  return `${value.slice(0, 3)}${'*'.repeat(Math.max(value.length - 6, 3))}${value.slice(-3)}`;
-};
-
+/** 统一把字段清单转换成网格组件可消费的结构，并在这里兜底敏感值显示。 */
 const toGridFields = (
+  sectionKey: string,
   fields: CaseInfoLabelValue[],
+  revealSensitive: boolean,
   valueHighlightClass?: string,
 ): TabPageField[] =>
   fields.map((field) => ({
     label: field.label,
     value: field.highlight ? (
-      <span className={valueHighlightClass}>{maskValue(field.value, field.sensitiveType)}</span>
+      <span className={valueHighlightClass}>
+        {getSensitiveDisplayValue(field.value, {
+          fieldKey: `caseInfo.${sectionKey}.${field.label}`,
+          legacyFieldType: field.sensitiveType,
+          revealSensitive,
+        })}
+      </span>
     ) : (
-      maskValue(field.value, field.sensitiveType)
+      getSensitiveDisplayValue(field.value, {
+        fieldKey: `caseInfo.${sectionKey}.${field.label}`,
+        legacyFieldType: field.sensitiveType,
+        revealSensitive,
+      })
     ),
   }));
 
@@ -66,9 +67,11 @@ const renderDisabledActions = (actions: CaseInfoDisabledAction[]) => {
   );
 };
 
+/** 案件信息页签统一复用合同维度脱敏状态，不再在页签内部各自维护遮罩规则。 */
 const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
   const { styles } = useTabPageStyles();
+  const { revealSensitive } = useContractDesensitizationContext();
   const [data, setData] = useState<CaseInfoTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -83,18 +86,14 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
   }, [detail.caseId, detail.taskCategoryId, detail.taskId]);
 
   const headerFields = useMemo(
-    () =>
-      toGridFields(
-        [
-          { label: '合同号', value: data?.header?.contractNo, highlight: false },
-          { label: '申请号', value: data?.header?.applicationNo, highlight: false },
-          { label: '产品组', value: data?.header?.productGroup, highlight: false },
-          { label: '联合贷', value: data?.header?.jointLoanFlag, highlight: false },
-          { label: '合作银行', value: data?.header?.partnerBank, highlight: false },
-        ],
-        styles.valueHighlight,
-      ),
-    [data?.header, styles.valueHighlight],
+    () => [
+      { label: '合同号', value: data?.header?.contractNo || '-' },
+      { label: '申请号', value: data?.header?.applicationNo || '-' },
+      { label: '产品组', value: data?.header?.productGroup || '-' },
+      { label: '联合贷', value: data?.header?.jointLoanFlag || '-' },
+      { label: '合作银行', value: data?.header?.partnerBank || '-' },
+    ],
+    [data?.header],
   );
 
   const contactGroupColumns = useMemo<ProColumns<CaseInfoContactGroup>[]>(
@@ -104,7 +103,11 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
         title: t('客户姓名'),
         dataIndex: 'customerName',
         width: 160,
-        render: (dom) => maskValue(dom as string, 'name'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.contactGroups.customerName',
+            revealSensitive,
+          }),
       },
       { title: t('性别'), dataIndex: 'gender', width: 80 },
       {
@@ -113,7 +116,12 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
           <Space direction="vertical" size={2}>
             {(record.contacts ?? []).map((item, index) => (
               <Text key={`${item.kind}-${item.value}-${index}`}>
-                {item.contactType || '-'}: {maskValue(item.value, item.sensitiveType)}
+                {item.contactType || '-'}:{' '}
+                {getSensitiveDisplayValue(item.value, {
+                  fieldKey: 'caseInfo.contactGroups.contacts.value',
+                  legacyFieldType: item.sensitiveType,
+                  revealSensitive,
+                })}
                 {item.memo ? ` (${item.memo})` : ''}
               </Text>
             ))}
@@ -121,7 +129,7 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
         ),
       },
     ],
-    [t],
+    [revealSensitive, t],
   );
 
   const customerColumns = useMemo<ProColumns<CaseInfoCustomer>[]>(
@@ -129,19 +137,27 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
       {
         title: t('客户姓名'),
         dataIndex: 'customerName',
-        render: (dom) => maskValue(dom as string, 'name'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.customers.customerName',
+            revealSensitive,
+          }),
       },
       { title: t('证件类型'), dataIndex: 'idType' },
       {
         title: t('证件号码'),
         dataIndex: 'idNo',
-        render: (dom) => maskValue(dom as string, 'idCard'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.customers.idNo',
+            revealSensitive,
+          }),
       },
       { title: t('职业'), dataIndex: 'occupation', ellipsis: true },
       { title: t('单位'), dataIndex: 'unit', ellipsis: true },
       { title: t('五级分类'), dataIndex: 'fiveLevel' },
     ],
-    [t],
+    [revealSensitive, t],
   );
 
   const otherPhoneColumns = useMemo<ProColumns<CaseInfoOtherPhone>[]>(
@@ -150,17 +166,25 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
       {
         title: t('名称'),
         dataIndex: 'name',
-        render: (dom) => maskValue(dom as string, 'name'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.otherPhones.name',
+            revealSensitive,
+          }),
       },
       { title: t('电话类型'), dataIndex: 'phoneType' },
       { title: t('区号'), dataIndex: 'areaNo' },
       {
         title: t('电话号码'),
         dataIndex: 'phoneNo',
-        render: (dom) => maskValue(dom as string, 'phone'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.otherPhones.phoneNo',
+            revealSensitive,
+          }),
       },
     ],
-    [t],
+    [revealSensitive, t],
   );
 
   const bankAccountColumns = useMemo<ProColumns<CaseInfoBankAccount>[]>(
@@ -168,13 +192,25 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
       {
         title: t('客户姓名'),
         dataIndex: 'customerName',
-        render: (dom) => maskValue(dom as string, 'name'),
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.bankAccounts.customerName',
+            revealSensitive,
+          }),
       },
-      { title: t('银行账号'), dataIndex: 'accountNo' },
+      {
+        title: t('银行账号'),
+        dataIndex: 'accountNo',
+        render: (dom) =>
+          getSensitiveDisplayValue(dom as string | null | undefined, {
+            fieldKey: 'caseInfo.bankAccounts.accountNo',
+            revealSensitive,
+          }),
+      },
       { title: t('银行名称'), dataIndex: 'bankName' },
       { title: t('支行名称'), dataIndex: 'branchName' },
     ],
-    [t],
+    [revealSensitive, t],
   );
 
   const parallelTaskColumns = useMemo<ProColumns<CaseInfoParallelTask>[]>(
@@ -195,23 +231,41 @@ const CaseInfoTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
   );
 
   const overdueFields = useMemo(
-    () => toGridFields(data?.overdueInfo ?? [], styles.valueHighlight),
-    [data?.overdueInfo, styles.valueHighlight],
+    () => toGridFields('overdueInfo', data?.overdueInfo ?? [], revealSensitive, styles.valueHighlight),
+    [data?.overdueInfo, revealSensitive, styles.valueHighlight],
   );
 
   const strawBuyerFields = useMemo(
-    () => toGridFields(data?.strawBuyerInfo ?? [], styles.valueHighlight),
-    [data?.strawBuyerInfo, styles.valueHighlight],
+    () =>
+      toGridFields(
+        'strawBuyerInfo',
+        data?.strawBuyerInfo ?? [],
+        revealSensitive,
+        styles.valueHighlight,
+      ),
+    [data?.strawBuyerInfo, revealSensitive, styles.valueHighlight],
   );
 
   const contractFields = useMemo(
-    () => toGridFields(data?.contractInfo ?? [], styles.valueHighlight),
-    [data?.contractInfo, styles.valueHighlight],
+    () =>
+      toGridFields(
+        'contractInfo',
+        data?.contractInfo ?? [],
+        revealSensitive,
+        styles.valueHighlight,
+      ),
+    [data?.contractInfo, revealSensitive, styles.valueHighlight],
   );
 
   const assetFields = useMemo(
-    () => toGridFields(data?.assetInfo ?? [], styles.valueHighlight),
-    [data?.assetInfo, styles.valueHighlight],
+    () =>
+      toGridFields(
+        'assetInfo',
+        data?.assetInfo ?? [],
+        revealSensitive,
+        styles.valueHighlight,
+      ),
+    [data?.assetInfo, revealSensitive, styles.valueHighlight],
   );
 
   if (!detail.caseId) {

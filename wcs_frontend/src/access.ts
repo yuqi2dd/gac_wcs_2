@@ -12,6 +12,10 @@ export default function access(
   return {
     canAdmin: roles.includes('admin'),
     canViewTaskQuery: permissions.includes('collection-query.task-query.view'),
+    canViewContractQuery: permissions.includes(
+      'collection-query.contract-query.view',
+    ),
+    canViewCaseQuery: permissions.includes('collection-query.case-query.view'),
     canHandleCaseEntrustSetting: permissions.includes(
       'case-manager.case-entrust-setting.execute',
     ),
@@ -38,6 +42,12 @@ export default function access(
     ),
     canReassignTasks: permissions.includes(
       'case-manager.task-reassign.execute',
+    ),
+    canViewSensitiveInfoApproval:
+      permissions.includes('case-manager.sensitive-info-approval.view') ||
+      permissions.includes('case-manager.sensitive-info-approval.manage'),
+    canManageSensitiveInfoApproval: permissions.includes(
+      'case-manager.sensitive-info-approval.manage',
     ),
     canViewUsers: permissions.includes('system.user.view'),
     canManageUsers: permissions.includes('system.user.manage'),

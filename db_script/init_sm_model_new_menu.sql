@@ -46,7 +46,10 @@ JOIN (
     SELECT '2000004021' MODEL_ID, '强制入催管理' MODEL_NAME, '/case-manager/mandatory-coll/manage' MODEL_URL, 'setting' ICON FROM DUAL UNION ALL
     SELECT '2000004022' MODEL_ID, '并行操作记录' MODEL_NAME, '/case-manager/parallel-records' MODEL_URL, 'history' ICON FROM DUAL UNION ALL
     SELECT '2000004026' MODEL_ID, '任务跟进人重分配' MODEL_NAME, '/case-manager/task-reassign' MODEL_URL, 'swap' ICON FROM DUAL UNION ALL
+    SELECT '2000004057' MODEL_ID, '敏感信息审批' MODEL_NAME, '/case-manager/sensitive-info-approval' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0100000009' MODEL_ID, '任务提醒' MODEL_NAME, '/case-manager/task-reminder' MODEL_URL, 'bell' ICON FROM DUAL UNION ALL
+    SELECT '0000000820' MODEL_ID, '合同查询' MODEL_NAME, '/collection-query/contract-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
+    SELECT '0100000005' MODEL_ID, '催收案件查询' MODEL_NAME, '/collection-query/case-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000102' MODEL_ID, '岗位管理' MODEL_NAME, '/system/position' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL
     SELECT '0000000103' MODEL_ID, '用户管理' MODEL_NAME, '/system/user' MODEL_URL, 'user' ICON FROM DUAL UNION ALL
     SELECT '0000000104' MODEL_ID, '岗位用户分配' MODEL_NAME, '/system/position-user' MODEL_URL, 'user-add' ICON FROM DUAL UNION ALL
@@ -85,7 +88,7 @@ JOIN (
     SELECT '0000000208' MODEL_ID, '渠道模板权限管理' MODEL_NAME, '/template-management/channel-template-auth' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0000000901' MODEL_ID, '短信模板' MODEL_NAME, '/template-management/sms-template' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '4000000101' MODEL_ID, '话术管理' MODEL_NAME, '/template-management/script-management' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
-    SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL UNION ALL
+    SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 
 COMMIT;

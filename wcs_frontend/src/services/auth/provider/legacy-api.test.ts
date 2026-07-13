@@ -2,55 +2,76 @@ import { describe, expect, it } from 'vitest';
 import { derivePermissions } from './legacy-api';
 
 describe('derivePermissions', () => {
-  it('should map legacy urls for system entity manage and field city pages', () => {
+  it('should map migrated collection case query menu url', () => {
+    const permissions = derivePermissions({
+      '20000060': {
+        url: null,
+        subMenus: [
+          {
+            url: '/collection-query/contract-query',
+            subMenus: [],
+          },
+          {
+            url: '/collection-query/case-query',
+            subMenus: [],
+          },
+        ],
+      },
+    });
+
+    expect(permissions).toContain('collection-query.contract-query.view');
+    expect(permissions).toContain('collection-query.case-query.view');
+  });
+
+  it('should map SM_MODEL_NEW urls for migrated pages', () => {
     const permissions = derivePermissions({
       collectionCode: {
-        url: 'base/collectioncode/collectioncodelist.jsp?objectName=CollectionCode&objectEvent=Query',
+        url: '/biz-parameters/collection-code',
       },
       caseEntrustSetting: {
-        url: 'base/entrustment/entrustmentQuery.jsp?objectName=TaskEntrustment&objectEvent=PreQuery',
+        url: '/case-manager/case-entrust-setting',
       },
       portfolioRate: {
-        url: 'base/portfolioReview/portfolioRate.jsp?objectName=portfolio&objectEvent=UpdatePortfolioRate',
+        url: '/biz-parameters/portfolio-rate',
       },
       agentRate: {
-        url: 'base/agentrate/agentratelist.jsp?objectName=AgentRate&objectEvent=Query',
+        url: '/biz-parameters/agent-rate',
       },
       etChargeRule: {
-        url: 'base/etconfig/etconfiglist.jsp?objectName=EtConfig&objectEvent=Query',
+        url: '/biz-parameters/prepayment-charge-percentage-rule',
       },
       csUserArea: {
-        url: 'base/csuserarea/csarealist.jsp?objectName=CsUserArea&objectEvent=ListCsUser',
+        url: '/biz-parameters/cs-user-area',
       },
       outboundPhone: {
-        url: '/default/biz-parameters/outbound-phone',
+        url: '/biz-parameters/outbound-phone',
       },
       taskReminder: {
-        url: '/default/case-manager/task-reminder',
+        url: '/case-manager/task-reminder',
       },
       agentOutsourceCases: {
-        url: 'collection/agent/cs/caselist.jsp?objectName=AgentCaseManager&objectEvent=Query',
+        url: '/case-manager/agent-outsource-cases',
       },
       parallelRecords: {
-        url: 'base/task/parallelRecords.jsp?objectName=TaskManager&objectEvent=ParallelRecords',
+        url: '/case-manager/parallel-records',
       },
       mandatoryCreate: {
-        url: 'base/mandatoryColl/contractquery.jsp?objectName=ContractQueryMC&objectEvent=View&queryType=McContract',
+        url: '/case-manager/mandatory-coll/create',
       },
       mandatoryManage: {
-        url: 'base/mandatoryColl/mandatoryContractList.jsp?objectName=MandatoryCollMana&objectEvent=Query',
+        url: '/case-manager/mandatory-coll/manage',
       },
       accountEventCode: {
-        url: 'base/acoountEventCode/accEventCodelists.jsp?objectName=AccountEventCode&objectEvent=ViewList',
+        url: '/biz-parameters/account-event-code',
       },
       systemEntity: {
-        url: 'base/systemcode/syatem_entity_manage.jsp',
+        url: '/biz-parameters/system-entity-manage',
       },
       fieldCity: {
-        url: 'base/fieldcity/citylist.jsp?objectName=FieldCity&objectEvent=QueryCity',
+        url: '/system/field-city',
       },
       controllerCity: {
-        url: '/default/system/controller-city',
+        url: '/system/controller-city',
       },
     });
 
@@ -87,15 +108,15 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('system.controller-city.manage');
   });
 
-  it('should distinguish sms-template and script-management by legacy query string', () => {
+  it('should distinguish sms-template and script-management by migrated routes', () => {
     const smsPermissions = derivePermissions({
       smsTemplate: {
-        url: 'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1003',
+        url: '/template-management/sms-template',
       },
     });
     const scriptPermissions = derivePermissions({
       scriptManagement: {
-        url: 'base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1004',
+        url: '/template-management/script-management',
       },
     });
 
@@ -109,5 +130,22 @@ describe('derivePermissions', () => {
     expect(scriptPermissions).not.toContain(
       'template-management.sms-template.view',
     );
+  });
+
+  it('should map sensitive info approval menu url to view and manage permissions', () => {
+    const permissions = derivePermissions({
+      '20000040': {
+        url: null,
+        subMenus: [
+          {
+            url: '/case-manager/sensitive-info-approval',
+            subMenus: [],
+          },
+        ],
+      },
+    });
+
+    expect(permissions).toContain('case-manager.sensitive-info-approval.view');
+    expect(permissions).toContain('case-manager.sensitive-info-approval.manage');
   });
 });
