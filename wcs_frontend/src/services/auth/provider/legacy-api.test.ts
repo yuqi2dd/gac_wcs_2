@@ -8,10 +8,17 @@ describe('derivePermissions', () => {
         url: null,
         subMenus: [
           {
+            id: '0100000004',
+            url: '/collection-query/task-query',
+            subMenus: [],
+          },
+          {
+            id: '0000000820',
             url: '/collection-query/contract-query',
             subMenus: [],
           },
           {
+            id: '0100000005',
             url: '/collection-query/case-query',
             subMenus: [],
           },
@@ -19,8 +26,36 @@ describe('derivePermissions', () => {
       },
     });
 
+    expect(permissions).toContain('collection-query.task-query.view');
     expect(permissions).toContain('collection-query.contract-query.view');
     expect(permissions).toContain('collection-query.case-query.view');
+  });
+
+  it('should map legacy task query menu by model id and jsp url', () => {
+    const permissions = derivePermissions({
+      '20000060': {
+        url: null,
+        subMenus: [
+          {
+            id: '0100000004',
+            url: 'base/taskquery/taskquery.jsp?objectName=TaskQuery&objectEvent=View&queryType=TeleTask',
+            subMenus: [],
+          },
+        ],
+      },
+    });
+
+    expect(permissions).toContain('collection-query.task-query.view');
+  });
+
+  it('should map migrated task query url without leading slash', () => {
+    const permissions = derivePermissions({
+      taskQuery: {
+        url: 'collection-query/task-query',
+      },
+    });
+
+    expect(permissions).toContain('collection-query.task-query.view');
   });
 
   it('should map SM_MODEL_NEW urls for migrated pages', () => {

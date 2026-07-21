@@ -26,7 +26,7 @@ import {
   MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
-import { useLocation, useNavigate, useParams } from '@umijs/max';
+import { useAccess, useLocation, useNavigate, useParams } from '@umijs/max';
 import { Alert, Button, Space, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -72,6 +72,7 @@ const buildTitle = (detail?: CollectionTaskDetailDto) => {
 /** 任务态案件详情容器统一维护合同维度脱敏状态，保证多个页签共用同一次授权和查看时段。 */
 const CollectionTaskDetailPage: React.FC = () => {
   const { t } = useTranslation();
+  const access = useAccess();
   const params = useParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -99,6 +100,8 @@ const CollectionTaskDetailPage: React.FC = () => {
   const type = query.get('type') ?? undefined;
   const source = query.get('source') ?? undefined;
   const backPath = query.get('backPath') ?? '/case-manager/collection-tasks';
+  const readOnly = query.get('readOnly') === 'true' || !access.canHandleCollectionTasks;
+  const taskQueryDetailRoute = location.pathname.startsWith('/collection-query/task-query/detail/');
 
   const queryParams = useMemo<CollectionTaskQueryRequest>(
     () => ({
@@ -325,6 +328,8 @@ const CollectionTaskDetailPage: React.FC = () => {
     }
     const detailPath = source === 'agent-outsource-cases'
       ? `/case-manager/agent-outsource-cases/detail/${encodeURIComponent(nextTaskId)}`
+      : taskQueryDetailRoute
+        ? `/collection-query/task-query/detail/${encodeURIComponent(nextTaskId)}`
       : `/case-manager/collection-tasks/detail/${encodeURIComponent(nextTaskId)}`;
     navigate(`${detailPath}?${nextQuery.toString()}`);
   };
@@ -375,7 +380,7 @@ const CollectionTaskDetailPage: React.FC = () => {
         <Alert showIcon type="info" message={t('正在加载任务详情。')} />
       )}
 
-      {detail ? (
+      {detail && !readOnly ? (
         <>
           <div className={styles.floatingAction} style={{ top: floatingTop.operation }}>
             <Button

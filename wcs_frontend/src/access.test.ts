@@ -19,6 +19,7 @@ describe('access', () => {
           'case-manager.mandatory-coll.manage.execute',
           'case-manager.sensitive-info-approval.view',
           'case-manager.sensitive-info-approval.manage',
+          'collection-query.task-query.view',
           'collection-query.contract-query.view',
           'collection-query.case-query.view',
           'biz-parameters.portfolio-rate.view',
@@ -55,6 +56,7 @@ describe('access', () => {
     expect(result.canManageMandatoryColl).toBe(true);
     expect(result.canViewSensitiveInfoApproval).toBe(true);
     expect(result.canManageSensitiveInfoApproval).toBe(true);
+    expect(result.canViewTaskQuery).toBe(true);
     expect(result.canViewContractQuery).toBe(true);
     expect(result.canViewCaseQuery).toBe(true);
     expect(result.canViewPortfolioRates).toBe(true);

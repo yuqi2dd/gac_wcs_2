@@ -1,5 +1,6 @@
 package com.worldline.wcs.web.collectionquery.contracts.service;
 
+import com.worldline.wcs.base.enums.EnumLoader;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.service.time.SystemBusinessDateService;
 import com.worldline.wcs.web.collectionquery.contracts.dto.ContractQueryDtos.ContractDetailResponse;
@@ -46,12 +47,15 @@ public class ContractQueryService {
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
     private final SystemBusinessDateService businessDateService;
+    private final EnumLoader enumLoader;
 
     public ContractQueryService(
             NamedParameterJdbcTemplate jdbcTemplate,
-            SystemBusinessDateService businessDateService) {
+            SystemBusinessDateService businessDateService,
+            EnumLoader enumLoader) {
         this.jdbcTemplate = jdbcTemplate;
         this.businessDateService = businessDateService;
+        this.enumLoader = enumLoader;
     }
 
     /**
@@ -87,11 +91,9 @@ public class ContractQueryService {
                   from ID_CARD_TYPE
                  order by ID_CARD_CDE
                 """));
-        options.put("requestStatusCde", queryOptions("""
-                select REQUEST_STATUS_CDE as value, REQUEST_STATUS_DSC as label
-                  from REQUEST_STATUS_CODE
-                 order by REQUEST_STATUS_CDE
-                """));
+        options.put("requestStatusCde", enumLoader.loadByName("requestStatusCde").getData().stream()
+                .map(item -> new ContractQueryOption(item.id(), item.value()))
+                .toList());
         return new ContractQueryOptionsResponse(options);
     }
 

@@ -48,6 +48,7 @@ JOIN (
     SELECT '2000004026' MODEL_ID, '任务跟进人重分配' MODEL_NAME, '/case-manager/task-reassign' MODEL_URL, 'swap' ICON FROM DUAL UNION ALL
     SELECT '2000004057' MODEL_ID, '敏感信息审批' MODEL_NAME, '/case-manager/sensitive-info-approval' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0100000009' MODEL_ID, '任务提醒' MODEL_NAME, '/case-manager/task-reminder' MODEL_URL, 'bell' ICON FROM DUAL UNION ALL
+    SELECT '0100000004' MODEL_ID, '催收任务查询' MODEL_NAME, '/collection-query/task-query' MODEL_URL, 'table' ICON FROM DUAL UNION ALL
     SELECT '0000000820' MODEL_ID, '合同查询' MODEL_NAME, '/collection-query/contract-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0100000005' MODEL_ID, '催收案件查询' MODEL_NAME, '/collection-query/case-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000102' MODEL_ID, '岗位管理' MODEL_NAME, '/system/position' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL

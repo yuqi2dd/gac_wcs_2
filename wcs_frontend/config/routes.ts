@@ -59,6 +59,13 @@ export default [
         component: './collection-query/task-query',
       },
       {
+        name: '任务查询详情',
+        path: '/collection-query/task-query/detail/:taskId',
+        access: 'canViewTaskQuery',
+        hideInMenu: true,
+        component: './collection-query/task-query/detail',
+      },
+      {
         name: '合同查询',
         icon: 'fileSearch',
         path: '/collection-query/contract-query',

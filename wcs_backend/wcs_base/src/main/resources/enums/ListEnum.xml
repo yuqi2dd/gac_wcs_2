@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<enumlist>
+  <fields>
+    <enum cacheable="true">
+      <name>YesOrNo</name>
+      <type>manual</type>
+      <data>
+        <item id="Y" value="Y" />
+        <item id="N" value="N" />
+      </data>
+    </enum>
+    <enum cacheable="true">
+      <name>asceDesce</name>
+      <type>ResourceManual</type>
+      <data>
+        <item id="A" value="ASC" />
+        <item id="D" value="DESC" />
+      </data>
+    </enum>
+    <enum cacheable="false">
+      <name>taskTypeName</name>
+      <type>sql</type>
+      <sql>
+        select TASK_CATEGORY_ID as id,
+               TASK_CATEGORY_NAME_CN as value
+          from TH_TASK_CATEGORY
+         where CASE_TYPE_ID != 'ENDC'
+      </sql>
+      <data />
+    </enum>
+    <enum cacheable="true">
+      <name>cityRegionList</name>
+      <type>sql</type>
+      <sql>
+        select REGION_CODE as id,
+               REGION_NAME as value
+          from CT_REGION
+      </sql>
+      <data />
+    </enum>
+    <enum cacheable="false">
+      <name>requestStatusCde</name>
+      <type>sql</type>
+      <sql>
+        select request_status_cde as id,
+               request_status_dsc as value
+          from REQUEST_STATUS_CODE
+         where request_status_cde between 20 and 40
+         order by request_status_cde asc
+      </sql>
+      <data />
+    </enum>
+    <enum cacheable="true">
+      <name>tfStatusList</name>
+      <type>ResourceManual</type>
+      <data>
+        <item id="T" value="是" />
+        <item id="F" value="否" />
+      </data>
+    </enum>
+    <enum cacheable="true">
+      <name>ptpResult</name>
+      <type>manual</type>
+      <data>
+        <item id="S" value="履约" />
+        <item id="B" value="违约" />
+      </data>
+    </enum>
+  </fields>
+</enumlist>

@@ -128,6 +128,10 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('collection-query.case-query.view');
   }
 
+  if (hasUrl('/collection-query/task-query')) {
+    permissions.add('collection-query.task-query.view');
+  }
+
   if (hasUrl('/case-manager/task-reassign')) {
     permissions.add('case-manager.task-reassign.execute');
   }
