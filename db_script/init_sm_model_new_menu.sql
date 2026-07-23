@@ -89,6 +89,8 @@ JOIN (
     SELECT '0000000208' MODEL_ID, '渠道模板权限管理' MODEL_NAME, '/template-management/channel-template-auth' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0000000901' MODEL_ID, '短信模板' MODEL_NAME, '/template-management/sms-template' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '4000000101' MODEL_ID, '话术管理' MODEL_NAME, '/template-management/script-management' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
+    SELECT '0000001102' MODEL_ID, '消息管理' MODEL_NAME, '/message-notice/message-manage' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
+    SELECT '0000001104' MODEL_ID, '公告管理' MODEL_NAME, '/message-notice/notice-manage' MODEL_URL, 'notification' ICON FROM DUAL UNION ALL
     SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 

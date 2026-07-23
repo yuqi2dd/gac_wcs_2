@@ -84,6 +84,12 @@ describe('derivePermissions', () => {
       taskReminder: {
         url: '/case-manager/task-reminder',
       },
+      messageManage: {
+        url: '/message-notice/message-manage',
+      },
+      noticeManage: {
+        url: '/message-notice/notice-manage',
+      },
       agentOutsourceCases: {
         url: '/case-manager/agent-outsource-cases',
       },
@@ -133,6 +139,8 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('case-manager.agent-outsource-cases.execute');
     expect(permissions).toContain('case-manager.case-entrust-setting.execute');
     expect(permissions).toContain('case-manager.task-reminder.execute');
+    expect(permissions).toContain('message-notice.message-manage.execute');
+    expect(permissions).toContain('message-notice.notice-manage.execute');
     expect(permissions).toContain('case-manager.parallel-records.view');
     expect(permissions).toContain('case-manager.mandatory-coll.create.execute');
     expect(permissions).toContain('case-manager.mandatory-coll.manage.view');

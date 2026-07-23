@@ -38,6 +38,8 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
         'case-manager.sensitive-info-approval.view',
         'case-manager.sensitive-info-approval.manage',
         'case-manager.task-reassign.execute',
+        'message-notice.message-manage.execute',
+        'message-notice.notice-manage.execute',
       ],
     },
     positions: [

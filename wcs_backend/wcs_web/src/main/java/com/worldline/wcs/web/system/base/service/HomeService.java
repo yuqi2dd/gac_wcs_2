@@ -95,11 +95,18 @@ public class HomeService {
         }
         List<String> modelIds = roleModelRepository.findByRoleIdIn(roleIds).stream()
                 .map(RoleModel::getModelId)
+                .map(this::trimToNull)
+                .filter(StringUtils::hasText)
                 .distinct()
                 .toList();
         Map<String, ModelType> modelTypes = modelTypeRepository.findAll().stream()
-                .collect(Collectors.toMap(ModelType::getModelTypeId, Function.identity(), (left, right) -> left));
-        List<Model> rows = modelRepository.findByModelIdIn(modelIds).stream()
+                .collect(Collectors.toMap(
+                        type -> firstNonBlank(type.getModelTypeId(), ""),
+                        Function.identity(),
+                        (left, right) -> left));
+        // CHAR 主键可能带空格，按 trim 后再匹配 SM_MODEL_NEW
+        List<Model> rows = modelRepository.findAll().stream()
+                .filter(model -> modelIds.contains(trimToNull(model.getModelId())))
                 .sorted(modelComparator(modelTypes))
                 .toList();
 
@@ -118,10 +125,11 @@ public class HomeService {
 
             MenuItemDto child = new MenuItemDto();
             child.setId(row.getModelId());
-            child.setName(firstNonBlank(row.getModelKey(), row.getModelName(), row.getModelId()));
+            // 菜单显示名优先中文 MODEL_NAME，避免 MODEL_KEY（如 Message）覆盖业务名称
+            child.setName(firstNonBlank(row.getModelName(), row.getModelKey(), row.getModelId()));
             child.setNameFallback(firstNonBlank(row.getModelName(), row.getModelNameEng(), row.getModelId()));
             child.setIcon(row.getIcon());
-            child.setUrl(row.getModelUrl());
+            child.setUrl(trimToNull(row.getModelUrl()));
             category.getSubMenus().add(child);
         }
         return menuMap;
@@ -170,5 +178,9 @@ public class HomeService {
             }
         }
         return null;
+    }
+
+    private String trimToNull(String value) {
+        return StringUtils.hasText(value) ? value.trim() : null;
     }
 }

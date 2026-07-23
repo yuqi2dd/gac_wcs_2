@@ -29,6 +29,10 @@ public class MessageReply {
     @Column(name = "REPLIER_ID", nullable = false)
     private String replier;
 
+    /** 发件人是否已读该回复，对应列 mread。 */
+    @Column(name = "mread", length = 1)
+    private String msgRead;
+
     public Integer getMrId() {
         return mrId;
     }
@@ -67,5 +71,13 @@ public class MessageReply {
 
     public void setReplier(String replier) {
         this.replier = replier;
+    }
+
+    public String getMsgRead() {
+        return msgRead;
+    }
+
+    public void setMsgRead(String msgRead) {
+        this.msgRead = msgRead;
     }
 }

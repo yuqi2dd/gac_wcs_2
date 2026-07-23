@@ -71,6 +71,47 @@ const translateMenuData = (menuData: any[]): any[] =>
     children: item.children ? translateMenuData(item.children) : item.children,
   }));
 
+/**
+ * 消息管理为登录后基础能力：无菜单权限也可从顶栏进入页面查看。
+ * 侧栏仅在拥有 message-manage.execute 时展示「消息管理」菜单项。
+ */
+const filterMessageNoticeMenu = (
+  menuData: any[],
+  permissions: string[] = [],
+): any[] => {
+  const canShowMessageMenu = permissions.includes(
+    'message-notice.message-manage.execute',
+  );
+  const canShowNoticeMenu = permissions.includes(
+    'message-notice.notice-manage.execute',
+  );
+
+  return menuData
+    .map((item) => {
+      if (item.path !== '/message-notice') {
+        return item;
+      }
+      const children = (item.children ?? []).filter((child: any) => {
+        if (child.path === '/message-notice/message-manage') {
+          return canShowMessageMenu;
+        }
+        if (child.path === '/message-notice/notice-manage') {
+          return canShowNoticeMenu;
+        }
+        // 保留 redirect 等非菜单叶子
+        return !child.path || child.redirect;
+      });
+      const visibleChildren = children.filter(
+        (child: any) => child.name && !child.redirect && !child.hideInMenu,
+      );
+      if (visibleChildren.length === 0) {
+        return null;
+      }
+      return { ...item, children };
+    })
+    .filter(Boolean);
+};
+
 const buildWatermarkContent = (state?: AppInitialState) => {
   const userName = state?.currentUser?.name || state?.currentUser?.username;
   const positionName = state?.currentPosition?.positionName;
@@ -121,7 +162,13 @@ export const layout: RunTimeLayoutConfig = ({
   initialState,
   setInitialState,
 }) => ({
-  menuDataRender: (menuData) => translateMenuData(menuData),
+  menuDataRender: (menuData) =>
+    translateMenuData(
+      filterMessageNoticeMenu(
+        menuData,
+        initialState?.permissions ?? initialState?.currentUser?.permissions,
+      ),
+    ),
   menuItemRender: (item, dom) =>
     item.path ? (
       <Link to={item.path} prefetch>

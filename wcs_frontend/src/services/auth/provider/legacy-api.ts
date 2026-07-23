@@ -152,6 +152,14 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('case-manager.task-reminder.execute');
   }
 
+  if (hasUrl('/message-notice/message-manage')) {
+    permissions.add('message-notice.message-manage.execute');
+  }
+
+  if (hasUrl('/message-notice/notice-manage')) {
+    permissions.add('message-notice.notice-manage.execute');
+  }
+
   if (hasUrl('/case-manager/parallel-records')) {
     permissions.add('case-manager.parallel-records.view');
   }

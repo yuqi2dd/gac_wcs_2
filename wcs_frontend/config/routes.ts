@@ -468,6 +468,33 @@ export default [
     ],
   },
   {
+    path: '/message-notice',
+    icon: 'mail',
+    name: '消息公告',
+    access: 'canViewMessageNotice',
+    routes: [
+      {
+        path: '/message-notice',
+        redirect: '/message-notice/message-manage',
+      },
+      {
+        name: '消息管理',
+        icon: 'mail',
+        path: '/message-notice/message-manage',
+        // 基础功能：登录即可进入查看；新增/删除等由页面内 canHandleMessageManage 控制
+        access: 'canViewMessageManage',
+        component: './message-notice/message-manage',
+      },
+      {
+        name: '公告管理',
+        icon: 'sound',
+        path: '/message-notice/notice-manage',
+        access: 'canHandleNoticeManage',
+        component: './message-notice/notice-manage',
+      },
+    ],
+  },
+  {
     path: '/account',
     hideInMenu: true,
     routes: [

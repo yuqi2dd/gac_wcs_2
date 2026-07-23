@@ -28,6 +28,17 @@ export default function access(
     canHandleTaskReminder: permissions.includes(
       'case-manager.task-reminder.execute',
     ),
+    // 消息为登录后基础能力：无菜单权限也可进入查看；维护按钮另受 canHandleMessageManage 控制
+    canViewMessageManage: Boolean(currentUser),
+    canViewMessageNotice:
+      Boolean(currentUser) ||
+      permissions.includes('message-notice.notice-manage.execute'),
+    canHandleMessageManage: permissions.includes(
+      'message-notice.message-manage.execute',
+    ),
+    canHandleNoticeManage: permissions.includes(
+      'message-notice.notice-manage.execute',
+    ),
     canViewParallelRecords: permissions.includes(
       'case-manager.parallel-records.view',
     ),
