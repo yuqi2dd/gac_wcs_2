@@ -2,17 +2,28 @@ package com.worldline.wcs.base.jpa.legacyframe;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.Date;
 
 @Entity
-@Table(name = "RM_RuleSet")
+@Table(name = "RM_RULESET")
 public class RuleSetInfo {
 
+    /**
+     * 新增时保持 seq 为 null，由 JPA 在 persist 时生成（勿再手写 UUID）。
+     */
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "rmRuleSetSeq")
+    @SequenceGenerator(
+            name = "rmRuleSetSeq",
+            sequenceName = "HIBERNATE_SEQUENCE",
+            allocationSize = 1)
     @Column(name = "SEQ")
     private String seq;
 

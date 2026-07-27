@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="outTask">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="逾期天数" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="首次逾期" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.m2RiskLevel" note="M2风险等级" description="" unit="null" enumKey="m2RiskType" />
+			
+			<attribute attr="caseSumNew.stateCde" note="省份" description="" unit="null" enumKey="stateCodeList" />
+			
+			<attribute attr="caseSumNew.cityCde" note="城市" description="" unit="null" enumKey="cityInfoList" />
+			
+			<attribute attr="caseSumNew.repossStatus" note="收车状态" description="" unit="null" enumKey="RepossStatus" />
+			
+			<attribute attr="caseSumNew.outHistory" note="是否有外包记录" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.fieldTypeFlag" note="实地标识" description="" unit="null" enumKey="fieldType" />
+			
+			<attribute attr="caseSumNew.reasonCode" note="是否强制入催" description="" unit="null" enumKey="collType" />
+			
+			<attribute attr="caseSumNew.specialCode" note="强制入催阶段" description="" unit="null" enumKey="mandatoryStage" />
+			
+			<attribute attr="caseSumNew.outClosedDate" note="外包关闭天数" description="" unit="null" />
+			<!-- ADD BY 20160505 -->
+			<attribute attr="caseSumNew.overdueInterestInd" note="逾期利息标识" description="" unit="null" enumKey="tfStatusList" />
+			<!-- ADD BY 20161025 -->
+			<attribute attr="caseSumNew.manWriteoffColl" note="人工核销并车辆处置" description="" unit="null" enumKey="YesOrNo" />
+			<!-- ADD BY 20170525 -->
+			<attribute attr="caseSumNew.smeFlag" note="是否SME" description="" unit="null" enumKey="YesOrNo" />
+			
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="任务队列" description="" unit="null" enumKey="ruleTaskType">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="writeOfTask">
+	<entitys>
+		<entity note="外包案件" cls="workbench.apps.cc.functions.rules.rulebean.OutsourceCaseWrapper" alias="outcase">
+			<attribute attr="outcase.placType" note="外包类型" description="" unit="null" enumKey="outTypeList"/>
+			<attribute attr="outcase.placDate" note="委托日期" description="" unit="null"/>
+			<attribute attr="outcase.dueDate" note="退案日期" description="" unit="null"/>
+			<attribute attr="outcase.overdueDD" note="逾期天数" description="" unit="null"/>
+			<!-- End -->
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="提醒类型" description="" unit="null" enumKey="remindQueList">
+			<script><![CDATA[outcase.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="filedRemind">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.RuTaskWrapper" alias="ruTask">
+		     <attribute attr="ruTask.placDate" note="进入队列天数" description="" unit="null"/>
+		     
+		     <attribute attr="ruTask.riskLevel" note="风险等级" description="" unit="null"  enumKey="riskType" />
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="提醒类型" description="" unit="null" enumKey="remindQueList">
+			<script><![CDATA[ruTask.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

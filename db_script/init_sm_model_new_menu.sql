@@ -59,12 +59,6 @@ JOIN (
     SELECT '0000000108' MODEL_ID, '角色管理' MODEL_NAME, '/system/role-manager' MODEL_URL, 'idcard' ICON FROM DUAL UNION ALL
     SELECT '0000000121' MODEL_ID, '岗位角色分配' MODEL_NAME, '/system/position-role' MODEL_URL, 'deployment-unit' ICON FROM DUAL UNION ALL
     SELECT '0000000205' MODEL_ID, '队列岗位权重' MODEL_NAME, '/system/category-position' MODEL_URL, 'rise' ICON FROM DUAL UNION ALL
-    SELECT '0000000701' MODEL_ID, '规则查询' MODEL_NAME, '/rule-manager/rule-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
-    SELECT '0000000702' MODEL_ID, '规则维护' MODEL_NAME, '/rule-manager/rule-edit' MODEL_URL, 'tool' ICON FROM DUAL UNION ALL
-    SELECT '0000000703' MODEL_ID, '规则审批与发布' MODEL_NAME, '/rule-manager/rule-approve' MODEL_URL, 'check-circle' ICON FROM DUAL UNION ALL
-    SELECT '0000000705' MODEL_ID, '短信规则' MODEL_NAME, '/rule-manager/sms-rule' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
-    SELECT '0000000706' MODEL_ID, '信函规则' MODEL_NAME, '/rule-manager/letter-rule' MODEL_URL, 'mail' ICON FROM DUAL UNION ALL
-    SELECT '0000000707' MODEL_ID, '推送规则' MODEL_NAME, '/rule-manager/push-rule' MODEL_URL, 'notification' ICON FROM DUAL UNION ALL
     SELECT '0000000105' MODEL_ID, '模块类型' MODEL_NAME, '/system-admin/model-type' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL
     SELECT '0000000106' MODEL_ID, '模块管理' MODEL_NAME, '/system-admin/model' MODEL_URL, 'build' ICON FROM DUAL UNION ALL
     SELECT '0000000109' MODEL_ID, '系统参数' MODEL_NAME, '/system-admin/system-param' MODEL_URL, 'control' ICON FROM DUAL UNION ALL
@@ -91,6 +85,9 @@ JOIN (
     SELECT '4000000101' MODEL_ID, '话术管理' MODEL_NAME, '/template-management/script-management' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '0000001102' MODEL_ID, '消息管理' MODEL_NAME, '/message-notice/message-manage' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '0000001104' MODEL_ID, '公告管理' MODEL_NAME, '/message-notice/notice-manage' MODEL_URL, 'notification' ICON FROM DUAL UNION ALL
+    SELECT '0000000701' MODEL_ID, '规则查询' MODEL_NAME, '/rule-manager/rule-query' MODEL_URL, 'eye' ICON FROM DUAL UNION ALL
+    SELECT '0000000702' MODEL_ID, '规则维护' MODEL_NAME, '/rule-manager/rule-maintain' MODEL_URL, 'edit' ICON FROM DUAL UNION ALL
+    SELECT '0000000703' MODEL_ID, '规则审批与发布' MODEL_NAME, '/rule-manager/rule-approve' MODEL_URL, 'audit' ICON FROM DUAL UNION ALL
     SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 

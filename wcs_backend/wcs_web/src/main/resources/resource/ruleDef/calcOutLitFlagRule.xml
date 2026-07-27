@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="outLitFlag">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="逾期天数" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.outsourceLitigaType" note="当前外包诉讼打标方式" description="" unit="null" enumKey="ManOrSys" />
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="外包诉讼标识" description="" unit="null" enumKey="YesOrNo">
+			<script><![CDATA[caseSumNew.setOutsourceLitigaFlag("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

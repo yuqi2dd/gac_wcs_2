@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="outType">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="逾期天数" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="首次逾期" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.riskLevel" note="风险等级" description="" unit="null" enumKey="riskType" />
+			
+			<attribute attr="caseSumNew.lastHand" note="手别" description="" unit="null"/>
+			
+			<attribute attr="caseSumNew.stateCde" note="省份" description="" unit="null" enumKey="stateCodeList"/>
+			
+			<attribute attr="caseSumNew.occupationCde" note="职业" description="" unit="null" enumKey="occupationCodeList"/>
+			
+			<attribute attr="caseSumNew.fieldTypeFlag" note="实地标识" description="" unit="null" enumKey="fieldType"/>
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="外包分类" description="" unit="null" enumKey="outTypeList">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

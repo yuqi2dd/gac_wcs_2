@@ -495,6 +495,36 @@ export default [
     ],
   },
   {
+    path: '/rule-manager',
+    icon: 'partition',
+    name: '规则管理',
+    access: 'canViewRuleManager',
+    routes: [
+      {
+        path: '/rule-manager',
+        redirect: '/rule-manager/rule-query',
+      },
+      {
+        name: '规则查询',
+        path: '/rule-manager/rule-query',
+        access: 'canViewRuleQuery',
+        component: './rule-manager/rule-query',
+      },
+      {
+        name: '规则维护',
+        path: '/rule-manager/rule-maintain',
+        access: 'canViewRuleMaintain',
+        component: './rule-manager/rule-maintain',
+      },
+      {
+        name: '规则审批与发布',
+        path: '/rule-manager/rule-approve',
+        access: 'canViewRuleApprove',
+        component: './rule-manager/rule-approve',
+      },
+    ],
+  },
+  {
     path: '/account',
     hideInMenu: true,
     routes: [

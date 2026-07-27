@@ -39,6 +39,17 @@ export default function access(
     canHandleNoticeManage: permissions.includes(
       'message-notice.notice-manage.execute',
     ),
+    canViewRuleQuery: permissions.includes('rule-manager.rule-query.view'),
+    canViewRuleMaintain: permissions.includes(
+      'rule-manager.rule-maintain.execute',
+    ),
+    canViewRuleApprove: permissions.includes(
+      'rule-manager.rule-approve.execute',
+    ),
+    canViewRuleManager:
+      permissions.includes('rule-manager.rule-query.view') ||
+      permissions.includes('rule-manager.rule-maintain.execute') ||
+      permissions.includes('rule-manager.rule-approve.execute'),
     canViewParallelRecords: permissions.includes(
       'case-manager.parallel-records.view',
     ),

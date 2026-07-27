@@ -40,6 +40,9 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
         'case-manager.task-reassign.execute',
         'message-notice.message-manage.execute',
         'message-notice.notice-manage.execute',
+        'rule-manager.rule-query.view',
+        'rule-manager.rule-maintain.execute',
+        'rule-manager.rule-approve.execute',
       ],
     },
     positions: [

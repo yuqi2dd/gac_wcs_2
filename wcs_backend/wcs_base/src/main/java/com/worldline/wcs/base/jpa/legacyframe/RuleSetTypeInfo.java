@@ -3,10 +3,13 @@ package com.worldline.wcs.base.jpa.legacyframe;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "RM_RuleSet_Type")
+// Oracle 未加引号建表时折叠为 RM_RULESET_TYPE；勿写 RM_RuleSet_Type，
+// 否则 Spring 命名策略会转成 rm_rule_set_type 导致 ORA-00942。
+@Table(name = "RM_RULESET_TYPE")
 public class RuleSetTypeInfo {
 
     @Id
@@ -28,6 +31,7 @@ public class RuleSetTypeInfo {
     @Column(name = "PRE_RULESET_SEQ")
     private String preRuleSetSeq;
 
+    @Lob
     @Column(name = "SCRIPT_CONTENT")
     private String scriptContent;
 

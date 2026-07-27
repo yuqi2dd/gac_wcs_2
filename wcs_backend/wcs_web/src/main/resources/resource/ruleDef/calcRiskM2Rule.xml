@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="m2RiskRule">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.overdueDD" note="逾期天数" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.firstInputFlag" note="首次逾期" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.r1OdFlag" note="首期是否逾期" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.financialProductId" note="产品编码" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.financialProductNme" note="产品类型" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.falseApplicationMaterials" note="虚假申请材料" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.strawBuying" note="代购" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.suspectedOfFraudulentOrganization" note="疑似组织性欺诈" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.forgedGreenBooks" note="伪造绿本" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.fakeSignatureOrOneCarTwoLoans" note="假签名/一车两贷" description="" unit="null" enumKey="YesOrNo" /> 
+			
+			<attribute attr="caseSumNew.occupationCde" note="职业" description="" unit="null" enumKey="occupationCodeList" />
+			
+			<attribute attr="caseSumNew.residueTotalAmt" note="贷款余额" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.manualRiskFlag" note="手工风险标识" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.lostContactFlag" note="是否已失联" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSumNew.strawbuyerFlag" note="代购标识" description="" unit="null" enumKey="tfStatusList" />
+			
+			<attribute attr="caseSumNew.m2ScoreCard" note="M2催收评分" description="" unit="null" enumKey="" />
+
+			<attribute attr="caseSumNew.mortageFlag" note="免抵押标识" description="" unit="null" enumKey="YesOrNo" />
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="M2风险等级" description="" unit="null" enumKey="m2RiskType">
+			<script><![CDATA[caseSumNew.setM2RiskLevelCheck("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

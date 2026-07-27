@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="outDistCase">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumNewWrapper" alias="caseSumNew">
+			<attribute attr="caseSumNew.stateCde" note="省份" description="" unit="null" enumKey="stateCodeList" />
+			
+			<attribute attr="caseSumNew.cityCde" note="城市" description="" unit="null" enumKey="cityInfoList" />
+			
+			<attribute attr="caseSumNew.regionCde" note="区域代码" description="" unit="null" enumKey="cityRegionList" />
+			
+			<attribute attr="caseSumNew.lastHand" note="手别" description="" unit="null" enumKey="" />
+			
+			<attribute attr="caseSumNew.overdueDD" note="逾期天数" description="" unit="null" enumKey="" />
+			
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="任务队列" description="" unit="null" enumKey="ruleTaskType">
+			<script><![CDATA[caseSumNew.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

@@ -66,5 +66,153 @@
         <item id="B" value="违约" />
       </data>
     </enum>
+  
+
+    <!-- migrated from WCS ListEnum for rule-manager enumKey -->
+    <enum cacheable="true">
+    <name>ManOrSys</name>
+    <type>manual</type>
+    <data>
+    <item id="S" value="S" />
+    <item id="M" value="M" />
+    </data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>RepossStatus</name>
+    <type>manual</type>
+    <data>
+    <item id="Y" value="已收车" />
+    <item id="N" value="未收车" />
+    <item id="P" value="已放车" />
+    </data>
+    </enum>
+
+    <enum cacheable="false">
+    <name>cityInfoList</name>
+    <type>sql</type>
+    <sql>select  CITY_CODE as id,CITY_NAME as value from CT_CITY_INFO  order by id asc</sql>
+    <data></data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>collType</name>
+    <type>manual</type>
+    <data>
+    <item id="00" value="强制入催" />
+    <item id="01" value="正常入催" />
+    </data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>fieldType</name>
+    <type>manual</type>
+    <data>
+    <item id="F" value="实地覆盖" />
+    <item id="C" value="征信员覆盖" />
+    <item id="N" value="无实地无征信员" />
+    </data>
+    </enum>
+
+    <enum>
+    <name>financialCodeList</name>
+    <type>sql</type>
+    <sql>select to_char(financial_Product_Id) as id,financial_Product_Nme as value from FINANCIAL_PRODUCT</sql>
+    <data></data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>m2RiskType</name>
+    <type>manual</type>
+    <data>
+    <item id="C" value="C" />
+    <item id="B" value="B" />
+    <item id="A1" value="A1" />
+    <item id="A2" value="A2" />
+    <item id="A3" value="A3" />
+    </data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>mandatoryStage</name>
+    <type>manual</type>
+    <data>
+    <item id="PC" value="电催阶段" />
+    <item id="CC" value="实地阶段" />
+    <item id="OC" value="外包阶段" />
+    <item id="LC" value="诉讼阶段" />
+    <item id="WO" value="核销阶段" />
+    </data>
+    </enum>
+
+    <enum>
+    <name>occupationCodeList</name>
+    <type>sql</type>
+    <sql>select OCCUPATION_CDE as id,OCCUPATION_DSC	as value from OCCUPATION_CODE</sql>
+    <data></data>
+    </enum>
+
+    <enum>
+    <name>outTypeList</name>
+    <type>ResourceManual</type>
+    <data>
+    <item id="C" value="外包收车" />
+    <item id="O" value="外包收逾期款" />
+    <item id="A" value="外包收全款"/>
+    </data>
+    </enum>
+
+    <enum cacheable="false">
+    <name>remindQueList</name>
+    <type>sql</type>
+    <sql>
+    SELECT QUE_CATEGORY AS id,QUE_CATEGORY_NME AS value FROM CT_REMIND</sql>
+    <data></data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>repairStatus</name>
+    <type>manual</type>
+    <data>
+    <item id="A" value="一次修复成功" />
+    <item id="B" value="一次修复失败" />
+    <item id="C" value="二次修复成功" />
+    <item id="D" value="二次修复失败" />
+    <item id="E" value="外包修复" />
+    </data>
+    </enum>
+
+    <enum cacheable="true">
+    <name>riskType</name>
+    <type>manual</type>
+    <data>
+    <!-- 增加评分后风险类型改为 1、2、3、4、5等级
+    <item id="H" value="高风险" />
+    <item id="L" value="低风险" />
+    -->
+    <item id="1" value="1级" />
+    <item id="2" value="2级" />
+    <item id="3" value="3级" />
+    <item id="4" value="4级" />
+    <item id="5" value="5级" />
+    </data>
+    </enum>
+
+    <enum cacheable="false">
+    <name>ruleTaskType</name>
+    <type>sql</type>
+    <sql>
+    SELECT TASK_CATEGORY_ID as id,TASK_CATEGORY_NAME_CN as value, CASE_TYPE_ID as taskCategoryId,
+    ASSIGN_METHOD as taskTypeAssignMethod FROM TH_TASK_CATEGORY where CASE_TYPE_ID != 'ENDC'</sql>
+    <data></data>
+    </enum>
+
+    <enum>
+    <name>stateCodeList</name>
+    <type>sql</type>
+    <sql>select state_cde as id,state_nme	as value from STATE_CODE</sql>
+    <data></data>
+    </enum>
+
   </fields>
 </enumlist>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rule package="writeOfTask">
+	<entitys>
+		<entity note="案件属性" cls="workbench.apps.cc.functions.rules.rulebean.CaseSumWrapper" alias="caseSum">
+			<attribute attr="caseSum.odE1Flag" note="E1逾期标识" description="" unit="null" enumKey="YesOrNo" />
+			
+			<attribute attr="caseSum.od1DueDays" note="合同还款日" description="" unit="null" enumKey="" />
+			<!-- End -->
+		     
+		</entity>
+	</entitys>
+	<resultDefs>
+		<resultDef key="1" seq="1" note="任务队列" description="" unit="null" enumKey="ruleTaskType">
+			<script><![CDATA[caseSum.setTaskType("@param");]]></script>
+		</resultDef>
+	</resultDefs>
+</rule>

@@ -160,6 +160,18 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('message-notice.notice-manage.execute');
   }
 
+  if (hasUrl('/rule-manager/rule-query')) {
+    permissions.add('rule-manager.rule-query.view');
+  }
+
+  if (hasUrl('/rule-manager/rule-maintain')) {
+    permissions.add('rule-manager.rule-maintain.execute');
+  }
+
+  if (hasUrl('/rule-manager/rule-approve')) {
+    permissions.add('rule-manager.rule-approve.execute');
+  }
+
   if (hasUrl('/case-manager/parallel-records')) {
     permissions.add('case-manager.parallel-records.view');
   }
