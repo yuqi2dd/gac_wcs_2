@@ -1,4 +1,4 @@
-import { PageContainer, ProTable } from '@ant-design/pro-components';
+import { PageContainer, ProTable, DragSortTable } from '@ant-design/pro-components';
 import type { ProColumns } from '@ant-design/pro-components';
 import {
   App,
@@ -29,7 +29,6 @@ import {
   maintainList,
   maintainModifyTableName,
   maintainMoveConditionDef,
-  maintainMoveRow,
   maintainMoveRowTo,
   maintainOpenEdit,
   maintainOpenHistoryEdit,
@@ -270,15 +269,78 @@ const RuleMaintainPage: React.FC = () => {
     setEditOpen(true);
   };
 
-  const decisionColumns = useMemo(() => {
+  const handleDragSortEnd = async (
+    beforeIndex: number,
+    afterIndex: number,
+    newDataSource: DecisionTableRow[],
+  ) => {
+    if (!detail || !table || beforeIndex === afterIndex) return;
+    const prevTable = table;
+    const moved = newDataSource[afterIndex];
+    if (!moved) return;
+
+    // 先本地重排（对齐 DragSortTable 用法），再后台持久化
+    const nextRows = newDataSource.map((row, idx) => ({
+      ...row,
+      seq: String(idx + 1),
+    }));
+    setTable({
+      ...table,
+      rows: nextRows,
+      status: STATUS_MODIFIED,
+      ruleSetStatus: STATUS_MODIFIED,
+    });
+    setDetail((prev) =>
+      prev
+        ? {
+            ...prev,
+            status: STATUS_MODIFIED,
+            tables: (prev.tables || []).map((t) =>
+              t.key === table.tableKey ? { ...t, status: STATUS_MODIFIED } : t,
+            ),
+          }
+        : prev,
+    );
+
+    try {
+      applyTableChange(
+        await maintainMoveRowTo(
+          detail.ruleType,
+          table.tableKey,
+          moved.key,
+          afterIndex + 1,
+        ),
+      );
+      message.success(t('修改列表排序成功'));
+    } catch {
+      setTable(prevTable);
+      message.error(t('调整顺序失败，已恢复'));
+    }
+  };
+
+  const decisionColumns = useMemo((): ProColumns<DecisionTableRow>[] => {
     if (!table) return [];
-    const cols: any[] = [
-      { title: '#', dataIndex: 'seq', width: 60 },
+    const cols: ProColumns<DecisionTableRow>[] = [
+      {
+        title: t('排序'),
+        dataIndex: 'sort',
+        width: 60,
+        fixed: 'left',
+        className: 'drag-visible',
+        search: false,
+      },
+      {
+        title: '#',
+        dataIndex: 'seq',
+        width: 60,
+        search: false,
+      },
       {
         title: t('操作'),
         key: 'op',
         fixed: 'left',
-        width: 280,
+        width: 200,
+        search: false,
         render: (_: unknown, row: DecisionTableRow) => (
           <Space wrap size={4}>
             <a onClick={() => openEditRow(row)}>{t('编辑')}</a>
@@ -321,48 +383,6 @@ const RuleMaintainPage: React.FC = () => {
             >
               {t('复制')}
             </a>
-            <a
-              onClick={async () => {
-                if (!detail || !table) return;
-                applyTableChange(
-                  await maintainMoveRow(detail.ruleType, table.tableKey, row.key, true),
-                );
-              }}
-            >
-              ↑
-            </a>
-            <a
-              onClick={async () => {
-                if (!detail || !table) return;
-                applyTableChange(
-                  await maintainMoveRow(detail.ruleType, table.tableKey, row.key, false),
-                );
-              }}
-            >
-              ↓
-            </a>
-            <a
-              onClick={async () => {
-                if (!detail || !table) return;
-                const input = window.prompt(t('请输入目标序号'), String(row.seq));
-                if (input == null) return;
-                const targetSeq = Number(input.trim());
-                if (!Number.isFinite(targetSeq) || targetSeq <= 0) {
-                  message.warning(t('请输入有效序号'));
-                  return;
-                }
-                applyTableChange(
-                  await maintainMoveRowTo(
-                    detail.ruleType,
-                    table.tableKey,
-                    row.key,
-                    targetSeq,
-                  ),
-                );
-              }}
-            >
-              {t('跳转')}
-            </a>
           </Space>
         ),
       },
@@ -370,6 +390,7 @@ const RuleMaintainPage: React.FC = () => {
     table.conditionColumns.forEach((col, idx) => {
       cols.push({
         title: col.note || col.key,
+        search: false,
         render: (_: unknown, row: DecisionTableRow) =>
           formatOperatorDisplay(row.conditionDisplays?.[idx]),
       });
@@ -377,12 +398,13 @@ const RuleMaintainPage: React.FC = () => {
     table.resultColumns.forEach((col, idx) => {
       cols.push({
         title: col.note || col.key,
+        search: false,
         render: (_: unknown, row: DecisionTableRow) =>
           row.resultDisplays?.[idx] || row.resultValues?.[idx],
       });
     });
     return cols;
-  }, [table, detail, t, message, modal]);
+  }, [table, detail, t, modal]);
 
   const listColumns: ProColumns<RuleSetTypeListItem>[] = [
     {
@@ -610,14 +632,22 @@ const RuleMaintainPage: React.FC = () => {
             黄色
           </span>
           :新增并修改
+          <span style={{ marginLeft: 12, color: '#888' }}>
+            （{t('拖拽排序列手柄调整规则顺序')}）
+          </span>
         </div>
-        <Table
+        <DragSortTable<DecisionTableRow>
           rowKey="key"
+          search={false}
+          options={false}
+          toolBarRender={false}
           pagination={false}
           dataSource={table.rows}
           columns={decisionColumns}
           scroll={{ x: true }}
-          onRow={(row: DecisionTableRow) => {
+          dragSortKey="sort"
+          onDragSortEnd={handleDragSortEnd}
+          onRow={(row) => {
             const bg = rowStatusBackground(row.statusCode);
             return {
               style: bg ? { backgroundColor: bg } : undefined,
