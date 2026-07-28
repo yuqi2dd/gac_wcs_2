@@ -264,22 +264,47 @@ public class CollectionTaskService {
                         task.taskId()));
     }
 
+    /**
+     * 取下一条未处理任务（状态 0300/0420）。
+     * 队列内已无下一条时返回 taskId=null，前端回任务列表（对齐旧 GetNextTask 的 NONE）。
+     */
     @Transactional(readOnly = true)
     public CollectionTaskNextTaskResponse nextTask(String currentTaskId, CollectionTaskQueryRequest request) {
         String normalizedUserId = currentRequestContextService.currentUserId();
         String normalizedPositionId = currentRequestContextService.currentPositionId();
         CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
+        requireText(currentTaskId, "currentTaskId 不能为空");
         QueryParts queryParts = buildTaskListQuery(normalizedUserId, normalizedPositionId, payload, true);
-        List<String> taskIds = queryTaskIds(queryParts.baseSql(), queryParts.orderBy(), queryParts.params());
+        // 插入在 order by 之前：只取未处理任务，已处理(0410)的当前案不再参与轮询
+        String nextSql = injectBeforeOrderBy(
+                queryParts.baseSql(),
+                " and task.STATUS in ('0300', '0420') ");
+        List<String> taskIds = queryTaskIds(nextSql, queryParts.orderBy(), queryParts.params());
         if (taskIds.isEmpty()) {
-            throw new WcsException("COLLECTION_TASK_NONE", "当前筛选条件下没有可处理任务");
+            return new CollectionTaskNextTaskResponse(
+                    null, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
         }
-        int currentIndex = taskIds.indexOf(requireText(currentTaskId, "currentTaskId 不能为空"));
-        String nextTaskId = currentIndex < 0 ? taskIds.get(0) : taskIds.get((currentIndex + 1) % taskIds.size());
-        if (Objects.equals(nextTaskId, currentTaskId) && taskIds.size() == 1) {
-            return new CollectionTaskNextTaskResponse(nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
+        int currentIndex = taskIds.indexOf(currentTaskId);
+        String nextTaskId = currentIndex < 0
+                ? taskIds.get(0)
+                : taskIds.get((currentIndex + 1) % taskIds.size());
+        // 仅剩当前任务且已不在未处理列表时不会走到这里；若仍指回自己则视为没有下一条
+        if (Objects.equals(nextTaskId, currentTaskId)) {
+            return new CollectionTaskNextTaskResponse(
+                    null, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
         }
-        return new CollectionTaskNextTaskResponse(nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
+        return new CollectionTaskNextTaskResponse(
+                nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
+    }
+
+    /** 在 order by 子句前插入附加条件；无 order by 则追加在末尾。 */
+    private String injectBeforeOrderBy(String sql, String clause) {
+        String normalized = sql == null ? "" : sql;
+        int orderAt = normalized.toLowerCase(Locale.ROOT).lastIndexOf(" order by ");
+        if (orderAt < 0) {
+            return normalized + clause;
+        }
+        return normalized.substring(0, orderAt) + clause + normalized.substring(orderAt);
     }
 
     @Transactional(readOnly = true)
@@ -678,7 +703,7 @@ public class CollectionTaskService {
 
     private String buildConditionClause(CollectionTaskQueryRequest request, MapSqlParameterSource params) {
         StringBuilder sql = new StringBuilder();
-        addLike(sql, params, "cc.BUSINESS_PARTNER_NME", "bpName", request.getBpName());
+        addLike(sql, params, "bp.BUSINESS_PARTNER_NME", "bpName", request.getBpName());
         addLike(sql, params, "contract.EXTERNAL_CONTRACT_NBR", "contractNo", request.getContractNo());
         addEqual(sql, params, "to_char(task.CREATE_TIME, 'YYYY-MM-DD')", "createTime", request.getCreateTime());
         addLike(sql, params, "cc.STATE_NME", "province", request.getProvince());

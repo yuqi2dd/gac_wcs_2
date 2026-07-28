@@ -132,8 +132,7 @@ const buildDetailUrl = (
   const params = new URLSearchParams();
   if (taskCategoryId) params.set('taskCategoryId', taskCategoryId);
   if (type) params.set('type', type);
-  if (record.contractNo) params.set('contractNo', record.contractNo);
-  if (record.bpName) params.set('bpName', record.bpName);
+  // 仅用于页签标题，不把当前行的当事人/合同号当作 next-task 筛选条件
   const borrowerContract = [record.bpName, record.contractNo].filter(Boolean).join('-');
   const tabTitle = `任务详情-${borrowerContract || record.contractNo || record.taskId}`;
   if (tabTitle) params.set('tabTitle', tabTitle);

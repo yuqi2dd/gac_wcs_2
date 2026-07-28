@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.worldline.wcs.web.casemanager.collectiontasks.controller.CollectionTaskController;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionActionService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,12 +28,16 @@ class CollectionTaskControllerTest {
     private CollectionTaskService collectionTaskService;
 
     @Mock
+    private CollectionActionService collectionActionService;
+
+    @Mock
     private CarInfoImportService carInfoImportService;
 
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(
-                        new CollectionTaskController(collectionTaskService, carInfoImportService))
+                        new CollectionTaskController(
+                                collectionTaskService, collectionActionService, carInfoImportService))
                 .build();
     }
 

@@ -2,6 +2,9 @@ package com.worldline.wcs.web.casemanager.collectiontasks.controller;
 
 import com.worldline.wcs.base.model.ApiResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CarInfoImportResultDto;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionOptionsResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
@@ -13,6 +16,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQuery
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionsResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionActionService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
 import java.util.List;
 import org.springframework.http.MediaType;
@@ -34,12 +38,15 @@ import org.springframework.web.multipart.MultipartFile;
 public class CollectionTaskController {
 
     private final CollectionTaskService collectionTaskService;
+    private final CollectionActionService collectionActionService;
     private final CarInfoImportService carInfoImportService;
 
     public CollectionTaskController(
             CollectionTaskService collectionTaskService,
+            CollectionActionService collectionActionService,
             CarInfoImportService carInfoImportService) {
         this.collectionTaskService = collectionTaskService;
+        this.collectionActionService = collectionActionService;
         this.carInfoImportService = carInfoImportService;
     }
 
@@ -60,6 +67,25 @@ public class CollectionTaskController {
             @RequestParam(value = "taskCategoryId", required = false) String taskCategoryId,
             @RequestParam(value = "type", required = false) String type) {
         return ApiResponse.ok(collectionTaskService.detail(taskId, taskCategoryId, type));
+    }
+
+    /**
+     * 催收行动表单选项：行动代码、联系人、联系方式与业务时间。
+     */
+    @GetMapping("/{taskId}/action-options")
+    public ApiResponse<CollectionActionOptionsResponse> actionOptions(
+            @PathVariable("taskId") String taskId) {
+        return ApiResponse.ok(collectionActionService.actionOptions(taskId));
+    }
+
+    /**
+     * 保存催收行动记录，并将任务标记为已处理。
+     */
+    @PostMapping("/{taskId}/collection-action")
+    public ApiResponse<CollectionActionResponse> saveCollectionAction(
+            @PathVariable("taskId") String taskId,
+            @RequestBody CollectionActionRequest request) {
+        return ApiResponse.ok(collectionActionService.save(taskId, request));
     }
 
     @PostMapping("/next-task")

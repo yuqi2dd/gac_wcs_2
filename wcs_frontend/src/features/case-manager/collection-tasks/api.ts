@@ -3,6 +3,9 @@ import { request } from '@umijs/max';
 import { saveBlob } from '@/utils/file';
 import type {
   CarInfoImportResult,
+  CollectionActionOptionsResponse,
+  CollectionActionRequest,
+  CollectionActionResponse,
   CollectionTaskBatchDesensitizationResponse,
   CollectionTaskDetailDto,
   CollectionTaskNextTaskResponse,
@@ -34,37 +37,11 @@ export const getNextCollectionTask = (
   currentTaskId: string,
   payload: CollectionTaskQueryRequest,
 ) =>
-  getApi<CollectionTaskNextTaskResponse>(
+  postApi<CollectionTaskNextTaskResponse>(
     '/case-manager/collection-tasks/next-task',
+    payload,
     {
-      params: {
-        currentTaskId,
-        ...(payload.taskCategoryId ? { taskCategoryId: payload.taskCategoryId } : {}),
-        ...(payload.type ? { type: payload.type } : {}),
-        ...(payload.bpName ? { bpName: payload.bpName } : {}),
-        ...(payload.contractNo ? { contractNo: payload.contractNo } : {}),
-        ...(payload.createTime ? { createTime: payload.createTime } : {}),
-        ...(payload.province ? { province: payload.province } : {}),
-        ...(payload.city ? { city: payload.city } : {}),
-        ...(payload.actionCode ? { actionCode: payload.actionCode } : {}),
-        ...(payload.overdueDD1 ? { overdueDD1: payload.overdueDD1 } : {}),
-        ...(payload.overdueDD2 ? { overdueDD2: payload.overdueDD2 } : {}),
-        ...(payload.outstandingAmt1 ? { outstandingAmt1: payload.outstandingAmt1 } : {}),
-        ...(payload.outstandingAmt2 ? { outstandingAmt2: payload.outstandingAmt2 } : {}),
-        ...(payload.scoreCard1 ? { scoreCard1: payload.scoreCard1 } : {}),
-        ...(payload.scoreCard2 ? { scoreCard2: payload.scoreCard2 } : {}),
-        ...(payload.m2RiskLevel ? { m2RiskLevel: payload.m2RiskLevel } : {}),
-        ...(payload.writeoffStatus ? { writeoffStatus: payload.writeoffStatus } : {}),
-        ...(payload.repossStatus ? { repossStatus: payload.repossStatus } : {}),
-        ...(payload.agentId ? { agentId: payload.agentId } : {}),
-        ...(payload.jlFlag ? { jlFlag: payload.jlFlag } : {}),
-        ...(payload.absFlag ? { absFlag: payload.absFlag } : {}),
-        ...(payload.lawstep ? { lawstep: payload.lawstep } : {}),
-        ...(payload.firstOrderField ? { firstOrderField: payload.firstOrderField } : {}),
-        ...(payload.firstSort ? { firstSort: payload.firstSort } : {}),
-        ...(payload.secondOrderField ? { secondOrderField: payload.secondOrderField } : {}),
-        ...(payload.secondSort ? { secondSort: payload.secondSort } : {}),
-      },
+      params: { currentTaskId },
     },
   );
 
@@ -92,6 +69,19 @@ export const closeManualCollectionTask = (taskId: string) =>
 
 export const closeClosingCollectionTask = (taskId: string) =>
   postApi<void>('/case-manager/collection-tasks/close-closing', { taskId });
+
+/** 催收行动表单选项 */
+export const getCollectionActionOptions = (taskId: string) =>
+  getApi<CollectionActionOptionsResponse>(
+    `/case-manager/collection-tasks/${encodeURIComponent(taskId)}/action-options`,
+  );
+
+/** 保存催收行动 */
+export const saveCollectionAction = (taskId: string, payload: CollectionActionRequest) =>
+  postApi<CollectionActionResponse>(
+    `/case-manager/collection-tasks/${encodeURIComponent(taskId)}/collection-action`,
+    payload,
+  );
 
 export const batchApplyCollectionTaskDesensitization = (contractNos: string[]) =>
   postApi<CollectionTaskBatchDesensitizationResponse>(

@@ -168,7 +168,8 @@ export type CarInfoImportResult = {
 };
 
 export type CollectionTaskNextTaskResponse = {
-  taskId: string;
+  /** 无下一条时为 null */
+  taskId?: string | null;
   taskCategoryId?: string | null;
   type?: string | null;
 };
@@ -200,4 +201,39 @@ export type CollectionTaskBatchDesensitizationResponse = {
   successCount: number;
   failCount: number;
   failMessages?: string[] | null;
+};
+
+/** 催收行动下拉选项 */
+export type CollectionActionOption = {
+  value: string;
+  label?: string | null;
+  ptpFlag?: string | null;
+  appointDay?: number | null;
+};
+
+/** 催收行动表单初始化选项 */
+export type CollectionActionOptionsResponse = {
+  collectionCodes: CollectionActionOption[];
+  linkMan: CollectionActionOption[];
+  linkMethod: CollectionActionOption[];
+  businessDateTime?: string | null;
+};
+
+/** 保存催收行动请求 */
+export type CollectionActionRequest = {
+  collectionCodeId: string;
+  ptpFlag?: string;
+  ptpAmount?: string;
+  ptpDate?: string;
+  linkMan?: string;
+  linkMethod?: string;
+  notifyDate?: string;
+  memo?: string;
+  getNext?: boolean;
+};
+
+/** 保存催收行动结果 */
+export type CollectionActionResponse = {
+  collectionId: string;
+  closeReview: boolean;
 };

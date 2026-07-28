@@ -27,7 +27,7 @@ import {
 } from '@ant-design/icons';
 import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
 import { useAccess, useLocation, useNavigate, useParams } from '@umijs/max';
-import { Alert, Button, Space, Tabs } from 'antd';
+import { Alert, App, Button, Space, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -72,6 +72,7 @@ const buildTitle = (detail?: CollectionTaskDetailDto) => {
 /** 任务态案件详情容器统一维护合同维度脱敏状态，保证多个页签共用同一次授权和查看时段。 */
 const CollectionTaskDetailPage: React.FC = () => {
   const { t } = useTranslation();
+  const { message } = App.useApp();
   const access = useAccess();
   const params = useParams();
   const location = useLocation();
@@ -306,12 +307,24 @@ const CollectionTaskDetailPage: React.FC = () => {
     if (!detail) {
       return;
     }
+    // 详情 URL 可能残留行级当事人/合同号，不能当作队列轮询条件
+    const nextQueryParams: CollectionTaskQueryRequest = {
+      ...queryParams,
+      bpName: undefined,
+      contractNo: undefined,
+    };
     const next = source === 'agent-outsource-cases'
-      ? await getNextAgentOutsourceCase(detail.taskId, queryParams)
+      ? await getNextAgentOutsourceCase(detail.taskId, nextQueryParams)
       : source === 'my-collection-tasks'
         ? await getNextMyCollectionTask(detail.taskId)
-        : await getNextCollectionTask(detail.taskId, queryParams);
+        : await getNextCollectionTask(detail.taskId, nextQueryParams);
     const nextTaskId = next.taskId;
+    // 无下一条未处理任务时回列表（对齐旧 NONE）
+    if (!nextTaskId) {
+      message.info(t('当前队列没有下一任务'));
+      navigate(backPath);
+      return;
+    }
     const nextTaskCategoryId = next.taskCategoryId;
     const nextType = next.type;
     await loadDetail(nextTaskId, nextTaskCategoryId ?? undefined, nextType ?? undefined);
@@ -320,8 +333,8 @@ const CollectionTaskDetailPage: React.FC = () => {
     if (nextType) nextQuery.set('type', nextType);
     if (source) nextQuery.set('source', source);
     if (backPath) nextQuery.set('backPath', backPath);
-    for (const [key, value] of Object.entries(queryParams)) {
-      if (!value || ['taskCategoryId', 'type'].includes(key)) {
+    for (const [key, value] of Object.entries(nextQueryParams)) {
+      if (!value || ['taskCategoryId', 'type', 'bpName', 'contractNo'].includes(key)) {
         continue;
       }
       nextQuery.set(key, String(value));
@@ -418,6 +431,7 @@ const CollectionTaskDetailPage: React.FC = () => {
             onClose={() => setActionOpen(false)}
             onNext={handleNext}
             onClosed={() => navigate(backPath)}
+            onSaved={() => loadDetail()}
           />
         </>
       ) : null}

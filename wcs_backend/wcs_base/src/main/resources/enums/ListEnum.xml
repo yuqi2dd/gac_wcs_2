@@ -66,7 +66,20 @@
         <item id="B" value="违约" />
       </data>
     </enum>
+
+    <enum cacheable="true">
+      <name>DefaultContactType</name>
+      <type>manual</type>
+      <data>
+        <item id="00003" value="手机" />
+        <item id="00001" value="单位电话" />
+        <item id="00002" value="家庭电话" />
+        <item id="00005" value="其他联系电话" />
+        <item id="00004" value="传真" />
+      </data>
+    </enum>
   
+
 
     <!-- migrated from WCS ListEnum for rule-manager enumKey -->
     <enum cacheable="true">
