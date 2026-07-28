@@ -215,6 +215,7 @@ export default function access(
       'system-admin.sensitive-operation.view',
     ),
     canViewLogonHis: permissions.includes('system.logon-his.view'),
+    canViewSmsRecord: permissions.includes('system.sms-record.view'),
     canViewMaintainHistory: permissions.includes(
       'system-admin.maintain-history.view',
     ),
@@ -225,7 +226,8 @@ export default function access(
       permissions.includes('system.category-position.view') ||
       permissions.includes('system.field-city.view') ||
       permissions.includes('system.controller-city.view') ||
-      permissions.includes('system.logon-his.view'),
+      permissions.includes('system.logon-his.view') ||
+      permissions.includes('system.sms-record.view'),
     canViewSystemAdmin:
       permissions.includes('system.user.view') ||
       permissions.includes('system.position.view') ||

@@ -182,6 +182,7 @@ const getPermissionSet = (username: string) =>
         'system-admin.terminal-user.manage',
         'system-admin.sensitive-operation.view',
         'system.logon-his.view',
+        'system.sms-record.view',
       ]
     : [
         'collection-query.task-query.view',

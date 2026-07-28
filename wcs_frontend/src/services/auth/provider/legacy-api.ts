@@ -325,6 +325,10 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('system.logon-his.view');
   }
 
+  if (hasUrl('/system/sms-record')) {
+    permissions.add('system.sms-record.view');
+  }
+
   if (hasUrl('/system/field-city')) {
     permissions.add('system.field-city.view');
     permissions.add('system.field-city.manage');

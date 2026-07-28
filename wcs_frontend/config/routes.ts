@@ -405,6 +405,13 @@ export default [
         access: 'canViewLogonHis',
         component: './system/logon-his',
       },
+      {
+        name: '短信日志记录',
+        icon: 'message',
+        path: '/system/sms-record',
+        access: 'canViewSmsRecord',
+        component: './system/sms-record',
+      },
     ],
   },
   {

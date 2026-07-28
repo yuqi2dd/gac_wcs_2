@@ -38,6 +38,7 @@ SELECT
 FROM SM_MODEL m
 JOIN (
     SELECT '2000000505' MODEL_ID, '用户登录日志' MODEL_NAME, '/system/logon-his' MODEL_URL, 'history' ICON FROM DUAL UNION ALL
+    SELECT '0000000107' MODEL_ID, '短信日志记录' MODEL_NAME, '/system/sms-record' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '0000000201' MODEL_ID, '任务处理' MODEL_NAME, '/case-manager/collection-tasks' MODEL_URL, 'check-circle' ICON FROM DUAL UNION ALL
     SELECT '2000004012' MODEL_ID, '案件代管' MODEL_NAME, '/case-manager/case-entrust-setting' MODEL_URL, 'deployment-unit' ICON FROM DUAL UNION ALL
     SELECT '2000004013' MODEL_ID, '代管案件处理' MODEL_NAME, '/case-manager/case-entrust-handling' MODEL_URL, 'profile' ICON FROM DUAL UNION ALL

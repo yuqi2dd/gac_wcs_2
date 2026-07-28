@@ -124,6 +124,20 @@ export default {
   '用户登录日志': 'User Login History',
   '用户登录日志仅支持查询、重置和分页浏览。':
     'User login history supports query, reset, and pagination only.',
+  '短信日志记录': 'SMS Log',
+  '短信日志记录仅支持查询、重置和分页浏览。':
+    'SMS log supports query, reset, and pagination only.',
+  '合同号': 'Contract No.',
+  '接收人名称': 'Customer Name',
+  '手机号': 'Mobile Phone',
+  '发送时间': 'Send Time',
+  '发送人': 'Sender',
+  '模板编号': 'Template ID',
+  '模板名称': 'Template Name',
+  '发送号码': 'Send Number',
+  '发送类型': 'Send Type',
+  '自动': 'Auto',
+  '人工': 'Manual',
   '并行操作记录': 'Parallel Operation Records',
   '并行操作记录仅支持合同号查询、分页浏览和跳转任务详情。':
     'Parallel operation records support contract number query, pagination, and task detail navigation only.',
