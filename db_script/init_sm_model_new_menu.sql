@@ -88,6 +88,8 @@ JOIN (
     SELECT '0000000701' MODEL_ID, '规则查询' MODEL_NAME, '/rule-manager/rule-query' MODEL_URL, 'eye' ICON FROM DUAL UNION ALL
     SELECT '0000000702' MODEL_ID, '规则维护' MODEL_NAME, '/rule-manager/rule-maintain' MODEL_URL, 'edit' ICON FROM DUAL UNION ALL
     SELECT '0000000703' MODEL_ID, '规则审批与发布' MODEL_NAME, '/rule-manager/rule-approve' MODEL_URL, 'audit' ICON FROM DUAL UNION ALL
+    SELECT '0000000704' MODEL_ID, '短信规则' MODEL_NAME, '/rule-manager/sms-rule' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
+    SELECT '0000000705' MODEL_ID, '信函规则' MODEL_NAME, '/rule-manager/letter-rule' MODEL_URL, 'mail' ICON FROM DUAL UNION ALL
     SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 

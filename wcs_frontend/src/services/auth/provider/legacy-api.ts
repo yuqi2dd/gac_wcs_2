@@ -172,6 +172,14 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('rule-manager.rule-approve.execute');
   }
 
+  if (hasUrl('/rule-manager/sms-rule')) {
+    permissions.add('rule-manager.sms-rule.execute');
+  }
+
+  if (hasUrl('/rule-manager/letter-rule')) {
+    permissions.add('rule-manager.letter-rule.execute');
+  }
+
   if (hasUrl('/case-manager/parallel-records')) {
     permissions.add('case-manager.parallel-records.view');
   }

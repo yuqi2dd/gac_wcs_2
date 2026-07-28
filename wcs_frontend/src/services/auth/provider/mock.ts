@@ -43,6 +43,8 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
         'rule-manager.rule-query.view',
         'rule-manager.rule-maintain.execute',
         'rule-manager.rule-approve.execute',
+        'rule-manager.sms-rule.execute',
+        'rule-manager.letter-rule.execute',
       ],
     },
     positions: [

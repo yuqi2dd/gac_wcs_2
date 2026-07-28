@@ -46,10 +46,16 @@ export default function access(
     canViewRuleApprove: permissions.includes(
       'rule-manager.rule-approve.execute',
     ),
+    canViewSmsRule: permissions.includes('rule-manager.sms-rule.execute'),
+    canViewLetterRule: permissions.includes(
+      'rule-manager.letter-rule.execute',
+    ),
     canViewRuleManager:
       permissions.includes('rule-manager.rule-query.view') ||
       permissions.includes('rule-manager.rule-maintain.execute') ||
-      permissions.includes('rule-manager.rule-approve.execute'),
+      permissions.includes('rule-manager.rule-approve.execute') ||
+      permissions.includes('rule-manager.sms-rule.execute') ||
+      permissions.includes('rule-manager.letter-rule.execute'),
     canViewParallelRecords: permissions.includes(
       'case-manager.parallel-records.view',
     ),

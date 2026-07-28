@@ -522,6 +522,18 @@ export default [
         access: 'canViewRuleApprove',
         component: './rule-manager/rule-approve',
       },
+      {
+        name: '短信规则',
+        path: '/rule-manager/sms-rule',
+        access: 'canViewSmsRule',
+        component: './rule-manager/sms-rule',
+      },
+      {
+        name: '信函规则',
+        path: '/rule-manager/letter-rule',
+        access: 'canViewLetterRule',
+        component: './rule-manager/letter-rule',
+      },
     ],
   },
   {
