@@ -157,6 +157,14 @@ export type CollectionTaskQueryResponse = {
   total: number;
   page: number;
   size: number;
+  /** 当前岗位是否为外包/诉讼/收车等专员，控制「导入车辆信息」显隐 */
+  csUser?: boolean;
+};
+
+/** 车辆信息 Excel 导入结果 */
+export type CarInfoImportResult = {
+  success: boolean;
+  messages: string[];
 };
 
 export type CollectionTaskNextTaskResponse = {

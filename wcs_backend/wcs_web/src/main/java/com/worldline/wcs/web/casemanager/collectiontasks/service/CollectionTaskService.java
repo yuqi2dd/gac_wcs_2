@@ -132,8 +132,9 @@ public class CollectionTaskService {
         String normalizedPositionId = currentRequestContextService.currentPositionId();
         CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
         List<CollectionTaskCategoryDto> categories = queryCategories(normalizedUserId, normalizedPositionId);
+        boolean csUser = isCsUser(normalizedPositionId);
         if (categories.isEmpty()) {
-            return new CollectionTaskQueryResponse(List.of(), null, null, List.of(), 0, 1, 10);
+            return new CollectionTaskQueryResponse(List.of(), null, null, List.of(), 0, 1, 10, csUser);
         }
 
         String taskCategoryId = blankToNull(payload.getTaskCategoryId());
@@ -154,7 +155,47 @@ public class CollectionTaskService {
         long total = queryCount(queryParts.baseSql(), queryParts.params());
         List<CollectionTaskListItem> list = queryTaskPage(queryParts.baseSql(), queryParts.orderBy(), queryParts.params(), page, size);
 
-        return new CollectionTaskQueryResponse(categories, taskCategoryId, type, list, total, page, size);
+        return new CollectionTaskQueryResponse(categories, taskCategoryId, type, list, total, page, size, csUser);
+    }
+
+    /**
+     * 判断当前岗位是否为外包/诉讼/收车等专员岗位（旧 iscsuser）。
+     */
+    public boolean currentUserIsCsUser() {
+        return isCsUser(currentRequestContextService.currentPositionId());
+    }
+
+    /**
+     * 校验合同号是否落在当前用户指定队列的任务列表内（旧 canOperate 的 tasklist 分支）。
+     *
+     * @param taskCategoryId 当前任务队列
+     * @param type USER / GROUP
+     * @param contractNo Excel 中的合同号
+     * @return true 表示有权导入该合同
+     */
+    @Transactional(readOnly = true)
+    public boolean ownsContractInTaskList(String taskCategoryId, String type, String contractNo) {
+        String normalizedContractNo = blankToNull(contractNo);
+        if (normalizedContractNo == null) {
+            return false;
+        }
+        String normalizedUserId = currentRequestContextService.currentUserId();
+        String normalizedPositionId = currentRequestContextService.currentPositionId();
+        String resolvedCategoryId = requireText(taskCategoryId, "taskCategoryId 不能为空");
+        String resolvedType = requireText(type, "type 不能为空").toUpperCase(Locale.ROOT);
+        boolean csUser = isCsUser(normalizedPositionId);
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("userId", normalizedUserId)
+                .addValue("positionId", normalizedPositionId)
+                .addValue("taskCategoryId", resolvedCategoryId)
+                .addValue("exactContractNo", normalizedContractNo);
+        // 仅复用任务列表权限 where，追加合同精确匹配；不带 order by，便于 count 子查询。
+        String sql = "select count(1) from ("
+                + baseSelectSql(resolvedType, csUser, true)
+                + " and (contract.EXTERNAL_CONTRACT_NBR = :exactContractNo or cc.CONTRACT_NO = :exactContractNo)"
+                + ") owned_contract";
+        Long count = jdbcTemplate.queryForObject(sql, params, Long.class);
+        return count != null && count > 0;
     }
 
     @Transactional(readOnly = true)

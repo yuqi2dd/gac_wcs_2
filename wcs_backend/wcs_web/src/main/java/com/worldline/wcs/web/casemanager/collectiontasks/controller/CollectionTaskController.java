@@ -1,6 +1,7 @@
 package com.worldline.wcs.web.casemanager.collectiontasks.controller;
 
 import com.worldline.wcs.base.model.ApiResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CarInfoImportResultDto;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
@@ -11,8 +12,11 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQuery
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQueryResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionsResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
 import java.util.List;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,15 +24,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * 任务处理菜单接口。
+ */
 @RestController
 @RequestMapping("/case-manager/collection-tasks")
 public class CollectionTaskController {
 
     private final CollectionTaskService collectionTaskService;
+    private final CarInfoImportService carInfoImportService;
 
-    public CollectionTaskController(CollectionTaskService collectionTaskService) {
+    public CollectionTaskController(
+            CollectionTaskService collectionTaskService,
+            CarInfoImportService carInfoImportService) {
         this.collectionTaskService = collectionTaskService;
+        this.carInfoImportService = carInfoImportService;
     }
 
     @GetMapping("/categories")
@@ -87,5 +99,24 @@ public class CollectionTaskController {
     public ApiResponse<CollectionTaskBatchDesensitizationResponse> batchDesensitization(
             @RequestBody CollectionTaskBatchDesensitizationRequest request) {
         return ApiResponse.ok(collectionTaskService.batchDesensitization(request));
+    }
+
+    /**
+     * 下载车辆信息导入模板（对齐旧 DownloadTemp）。
+     */
+    @GetMapping("/car-info-import/template")
+    public ResponseEntity<byte[]> downloadCarInfoImportTemplate() {
+        return carInfoImportService.downloadTemplate();
+    }
+
+    /**
+     * 上传并导入车辆信息（对齐旧 ImportCollection，queryType=tasklist）。
+     */
+    @PostMapping(value = "/car-info-import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse<CarInfoImportResultDto> importCarInfo(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("taskCategoryId") String taskCategoryId,
+            @RequestParam("type") String type) {
+        return ApiResponse.ok(carInfoImportService.importCarInfo(file, taskCategoryId, type));
     }
 }

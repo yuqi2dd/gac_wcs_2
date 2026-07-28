@@ -1,3 +1,4 @@
+import CarInfoImportModal from '@/features/case-manager/collection-tasks/CarInfoImportModal';
 import {
   batchApplyCollectionTaskDesensitization,
   queryCollectionTasks,
@@ -150,6 +151,7 @@ const CollectionTasksPage: React.FC = () => {
   const actionRef = useRef<ActionType | undefined>(undefined);
   const [page, setPage] = useState<CollectionTaskQueryResponse>();
   const [selectedRows, setSelectedRows] = useState<CollectionTaskListItem[]>([]);
+  const [importModalOpen, setImportModalOpen] = useState(false);
   const [queueParams, setQueueParams] =
     useState<Pick<CollectionTaskQueryRequest, 'taskCategoryId' | 'type'>>({});
 
@@ -437,7 +439,6 @@ const CollectionTasksPage: React.FC = () => {
           labelWidth: 100,
           span: 6,
           defaultCollapsed: true,
-          collapseRender: true,
           searchText: t('查询'),
           resetText: t('重置'),
         }}
@@ -471,6 +472,12 @@ const CollectionTasksPage: React.FC = () => {
           >
             {t('批量脱敏申请')}
           </Button>,
+          // 旧 tasklist：仅外包/诉讼/收车等专员岗位显示「导入车辆信息」
+          page?.csUser ? (
+            <Button key="import-car-info" onClick={() => setImportModalOpen(true)}>
+              {t('导入车辆信息')}
+            </Button>
+          ) : null,
         ]}
         onRow={(record) => ({
           style:
@@ -480,6 +487,14 @@ const CollectionTasksPage: React.FC = () => {
                 ? { backgroundColor: '#fffbe6' }
                 : {},
         })}
+      />
+
+      <CarInfoImportModal
+        open={importModalOpen}
+        taskCategoryId={page?.selectedTaskCategoryId ?? queueParams.taskCategoryId}
+        type={page?.selectedType ?? queueParams.type}
+        onClose={() => setImportModalOpen(false)}
+        onImported={() => actionRef.current?.reload()}
       />
     </PageContainer>
   );
