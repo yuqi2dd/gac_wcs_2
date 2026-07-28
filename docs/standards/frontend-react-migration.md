@@ -14,11 +14,15 @@
 
 ## 页面模式
 
+- UI 尽量使用 Ant Design / ProComponents，优先查阅：
+  - https://ant.design/components/
+  - https://procomponents.ant.design/components
 - 查询管理页统一采用：
   - `PageContainer`
   - `ProTable`
   - `ModalForm` 或 `DrawerForm`
   - `Drawer + ProDescriptions` 详情视图
+- 基础表单控件、按钮、弹窗、Select、DatePicker 等优先用 `antd`；有 Pro 封装时优先用 Pro 组件，避免手写同等能力。
 - 每个菜单至少拆为：
   - `index.tsx`
   - `api.ts`

@@ -21,9 +21,9 @@
 
 - 是否依赖 JSP / Struts / session / `setTransientVar`：
 - 是否依赖 `HibernateTemplateEx` / `JdbcTemplateEx`：
-- 是否依赖 `EnumLoader` / XML 元数据 / 旧分页器：
+- 是否依赖旧 `workbench.core.model.ds.EnumLoader` / XML 元数据 / 旧分页器：
 - 是否包含纯算法 / 文件处理 / 协议封装等可独立迁移能力：
-- 是否已被新系统现有能力覆盖：
+- 是否已被新系统现有能力覆盖（含 `com.worldline.wcs.base.enums.EnumLoader` + `ListEnum.xml`）：
 
 ## 替代实现
 
@@ -34,7 +34,7 @@
 
 ## 验证
 
-- [ ] 未引入新的 `EnumLoader` 风格动态能力
+- [ ] 枚举走现有 `EnumLoader` / `ListEnum.xml`；未另起一套装载器
 - [ ] 未新增通用 `*Utils` 大类
 - [ ] Controller 未直接暴露 entity 或旧 helper
 - [ ] Service 未继续传页面态参数

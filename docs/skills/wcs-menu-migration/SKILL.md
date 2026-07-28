@@ -91,14 +91,16 @@ Map each old `objectEvent` to a new API.
 - Prefer project-standard JPA repositories for clear CRUD. Use native query or `JdbcTemplate` only when the legacy query shape, performance, or Oracle-specific behavior justifies it.
 - Table name  Map JPA:`references/wcs_base_hbm_migration_ledger.csv`
 - Expose DTO-based APIs and return the project `ApiResponse` format.
+- Old `ListEnum.xml` entries are carried by the existing `EnumLoader` plus `wcs_backend/wcs_base/src/main/resources/enums/ListEnum.xml` (copy missing definitions on demand; map `id`→`value`, `value`→`label`). Details: `docs/standards/wcs-migration-workflow.md`.
 
 ## Frontend Mapping
 
-Map the old JSP page set to a new Angular feature.
+Map the old JSP page set to a new React feature under `wcs_frontend`.
 
-- Place pages under `wcs_frontend/src/app/pages/<domain>/<feature>/`.
-- Register route under the domain routing file so it matches `SM_MODEL_NEW.MODEL_URL`.
-- Put HTTP calls and types in the feature service.
+- Place pages under `wcs_frontend/src/features/<domain>/<feature>/` with a thin `src/pages/` route entry.
+- Register route in `config/routes.ts` so it matches `SM_MODEL_NEW.MODEL_URL`.
+- Put HTTP calls and types in the feature `api.ts` / `types.ts`.
+- Prefer Ant Design and ProComponents for UI: https://ant.design/components/ and https://procomponents.ant.design/components (`PageContainer`, `ProTable`, `ModalForm` / `DrawerForm`, etc.).
 - Put query form, table, modal, and enum config in feature config files when the local pattern supports it.
 - Reuse existing shared components and i18n patterns.
 - Implement all old visible functions or log explicit deferrals.
@@ -117,6 +119,7 @@ Include:
 - Legacy entrypoints: JSPs, `objectName`, `objectEvent`, WebAction methods.
 - JSP function inventory: fields, columns, buttons, links, dialogs, AJAX, import/export, validation, conditions.
 - Internationalization inventory: key, Chinese value, English value, missing or inconsistent keys.
+- Enum / dictionary: old enum name, type (`manual` / `ResourceManual` / `sql`), new handoff via `EnumLoader` + `ListEnum.xml` (or explicit non-ListEnum API), Service call site.
 - New frontend entrypoints: route, page directory, service, config, i18n.
 - New backend entrypoints: Controller, Service, DTO, Repository, API list.
 - Database dependencies and data access decision.

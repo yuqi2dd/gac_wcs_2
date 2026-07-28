@@ -9,8 +9,8 @@
 每次遇到旧工具类，先做判定，再决定是否迁移：
 
 1. 判断是否依赖 JSP、Struts、session、`setTransientVar`、旧分页器或页面状态。
-2. 判断是否依赖 `HibernateTemplateEx`、`JdbcTemplateEx`、`EnumLoader`、XML 元数据或旧通用装载机制。
-3. 判断该能力是否已经被 JDK、Spring、Apache Commons、JPA Repository、`ApiResponse`、`WcsException` 等现有能力覆盖。
+2. 判断是否依赖 `HibernateTemplateEx`、`JdbcTemplateEx`、旧 `workbench.core.model.ds.EnumLoader`、XML 元数据或旧通用装载机制。
+3. 判断该能力是否已经被 JDK、Spring、Apache Commons、JPA Repository、现有 `com.worldline.wcs.base.enums.EnumLoader`、`ApiResponse`、`WcsException` 等现有能力覆盖。
 4. 判断它是否具备稳定业务语义，且会被多个菜单复用。
 5. 只有满足可复用、可脱离旧 Web 上下文、边界清晰时，才允许沉淀到 `wcs_base`。
 
@@ -56,13 +56,14 @@
 
 ### 字典与数据选择器能力
 
-- 只迁移具体字典查询服务。
-- 固定枚举按项目总规范落到 Java `enum`。
-- 动态字典通过 Repository / Service / DTO 显式提供。
+- 旧 `ListEnum.xml` 中的 `manual` / `ResourceManual` / `sql` 统一走现有 `EnumLoader` + `wcs_base/src/main/resources/enums/ListEnum.xml`，按菜单按需补齐定义。
+- Service 通过 `EnumLoader.loadByName` 组装选项，映射为前端 `{ value, label }`；不另起一套动态装载器。
+- 不在旧 ListEnum、仅页面 / Action 内临时查库的选项，继续用显式 Repository / Service / DTO 或 preadd / options 接口。
+- 不为旧 ListEnum 条目再新建 Java `enum`；已有领域状态机类 Java `enum` 可保留，不做强制回迁。
 
 ## 禁止迁移项
 
-- `EnumLoader`、`ListEnum.xml` 风格动态枚举框架。
+- 整包搬入旧 `workbench.core.model.ds.EnumLoader`，或再造第二套 `EnumLoader` / `ListEnum` 风格动态枚举框架。
 - `HibernateTemplateEx`、`JdbcTemplateEx` 风格通用数据访问壳。
 - `Pager`、`ListPageViewer`、页面状态驱动的分页工具。
 - 与 JSP、Struts、session、`setTransientVar` 强绑定的 Web 工具。

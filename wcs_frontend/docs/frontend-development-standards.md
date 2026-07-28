@@ -34,6 +34,11 @@
 
 ## 5. 基础 UI 约定
 
+- 前端页面与交互**尽量使用 Ant Design / ProComponents 现成组件**，优先查阅并选用：
+  - [Ant Design 组件](https://ant.design/components/)
+  - [ProComponents](https://procomponents.ant.design/components)
+- 查询管理页优先用 `PageContainer`、`ProTable`、`ModalForm` / `DrawerForm`、`ProDescriptions` 等 Pro 组件；基础表单、按钮、弹窗、下拉、日期等优先用 `antd` 组件。
+- 禁止在已有 antd / ProComponents 能力可覆盖时，再手写一套同等 UI（自定义表格壳、自研弹窗/表单布局等）；确需自定义时须在迁移日志或代码注释中说明原因。
 - 操作列默认使用文本按钮，不默认加 icon。
 - 如果操作列按钮内容超出列宽，必须先去掉 icon，不允许为了保留 icon 继续挤占列宽。
 - 后台页面默认优先保证横向信息利用率和表格可读性，需要主动考虑列宽、横向滚动和操作区拥挤问题。

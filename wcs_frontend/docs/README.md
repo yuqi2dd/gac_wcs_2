@@ -29,6 +29,7 @@
 - 真实接口统一响应默认先拆 `ApiResponse.data`
 - 业务页面优先落在 `src/features/**`
 - `src/pages/**` 只作为路由入口或薄包装
+- UI 尽量使用 Ant Design / ProComponents：https://ant.design/components/ 、https://procomponents.ant.design/components
 - 菜单、按钮、提示、空态、表格工具栏文案统一走 `react-i18next`
 - 页面必须实现国际化，不允许新增只支持单语言的页面
 - 中文作为 key，统一写法 `t('中文')`
