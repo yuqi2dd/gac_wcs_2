@@ -86,7 +86,6 @@ const AccountEventCodePage: React.FC = () => {
               <Space size={0}>
                 <Button
                   type="link"
-                  icon={<EyeOutlined />}
                   onClick={async () => {
                     setViewRecord(
                       await getAccountEventCodeDetail(record.eventKey),
@@ -99,7 +98,6 @@ const AccountEventCodePage: React.FC = () => {
                 {access.canManageAccountEventCodes ? (
                   <Button
                     type="link"
-                    icon={<EditOutlined />}
                     onClick={async () => {
                       const response = await getAccountEventCodePreUpdate(
                         record.eventKey,
@@ -123,7 +121,7 @@ const AccountEventCodePage: React.FC = () => {
                       reloadTable();
                     }}
                   >
-                    <Button type="link" danger icon={<DeleteOutlined />}>
+                    <Button type="link" danger>
                       {t('删除')}
                     </Button>
                   </Popconfirm>

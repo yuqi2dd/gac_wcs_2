@@ -118,7 +118,6 @@ const OutboundPhonePage: React.FC = () => {
               <Space size={0}>
                 <Button
                   type="link"
-                  icon={<EyeOutlined />}
                   onClick={async () => {
                     setViewRecord(await getOutboundPhoneDetail(record.sapId));
                     setViewOpen(true);
@@ -129,7 +128,6 @@ const OutboundPhonePage: React.FC = () => {
                 {access.canManageOutboundPhones ? (
                   <Button
                     type="link"
-                    icon={<EditOutlined />}
                     onClick={async () => {
                       const response = await getOutboundPhonePreUpdate(
                         record.sapId,
@@ -146,7 +144,6 @@ const OutboundPhonePage: React.FC = () => {
                 {access.canManageOutboundPhones ? (
                   <Button
                     type="link"
-                    icon={<SettingOutlined />}
                     onClick={() => setMappingOpen(true)}
                   >
                     {t('号码队列配置')}
@@ -158,12 +155,12 @@ const OutboundPhonePage: React.FC = () => {
                       id: record.phoneNo,
                     })}
                     onConfirm={async () => {
-                      await deleteOutboundPhone(record.sapId);
+                      await deleteOutboundPhone(record.sapId); 
                       message.success(t('删除成功'));
                       reloadTable();
                     }}
                   >
-                    <Button type="link" danger icon={<DeleteOutlined />}>
+                    <Button type="link" danger>
                       {t('删除')}
                     </Button>
                   </Popconfirm>
@@ -178,7 +175,6 @@ const OutboundPhonePage: React.FC = () => {
             ? [
                 <Button
                   key="mapping"
-                  icon={<SettingOutlined />}
                   onClick={() => setMappingOpen(true)}
                 >
                   {t('号码队列配置')}
@@ -186,7 +182,6 @@ const OutboundPhonePage: React.FC = () => {
                 <Button
                   key="create"
                   type="primary"
-                  icon={<PlusOutlined />}
                   onClick={async () => {
                     const response = await getOutboundPhonePreAdd();
                     setValidOptions(response.validOptions ?? []);

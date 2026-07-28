@@ -69,6 +69,7 @@ JOIN (
     SELECT '4000000208' MODEL_ID, '参数维护日志' MODEL_NAME, '/system-admin/maintain-history' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000111' MODEL_ID, '代码表管理' MODEL_NAME, '/biz-parameters/system-entity-manage' MODEL_URL, 'code' ICON FROM DUAL UNION ALL
     SELECT '0100000002' MODEL_ID, '城市区域映射管理' MODEL_NAME, '/biz-parameters/city-region' MODEL_URL, 'aim' ICON FROM DUAL UNION ALL
+    SELECT '0100000003' MODEL_ID, '催收员坐席映射管理' MODEL_NAME, '/biz-parameters/user-agent' MODEL_URL, 'customer-service' ICON FROM DUAL UNION ALL
     SELECT '0000000118' MODEL_ID, '催收代码管理' MODEL_NAME, '/biz-parameters/collection-code' MODEL_URL, 'thunderbolt' ICON FROM DUAL UNION ALL
     SELECT '0000000301' MODEL_ID, '外呼号码配置' MODEL_NAME, '/biz-parameters/outbound-phone' MODEL_URL, 'phone' ICON FROM DUAL UNION ALL
     SELECT '0000000302' MODEL_ID, '会计事件配置' MODEL_NAME, '/biz-parameters/account-event-code' MODEL_URL, 'calculator' ICON FROM DUAL UNION ALL

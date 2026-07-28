@@ -36,6 +36,8 @@ describe('access', () => {
           'biz-parameters.outbound-phone.manage',
           'biz-parameters.account-event-code.view',
           'biz-parameters.account-event-code.manage',
+          'biz-parameters.user-agent.view',
+          'biz-parameters.user-agent.manage',
           'biz-parameters.system-entity-manage.view',
           'biz-parameters.system-entity-manage.manage',
           'system.field-city.view',
@@ -73,6 +75,8 @@ describe('access', () => {
     expect(result.canManageOutboundPhones).toBe(true);
     expect(result.canViewAccountEventCodes).toBe(true);
     expect(result.canManageAccountEventCodes).toBe(true);
+    expect(result.canViewUserAgents).toBe(true);
+    expect(result.canManageUserAgents).toBe(true);
     expect(result.canViewSystemEntityManage).toBe(true);
     expect(result.canManageSystemEntityManage).toBe(true);
     expect(result.canViewFieldCities).toBe(true);

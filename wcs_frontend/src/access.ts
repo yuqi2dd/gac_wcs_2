@@ -133,6 +133,10 @@ export default function access(
     canManageAccountEventCodes: permissions.includes(
       'biz-parameters.account-event-code.manage',
     ),
+    canViewUserAgents: permissions.includes('biz-parameters.user-agent.view'),
+    canManageUserAgents: permissions.includes(
+      'biz-parameters.user-agent.manage',
+    ),
     canViewSystemEntityManage: permissions.includes(
       'biz-parameters.system-entity-manage.view',
     ),
@@ -172,6 +176,7 @@ export default function access(
       permissions.includes('biz-parameters.collection-code.view') ||
       permissions.includes('biz-parameters.outbound-phone.view') ||
       permissions.includes('biz-parameters.account-event-code.view') ||
+      permissions.includes('biz-parameters.user-agent.view') ||
       permissions.includes('biz-parameters.system-entity-manage.view') ||
       permissions.includes('biz-parameters.task-category.view') ||
       permissions.includes('biz-parameters.operation-link.view') ||

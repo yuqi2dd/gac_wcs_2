@@ -262,6 +262,22 @@ export default {
     'Overdue days start must be less than end',
   '确认删除用户 {{userId}} 的专员区域映射吗？':
     'Confirm deleting specialist area mapping for user {{userId}}?',
+  '催收员坐席映射管理': 'CS-Seat Mapping Management',
+  '维护催收员与坐席工号、话机号码的映射关系。':
+    'Maintain mappings among collectors, seat IDs, and phone numbers.',
+  '新增催收员坐席映射': 'Create CS-Seat Mapping',
+  '编辑催收员坐席映射': 'Edit CS-Seat Mapping',
+  '查看催收员坐席映射': 'View CS-Seat Mapping',
+  '用户ID': 'User ID',
+  'AD域用户名': 'Seat User ID',
+  '话机号码': 'Phone Number',
+  '请选择催收员': 'Please select a collector',
+  '请输入AD域用户名': 'Please enter seat user ID',
+  'AD域用户名不能超过35位': 'Seat user ID must be 35 characters or fewer',
+  '请输入话机号码': 'Please enter phone number',
+  '话机号码不能超过15位': 'Phone number must be 15 characters or fewer',
+  '确认删除催收员 {{userId}} 的坐席映射吗？':
+    'Confirm deleting seat mapping for collector {{userId}}?',
   '查看': 'View',
   '新增': 'Create',
   '编辑': 'Edit',

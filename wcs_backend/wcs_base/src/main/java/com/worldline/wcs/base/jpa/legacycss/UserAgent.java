@@ -2,17 +2,25 @@ package com.worldline.wcs.base.jpa.legacycss;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.Date;
 
+/**
+ * 催收员与坐席映射实体，对应表 SM_USER_AGENT。
+ */
 @Entity
 @Table(name = "SM_USER_AGENT")
 public class UserAgent {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "userAgentSeq")
+    @SequenceGenerator(name = "userAgentSeq", sequenceName = "SEQUENCE_USER_AGENT", allocationSize = 1)
     @Column(name = "SEQ")
     private Integer seq;
 

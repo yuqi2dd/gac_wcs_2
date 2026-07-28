@@ -105,6 +105,9 @@ describe('derivePermissions', () => {
       accountEventCode: {
         url: '/biz-parameters/account-event-code',
       },
+      userAgent: {
+        url: '/biz-parameters/user-agent',
+      },
       systemEntity: {
         url: '/biz-parameters/system-entity-manage',
       },
@@ -134,6 +137,8 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('biz-parameters.outbound-phone.manage');
     expect(permissions).toContain('biz-parameters.account-event-code.view');
     expect(permissions).toContain('biz-parameters.account-event-code.manage');
+    expect(permissions).toContain('biz-parameters.user-agent.view');
+    expect(permissions).toContain('biz-parameters.user-agent.manage');
     expect(permissions).toContain('biz-parameters.system-entity-manage.view');
     expect(permissions).toContain('biz-parameters.system-entity-manage.manage');
     expect(permissions).toContain('case-manager.agent-outsource-cases.execute');

@@ -273,6 +273,11 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('biz-parameters.account-event-code.manage');
   }
 
+  if (hasUrl('/biz-parameters/user-agent')) {
+    permissions.add('biz-parameters.user-agent.view');
+    permissions.add('biz-parameters.user-agent.manage');
+  }
+
   if (hasUrl('/biz-parameters/system-entity-manage')) {
     permissions.add('biz-parameters.system-entity-manage.view');
     permissions.add('biz-parameters.system-entity-manage.manage');

@@ -169,6 +169,13 @@ export default [
         component: './biz-parameters/account-event-code',
       },
       {
+        name: '催收员坐席映射管理',
+        icon: 'customerService',
+        path: '/biz-parameters/user-agent',
+        access: 'canViewUserAgents',
+        component: './biz-parameters/user-agent',
+      },
+      {
         name: '代码表管理',
         icon: 'code',
         path: '/biz-parameters/system-entity-manage',
