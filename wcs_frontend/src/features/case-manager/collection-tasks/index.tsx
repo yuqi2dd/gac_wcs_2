@@ -319,7 +319,7 @@ const CollectionTasksPage: React.FC = () => {
       { title: t('M1评分'), dataIndex: 'scoreCard', width: 80, search: false },
       { title: t('M2等级'), dataIndex: 'm2RiskLevel', width: 80, search: false },
       { title: t('M2评分'), dataIndex: 'm2ScoreCard', width: 80, search: false },
-      { title: t('剩余金额'), dataIndex: 'totalOdAmt', width: 120, search: false },
+      { title: t('剩余金额'), dataIndex: 'totalOdAmt', width: 100, search: false },
       { title: t('车型'), dataIndex: 'carStyle', width: 120, search: false, ellipsis: true },
       { title: t('约会日期'), dataIndex: 'appointTime', width: 160, search: false },
       { title: t('区域'), dataIndex: 'regionName', width: 100, search: false },

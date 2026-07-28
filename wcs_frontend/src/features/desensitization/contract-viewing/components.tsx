@@ -1,5 +1,5 @@
 import type { ContractDesensitizationState } from './types';
-import { LockOutlined } from '@ant-design/icons';
+import { EyeOutlined, LockOutlined } from '@ant-design/icons';
 import { Alert, Button, Tag } from 'antd';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -124,7 +124,7 @@ export const ContractDesensitizationActionButton: React.FC<SharedProps> = ({
   return (
     <Button
       type="primary"
-      icon={<LockOutlined />}
+      icon={<EyeOutlined />}
       disabled={!state.contractNo || state.loading}
       loading={state.actionLoading}
       onClick={() => void state.runPrimaryAction()}
