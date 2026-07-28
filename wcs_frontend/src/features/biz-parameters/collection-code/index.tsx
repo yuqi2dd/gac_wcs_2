@@ -115,7 +115,6 @@ const CollectionCodePage: React.FC = () => {
               <Space size={0}>
                 <Button
                   type="link"
-                  icon={<EyeOutlined />}
                   onClick={async () => {
                     setViewRecord(
                       await getCollectionCodeDetail(record.collectionCodeId),
@@ -128,7 +127,6 @@ const CollectionCodePage: React.FC = () => {
                 {access.canManageCollectionCodes ? (
                   <Button
                     type="link"
-                    icon={<EditOutlined />}
                     onClick={async () => {
                       const response = await getCollectionCodePreUpdate(
                         record.collectionCodeId,
@@ -152,7 +150,7 @@ const CollectionCodePage: React.FC = () => {
                       reloadTable();
                     }}
                   >
-                    <Button type="link" danger icon={<DeleteOutlined />}>
+                    <Button type="link" danger>
                       {t('删除')}
                     </Button>
                   </Popconfirm>

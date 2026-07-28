@@ -58,11 +58,12 @@ export const CsUserAreaModal: React.FC<CsUserAreaModalProps> = ({
     <ModalForm<CsUserAreaSaveRequest>
       title={t(mode === 'create' ? '新增专员区域映射' : '编辑专员区域映射')}
       open={open}
+      layout="vertical"
       initialValues={initialValues}
       modalProps={{
         destroyOnHidden: true,
         maskClosable: false,
-        width: 720,
+        width: 600,
       }}
       onOpenChange={onOpenChange}
       onFinish={async (values) => {
