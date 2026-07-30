@@ -46,8 +46,12 @@ import {
   formatModifyInfo,
   formatOperatorDisplay,
   formatRuleStatus,
-  rowStatusBackground,
+  getRowChangeStatusRowStyle,
 } from '../shared/labels';
+import {
+  RowChangeStatusLegend,
+  RowChangeStatusTag,
+} from '../shared/RowChangeStatusView';
 import type {
   DecisionTable,
   DecisionTableRow,
@@ -334,6 +338,16 @@ const RuleMaintainPage: React.FC = () => {
         dataIndex: 'seq',
         width: 60,
         search: false,
+      },
+      {
+        title: t('状态'),
+        dataIndex: 'statusCode',
+        width: 110,
+        fixed: 'left',
+        search: false,
+        render: (_: unknown, row: DecisionTableRow) => (
+          <RowChangeStatusTag statusCode={row.statusCode} />
+        ),
       },
       {
         title: t('操作'),
@@ -624,18 +638,13 @@ const RuleMaintainPage: React.FC = () => {
           </Button>
         }
       >
-        <div style={{ marginBottom: 8, fontSize: 13 }}>
-          <span style={{ color: '#a0ca4e' }}>绿色</span>:新增{'  '}
-          <span style={{ color: 'red' }}>红色</span>:修改{'  '}
-          <span style={{ color: '#999' }}>灰色</span>:删除{'  '}
-          <span style={{ color: '#c9a000', background: 'yellow', padding: '0 2px' }}>
-            黄色
-          </span>
-          :新增并修改
-          <span style={{ marginLeft: 12, color: '#888' }}>
-            （{t('拖拽排序列手柄调整规则顺序')}）
-          </span>
-        </div>
+        <RowChangeStatusLegend
+          extra={
+            <span style={{ color: '#888' }}>
+              （{t('拖拽排序列手柄调整规则顺序')}）
+            </span>
+          }
+        />
         <DragSortTable<DecisionTableRow>
           rowKey="key"
           search={false}
@@ -647,12 +656,9 @@ const RuleMaintainPage: React.FC = () => {
           scroll={{ x: true }}
           dragSortKey="sort"
           onDragSortEnd={handleDragSortEnd}
-          onRow={(row) => {
-            const bg = rowStatusBackground(row.statusCode);
-            return {
-              style: bg ? { backgroundColor: bg } : undefined,
-            };
-          }}
+          onRow={(row) => ({
+            style: getRowChangeStatusRowStyle(row.statusCode),
+          })}
         />
         <Modal
           title={t('编辑行')}

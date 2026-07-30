@@ -16,8 +16,12 @@ import {
   formatModifyInfo,
   formatOperatorDisplay,
   formatRuleStatus,
-  rowStatusBackground,
+  getRowChangeStatusRowStyle,
 } from '../shared/labels';
+import {
+  RowChangeStatusLegend,
+  RowChangeStatusTag,
+} from '../shared/RowChangeStatusView';
 import type {
   DecisionTable,
   DecisionTableRow,
@@ -56,7 +60,17 @@ const RuleApprovePage: React.FC = () => {
 
   const decisionColumns = useMemo(() => {
     if (!table) return [];
-    const cols: any[] = [{ title: '#', dataIndex: 'seq' }];
+    const cols: any[] = [
+      { title: '#', dataIndex: 'seq', width: 60 },
+      {
+        title: t('状态'),
+        dataIndex: 'statusCode',
+        width: 110,
+        render: (_: unknown, row: DecisionTableRow) => (
+          <RowChangeStatusTag statusCode={row.statusCode} />
+        ),
+      },
+    ];
     table.conditionColumns.forEach((col, idx) => {
       cols.push({
         title: col.note || col.key,
@@ -72,7 +86,7 @@ const RuleApprovePage: React.FC = () => {
       });
     });
     return cols;
-  }, [table]);
+  }, [table, t]);
 
   const listColumns: ProColumns<RuleSetTypeListItem>[] = [
     {
@@ -98,27 +112,16 @@ const RuleApprovePage: React.FC = () => {
   if (mode === 'table' && table) {
     return (
       <PageContainer title={`${t('决策表')} - ${table.tableName}`} onBack={() => setMode('detail')}>
-        <div style={{ marginBottom: 8, fontSize: 13 }}>
-          <span style={{ color: '#a0ca4e' }}>绿色</span>:新增{' '}
-          <span style={{ color: 'red' }}>红色</span>:修改{' '}
-          <span style={{ color: '#999' }}>灰色</span>:删除{' '}
-          <span style={{ color: '#c9a000', background: 'yellow', padding: '0 2px' }}>
-            黄色
-          </span>
-          :新增并修改
-        </div>
+        <RowChangeStatusLegend />
         <Table
           rowKey="key"
           pagination={false}
           dataSource={table.rows}
           columns={decisionColumns}
           scroll={{ x: true }}
-          onRow={(row: DecisionTableRow) => {
-            const bg = rowStatusBackground(row.statusCode);
-            return {
-              style: bg ? { backgroundColor: bg } : undefined,
-            };
-          }}
+          onRow={(row: DecisionTableRow) => ({
+            style: getRowChangeStatusRowStyle(row.statusCode),
+          })}
         />
       </PageContainer>
     );

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 /** 对齐 workbench_strings_zh.properties 的规则状态文案。 */
 const RULE_STATUS_LABELS: Record<string, string> = {
   'rule.unmodified': '未修改',
@@ -42,18 +44,60 @@ export const formatModifyInfo = (user?: string, time?: string) => {
   return `${u} / ${t}`;
 };
 
-/** 决策表行底色：对齐旧 editTable.jsp / ruleeditcolors。 */
-export const rowStatusBackground = (statusCode?: string | null) => {
+/** 决策表行变更状态（create/modify/delete/newAndUpdate）。 */
+export type RowChangeStatusMeta = {
+  label: string;
+  /** antd Tag color */
+  tagColor: string;
+  /** 行左侧色条 */
+  accentColor: string;
+  /** 删除态：弱化 + 删除线 */
+  deleted?: boolean;
+};
+
+/** 图例顺序。 */
+export const ROW_CHANGE_STATUS_LEGEND = [
+  'create',
+  'modify',
+  'delete',
+  'newAndUpdate',
+] as const;
+
+export const getRowChangeStatusMeta = (
+  statusCode?: string | null,
+): RowChangeStatusMeta | undefined => {
   switch (statusCode) {
     case 'create':
-      return '#a0ca4e'; // 绿色：新增
+      return { label: '新增', tagColor: 'success', accentColor: '#52c41a' };
     case 'modify':
-      return 'red'; // 红色：修改
+      return { label: '修改', tagColor: 'warning', accentColor: '#fa8c16' };
     case 'delete':
-      return 'lightgrey'; // 灰色：删除
+      return {
+        label: '删除',
+        tagColor: 'default',
+        accentColor: '#8c8c8c',
+        deleted: true,
+      };
     case 'newAndUpdate':
-      return 'yellow'; // 黄色：新增并修改
+      return { label: '新增并修改', tagColor: 'purple', accentColor: '#722ed1' };
     default:
       return undefined;
   }
+};
+
+export const formatRowChangeStatus = (statusCode?: string | null) =>
+  getRowChangeStatusMeta(statusCode)?.label || '';
+
+/** 行样式：左侧色条；删除行弱化。 */
+export const getRowChangeStatusRowStyle = (
+  statusCode?: string | null,
+): CSSProperties | undefined => {
+  const meta = getRowChangeStatusMeta(statusCode);
+  if (!meta) return undefined;
+  return {
+    boxShadow: `inset 3px 0 0 ${meta.accentColor}`,
+    ...(meta.deleted
+      ? { opacity: 0.65, textDecoration: 'line-through' as const }
+      : {}),
+  };
 };
