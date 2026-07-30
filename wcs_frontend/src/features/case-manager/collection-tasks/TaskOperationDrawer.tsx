@@ -1,4 +1,5 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
+import ParallelDrawer from '@/features/operate-button/parallel';
 import TransferDrawer from '@/features/operate-button/transfer';
 import { MenuUnfoldOutlined } from '@ant-design/icons';
 import { Alert, App, Button, Drawer, Space } from 'antd';
@@ -13,6 +14,9 @@ type TaskOperationDrawerProps = {
   onTransferred?: () => Promise<void> | void;
 };
 
+/**
+ * 任务详情「功能操作」抽屉。
+ */
 const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   open,
   taskId,
@@ -23,10 +27,15 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const { t } = useTranslation();
   const { message } = App.useApp();
   const [transferOpen, setTransferOpen] = useState(false);
+  const [parallelOpen, setParallelOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
       setTransferOpen(true);
+      return;
+    }
+    if (operateCode === 'ASSIST') {
+      setParallelOpen(true);
       return;
     }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
@@ -34,6 +43,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
 
   const handleTransferSuccess = async () => {
     setTransferOpen(false);
+    onClose();
+    await onTransferred?.();
+  };
+
+  const handleParallelSuccess = async () => {
+    setParallelOpen(false);
     onClose();
     await onTransferred?.();
   };
@@ -69,6 +84,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setTransferOpen(false)}
         onSuccess={handleTransferSuccess}
+      />
+      <ParallelDrawer
+        open={parallelOpen}
+        taskId={taskId}
+        onClose={() => setParallelOpen(false)}
+        onSuccess={handleParallelSuccess}
       />
     </>
   );

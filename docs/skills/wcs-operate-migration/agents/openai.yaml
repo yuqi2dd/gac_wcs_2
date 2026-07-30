@@ -1,0 +1,4 @@
+interface:
+  display_name: "WCS Operate Migration"
+  short_description: "Migrate legacy WCS task operate buttons"
+  default_prompt: "Use $wcs-operate-migration to migrate one legacy CT_CASE_OPERATE button (OPERATE_CODE) into the new system."

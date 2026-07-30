@@ -5,6 +5,8 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CarInfoImportResult
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionOptionsResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionParallelOptionsResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionParallelRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
@@ -17,6 +19,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTrans
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionActionService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionParallelService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
 import java.util.List;
 import org.springframework.http.MediaType;
@@ -39,14 +42,17 @@ public class CollectionTaskController {
 
     private final CollectionTaskService collectionTaskService;
     private final CollectionActionService collectionActionService;
+    private final CollectionParallelService collectionParallelService;
     private final CarInfoImportService carInfoImportService;
 
     public CollectionTaskController(
             CollectionTaskService collectionTaskService,
             CollectionActionService collectionActionService,
+            CollectionParallelService collectionParallelService,
             CarInfoImportService carInfoImportService) {
         this.collectionTaskService = collectionTaskService;
         this.collectionActionService = collectionActionService;
+        this.collectionParallelService = collectionParallelService;
         this.carInfoImportService = carInfoImportService;
     }
 
@@ -106,6 +112,30 @@ public class CollectionTaskController {
     @PostMapping("/transfer")
     public ApiResponse<Void> transfer(@RequestBody CollectionTaskTransferRequest request) {
         collectionTaskService.transfer(request);
+        return ApiResponse.ok();
+    }
+
+    /**
+     * 并行催收弹窗候选项（对齐旧 PreParallel / RefreshParallelData）。
+     */
+    @GetMapping("/{taskId}/parallel-options")
+    public ApiResponse<CollectionParallelOptionsResponse> parallelOptions(
+            @PathVariable("taskId") String taskId,
+            @RequestParam(value = "stage", required = false) String stage,
+            @RequestParam(value = "targetTaskCategoryId", required = false) String targetTaskCategoryId,
+            @RequestParam(value = "targetPositionId", required = false) String targetPositionId) {
+        return ApiResponse.ok(collectionParallelService.parallelOptions(
+                taskId, stage, targetTaskCategoryId, targetPositionId));
+    }
+
+    /**
+     * 发起并行催收（对齐旧 ParallelTask / ASSIST）。
+     */
+    @PostMapping("/{taskId}/parallel")
+    public ApiResponse<Void> parallel(
+            @PathVariable("taskId") String taskId,
+            @RequestBody CollectionParallelRequest request) {
+        collectionParallelService.parallel(taskId, request);
         return ApiResponse.ok();
     }
 

@@ -296,6 +296,16 @@ const enUSMessages: Record<string, string> = {
   '导出案件任务': 'Export Case Tasks',
   '客户资料导出': 'Export Customer Info',
   '批量并行催收': 'Batch Parallel Collection',
+  '并行催收': 'Parallel Collection',
+  '确认并行催收': 'Confirm Parallel Collection',
+  '并行催收已发起': 'Parallel collection has been created',
+  '当前催收阶段': 'Current Collection Stage',
+  '当前案件所在催收阶段：{{currentStages}}确认是否发起并行{{stage}}?':
+    'Current collection stage: {{currentStages}} Confirm starting parallel {{stage}}?',
+  '当前案件已覆盖全部可并行阶段，无法再发起并行催收':
+    'All parallel stages are already occupied for this case',
+  '备注最大长度为800字符': 'Remark must be at most 800 characters',
+  '请选择处理人': 'Please select a handler',
   '目标阶段': 'Target Stage',
   '请选择目标阶段': 'Please select target stage',
   '请选择目标任务队列': 'Please select target task queue',

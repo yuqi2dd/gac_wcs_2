@@ -757,7 +757,8 @@ public class TaskQueryService {
         task.setTaskCategoryNameFrom(sourceTask.taskCategoryName());
         task.setCreateTime(now);
         task.setLastUpdateTime(now);
-        task.setCreateType("PARALLEL");
+        // CREATE_TYPE 列长 1：S=系统 / M=手工（对齐旧 AbstractTaskService.newTask）
+        task.setCreateType("M");
         task.setPositionId(targetPositionId);
         task.setUserId(targetUserId);
         task.setIsentrustment("N");

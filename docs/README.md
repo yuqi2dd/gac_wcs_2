@@ -6,19 +6,27 @@
 
 1. `docs/standards/wcs-migration-workflow.md`
 2. 菜单迁移任务读取 `docs/skills/wcs-menu-migration/SKILL.md`
-3. `WCS/README.md`
-4. `docs/standards/api-contract.md`
-5. `docs/standards/backend-data-access.md`
-6. `docs/standards/menu-routing.md`
-7. `docs/standards/commenting.md`
-8. 目标菜单对应的 `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
-9. 后端或前端工程内的 `docs/README.md`
+3. 页签迁移任务读取 `docs/skills/wcs-tab-page-migration/SKILL.md`
+4. 功能操作按钮迁移任务读取 `docs/skills/wcs-operate-migration/SKILL.md`
+5. `WCS/README.md`
+6. `docs/standards/api-contract.md`
+7. `docs/standards/backend-data-access.md`
+8. `docs/standards/menu-routing.md`
+9. `docs/standards/commenting.md`
+10. 目标菜单对应的 `docs/menu_migration_logs/{MODEL_ID}_{model_name}_{route_slug}.md`
+11. 目标页签 / 功能按钮对应的 `docs/tab_page_migration_logs/` 或 `docs/operate_migration_logs/`
+12. 后端或前端工程内的 `docs/README.md`
 
 ## 目录说明
 
 - `standards/`: 跨前后端通用规范。
-- `skills/`: 项目内 AI 技能，保存可复用的专项工作流；菜单迁移使用 `skills/wcs-menu-migration/SKILL.md`。
-- `menu_migration_logs/`: 菜单级迁移日志，一个菜单一个文件，记录路由、接口、表、问题和验证清单。
+- `skills/`: 项目内 AI 技能，保存可复用的专项工作流。
+  - 菜单：`skills/wcs-menu-migration/SKILL.md`
+  - 页签：`skills/wcs-tab-page-migration/SKILL.md`
+  - 功能操作：`skills/wcs-operate-migration/SKILL.md`
+- `menu_migration_logs/`: 菜单级迁移日志。
+- `tab_page_migration_logs/`: 动态页签迁移日志。
+- `operate_migration_logs/`: 任务详情功能操作按钮迁移日志。
 
 ## 使用原则
 

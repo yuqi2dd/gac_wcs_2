@@ -56,15 +56,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+/**
+ * 任务处理核心服务：队列概览、任务列表/详情、下一条、转派、关闭与批量脱敏。
+ * <p>
+ * 列表与计数依赖 Oracle SQL（岗位/USER|GROUP/区域权限较复杂），写操作直接更新 {@code TH_RU_TASK}。
+ * 当前登录用户与岗位一律取自 {@link CurrentRequestContextService}。
+ */
 @Service
 public class CollectionTaskService {
 
+    /** 允许执行「关闭关闭队列任务」的队列集合。 */
     private static final Set<String> CLOSE_CLOSING_CATEGORIES = Set.of(
             "OUTSRC_CLS",
             "SKIP_TRACE",
             "PRE_OUTINF",
             "INF_STOCK");
 
+    /** 前端排序字段到实际列名的白名单映射，防止任意列注入。 */
     private static final Map<String, String> ORDER_FIELD_MAP = Map.ofEntries(
             Map.entry("cc.region_cde", "cc.REGION_CDE"),
             Map.entry("cc.state_cde", "cc.STATE_CDE"),
@@ -119,6 +127,9 @@ public class CollectionTaskService {
         this.currentRequestContextService = currentRequestContextService;
     }
 
+    /**
+     * 查询当前用户可见的任务队列概览（含总数/未处理/已处理）。
+     */
     @Transactional(readOnly = true)
     public List<CollectionTaskCategoryDto> categories() {
         String normalizedUserId = currentRequestContextService.currentUserId();
@@ -126,6 +137,13 @@ public class CollectionTaskService {
         return queryCategories(normalizedUserId, normalizedPositionId);
     }
 
+    /**
+     * 分页查询任务列表，并附带队列概览。
+     * <p>
+     * 未指定队列或类型时，默认取当前可见队列中的第一条；返回中的 {@code csUser} 控制前端专员能力入口。
+     *
+     * @param request 筛选、排序与分页条件；可为空
+     */
     @Transactional(readOnly = true)
     public CollectionTaskQueryResponse query(CollectionTaskQueryRequest request) {
         String normalizedUserId = currentRequestContextService.currentUserId();
@@ -139,6 +157,7 @@ public class CollectionTaskService {
 
         String taskCategoryId = blankToNull(payload.getTaskCategoryId());
         String type = blankToNull(payload.getType());
+        // 首次进入页面未选队列时，落到第一条可见队列，避免前端空态
         if (taskCategoryId == null || type == null) {
             CollectionTaskCategoryDto fallback = categories.get(0);
             taskCategoryId = fallback.taskCategoryId();
@@ -159,19 +178,21 @@ public class CollectionTaskService {
     }
 
     /**
-     * 判断当前岗位是否为外包/诉讼/收车等专员岗位（旧 iscsuser）。
+     * 判断当前岗位是否为外包/诉讼/收车等信息专员岗位。
+     * 用于控制车辆信息导入等专员能力入口。
      */
     public boolean currentUserIsCsUser() {
         return isCsUser(currentRequestContextService.currentPositionId());
     }
 
     /**
-     * 校验合同号是否落在当前用户指定队列的任务列表内（旧 canOperate 的 tasklist 分支）。
+     * 校验合同号是否落在当前用户指定队列的可处理任务范围内。
+     * 车辆信息导入前调用，防止导入非本人队列合同。
      *
      * @param taskCategoryId 当前任务队列
-     * @param type USER / GROUP
-     * @param contractNo Excel 中的合同号
-     * @return true 表示有权导入该合同
+     * @param type           USER（个人）或 GROUP（组）
+     * @param contractNo     待导入合同号
+     * @return true 表示当前用户对该合同有操作权限
      */
     @Transactional(readOnly = true)
     public boolean ownsContractInTaskList(String taskCategoryId, String type, String contractNo) {
@@ -198,11 +219,21 @@ public class CollectionTaskService {
         return count != null && count > 0;
     }
 
+    /**
+     * 加载任务办理工作台详情：案件摘要、动态功能按钮与动态页签。
+     *
+     * @param taskId         任务主键
+     * @param taskCategoryId 前端携带的队列（导航用）；为空时回退任务自身队列
+     * @param type           USER / GROUP；为空时按任务是否有承办人推断
+     */
     @Transactional(readOnly = true)
     public CollectionTaskDetailDto detail(String taskId, String taskCategoryId, String type) {
         String normalizedPositionId = currentRequestContextService.currentPositionId();
         TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
-        String resolvedType = StringUtils.hasText(type) ? type.trim().toUpperCase(Locale.ROOT) : (task.userId() == null ? "GROUP" : "USER");
+        // 无显式 type 时：无承办人视为组任务，否则个人任务
+        String resolvedType = StringUtils.hasText(type)
+                ? type.trim().toUpperCase(Locale.ROOT)
+                : (task.userId() == null ? "GROUP" : "USER");
         List<CollectionTaskOperationDto> operations = resolveOperations(
                 task.caseTypeId(),
                 task.taskCategoryId(),
@@ -255,6 +286,7 @@ public class CollectionTaskService {
                 task.parallelFlag(),
                 true,
                 true,
+                // 仅特定关闭类队列开放「关闭关闭队列任务」
                 CLOSE_CLOSING_CATEGORIES.contains(task.taskCategoryId()),
                 operations,
                 tabs,
@@ -265,8 +297,13 @@ public class CollectionTaskService {
     }
 
     /**
-     * 取下一条未处理任务（状态 0300/0420）。
-     * 队列内已无下一条时返回 taskId=null，前端回任务列表（对齐旧 GetNextTask 的 NONE）。
+     * 在当前筛选条件下取下一条未处理任务。
+     * <p>
+     * 仅轮询状态为新任务/未处理（0300/0420）的记录；已处理（0410）不参与。
+     * 没有下一条时 {@code taskId} 为 null，前端应回到任务列表。
+     *
+     * @param currentTaskId 当前正在办理的任务
+     * @param request       与列表一致的筛选条件（须含 taskCategoryId、type）
      */
     @Transactional(readOnly = true)
     public CollectionTaskNextTaskResponse nextTask(String currentTaskId, CollectionTaskQueryRequest request) {
@@ -275,7 +312,7 @@ public class CollectionTaskService {
         CollectionTaskQueryRequest payload = request == null ? new CollectionTaskQueryRequest() : request;
         requireText(currentTaskId, "currentTaskId 不能为空");
         QueryParts queryParts = buildTaskListQuery(normalizedUserId, normalizedPositionId, payload, true);
-        // 插入在 order by 之前：只取未处理任务，已处理(0410)的当前案不再参与轮询
+        // 必须插在 order by 之前，否则条件会落在排序子句后导致语法错误
         String nextSql = injectBeforeOrderBy(
                 queryParts.baseSql(),
                 " and task.STATUS in ('0300', '0420') ");
@@ -285,10 +322,11 @@ public class CollectionTaskService {
                     null, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
         }
         int currentIndex = taskIds.indexOf(currentTaskId);
+        // 当前任务已不在未处理列表（例如刚保存为 0410）时，从列表头开始取
         String nextTaskId = currentIndex < 0
                 ? taskIds.get(0)
                 : taskIds.get((currentIndex + 1) % taskIds.size());
-        // 仅剩当前任务且已不在未处理列表时不会走到这里；若仍指回自己则视为没有下一条
+        // 环绕后又回到自己，说明队列里没有其它未处理任务
         if (Objects.equals(nextTaskId, currentTaskId)) {
             return new CollectionTaskNextTaskResponse(
                     null, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
@@ -297,7 +335,9 @@ public class CollectionTaskService {
                 nextTaskId, blankToNull(payload.getTaskCategoryId()), blankToNull(payload.getType()));
     }
 
-    /** 在 order by 子句前插入附加条件；无 order by 则追加在末尾。 */
+    /**
+     * 在 SQL 的 order by 之前插入附加 where 条件；无 order by 时追加到末尾。
+     */
     private String injectBeforeOrderBy(String sql, String clause) {
         String normalized = sql == null ? "" : sql;
         int orderAt = normalized.toLowerCase(Locale.ROOT).lastIndexOf(" order by ");
@@ -307,6 +347,10 @@ public class CollectionTaskService {
         return normalized.substring(0, orderAt) + clause + normalized.substring(orderAt);
     }
 
+    /**
+     * 组装转派候选：同案型下的目标队列、队列绑定岗位、岗位下用户。
+     * 未指定目标队列/岗位时，默认当前任务队列及该队列第一个岗位。
+     */
     @Transactional(readOnly = true)
     public CollectionTaskTransferOptionsResponse transferOptions(
             String taskId,
@@ -318,6 +362,7 @@ public class CollectionTaskService {
         if (selectedTaskCategoryId == null) {
             selectedTaskCategoryId = task.taskCategoryId();
         }
+        // 转派目标队列限制在同一案型内，避免跨阶段误转
         List<CollectionTaskTransferOptionDto> categoryOptions = taskCategoryRepository.findAll(Sort.by("taskCategoryId")).stream()
                 .filter(item -> Objects.equals(blankToNull(item.getCaseTypeId()), task.caseTypeId()))
                 .map(item -> new CollectionTaskTransferOptionDto(
@@ -341,6 +386,11 @@ public class CollectionTaskService {
                 userOptions);
     }
 
+    /**
+     * 转派任务到目标队列/岗位/用户。
+     * 目标队列分配方式为 GROUP 时强制清空承办人，只落到岗位池。
+     * 已关闭任务不可转派。
+     */
     @Transactional
     public void transfer(CollectionTaskTransferRequest request) {
         String operator = currentRequestContextService.currentUserId();
@@ -352,6 +402,7 @@ public class CollectionTaskService {
 
         TaskCategory targetCategory = taskCategoryRepository.findById(targetTaskCategoryId)
                 .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "目标任务队列不存在"));
+        // 组分配队列不能指定个人，避免任务挂到个人却不出现在组池
         if ("GROUP".equalsIgnoreCase(blankToNull(targetCategory.getAssignMethod()))) {
             targetUserId = null;
         }
@@ -362,13 +413,14 @@ public class CollectionTaskService {
                 .addValue("userId", targetUserId)
                 .addValue("operator", operator)
                 .addValue("updateTime", Timestamp.valueOf(LocalDateTime.now()));
+        // TH_RU_TASK 无 UPDATE_BY 列，承办人变更体现在 USER_ID / POSITION_ID
         int updated = jdbcTemplate.update("""
                 update TH_RU_TASK
                    set TASK_CATEGORY_ID = :taskCategoryId,
                        POSITION_ID = :positionId,
                        USER_ID = :userId,
                        LAST_UPDATE_TIME = :updateTime,
-                       UPDATE_BY = :operator
+                       HANDLER = :operator
                  where TASK_ID = :taskId
                    and CLOSED_TIME is null
                 """, params);
@@ -377,6 +429,9 @@ public class CollectionTaskService {
         }
     }
 
+    /**
+     * 手工关闭任务：写入关闭时间与关闭人，已关闭任务不可重复关闭。
+     */
     @Transactional
     public void closeManual(CollectionTaskCloseRequest request) {
         String operator = currentRequestContextService.currentUserId();
@@ -396,6 +451,10 @@ public class CollectionTaskService {
         }
     }
 
+    /**
+     * 关闭「关闭类」队列中的任务。
+     * 仅 {@link #CLOSE_CLOSING_CATEGORIES} 内的队列允许调用，否则拒绝。
+     */
     @Transactional
     public void closeClosing(CollectionTaskCloseRequest request) {
         String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
@@ -420,6 +479,12 @@ public class CollectionTaskService {
         }
     }
 
+    /**
+     * 批量提交合同脱敏查看申请。
+     * 同一用户同一合同当日已有申请则记为失败，不中断其余合同处理。
+     *
+     * @return 成功/失败件数及失败明细
+     */
     @Transactional
     public CollectionTaskBatchDesensitizationResponse batchDesensitization(
             CollectionTaskBatchDesensitizationRequest request) {
@@ -443,6 +508,7 @@ public class CollectionTaskService {
         List<String> failMessages = new ArrayList<>();
         for (String contractNo : contractNos) {
             try {
+                // 当日重复申请直接跳过，避免同一合同堆积待审批单
                 if (existsTodayApproval(normalizedUserId, contractNo)) {
                     failCount++;
                     failMessages.add(contractNo + ": 已存在当日申请");
@@ -474,6 +540,10 @@ public class CollectionTaskService {
         return new CollectionTaskBatchDesensitizationResponse(successCount, failCount, failMessages);
     }
 
+    /**
+     * 按岗位汇总可见队列。
+     * 专员岗位额外按片区/逾期天数过滤组任务，并排除部分外包律师队列。
+     */
     private List<CollectionTaskCategoryDto> queryCategories(String userId, String positionId) {
         boolean csUser = isCsUser(positionId);
         String sql;
@@ -481,6 +551,7 @@ public class CollectionTaskService {
                 .addValue("positionId", positionId)
                 .addValue("userId", userId);
         if (csUser) {
+            // 专员：个人任务（含代管）+ 受片区约束的组任务
             sql = """
                     select cat.task_category_id as taskCategoryId,
                            cat.task_category_name_cn as taskCategoryNameCn,
@@ -526,6 +597,7 @@ public class CollectionTaskService {
                      order by decode(task.task_category_id,'PRE_OUTSOC',1,'PRE_LITIGA',2,3)
                     """;
         } else {
+            // 普通岗位：个人任务 + 本岗位组任务池，不做片区过滤
             sql = """
                     select cat.task_category_id as taskCategoryId,
                            cat.task_category_name_cn as taskCategoryNameCn,
@@ -575,6 +647,11 @@ public class CollectionTaskService {
                 .toList();
     }
 
+    /**
+     * 组装任务列表查询：权限 where + 动态筛选 + 排序。
+     *
+     * @param idOnly true 时只查 TASK_ID，供下一条轮询使用
+     */
     private QueryParts buildTaskListQuery(String userId, String positionId, CollectionTaskQueryRequest request, boolean idOnly) {
         String taskCategoryId = requireText(request.getTaskCategoryId(), "taskCategoryId 不能为空");
         String type = requireText(request.getType(), "type 不能为空").toUpperCase(Locale.ROOT);
@@ -587,6 +664,11 @@ public class CollectionTaskService {
         return new QueryParts(base, "", params);
     }
 
+    /**
+     * 任务列表主查询骨架。
+     * USER：本人+岗位下未关闭任务；GROUP：岗位组池；专员 GROUP 再叠加片区权限。
+     * 外访队列额外计算 rowColor，用于列表行底色告警。
+     */
     private String baseSelectSql(String type, boolean csUser, boolean idOnly) {
         String selectColumns = idOnly
                 ? " task.TASK_ID as taskId "
@@ -634,6 +716,7 @@ public class CollectionTaskService {
                     case
                       when :taskCategoryId in ('CFV_FIELD','SME_CFV_FI') then
                         case
+                          -- R：外访联系码超时且可联码超时；Y：仅外访联系码超时；N：正常
                           when nvl((
                             select round(sysdate - max(bcc.create_datetime), 0)
                               from BD_CUST_COLLECTION bcc
@@ -683,6 +766,7 @@ public class CollectionTaskService {
                        and (task.IS_ENTRUSTMENT is null or task.IS_ENTRUSTMENT = 'N')
                     """);
         } else {
+            // 组任务：承办人为空；专员还需通过片区配置
             sql.append("""
                      where task.USER_ID is null
                        and task.TASK_CATEGORY_ID = :taskCategoryId
@@ -701,6 +785,7 @@ public class CollectionTaskService {
         return sql.toString();
     }
 
+    /** 拼接列表动态筛选条件；当事人名称走 BP_MAIN，合同号走外部合同号。 */
     private String buildConditionClause(CollectionTaskQueryRequest request, MapSqlParameterSource params) {
         StringBuilder sql = new StringBuilder();
         addLike(sql, params, "bp.BUSINESS_PARTNER_NME", "bpName", request.getBpName());
@@ -716,6 +801,7 @@ public class CollectionTaskService {
         addEqual(sql, params, "cc.JL_FLAG", "jlFlag", request.getJlFlag());
         addEqual(sql, params, "litiga.LAW_STEP", "lawstep", request.getLawstep());
         String m2RiskLevel = blankToNull(request.getM2RiskLevel());
+        // M2 风险：Y=有值，N=空，其它不筛选
         if ("Y".equalsIgnoreCase(m2RiskLevel)) {
             sql.append(" and (cc.M2_RISK_LEVEL is not null and trim(cc.M2_RISK_LEVEL) <> '') ");
         } else if ("N".equalsIgnoreCase(m2RiskLevel)) {
@@ -724,12 +810,16 @@ public class CollectionTaskService {
         return sql.toString();
     }
 
+    /**
+     * 构建排序：支持双字段排序；未指定时外访队列按创建时间升序，其它降序。
+     */
     private String buildOrderBy(CollectionTaskQueryRequest request) {
         List<String> orders = new ArrayList<>();
         addOrder(orders, request == null ? null : request.getFirstOrderField(), request == null ? null : request.getFirstSort());
         addOrder(orders, request == null ? null : request.getSecondOrderField(), request == null ? null : request.getSecondSort());
         if (orders.isEmpty()) {
             String taskCategoryId = request == null ? null : blankToNull(request.getTaskCategoryId());
+            // 外访队列优先处理更早创建的任务
             if ("CFV_FIELD".equals(taskCategoryId) || "SME_CFV_FI".equals(taskCategoryId)) {
                 orders.add("task.CREATE_TIME asc");
             } else {
@@ -757,6 +847,7 @@ public class CollectionTaskService {
         return total == null ? 0 : total;
     }
 
+    /** Oracle rownum 分页：先截断上界再过滤下界，避免深分页扫全表排序结果。 */
     private List<CollectionTaskListItem> queryTaskPage(String baseSql, String ignoredOrderBy, MapSqlParameterSource params, int page, int size) {
         int startRow = (page - 1) * size;
         int endRow = startRow + size;
@@ -823,6 +914,7 @@ public class CollectionTaskService {
                 asString(row.get("ASSIGNTYPE")));
     }
 
+    /** 加载单条任务办理所需快照；任务不存在时抛业务异常。 */
     private TaskSnapshot loadTaskSnapshot(String taskId) {
         MapSqlParameterSource params = new MapSqlParameterSource().addValue("taskId", taskId);
         try {
@@ -918,6 +1010,10 @@ public class CollectionTaskService {
         }
     }
 
+    /**
+     * 解析工作台动态功能按钮。
+     * 仅类型为任务按钮（T）、SME 标记匹配且案型/队列/岗位层级命中的配置生效；同操作码后者覆盖前者。
+     */
     private List<CollectionTaskOperationDto> resolveOperations(String caseTypeId, String taskCategoryId, String positionId, String smeFlag) {
         List<OperationLink> links = operationLinkRepository.findAll(Sort.by(Sort.Direction.ASC, "buttonOrder", "id"));
         Map<String, OperationDefinition> definitions = operationDefinitionRepository.findAll().stream()
@@ -934,6 +1030,7 @@ public class CollectionTaskService {
             if (!matchesHierarchy(caseTypeId, taskCategoryId, positionId, link.getCaseTypeId(), link.getTaskCategoryId(), link.getPosition())) {
                 continue;
             }
+            // 同 operateCode 后写覆盖前写，保留更靠后（通常更具体）的配置
             selected.put(blankToNull(link.getOperateCode()), link);
         }
         return selected.values().stream()
@@ -948,6 +1045,7 @@ public class CollectionTaskService {
                 .toList();
     }
 
+    /** 解析工作台动态页签，委托统一页签解析服务按案型/队列/岗位/SME 过滤。 */
     private List<CollectionTaskTabPageDto> resolveTabs(String caseTypeId, String taskCategoryId, String positionId, String smeFlag) {
         List<TabPageDto> tabs = tabPageResolveService.resolveTaskTabs(caseTypeId, taskCategoryId, positionId, normalizeSmeFlag(smeFlag));
         return tabs.stream()
@@ -961,6 +1059,9 @@ public class CollectionTaskService {
                 .toList();
     }
 
+    /**
+     * 配置层级匹配：配置侧未填的维度视为通配；已填则必须与当前任务完全一致。
+     */
     private boolean matchesHierarchy(
             String caseTypeId,
             String taskCategoryId,
@@ -971,6 +1072,7 @@ public class CollectionTaskService {
         String caseType = blankToNull(configuredCaseTypeId);
         String taskCategory = blankToNull(configuredTaskCategoryId);
         String position = blankToNull(configuredPositionId);
+        // 三维皆空：全局适用
         if (caseType == null && taskCategory == null && position == null) {
             return true;
         }
@@ -1018,6 +1120,7 @@ public class CollectionTaskService {
                 .toList();
     }
 
+    /** 判断用户当日是否已对该合同提交过脱敏申请。 */
     private boolean existsTodayApproval(String userId, String contractNo) {
         Long count = jdbcTemplate.queryForObject("""
                 select count(1)
@@ -1032,6 +1135,7 @@ public class CollectionTaskService {
         return count != null && count > 0;
     }
 
+    /** 按合同号反查客户名称，供脱敏申请单展示；查不到返回 null。 */
     private String findCustomerName(String contractNo) {
         try {
             return jdbcTemplate.queryForObject("""
@@ -1045,6 +1149,10 @@ public class CollectionTaskService {
         }
     }
 
+    /**
+     * 是否专员岗位：系统参数中的专员角色是否绑定到当前岗位。
+     * 命中后启用片区过滤与车辆导入等专员能力。
+     */
     private boolean isCsUser(String positionId) {
         Long count = jdbcTemplate.queryForObject("""
                 select count(1)
@@ -1059,6 +1167,10 @@ public class CollectionTaskService {
         return count != null && count > 0;
     }
 
+    /**
+     * 专员片区权限片段：区域、逾期天数区间、案型/队列映射及外包诉讼标记需同时满足。
+     * {@code INF_REPAIR_OUT} 片区配置映射到案型 {@code INF_REPAIR}。
+     */
     private String buildRegionCondition(String caseAlias, String taskAlias, String caseTypeAlias, String taskCategoryAlias) {
         return " and " + taskAlias + ".FOLLOW_UP_PS is null "
                 + " and " + caseAlias + ".REGION_CDE in ("
@@ -1130,6 +1242,7 @@ public class CollectionTaskService {
         return null;
     }
 
+    /** SME 标记归一：1/Y 视为 SME，其余视为非 SME（0）。 */
     private String normalizeSmeFlag(String value) {
         return "1".equals(blankToNull(value)) || "Y".equalsIgnoreCase(blankToNull(value)) ? "1" : "0";
     }
@@ -1148,9 +1261,11 @@ public class CollectionTaskService {
         return Long.parseLong(String.valueOf(value));
     }
 
+    /** 列表查询组装结果：完整 SQL、排序片段与命名参数。 */
     private record QueryParts(String baseSql, String orderBy, MapSqlParameterSource params) {
     }
 
+    /** 任务办理页所需的案件/任务摘要快照。 */
     private record TaskSnapshot(
             String taskId,
             String taskCategoryId,
