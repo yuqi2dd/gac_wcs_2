@@ -1,8 +1,27 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
 import ParallelDrawer from '@/features/operate-button/parallel';
 import TransferDrawer from '@/features/operate-button/transfer';
-import { MenuUnfoldOutlined } from '@ant-design/icons';
-import { Alert, App, Button, Drawer, Space } from 'antd';
+import {
+  AppstoreOutlined,
+  CarOutlined,
+  CloseCircleOutlined,
+  DownloadOutlined,
+  ExportOutlined,
+  FlagOutlined,
+  MailOutlined,
+  MessageOutlined,
+  PaperClipOutlined,
+  PartitionOutlined,
+  RightOutlined,
+  SaveOutlined,
+  SwapOutlined,
+  TagOutlined,
+  TeamOutlined,
+  ToolOutlined,
+  UserOutlined,
+} from '@ant-design/icons';
+import { Alert, App, Drawer, List, Space, Typography, theme } from 'antd';
+import type { ReactNode } from 'react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,11 +30,43 @@ type TaskOperationDrawerProps = {
   taskId: string;
   operations: CollectionTaskOperation[];
   onClose: () => void;
+  /** 转发成功后的导航（应对齐 getNextTask，勿刷新已关闭旧任务） */
   onTransferred?: () => Promise<void> | void;
+  /** 并行催收成功后刷新详情（源任务仍打开） */
+  onParallelSaved?: () => Promise<void> | void;
+};
+
+/** 已迁移到新系统的操作码 */
+const MIGRATED_OPERATE_CODES = new Set(['TRANS', 'ASSIST']);
+
+/** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
+const OPERATE_ICON_MAP: Record<string, ReactNode> = {
+  TRANS: <SwapOutlined />,
+  ASSIST: <PartitionOutlined />,
+  SMEASSIST: <PartitionOutlined />,
+  SMS: <MessageOutlined />,
+  LETTER: <MailOutlined />,
+  ATTACH: <PaperClipOutlined />,
+  ATTACHVIEW: <PaperClipOutlined />,
+  STAG_TRANS: <ExportOutlined />,
+  CUST_INFO: <UserOutlined />,
+  SMECSTINFO: <UserOutlined />,
+  STRAW: <TeamOutlined />,
+  FLAG: <FlagOutlined />,
+  EXPORT: <DownloadOutlined />,
+  EXPLITIGA: <DownloadOutlined />,
+  SKIP: <ToolOutlined />,
+  OUTREPAIR: <ToolOutlined />,
+  REPOSS: <CarOutlined />,
+  SMEREPOSS: <CarOutlined />,
+  SAVELITIGA: <SaveOutlined />,
+  CLSLITIGA: <CloseCircleOutlined />,
+  CLSOUT: <CloseCircleOutlined />,
+  MEMO: <TagOutlined />,
 };
 
 /**
- * 任务详情「功能操作」抽屉。
+ * 任务详情「功能操作」抽屉：按 operateCode 分发已迁移按钮。
  */
 const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   open,
@@ -23,9 +74,11 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   operations,
   onClose,
   onTransferred,
+  onParallelSaved,
 }) => {
   const { t } = useTranslation();
   const { message } = App.useApp();
+  const { token } = theme.useToken();
   const [transferOpen, setTransferOpen] = useState(false);
   const [parallelOpen, setParallelOpen] = useState(false);
 
@@ -44,40 +97,89 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const handleTransferSuccess = async () => {
     setTransferOpen(false);
     onClose();
+    // 源任务已关闭，由详情页走 next-task 导航
     await onTransferred?.();
   };
 
   const handleParallelSuccess = async () => {
     setParallelOpen(false);
     onClose();
-    await onTransferred?.();
+    await onParallelSaved?.();
   };
 
   return (
     <>
       <Drawer
-        title={t('功能操作')}
-        width={320}
+        title={
+          <Space size={8}>
+            <span>{t('功能操作')}</span>
+          </Space>
+        }
+        width={180}
         open={open}
         onClose={onClose}
         destroyOnClose
+        styles={{ body: { paddingTop: 8, paddingBottom: 8 } }}
       >
-        <Space direction="vertical" style={{ width: '100%' }}>
-          {operations.length > 0 ? (
-            operations.map((item) => (
-              <Button
-                block
-                key={item.operateCode}
-                icon={<MenuUnfoldOutlined />}
-                onClick={() => handleOperateClick(item.operateCode)}
-              >
-                {item.operateName || item.operateNameEn || item.operateCode}
-              </Button>
-            ))
-          ) : (
-            <Alert showIcon type="info" message={t('当前任务没有可用功能操作。')} />
-          )}
-        </Space>
+        {operations.length > 0 ? (
+          <List
+            dataSource={operations}
+            split={false}
+            renderItem={(item) => {
+              const migrated = MIGRATED_OPERATE_CODES.has(item.operateCode);
+              const label = item.operateName || item.operateNameEn || item.operateCode;
+              return (
+                <List.Item style={{ padding: '6px 0', border: 'none' }}>
+                  <button
+                    type="button"
+                    onClick={() => handleOperateClick(item.operateCode)}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 12,
+                      height: 48,
+                      padding: '0 14px',
+                      border: `${migrated ? '1px solid' : '1px dashed'} ${token.colorBorder}`,
+                      borderRadius: token.borderRadiusLG,
+                      background: migrated ? token.colorBgContainer : token.colorFillAlter,
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: token.borderRadiusSM,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: migrated ? token.colorPrimaryBg : token.colorFillSecondary,
+                        color: migrated ? token.colorPrimary : token.colorTextSecondary,
+                        fontSize: 15,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {OPERATE_ICON_MAP[item.operateCode] ?? <AppstoreOutlined />}
+                    </span>
+                    <Typography.Text
+                      style={{
+                        flex: 1,
+                        fontSize: 14,
+                        color: migrated ? token.colorText : token.colorTextSecondary,
+                      }}
+                    >
+                      {label}
+                    </Typography.Text>
+                  </button>
+                </List.Item>
+              );
+            }}
+          />
+        ) : (
+          <Alert showIcon type="info" message={t('当前任务没有可用功能操作。')} />
+        )}
       </Drawer>
       <TransferDrawer
         open={transferOpen}

@@ -23,7 +23,7 @@ import {
 import { getTaskDetailTabComponent } from '@/features/tab-page/registry';
 import {
   FormOutlined,
-  MenuUnfoldOutlined,
+  AppstoreOutlined
 } from '@ant-design/icons';
 import { PageContainer, ProDescriptions } from '@ant-design/pro-components';
 import { useAccess, useLocation, useNavigate, useParams } from '@umijs/max';
@@ -363,9 +363,10 @@ const CollectionTaskDetailPage: React.FC = () => {
     }
   };
 
+  // 转发成功后源任务已关闭，对齐旧 getNextTask：跳下一任务或回列表
   const handleTransferred = async () => {
     setOperationOpen(false);
-    await loadDetail();
+    await handleNext();
   };
 
   return (
@@ -398,7 +399,7 @@ const CollectionTaskDetailPage: React.FC = () => {
           <div className={styles.floatingAction} style={{ top: floatingTop.operation }}>
             <Button
               className={styles.floatingButton}
-              icon={<MenuUnfoldOutlined />}
+              icon={<AppstoreOutlined />}
               onPointerDown={(event) => startDragging('operation', event)}
               onMouseUp={stopClickAfterDrag}
               onClick={() => setOperationOpen(true)}
@@ -424,6 +425,7 @@ const CollectionTaskDetailPage: React.FC = () => {
             operations={detail.operations ?? []}
             onClose={() => setOperationOpen(false)}
             onTransferred={handleTransferred}
+            onParallelSaved={() => loadDetail()}
           />
           <CollectionActionDrawer
             detail={detail}

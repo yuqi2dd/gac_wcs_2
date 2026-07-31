@@ -1,11 +1,11 @@
 import {
   getCollectionTaskTransferOptions,
   transferCollectionTask,
-} from '@/features/case-manager/collection-tasks/api';
+} from './api';
 import type {
   CollectionTaskTransferOption,
   CollectionTaskTransferOptionsResponse,
-} from '@/features/case-manager/collection-tasks/types';
+} from './types';
 import { App, Button, Drawer, Form, Select, Space } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +23,11 @@ const toSelectOptions = (items: CollectionTaskTransferOption[] | undefined) =>
     value: item.value,
   }));
 
+/**
+ * 任务详情「转发」抽屉。
+ * 对齐旧 casetransfer.jsp：级联选择目标队列/岗位/用户后关旧建新；
+ * USER 队列必选人（有用户候选），GROUP 不选人；提交携带 lastUpdateTime 做乐观锁。
+ */
 const TransferDrawer: React.FC<TransferDrawerProps> = ({ open, taskId, onClose, onSuccess }) => {
   const { t } = useTranslation();
   const { message } = App.useApp();
@@ -41,20 +46,15 @@ const TransferDrawer: React.FC<TransferDrawerProps> = ({ open, taskId, onClose, 
   );
   const positionOptions = useMemo(() => toSelectOptions(options?.positions), [options?.positions]);
   const userOptions = useMemo(() => toSelectOptions(options?.users), [options?.users]);
+  // GROUP 队列后端返回空用户列表；有候选则视为 USER 必选
+  const userRequired = (options?.users?.length ?? 0) > 0;
 
-  const syncFormValues = (
-    response: CollectionTaskTransferOptionsResponse,
-    preferredUserId?: string,
-  ) => {
-    const nextUserId =
-      preferredUserId && response.users.some((item) => item.value === preferredUserId)
-        ? preferredUserId
-        : undefined;
-
+  const syncFormValues = (response: CollectionTaskTransferOptionsResponse) => {
+    const isUserAssign = response.users.length > 0;
     form.setFieldsValue({
       targetTaskCategoryId: response.selectedTaskCategoryId || undefined,
       targetPositionId: response.selectedPositionId || undefined,
-      targetUserId: nextUserId,
+      targetUserId: isUserAssign ? response.users[0]?.value : undefined,
     });
   };
 
@@ -106,6 +106,10 @@ const TransferDrawer: React.FC<TransferDrawerProps> = ({ open, taskId, onClose, 
       message.warning(t('目标任务队列下没有可转发的岗位。'));
       return;
     }
+    if (!options?.lastUpdateTime) {
+      message.warning(t('任务状态已变化，请重新打开转发'));
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -113,7 +117,8 @@ const TransferDrawer: React.FC<TransferDrawerProps> = ({ open, taskId, onClose, 
         taskId,
         targetTaskCategoryId: values.targetTaskCategoryId!,
         targetPositionId: values.targetPositionId!,
-        ...(values.targetUserId ? { targetUserId: values.targetUserId } : {}),
+        lastUpdateTime: options.lastUpdateTime,
+        ...(userRequired && values.targetUserId ? { targetUserId: values.targetUserId } : {}),
       });
       message.success(t('任务转发成功'));
       onClose();
@@ -166,12 +171,22 @@ const TransferDrawer: React.FC<TransferDrawerProps> = ({ open, taskId, onClose, 
             onChange={(value) => void handlePositionChange(value)}
           />
         </Form.Item>
-        <Form.Item label={t('目标用户')} name="targetUserId">
+        <Form.Item
+          label={t('目标用户')}
+          name="targetUserId"
+          rules={userRequired ? [{ required: true, message: t('请选择目标用户') }] : undefined}
+        >
           <Select
-            allowClear
-            placeholder={userOptions.length > 0 ? t('请选择') : t('该岗位下没有可选用户')}
+            allowClear={!userRequired}
+            placeholder={
+              userRequired
+                ? userOptions.length > 0
+                  ? t('请选择')
+                  : t('该岗位下没有可选用户')
+                : t('当前目标队列无需指定处理人')
+            }
             options={userOptions}
-            disabled={positionOptions.length === 0}
+            disabled={!userRequired || positionOptions.length === 0}
           />
         </Form.Item>
       </Form>

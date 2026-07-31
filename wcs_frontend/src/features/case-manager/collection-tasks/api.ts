@@ -11,8 +11,6 @@ import type {
   CollectionTaskNextTaskResponse,
   CollectionTaskQueryRequest,
   CollectionTaskQueryResponse,
-  CollectionTaskTransferOptionsResponse,
-  CollectionTaskTransferRequest,
 } from './types';
 
 export const queryCollectionTasks = (payload: CollectionTaskQueryRequest) =>
@@ -44,25 +42,6 @@ export const getNextCollectionTask = (
       params: { currentTaskId },
     },
   );
-
-export const getCollectionTaskTransferOptions = (
-  taskId: string,
-  targetTaskCategoryId?: string,
-  targetPositionId?: string,
-) =>
-  getApi<CollectionTaskTransferOptionsResponse>(
-    '/case-manager/collection-tasks/transfer-options',
-    {
-      params: {
-        taskId,
-        ...(targetTaskCategoryId ? { targetTaskCategoryId } : {}),
-        ...(targetPositionId ? { targetPositionId } : {}),
-      },
-    },
-  );
-
-export const transferCollectionTask = (payload: CollectionTaskTransferRequest) =>
-  postApi<void>('/case-manager/collection-tasks/transfer', payload);
 
 export const closeManualCollectionTask = (taskId: string) =>
   postApi<void>('/case-manager/collection-tasks/close-manual', { taskId });

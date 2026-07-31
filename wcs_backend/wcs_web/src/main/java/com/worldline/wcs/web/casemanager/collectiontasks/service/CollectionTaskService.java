@@ -3,12 +3,10 @@ package com.worldline.wcs.web.casemanager.collectiontasks.service;
 import com.worldline.wcs.base.model.WcsException;
 import com.worldline.wcs.base.jpa.operationlink.OperationDefinition;
 import com.worldline.wcs.base.jpa.operationlink.OperationLink;
-import com.worldline.wcs.base.jpa.categoryposition.TaskCategoryPosition;
 import com.worldline.wcs.base.jpa.operationlink.OperationDefinitionRepository;
 import com.worldline.wcs.base.jpa.operationlink.OperationLinkRepository;
 import com.worldline.wcs.web.bizparameters.tabpagelink.dto.TabPageDto;
 import com.worldline.wcs.web.bizparameters.tabpagelink.service.TabPageResolveService;
-import com.worldline.wcs.base.jpa.taskcategory.TaskCategory;
 import com.worldline.wcs.base.jpa.taskcategory.TaskCategoryRepository;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
@@ -22,23 +20,16 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskOpera
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQueryRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskQueryResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTabPageDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionDto;
-import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferOptionsResponse;
-import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTransferRequest;
 import com.worldline.wcs.web.context.CurrentRequestContextService;
-import com.worldline.wcs.base.jpa.categoryposition.CategoryPositionRepository;
 import com.worldline.wcs.base.jpa.system.Position;
 import com.worldline.wcs.base.jpa.system.User;
-import com.worldline.wcs.base.jpa.system.UserPosition;
 import com.worldline.wcs.base.jpa.system.PositionRepository;
 import com.worldline.wcs.base.jpa.system.RolePositionRepository;
-import com.worldline.wcs.base.jpa.system.UserPositionRepository;
 import com.worldline.wcs.base.jpa.system.UserRepository;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -57,10 +48,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 /**
- * 任务处理核心服务：队列概览、任务列表/详情、下一条、转派、关闭与批量脱敏。
+ * 任务处理核心服务：队列概览、任务列表/详情、下一条、关闭与批量脱敏。
  * <p>
  * 列表与计数依赖 Oracle SQL（岗位/USER|GROUP/区域权限较复杂），写操作直接更新 {@code TH_RU_TASK}。
- * 当前登录用户与岗位一律取自 {@link CurrentRequestContextService}。
+ * 转发见 {@link TransferService}；当前登录用户与岗位一律取自 {@link CurrentRequestContextService}。
  */
 @Service
 public class CollectionTaskService {
@@ -94,9 +85,7 @@ public class CollectionTaskService {
     private final TaskCategoryRepository taskCategoryRepository;
     private final PositionRepository positionRepository;
     private final UserRepository userRepository;
-    private final UserPositionRepository userPositionRepository;
     private final RolePositionRepository rolePositionRepository;
-    private final CategoryPositionRepository categoryPositionRepository;
     private final OperationLinkRepository operationLinkRepository;
     private final OperationDefinitionRepository operationDefinitionRepository;
     private final TabPageResolveService tabPageResolveService;
@@ -107,9 +96,7 @@ public class CollectionTaskService {
             TaskCategoryRepository taskCategoryRepository,
             PositionRepository positionRepository,
             UserRepository userRepository,
-            UserPositionRepository userPositionRepository,
             RolePositionRepository rolePositionRepository,
-            CategoryPositionRepository categoryPositionRepository,
             OperationLinkRepository operationLinkRepository,
             OperationDefinitionRepository operationDefinitionRepository,
             TabPageResolveService tabPageResolveService,
@@ -118,9 +105,7 @@ public class CollectionTaskService {
         this.taskCategoryRepository = taskCategoryRepository;
         this.positionRepository = positionRepository;
         this.userRepository = userRepository;
-        this.userPositionRepository = userPositionRepository;
         this.rolePositionRepository = rolePositionRepository;
-        this.categoryPositionRepository = categoryPositionRepository;
         this.operationLinkRepository = operationLinkRepository;
         this.operationDefinitionRepository = operationDefinitionRepository;
         this.tabPageResolveService = tabPageResolveService;
@@ -345,88 +330,6 @@ public class CollectionTaskService {
             return normalized + clause;
         }
         return normalized.substring(0, orderAt) + clause + normalized.substring(orderAt);
-    }
-
-    /**
-     * 组装转派候选：同案型下的目标队列、队列绑定岗位、岗位下用户。
-     * 未指定目标队列/岗位时，默认当前任务队列及该队列第一个岗位。
-     */
-    @Transactional(readOnly = true)
-    public CollectionTaskTransferOptionsResponse transferOptions(
-            String taskId,
-            String targetTaskCategoryId,
-            String targetPositionId) {
-        currentRequestContextService.current();
-        TaskSnapshot task = loadTaskSnapshot(requireText(taskId, "taskId 不能为空"));
-        String selectedTaskCategoryId = blankToNull(targetTaskCategoryId);
-        if (selectedTaskCategoryId == null) {
-            selectedTaskCategoryId = task.taskCategoryId();
-        }
-        // 转派目标队列限制在同一案型内，避免跨阶段误转
-        List<CollectionTaskTransferOptionDto> categoryOptions = taskCategoryRepository.findAll(Sort.by("taskCategoryId")).stream()
-                .filter(item -> Objects.equals(blankToNull(item.getCaseTypeId()), task.caseTypeId()))
-                .map(item -> new CollectionTaskTransferOptionDto(
-                        blankToNull(item.getTaskCategoryId()),
-                        blankToNull(item.getTaskCategoryNameCn()),
-                        blankToNull(item.getTaskCategoryNameEn())))
-                .toList();
-        List<CollectionTaskTransferOptionDto> positionOptions = loadPositionsByTaskCategory(selectedTaskCategoryId);
-        String selectedPosition = blankToNull(targetPositionId);
-        if (selectedPosition == null && !positionOptions.isEmpty()) {
-            selectedPosition = positionOptions.get(0).value();
-        }
-        List<CollectionTaskTransferOptionDto> userOptions = loadUsersByPosition(selectedPosition);
-        return new CollectionTaskTransferOptionsResponse(
-                taskId,
-                task.taskCategoryId(),
-                selectedTaskCategoryId,
-                selectedPosition,
-                categoryOptions,
-                positionOptions,
-                userOptions);
-    }
-
-    /**
-     * 转派任务到目标队列/岗位/用户。
-     * 目标队列分配方式为 GROUP 时强制清空承办人，只落到岗位池。
-     * 已关闭任务不可转派。
-     */
-    @Transactional
-    public void transfer(CollectionTaskTransferRequest request) {
-        String operator = currentRequestContextService.currentUserId();
-        currentRequestContextService.currentPositionId();
-        String taskId = requireText(request == null ? null : request.getTaskId(), "taskId 不能为空");
-        String targetTaskCategoryId = requireText(request == null ? null : request.getTargetTaskCategoryId(), "目标任务队列不能为空");
-        String targetPositionId = requireText(request == null ? null : request.getTargetPositionId(), "目标岗位不能为空");
-        String targetUserId = blankToNull(request == null ? null : request.getTargetUserId());
-
-        TaskCategory targetCategory = taskCategoryRepository.findById(targetTaskCategoryId)
-                .orElseThrow(() -> new WcsException("TASK_CATEGORY_NOT_FOUND", "目标任务队列不存在"));
-        // 组分配队列不能指定个人，避免任务挂到个人却不出现在组池
-        if ("GROUP".equalsIgnoreCase(blankToNull(targetCategory.getAssignMethod()))) {
-            targetUserId = null;
-        }
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("taskId", taskId)
-                .addValue("taskCategoryId", targetTaskCategoryId)
-                .addValue("positionId", targetPositionId)
-                .addValue("userId", targetUserId)
-                .addValue("operator", operator)
-                .addValue("updateTime", Timestamp.valueOf(LocalDateTime.now()));
-        // TH_RU_TASK 无 UPDATE_BY 列，承办人变更体现在 USER_ID / POSITION_ID
-        int updated = jdbcTemplate.update("""
-                update TH_RU_TASK
-                   set TASK_CATEGORY_ID = :taskCategoryId,
-                       POSITION_ID = :positionId,
-                       USER_ID = :userId,
-                       LAST_UPDATE_TIME = :updateTime,
-                       HANDLER = :operator
-                 where TASK_ID = :taskId
-                   and CLOSED_TIME is null
-                """, params);
-        if (updated == 0) {
-            throw new WcsException("COLLECTION_TASK_NOT_FOUND", "任务不存在或已关闭");
-        }
     }
 
     /**
@@ -1083,41 +986,6 @@ public class CollectionTaskService {
             return false;
         }
         return position == null || Objects.equals(position, blankToNull(positionId));
-    }
-
-    private List<CollectionTaskTransferOptionDto> loadPositionsByTaskCategory(String taskCategoryId) {
-        if (!StringUtils.hasText(taskCategoryId)) {
-            return List.of();
-        }
-        List<TaskCategoryPosition> mappings = categoryPositionRepository.findByTaskCategoryIdOrderByPositionId(taskCategoryId);
-        Map<String, Position> positions = positionRepository.findAllById(mappings.stream().map(TaskCategoryPosition::getPositionId).toList()).stream()
-                .collect(Collectors.toMap(Position::getPositionId, Function.identity(), (left, right) -> left));
-        return mappings.stream()
-                .map(mapping -> positions.get(mapping.getPositionId()))
-                .filter(Objects::nonNull)
-                .sorted(Comparator.comparing(position -> blankToNull(position.getPositionId())))
-                .map(position -> new CollectionTaskTransferOptionDto(
-                        blankToNull(position.getPositionId()),
-                        blankToNull(position.getPositionName()),
-                        blankToNull(position.getPositionNameEn())))
-                .toList();
-    }
-
-    private List<CollectionTaskTransferOptionDto> loadUsersByPosition(String positionId) {
-        if (!StringUtils.hasText(positionId)) {
-            return List.of();
-        }
-        List<UserPosition> userPositions = userPositionRepository.findByPositionIdOrderByUserId(positionId);
-        Map<String, User> users = userRepository.findAllById(userPositions.stream().map(UserPosition::getUserId).toList()).stream()
-                .collect(Collectors.toMap(User::getUserId, Function.identity(), (left, right) -> left));
-        return userPositions.stream()
-                .map(item -> users.get(item.getUserId()))
-                .filter(Objects::nonNull)
-                .map(user -> new CollectionTaskTransferOptionDto(
-                        blankToNull(user.getUserId()),
-                        firstNonBlank(user.getUserNameCn(), user.getUserNameEn(), user.getUserId()),
-                        blankToNull(user.getUserNameEn())))
-                .toList();
     }
 
     /** 判断用户当日是否已对该合同提交过脱敏申请。 */

@@ -21,6 +21,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportSe
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionActionService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionParallelService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.TransferService;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -43,16 +44,19 @@ public class CollectionTaskController {
     private final CollectionTaskService collectionTaskService;
     private final CollectionActionService collectionActionService;
     private final CollectionParallelService collectionParallelService;
+    private final TransferService transferService;
     private final CarInfoImportService carInfoImportService;
 
     public CollectionTaskController(
             CollectionTaskService collectionTaskService,
             CollectionActionService collectionActionService,
             CollectionParallelService collectionParallelService,
+            TransferService transferService,
             CarInfoImportService carInfoImportService) {
         this.collectionTaskService = collectionTaskService;
         this.collectionActionService = collectionActionService;
         this.collectionParallelService = collectionParallelService;
+        this.transferService = transferService;
         this.carInfoImportService = carInfoImportService;
     }
 
@@ -101,17 +105,23 @@ public class CollectionTaskController {
         return ApiResponse.ok(collectionTaskService.nextTask(currentTaskId, request));
     }
 
+    /**
+     * 转发弹窗候选项（对齐旧 PreTransfer / QueryPosition / QueryUser）。
+     */
     @GetMapping("/transfer-options")
     public ApiResponse<CollectionTaskTransferOptionsResponse> transferOptions(
             @RequestParam("taskId") String taskId,
             @RequestParam(value = "targetTaskCategoryId", required = false) String targetTaskCategoryId,
             @RequestParam(value = "targetPositionId", required = false) String targetPositionId) {
-        return ApiResponse.ok(collectionTaskService.transferOptions(taskId, targetTaskCategoryId, targetPositionId));
+        return ApiResponse.ok(transferService.transferOptions(taskId, targetTaskCategoryId, targetPositionId));
     }
 
+    /**
+     * 执行任务转发：关旧建新（对齐旧 Transfer / transferCase）。
+     */
     @PostMapping("/transfer")
     public ApiResponse<Void> transfer(@RequestBody CollectionTaskTransferRequest request) {
-        collectionTaskService.transfer(request);
+        transferService.transfer(request);
         return ApiResponse.ok();
     }
 

@@ -174,29 +174,6 @@ export type CollectionTaskNextTaskResponse = {
   type?: string | null;
 };
 
-export type CollectionTaskTransferOption = {
-  value: string;
-  label?: string | null;
-  labelEn?: string | null;
-};
-
-export type CollectionTaskTransferOptionsResponse = {
-  taskId: string;
-  currentTaskCategoryId?: string | null;
-  selectedTaskCategoryId?: string | null;
-  selectedPositionId?: string | null;
-  taskCategories: CollectionTaskTransferOption[];
-  positions: CollectionTaskTransferOption[];
-  users: CollectionTaskTransferOption[];
-};
-
-export type CollectionTaskTransferRequest = {
-  taskId: string;
-  targetTaskCategoryId: string;
-  targetPositionId: string;
-  targetUserId?: string;
-};
-
 export type CollectionTaskBatchDesensitizationResponse = {
   successCount: number;
   failCount: number;
