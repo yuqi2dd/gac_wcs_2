@@ -54,6 +54,8 @@ wcs:
       password: ${WCS_BOOTSTRAP_ADMIN_PASSWORD:admin}
   attachments:
     base-path: ${WCS_ATTACHMENTS_BASE_PATH:./data/wcs_attachments}
+  letter:
+    output-path: ${WCS_LETTER_OUTPUT_PATH:./data/wcs_letter}
   system-param:
     cache:
       enabled: ${WCS_SYSTEM_PARAM_CACHE_ENABLED:true}

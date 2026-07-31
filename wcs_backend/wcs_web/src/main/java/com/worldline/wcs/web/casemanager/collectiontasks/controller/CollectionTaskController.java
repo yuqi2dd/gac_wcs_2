@@ -7,6 +7,11 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionReq
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionActionResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionParallelOptionsResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionParallelRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionLetterOptionsResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionLetterRequest;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionLetterSendResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionSmsOptionsResponse;
+import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionSmsRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationRequest;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskBatchDesensitizationResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskCategoryDto;
@@ -20,9 +25,12 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionTaskTrans
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CarInfoImportService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionActionService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionParallelService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionLetterService;
+import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionSmsService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.CollectionTaskService;
 import com.worldline.wcs.web.casemanager.collectiontasks.service.TransferService;
 import java.util.List;
+import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,6 +52,8 @@ public class CollectionTaskController {
     private final CollectionTaskService collectionTaskService;
     private final CollectionActionService collectionActionService;
     private final CollectionParallelService collectionParallelService;
+    private final CollectionSmsService collectionSmsService;
+    private final CollectionLetterService collectionLetterService;
     private final TransferService transferService;
     private final CarInfoImportService carInfoImportService;
 
@@ -51,11 +61,15 @@ public class CollectionTaskController {
             CollectionTaskService collectionTaskService,
             CollectionActionService collectionActionService,
             CollectionParallelService collectionParallelService,
+            CollectionSmsService collectionSmsService,
+            CollectionLetterService collectionLetterService,
             TransferService transferService,
             CarInfoImportService carInfoImportService) {
         this.collectionTaskService = collectionTaskService;
         this.collectionActionService = collectionActionService;
         this.collectionParallelService = collectionParallelService;
+        this.collectionSmsService = collectionSmsService;
+        this.collectionLetterService = collectionLetterService;
         this.transferService = transferService;
         this.carInfoImportService = carInfoImportService;
     }
@@ -147,6 +161,54 @@ public class CollectionTaskController {
             @RequestBody CollectionParallelRequest request) {
         collectionParallelService.parallel(taskId, request);
         return ApiResponse.ok();
+    }
+
+    /**
+     * 短信弹窗候选项与预览（对齐旧 CCSMS.PreSendSMS / ChangeUser）。
+     */
+    @GetMapping("/{taskId}/sms-options")
+    public ApiResponse<CollectionSmsOptionsResponse> smsOptions(
+            @PathVariable("taskId") String taskId,
+            @RequestParam(value = "templateId", required = false) String templateId,
+            @RequestParam(value = "receiverKey", required = false) String receiverKey) {
+        return ApiResponse.ok(collectionSmsService.smsOptions(taskId, templateId, receiverKey));
+    }
+
+    /**
+     * 人工发送短信（对齐旧 CCSMS.SendSMS）。
+     */
+    @PostMapping("/{taskId}/sms")
+    public ApiResponse<Void> sendSms(
+            @PathVariable("taskId") String taskId, @RequestBody CollectionSmsRequest request) {
+        collectionSmsService.sendSms(taskId, request);
+        return ApiResponse.ok();
+    }
+
+    /**
+     * 信函弹窗候选项（对齐旧 CCLetter.PreSendLetter）。
+     */
+    @GetMapping("/{taskId}/letter-options")
+    public ApiResponse<CollectionLetterOptionsResponse> letterOptions(
+            @PathVariable("taskId") String taskId) {
+        return ApiResponse.ok(collectionLetterService.letterOptions(taskId));
+    }
+
+    /**
+     * 人工发送信函：生成 docx 落盘（对齐旧 CCLetter.SendLetter / exportLetterDoc）。
+     */
+    @PostMapping("/{taskId}/letter")
+    public ApiResponse<CollectionLetterSendResponse> sendLetter(
+            @PathVariable("taskId") String taskId, @RequestBody CollectionLetterRequest request) {
+        return ApiResponse.ok(collectionLetterService.sendLetter(taskId, request));
+    }
+
+    /**
+     * 下载已生成的信函文件（相对路径须位于 letter output-path 下）。
+     */
+    @GetMapping("/{taskId}/letter/download")
+    public ResponseEntity<Resource> downloadLetter(
+            @PathVariable("taskId") String taskId, @RequestParam("file") String file) {
+        return collectionLetterService.downloadLetter(taskId, file);
     }
 
     @PostMapping("/close-manual")

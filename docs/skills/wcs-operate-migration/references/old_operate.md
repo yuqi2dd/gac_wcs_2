@@ -1,7 +1,7 @@
 OPERATE_CODE	OPERATE_NAME	OPERATE_NAME_EN	OPERATE_SCRIPT	BUTTON_ICON	DISPLAY_FLAG	OPENWIN_TARGET	OBJECT_NAME	OBJECT_EVENT	NOTES
 TRANS	转发	Transfer	[NULL]	trans.png	0	base/task/casetransfer.jsp	TaskManager	PreTransfer	已对齐 transferCase（关旧建新）；日志 docs/operate_migration_logs/TRANS_转发_transfer.md
-SMS	短信	SMS	[NULL]	Letter.png	0	collection/cases/actions/SMS.jsp	CCSMS	PreSendSMS	
-LETTER	信函	Letter	[NULL]	cust_info.png	0	collection/cases/actions/Letter.jsp	CCLetter	PreSendLetter	
+SMS	短信	SMS	[NULL]	Letter.png	0	collection/cases/actions/SMS.jsp	CCSMS	PreSendSMS	已迁；日志 docs/operate_migration_logs/SMS_短信_sms.md
+LETTER	信函	Letter	[NULL]	cust_info.png	0	collection/cases/actions/Letter.jsp	CCLetter	PreSendLetter	已迁；日志 docs/operate_migration_logs/LETTER_信函_letter.md
 ATTACH	附件	Attached	[NULL]	attach.png	0	collection/cases/actions/AttachmentInfo.jsp	Attachment	PreUpload	
 STAG_TRANS	转阶段申请	Stage Transfer	[NULL]	cust_info.png	0	base/task/stagetransfer.jsp	StageTransfer	PreStageTransfer	
 CUST_INFO	客户信息维护	Custmer Info.	[NULL]	cust_info.png	0	base/customerInfo/customerInfoAlter.jsp	CustomerInfo	CustomerInfoView	

@@ -426,6 +426,7 @@ const CollectionTaskDetailPage: React.FC = () => {
             onClose={() => setOperationOpen(false)}
             onTransferred={handleTransferred}
             onParallelSaved={() => loadDetail()}
+            onOperateSaved={() => loadDetail()}
           />
           <CollectionActionDrawer
             detail={detail}

@@ -103,6 +103,8 @@ Use these as templates when adding the next button:
 |---|---|---|
 | `TRANS` | `operate-button/transfer` | `transfer-options` / `transfer` |
 | `ASSIST` | `operate-button/parallel` | `{taskId}/parallel-options` / `{taskId}/parallel` |
+| `SMS` | `operate-button/sms` | `{taskId}/sms-options` / `{taskId}/sms` |
+| `LETTER` | `operate-button/letter` | `{taskId}/letter-options` / `{taskId}/letter` / `{taskId}/letter/download` |
 
 Explicitly deferred until a dedicated pass: `SMEASSIST`（审批流 `PARALLEL_COLL`）and any code whose `OPERATE_SCRIPT` still points at unmigrated host-page JS.
 

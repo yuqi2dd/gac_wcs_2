@@ -1,5 +1,7 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
+import LetterDrawer from '@/features/operate-button/letter';
 import ParallelDrawer from '@/features/operate-button/parallel';
+import SmsDrawer from '@/features/operate-button/sms';
 import TransferDrawer from '@/features/operate-button/transfer';
 import {
   AppstoreOutlined,
@@ -34,10 +36,12 @@ type TaskOperationDrawerProps = {
   onTransferred?: () => Promise<void> | void;
   /** 并行催收成功后刷新详情（源任务仍打开） */
   onParallelSaved?: () => Promise<void> | void;
+  /** 短信/信函等操作成功后刷新详情（源任务仍打开） */
+  onOperateSaved?: () => Promise<void> | void;
 };
 
 /** 已迁移到新系统的操作码 */
-const MIGRATED_OPERATE_CODES = new Set(['TRANS', 'ASSIST']);
+const MIGRATED_OPERATE_CODES = new Set(['TRANS', 'ASSIST', 'SMS', 'LETTER']);
 
 /** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
 const OPERATE_ICON_MAP: Record<string, ReactNode> = {
@@ -75,12 +79,15 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   onClose,
   onTransferred,
   onParallelSaved,
+  onOperateSaved,
 }) => {
   const { t } = useTranslation();
   const { message } = App.useApp();
   const { token } = theme.useToken();
   const [transferOpen, setTransferOpen] = useState(false);
   const [parallelOpen, setParallelOpen] = useState(false);
+  const [smsOpen, setSmsOpen] = useState(false);
+  const [letterOpen, setLetterOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
@@ -89,6 +96,14 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     }
     if (operateCode === 'ASSIST') {
       setParallelOpen(true);
+      return;
+    }
+    if (operateCode === 'SMS') {
+      setSmsOpen(true);
+      return;
+    }
+    if (operateCode === 'LETTER') {
+      setLetterOpen(true);
       return;
     }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
@@ -105,6 +120,18 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     setParallelOpen(false);
     onClose();
     await onParallelSaved?.();
+  };
+
+  const handleSmsSuccess = async () => {
+    setSmsOpen(false);
+    onClose();
+    await onOperateSaved?.();
+  };
+
+  const handleLetterSuccess = async () => {
+    setLetterOpen(false);
+    onClose();
+    await onOperateSaved?.();
   };
 
   return (
@@ -192,6 +219,18 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setParallelOpen(false)}
         onSuccess={handleParallelSuccess}
+      />
+      <SmsDrawer
+        open={smsOpen}
+        taskId={taskId}
+        onClose={() => setSmsOpen(false)}
+        onSuccess={handleSmsSuccess}
+      />
+      <LetterDrawer
+        open={letterOpen}
+        taskId={taskId}
+        onClose={() => setLetterOpen(false)}
+        onSuccess={handleLetterSuccess}
       />
     </>
   );

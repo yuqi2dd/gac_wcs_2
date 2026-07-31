@@ -46,6 +46,8 @@ wcs:
       password: admin
   attachments:
     base-path: ./target/test-attachments
+  letter:
+    output-path: ./target/test-letter
 
 springdoc:
   api-docs:

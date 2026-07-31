@@ -22,7 +22,7 @@ public class CaseSumSms {
     @Column(name = "GENDER_STS", length = 4)
     private String genderSts;
 
-@Column(name = "TOTAL_OD_AMT")
+    @Column(name = "TOTAL_OD_AMT")
     private Double totalOdAmt;
 
     @Column(name = "CONTRACT_NO", length = 20)
@@ -31,7 +31,11 @@ public class CaseSumSms {
     @Column(name = "PAYMENT_DD", length = 2)
     private String paymentDd;
 
-    @Column(name = "accountNbr", length = 2)
+    /**
+     * 库列名为 ACCOUNTNBR（旧 hbm 写作 accountNbr）。
+     * 勿写成 accountNbr，否则 Spring 命名策略会转成 ACCOUNT_NBR 触发 ORA-00904。
+     */
+    @Column(name = "ACCOUNTNBR", length = 2)
     private String accountNbr;
 
     public String getCaseId() {
