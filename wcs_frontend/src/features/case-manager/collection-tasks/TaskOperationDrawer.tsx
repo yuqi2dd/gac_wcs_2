@@ -4,6 +4,7 @@ import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
 import LetterDrawer from '@/features/operate-button/letter';
 import ParallelDrawer from '@/features/operate-button/parallel';
 import SmsDrawer from '@/features/operate-button/sms';
+import StageTransferDrawer from '@/features/operate-button/stage-transfer';
 import TransferDrawer from '@/features/operate-button/transfer';
 import {
   AppstoreOutlined,
@@ -50,6 +51,7 @@ const MIGRATED_OPERATE_CODES = new Set([
   'LETTER',
   'ATTACH',
   'ATTACHVIEW',
+  'STAG_TRANS',
 ]);
 
 /** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
@@ -99,6 +101,7 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const [letterOpen, setLetterOpen] = useState(false);
   const [attachOpen, setAttachOpen] = useState(false);
   const [attachMode, setAttachMode] = useState<AttachDrawerMode>('edit');
+  const [stageTransferOpen, setStageTransferOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
@@ -127,6 +130,10 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
       setAttachOpen(true);
       return;
     }
+    if (operateCode === 'STAG_TRANS') {
+      setStageTransferOpen(true);
+      return;
+    }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
   };
 
@@ -153,6 +160,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     setLetterOpen(false);
     onClose();
     await onOperateSaved?.();
+  };
+
+  /** 申请成功仅关弹窗，不刷新详情、不 getNextTask（对齐旧 closeDialog） */
+  const handleStageTransferSuccess = async () => {
+    setStageTransferOpen(false);
+    onClose();
   };
 
   return (
@@ -258,6 +271,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         mode={attachMode}
         onClose={() => setAttachOpen(false)}
+      />
+      <StageTransferDrawer
+        open={stageTransferOpen}
+        taskId={taskId}
+        onClose={() => setStageTransferOpen(false)}
+        onSuccess={handleStageTransferSuccess}
       />
     </>
   );

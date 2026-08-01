@@ -51,7 +51,8 @@ import org.springframework.util.StringUtils;
  * 任务处理核心服务：队列概览、任务列表/详情、下一条、关闭与批量脱敏。
  * <p>
  * 列表与计数依赖 Oracle SQL（岗位/USER|GROUP/区域权限较复杂），写操作直接更新 {@code TH_RU_TASK}。
- * 转发见 {@link TransferService}；当前登录用户与岗位一律取自 {@link CurrentRequestContextService}。
+ * 转发见 {@link com.worldline.wcs.web.casemanager.transfer.service.TransferService}；
+ * 当前登录用户与岗位一律取自 {@link CurrentRequestContextService}。
  */
 @Service
 public class CollectionTaskService {
