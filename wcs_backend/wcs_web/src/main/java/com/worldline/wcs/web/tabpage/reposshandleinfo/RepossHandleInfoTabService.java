@@ -58,7 +58,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.ContentDisposition;
+import com.worldline.wcs.web.support.HttpContentDispositions;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -463,11 +463,12 @@ public class RepossHandleInfoTabService {
         }
         try {
             Resource resource = new UrlResource(path.toUri());
+            String downloadName = StringUtils.hasText(attachment.getRealName())
+                    ? attachment.getRealName()
+                    : attachment.getFileName();
             return ResponseEntity.ok()
                     .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                    .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
-                            .filename(StringUtils.hasText(attachment.getRealName()) ? attachment.getRealName() : attachment.getFileName())
-                            .build().toString())
+                    .header(HttpHeaders.CONTENT_DISPOSITION, HttpContentDispositions.attachment(downloadName))
                     .body(resource);
         } catch (MalformedURLException ex) {
             throw new WcsException("ATTACHMENT_DOWNLOAD_FAILED", "附件下载失败",ex);

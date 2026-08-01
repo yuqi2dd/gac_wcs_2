@@ -19,6 +19,7 @@ import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionLetterReq
 import com.worldline.wcs.web.casemanager.collectiontasks.dto.CollectionLetterSendResponse;
 import com.worldline.wcs.web.casemanager.collectiontasks.support.WordPlaceholderReplacer;
 import com.worldline.wcs.web.context.CurrentRequestContextService;
+import com.worldline.wcs.web.support.HttpContentDispositions;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -212,7 +213,7 @@ public class CollectionLetterService {
         Resource resource = new FileSystemResource(file);
         String fileName = file.getFileName().toString();
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + fileName + "\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, HttpContentDispositions.attachment(fileName))
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .body(resource);
     }

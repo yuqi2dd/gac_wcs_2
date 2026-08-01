@@ -1,4 +1,6 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
+import AttachDrawer from '@/features/operate-button/attach';
+import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
 import LetterDrawer from '@/features/operate-button/letter';
 import ParallelDrawer from '@/features/operate-button/parallel';
 import SmsDrawer from '@/features/operate-button/sms';
@@ -41,7 +43,14 @@ type TaskOperationDrawerProps = {
 };
 
 /** 已迁移到新系统的操作码 */
-const MIGRATED_OPERATE_CODES = new Set(['TRANS', 'ASSIST', 'SMS', 'LETTER']);
+const MIGRATED_OPERATE_CODES = new Set([
+  'TRANS',
+  'ASSIST',
+  'SMS',
+  'LETTER',
+  'ATTACH',
+  'ATTACHVIEW',
+]);
 
 /** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
 const OPERATE_ICON_MAP: Record<string, ReactNode> = {
@@ -88,6 +97,8 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const [parallelOpen, setParallelOpen] = useState(false);
   const [smsOpen, setSmsOpen] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
+  const [attachOpen, setAttachOpen] = useState(false);
+  const [attachMode, setAttachMode] = useState<AttachDrawerMode>('edit');
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
@@ -104,6 +115,16 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     }
     if (operateCode === 'LETTER') {
       setLetterOpen(true);
+      return;
+    }
+    if (operateCode === 'ATTACH') {
+      setAttachMode('edit');
+      setAttachOpen(true);
+      return;
+    }
+    if (operateCode === 'ATTACHVIEW') {
+      setAttachMode('view');
+      setAttachOpen(true);
       return;
     }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
@@ -231,6 +252,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setLetterOpen(false)}
         onSuccess={handleLetterSuccess}
+      />
+      <AttachDrawer
+        open={attachOpen}
+        taskId={taskId}
+        mode={attachMode}
+        onClose={() => setAttachOpen(false)}
       />
     </>
   );
