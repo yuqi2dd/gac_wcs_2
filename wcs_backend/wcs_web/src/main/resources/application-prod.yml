@@ -33,6 +33,8 @@ wcs:
     base-path: ${WCS_ATTACHMENTS_BASE_PATH:Z:/wcs_attachments}
   letter:
     output-path: ${WCS_LETTER_OUTPUT_PATH:Z:/WCS_letter}
+  field-export:
+    output-path: ${WCS_FIELD_EXPORT_OUTPUT_PATH:Z:/WCS_field_export}
 
 springdoc:
   api-docs:

@@ -1,6 +1,7 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
 import AttachDrawer from '@/features/operate-button/attach';
 import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
+import FieldExportDrawer from '@/features/operate-button/field-export';
 import FlagDrawer from '@/features/operate-button/flag';
 import LetterDrawer from '@/features/operate-button/letter';
 import ParallelDrawer from '@/features/operate-button/parallel';
@@ -53,6 +54,7 @@ const MIGRATED_OPERATE_CODES = new Set([
   'ATTACHVIEW',
   'STAG_TRANS',
   'FLAG',
+  'EXPORT',
 ]);
 
 /** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
@@ -104,6 +106,7 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const [attachMode, setAttachMode] = useState<AttachDrawerMode>('edit');
   const [stageTransferOpen, setStageTransferOpen] = useState(false);
   const [flagOpen, setFlagOpen] = useState(false);
+  const [fieldExportOpen, setFieldExportOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
@@ -140,6 +143,10 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
       setFlagOpen(true);
       return;
     }
+    if (operateCode === 'EXPORT') {
+      setFieldExportOpen(true);
+      return;
+    }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
   };
 
@@ -170,6 +177,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
 
   const handleFlagSuccess = async () => {
     setFlagOpen(false);
+    onClose();
+    await onOperateSaved?.();
+  };
+
+  const handleFieldExportSuccess = async () => {
+    setFieldExportOpen(false);
     onClose();
     await onOperateSaved?.();
   };
@@ -295,6 +308,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setFlagOpen(false)}
         onSuccess={handleFlagSuccess}
+      />
+      <FieldExportDrawer
+        open={fieldExportOpen}
+        taskId={taskId}
+        onClose={() => setFieldExportOpen(false)}
+        onSuccess={handleFieldExportSuccess}
       />
     </>
   );

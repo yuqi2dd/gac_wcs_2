@@ -15,3 +15,7 @@ spring:
   jpa:
     show-sql: false
 
+wcs:
+  field-export:
+    output-path: ${WCS_FIELD_EXPORT_OUTPUT_PATH:./data/wcs_field_export}
+

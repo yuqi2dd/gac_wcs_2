@@ -48,6 +48,8 @@ wcs:
     base-path: ./target/test-attachments
   letter:
     output-path: ./target/test-letter
+  field-export:
+    output-path: ./target/test-field-export
 
 springdoc:
   api-docs:
