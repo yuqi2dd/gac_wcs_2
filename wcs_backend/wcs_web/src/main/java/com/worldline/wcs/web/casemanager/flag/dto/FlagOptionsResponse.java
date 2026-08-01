@@ -1,0 +1,52 @@
+package com.worldline.wcs.web.casemanager.flag.dto;
+
+import java.util.List;
+
+/**
+ * 任务详情「标识维护」弹窗初始化数据（对齐旧 PreSetFlag）。
+ */
+public record FlagOptionsResponse(
+        String taskId,
+        String caseId,
+        String contractNo,
+        String seqId,
+        boolean editLitigaFlag,
+        boolean litigaFlagLocked,
+        boolean ncaWriteoffVisible,
+        List<FlagOptionDto> addrConCode,
+        List<FlagOptionDto> fraudCodeList,
+        List<FlagOptionDto> clientCodeList,
+        List<FlagOptionDto> strawbuyerConCode,
+        List<FlagOptionDto> fieldConCode,
+        List<FlagOptionDto> vehicleConCode,
+        boolean homeAddr1Enabled,
+        String homeAddr1Flag,
+        boolean homeAddr2Enabled,
+        String homeAddr2Flag,
+        boolean homeAddr3Enabled,
+        String homeAddr3Flag,
+        boolean workAddr1Enabled,
+        String workAddr1Flag,
+        boolean workAddr2Enabled,
+        String workAddr2Flag,
+        boolean workAddr3Enabled,
+        String workAddr3Flag,
+        boolean strawBuyerEnabled,
+        String strawBuyerFlag,
+        boolean fieldEnabled,
+        String fieldFlag,
+        boolean vehicleEnabled,
+        String vehicleFlag,
+        boolean gpsFlag,
+        boolean fraudEnabled,
+        List<String> fraudCodes,
+        boolean sensitiveEnabled,
+        String clientGroupCode,
+        boolean collectionPauseFlag,
+        boolean ncaWriteoffFlag,
+        boolean manualRiskFlag,
+        boolean signJurisdictionFlag,
+        boolean lostContactFlag,
+        boolean odLBFlag,
+        boolean outsourceLitigaFlag,
+        boolean deathFlag) {}

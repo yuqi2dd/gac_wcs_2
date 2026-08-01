@@ -45,6 +45,12 @@ public interface CsUserAreaRepository extends JpaRepository<CsUserArea, CsUserAr
             String type,
             String outsourceLitigaFlag);
 
+    List<CsUserArea> findByIdTypeAndIdOutsourceLitigaFlagAndIdAreaCodeAndIdTaskCategoryOrderByIdPositionId(
+            String type,
+            String outsourceLitigaFlag,
+            String areaCode,
+            String taskCategory);
+
     @Modifying
     @Query(
             value = """

@@ -1,9 +1,5 @@
 import { FieldGrid, type TabPageField } from '@/components/FieldGrid';
 import type { CollectionTaskDetailDto } from '@/features/case-manager/collection-tasks/types';
-import {
-  getSensitiveDisplayValue,
-  useContractDesensitizationContext,
-} from '@/features/desensitization/contract-viewing';
 import { getCaseFlagTab } from '@/features/tab-page/caseFlag/api';
 import type { CaseFlagAddressSection, CaseFlagTabDto } from '@/features/tab-page/caseFlag/types';
 import { useTabPageStyles } from '@/features/tab-page/styles';
@@ -11,40 +7,26 @@ import { Card, Empty, Skeleton, Tag } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/** 地址标识只对人员姓名做统一脱敏，其余标识位沿用原样展示。 */
 const toAddressFields = (
-  sectionKey: 'homeAddress' | 'unitAddress',
   section: CaseFlagAddressSection | null | undefined,
-  revealSensitive: boolean,
 ): TabPageField[] => [
   {
     label: '当事人',
-    value: getSensitiveDisplayValue(section?.borrower, {
-      fieldKey: `caseFlag.${sectionKey}.borrower`,
-      revealSensitive,
-    }),
+    value: section?.borrower,
   },
   {
     label: '共同借款人',
-    value: getSensitiveDisplayValue(section?.coborrower, {
-      fieldKey: `caseFlag.${sectionKey}.coborrower`,
-      revealSensitive,
-    }),
+    value: section?.coborrower,
   },
   {
     label: '担保人',
-    value: getSensitiveDisplayValue(section?.guarantor, {
-      fieldKey: `caseFlag.${sectionKey}.guarantor`,
-      revealSensitive,
-    }),
+    value: section?.guarantor,
   },
 ];
 
-/** 案件标识页签只接管旧页标注的姓名类敏感字段，其余案件标识不参与脱敏。 */
 const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) => {
   const { t } = useTranslation();
   const { styles } = useTabPageStyles();
-  const { revealSensitive } = useContractDesensitizationContext();
   const [data, setData] = useState<CaseFlagTabDto>();
   const [loading, setLoading] = useState(false);
 
@@ -72,12 +54,12 @@ const CaseFlagTab: React.FC<{ detail: CollectionTaskDetailDto }> = ({ detail }) 
   };
 
   const homeAddressFields = useMemo(
-    () => toAddressFields('homeAddress', data?.homeAddress, revealSensitive),
-    [data?.homeAddress, revealSensitive],
+    () => toAddressFields(data?.homeAddress),
+    [data?.homeAddress],
   );
   const unitAddressFields = useMemo(
-    () => toAddressFields('unitAddress', data?.unitAddress, revealSensitive),
-    [data?.unitAddress, revealSensitive],
+    () => toAddressFields(data?.unitAddress),
+    [data?.unitAddress],
   );
 
   const caseFlagFields = useMemo<TabPageField[]>(

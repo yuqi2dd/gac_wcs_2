@@ -6,7 +6,7 @@ ATTACH	附件	Attached	[NULL]	attach.png	0	collection/cases/actions/AttachmentIn
 STAG_TRANS	转阶段申请	Stage Transfer	[NULL]	cust_info.png	0	base/task/stagetransfer.jsp	StageTransfer	PreStageTransfer	已迁申请侧（Approve/Reject 延期）；日志 docs/operate_migration_logs/STAG_TRANS_转阶段申请_stage-transfer.md
 CUST_INFO	客户信息维护	Custmer Info.	[NULL]	cust_info.png	0	base/customerInfo/customerInfoAlter.jsp	CustomerInfo	CustomerInfoView	
 STRAW	代购信息	Straw Buyer	[NULL]	cust_info.png	0	collection/cases/actions/StrawBuyerInfoMaintain.jsp	StrawBuyerInfo	PreUpdate	
-FLAG	标识维护	Flag	[NULL]	cust_info.png	0	base/task/flagmaintain.jsp	FlagMaintain	PreSetFlag	
+FLAG	标识维护	Flag	[NULL]	cust_info.png	0	base/task/flagmaintain.jsp	FlagMaintain	PreSetFlag	已迁；日志 docs/operate_migration_logs/FLAG_标识维护_flag.md
 EXPORT	实地文书导出	File Export	[NULL]	disk.png	0	collection/field/FieldDocList.jsp	FieldExport	DocList	
 SKIP	转信息修复	Skip Trace	[NULL]	skip.png	0	[confirm+submit]	TaskManager	TransferToSkip	无弹窗，确认后 form submit
 ASSIST	并行催收	Parallel	[NULL]	user_go.png	0	base/task/newparallel.jsp	TaskManager	PreParallel	已迁；日志 docs/operate_migration_logs/ASSIST_parallel.md

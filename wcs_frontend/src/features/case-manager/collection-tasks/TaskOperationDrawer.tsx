@@ -1,6 +1,7 @@
 import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
 import AttachDrawer from '@/features/operate-button/attach';
 import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
+import FlagDrawer from '@/features/operate-button/flag';
 import LetterDrawer from '@/features/operate-button/letter';
 import ParallelDrawer from '@/features/operate-button/parallel';
 import SmsDrawer from '@/features/operate-button/sms';
@@ -17,7 +18,6 @@ import {
   MessageOutlined,
   PaperClipOutlined,
   PartitionOutlined,
-  RightOutlined,
   SaveOutlined,
   SwapOutlined,
   TagOutlined,
@@ -52,6 +52,7 @@ const MIGRATED_OPERATE_CODES = new Set([
   'ATTACH',
   'ATTACHVIEW',
   'STAG_TRANS',
+  'FLAG',
 ]);
 
 /** 按 OPERATE_CODE 映射图标，对齐旧 BUTTON_ICON 语义 */
@@ -102,6 +103,7 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const [attachOpen, setAttachOpen] = useState(false);
   const [attachMode, setAttachMode] = useState<AttachDrawerMode>('edit');
   const [stageTransferOpen, setStageTransferOpen] = useState(false);
+  const [flagOpen, setFlagOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
     if (operateCode === 'TRANS') {
@@ -134,6 +136,10 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
       setStageTransferOpen(true);
       return;
     }
+    if (operateCode === 'FLAG') {
+      setFlagOpen(true);
+      return;
+    }
     message.info(t('该功能按钮已识别，暂未迁移到新系统。'));
   };
 
@@ -158,6 +164,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
 
   const handleLetterSuccess = async () => {
     setLetterOpen(false);
+    onClose();
+    await onOperateSaved?.();
+  };
+
+  const handleFlagSuccess = async () => {
+    setFlagOpen(false);
     onClose();
     await onOperateSaved?.();
   };
@@ -277,6 +289,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setStageTransferOpen(false)}
         onSuccess={handleStageTransferSuccess}
+      />
+      <FlagDrawer
+        open={flagOpen}
+        taskId={taskId}
+        onClose={() => setFlagOpen(false)}
+        onSuccess={handleFlagSuccess}
       />
     </>
   );

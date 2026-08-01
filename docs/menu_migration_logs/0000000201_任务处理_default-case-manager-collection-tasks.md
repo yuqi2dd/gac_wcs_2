@@ -119,6 +119,8 @@
   - `GET /case-manager/collection-tasks/categories`
   - `POST /case-manager/collection-tasks/query`（`csUser`）
   - `GET /case-manager/collection-tasks/detail/{taskId}`
+  - `GET /case-manager/collection-tasks/{taskId}/flag-options`
+  - `POST /case-manager/collection-tasks/{taskId}/flag`
   - `GET /case-manager/collection-tasks/{taskId}/action-options`
   - `POST /case-manager/collection-tasks/{taskId}/collection-action`
   - `GET /case-manager/collection-tasks/next-task`
@@ -226,6 +228,7 @@
   - `LETTER` 信函已迁：详见 `docs/operate_migration_logs/LETTER_信函_letter.md`（`letter-options` / `letter` / `letter/download`，docx 落盘）
   - `ATTACH` / `ATTACHVIEW` 附件已迁：详见 `docs/operate_migration_logs/ATTACH_附件_attach.md`（`attach-options` / `attachments` 上传下载删除；VIEW 只读）
   - `STAG_TRANS` 转阶段申请已迁申请侧：详见 `docs/operate_migration_logs/STAG_TRANS_转阶段申请_stage-transfer.md`（`stage-transfer-options` / `stage-transfer`；Approve/Reject 与真正转队列延期）
+  - `FLAG` 标识维护已迁：详见 `docs/operate_migration_logs/FLAG_标识维护_flag.md`（`flag-options` / `flag`，含诉讼联动与外包诉讼重分配）
   - 催收行动暂缓：外包复联转派 `outSourceCaseReasign`、信息修复站内消息 `infRepairSendMsg`
   - 未迁移的旧 iframe 页签和动态按钮仍需按业务优先级逐项补齐
   - 专员外包案件处理（`caselist` / `queryType=caselist`）导入车辆信息仍 deferred，不在本菜单范围
