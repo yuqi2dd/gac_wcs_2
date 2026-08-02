@@ -1,13 +1,3 @@
-import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
-import AttachDrawer from '@/features/operate-button/attach';
-import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
-import FieldExportDrawer from '@/features/operate-button/field-export';
-import FlagDrawer from '@/features/operate-button/flag';
-import LetterDrawer from '@/features/operate-button/letter';
-import ParallelDrawer from '@/features/operate-button/parallel';
-import SmsDrawer from '@/features/operate-button/sms';
-import StageTransferDrawer from '@/features/operate-button/stage-transfer';
-import TransferDrawer from '@/features/operate-button/transfer';
 import {
   AppstoreOutlined,
   CarOutlined,
@@ -30,6 +20,17 @@ import { Alert, App, Drawer, List, Space, Typography, theme } from 'antd';
 import type { ReactNode } from 'react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CollectionTaskOperation } from '@/features/case-manager/collection-tasks/types';
+import AttachDrawer from '@/features/operate-button/attach';
+import type { AttachDrawerMode } from '@/features/operate-button/attach/types';
+import FieldExportDrawer from '@/features/operate-button/field-export';
+import FlagDrawer from '@/features/operate-button/flag';
+import LetterDrawer from '@/features/operate-button/letter';
+import ParallelDrawer from '@/features/operate-button/parallel';
+import SmsDrawer from '@/features/operate-button/sms';
+import StageTransferDrawer from '@/features/operate-button/stage-transfer';
+import StrawDrawer from '@/features/operate-button/straw';
+import TransferDrawer from '@/features/operate-button/transfer';
 
 type TaskOperationDrawerProps = {
   open: boolean;
@@ -54,6 +55,7 @@ const MIGRATED_OPERATE_CODES = new Set([
   'ATTACHVIEW',
   'STAG_TRANS',
   'FLAG',
+  'STRAW',
   'EXPORT',
 ]);
 
@@ -106,6 +108,7 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
   const [attachMode, setAttachMode] = useState<AttachDrawerMode>('edit');
   const [stageTransferOpen, setStageTransferOpen] = useState(false);
   const [flagOpen, setFlagOpen] = useState(false);
+  const [strawOpen, setStrawOpen] = useState(false);
   const [fieldExportOpen, setFieldExportOpen] = useState(false);
 
   const handleOperateClick = (operateCode: string) => {
@@ -141,6 +144,10 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     }
     if (operateCode === 'FLAG') {
       setFlagOpen(true);
+      return;
+    }
+    if (operateCode === 'STRAW') {
+      setStrawOpen(true);
       return;
     }
     if (operateCode === 'EXPORT') {
@@ -181,6 +188,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
     await onOperateSaved?.();
   };
 
+  const handleStrawSuccess = async () => {
+    setStrawOpen(false);
+    onClose();
+    await onOperateSaved?.();
+  };
+
   const handleFieldExportSuccess = async () => {
     setFieldExportOpen(false);
     onClose();
@@ -213,7 +226,8 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
             split={false}
             renderItem={(item) => {
               const migrated = MIGRATED_OPERATE_CODES.has(item.operateCode);
-              const label = item.operateName || item.operateNameEn || item.operateCode;
+              const label =
+                item.operateName || item.operateNameEn || item.operateCode;
               return (
                 <List.Item style={{ padding: '6px 0', border: 'none' }}>
                   <button
@@ -228,7 +242,9 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
                       padding: '0 14px',
                       border: `${migrated ? '1px solid' : '1px dashed'} ${token.colorBorder}`,
                       borderRadius: token.borderRadiusLG,
-                      background: migrated ? token.colorBgContainer : token.colorFillAlter,
+                      background: migrated
+                        ? token.colorBgContainer
+                        : token.colorFillAlter,
                       cursor: 'pointer',
                       textAlign: 'left',
                     }}
@@ -241,19 +257,27 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        background: migrated ? token.colorPrimaryBg : token.colorFillSecondary,
-                        color: migrated ? token.colorPrimary : token.colorTextSecondary,
+                        background: migrated
+                          ? token.colorPrimaryBg
+                          : token.colorFillSecondary,
+                        color: migrated
+                          ? token.colorPrimary
+                          : token.colorTextSecondary,
                         fontSize: 15,
                         flexShrink: 0,
                       }}
                     >
-                      {OPERATE_ICON_MAP[item.operateCode] ?? <AppstoreOutlined />}
+                      {OPERATE_ICON_MAP[item.operateCode] ?? (
+                        <AppstoreOutlined />
+                      )}
                     </span>
                     <Typography.Text
                       style={{
                         flex: 1,
                         fontSize: 14,
-                        color: migrated ? token.colorText : token.colorTextSecondary,
+                        color: migrated
+                          ? token.colorText
+                          : token.colorTextSecondary,
                       }}
                     >
                       {label}
@@ -264,7 +288,11 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
             }}
           />
         ) : (
-          <Alert showIcon type="info" message={t('当前任务没有可用功能操作。')} />
+          <Alert
+            showIcon
+            type="info"
+            message={t('当前任务没有可用功能操作。')}
+          />
         )}
       </Drawer>
       <TransferDrawer
@@ -308,6 +336,12 @@ const TaskOperationDrawer: React.FC<TaskOperationDrawerProps> = ({
         taskId={taskId}
         onClose={() => setFlagOpen(false)}
         onSuccess={handleFlagSuccess}
+      />
+      <StrawDrawer
+        open={strawOpen}
+        taskId={taskId}
+        onClose={() => setStrawOpen(false)}
+        onSuccess={handleStrawSuccess}
       />
       <FieldExportDrawer
         open={fieldExportOpen}
