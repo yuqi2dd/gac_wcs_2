@@ -8,6 +8,11 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.Date;
 
+/**
+ * 佣金计算基数实体，映射表 {@code PM_COMMISSION_RATE}。
+ * <p>
+ * 按外包公司、外包类型与天数区间维护外包费率。
+ */
 @Entity
 @Table(name = "PM_COMMISSION_RATE")
 public class CommissionRate {

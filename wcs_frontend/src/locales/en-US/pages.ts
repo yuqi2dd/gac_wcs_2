@@ -304,4 +304,12 @@ export default {
   '编辑话术模板': 'Edit Script Template',
   '插入属性': 'Insert Placeholder',
   '请选择属性': 'Please select a placeholder',
+  '外包佣金': 'Agent Commission',
+  '查询外包公司按月结算的佣金与回款金额。':
+    'Query monthly settlement commissions and collected amounts for outsourcing companies.',
+  '结算佣金金额': 'Settlement Commission Amount',
+  '结算佣金月份': 'Settlement Commission Month',
+  '回款金额': 'Collected Amount',
+  '请输入外包公司名称': 'Please enter agent name',
+  '请输入结算佣金月份': 'Please enter settlement month',
 };

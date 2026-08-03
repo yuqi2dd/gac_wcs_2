@@ -344,6 +344,59 @@ export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
     permissions.add('system.controller-city.manage');
   }
 
+  if (hasUrl('/outsource/assign-batch')) {
+    permissions.add('outsource.assign-batch.view');
+    permissions.add('outsource.assign-batch.manage');
+  }
+  if (hasUrl('/outsource/case-defer')) {
+    permissions.add('outsource.case-defer.view');
+    permissions.add('outsource.case-defer.manage');
+  }
+  if (hasUrl('/outsource/case-quit')) {
+    permissions.add('outsource.case-quit.view');
+    permissions.add('outsource.case-quit.manage');
+  }
+  if (hasUrl('/outsource/case-transmit')) {
+    permissions.add('outsource.case-transmit.view');
+    permissions.add('outsource.case-transmit.manage');
+  }
+  if (hasUrl('/outsource/amount-type-modify')) {
+    permissions.add('outsource.amount-type-modify.view');
+    permissions.add('outsource.amount-type-modify.manage');
+  }
+  if (hasUrl('/outsource/collection-action-import')) {
+    permissions.add('outsource.collection-action-import.view');
+    permissions.add('outsource.collection-action-import.manage');
+  }
+  if (hasUrl('/outsource/case-export')) {
+    permissions.add('outsource.case-export.view');
+    permissions.add('outsource.case-export.manage');
+  }
+  if (hasUrl('/outsource/agent-info')) {
+    permissions.add('outsource.agent-info.view');
+    permissions.add('outsource.agent-info.manage');
+  }
+  if (hasUrl('/outsource/agent-commission-info')) {
+    permissions.add('outsource.agent-commission-info.view');
+    permissions.add('outsource.agent-commission-info.manage');
+  }
+  if (hasUrl('/outsource/commission-invoice')) {
+    permissions.add('outsource.commission-invoice.view');
+    permissions.add('outsource.commission-invoice.manage');
+  }
+  if (hasUrl('/outsource/commission-rate')) {
+    permissions.add('outsource.commission-rate.view');
+    permissions.add('outsource.commission-rate.manage');
+  }
+  if (hasUrl('/outsource/auto-assign-rules')) {
+    permissions.add('outsource.auto-assign-rules.view');
+    permissions.add('outsource.auto-assign-rules.manage');
+  }
+  if (hasUrl('/outsource/auto-assign-logs')) {
+    permissions.add('outsource.auto-assign-logs.view');
+    permissions.add('outsource.auto-assign-logs.manage');
+  }
+
   return Array.from(permissions);
 };
 

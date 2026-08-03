@@ -9,6 +9,9 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.Date;
 
+/**
+ * 外包自动派案规则 OCA 权重明细实体，对应 {@code PM_OUT_AUTOASSIGN_OCA}。
+ */
 @Entity
 @IdClass(OutAutoAssignOcaId.class)
 @Table(name = "PM_OUT_AUTOASSIGN_OCA")

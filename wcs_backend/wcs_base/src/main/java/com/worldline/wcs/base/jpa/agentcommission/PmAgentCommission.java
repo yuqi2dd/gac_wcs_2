@@ -8,6 +8,11 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.Date;
 
+/**
+ * 外包佣金结算实体，对应表 {@code PM_AGENT_COMMISSION}。
+ * <p>
+ * 保存外包公司按月结算的佣金与回款金额，供只读查询页面展示。
+ */
 @Entity
 @Table(name = "PM_AGENT_COMMISSION")
 public class PmAgentCommission {

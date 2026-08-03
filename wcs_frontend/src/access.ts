@@ -243,5 +243,75 @@ export default function access(
       permissions.includes('system-admin.maintain-history.view') ||
       permissions.includes('system-admin.terminal-user.view') ||
       permissions.includes('system-admin.sensitive-operation.view'),
+    canViewAssignBatch: permissions.includes('outsource.assign-batch.view'),
+    canManageAssignBatch: permissions.includes('outsource.assign-batch.manage'),
+    canViewCaseDefer: permissions.includes('outsource.case-defer.view'),
+    canManageCaseDefer: permissions.includes('outsource.case-defer.manage'),
+    canViewCaseQuit: permissions.includes('outsource.case-quit.view'),
+    canManageCaseQuit: permissions.includes('outsource.case-quit.manage'),
+    canViewCaseTransmit: permissions.includes('outsource.case-transmit.view'),
+    canManageCaseTransmit: permissions.includes(
+      'outsource.case-transmit.manage',
+    ),
+    canViewAmountTypeModify: permissions.includes(
+      'outsource.amount-type-modify.view',
+    ),
+    canManageAmountTypeModify: permissions.includes(
+      'outsource.amount-type-modify.manage',
+    ),
+    canViewCollectionActionImport: permissions.includes(
+      'outsource.collection-action-import.view',
+    ),
+    canManageCollectionActionImport: permissions.includes(
+      'outsource.collection-action-import.manage',
+    ),
+    canViewCaseExport: permissions.includes('outsource.case-export.view'),
+    canManageCaseExport: permissions.includes('outsource.case-export.manage'),
+    canViewAgentInfo: permissions.includes('outsource.agent-info.view'),
+    canManageAgentInfo: permissions.includes('outsource.agent-info.manage'),
+    canViewAgentCommissionInfo: permissions.includes(
+      'outsource.agent-commission-info.view',
+    ),
+    canManageAgentCommissionInfo: permissions.includes(
+      'outsource.agent-commission-info.manage',
+    ),
+    canViewCommissionInvoice: permissions.includes(
+      'outsource.commission-invoice.view',
+    ),
+    canManageCommissionInvoice: permissions.includes(
+      'outsource.commission-invoice.manage',
+    ),
+    canViewCommissionRate: permissions.includes(
+      'outsource.commission-rate.view',
+    ),
+    canManageCommissionRate: permissions.includes(
+      'outsource.commission-rate.manage',
+    ),
+    canViewAutoAssignRules: permissions.includes(
+      'outsource.auto-assign-rules.view',
+    ),
+    canManageAutoAssignRules: permissions.includes(
+      'outsource.auto-assign-rules.manage',
+    ),
+    canViewAutoAssignLogs: permissions.includes(
+      'outsource.auto-assign-logs.view',
+    ),
+    canManageAutoAssignLogs: permissions.includes(
+      'outsource.auto-assign-logs.manage',
+    ),
+    canViewOutsource:
+      permissions.includes('outsource.assign-batch.view') ||
+      permissions.includes('outsource.case-defer.view') ||
+      permissions.includes('outsource.case-quit.view') ||
+      permissions.includes('outsource.case-transmit.view') ||
+      permissions.includes('outsource.amount-type-modify.view') ||
+      permissions.includes('outsource.collection-action-import.view') ||
+      permissions.includes('outsource.case-export.view') ||
+      permissions.includes('outsource.agent-info.view') ||
+      permissions.includes('outsource.agent-commission-info.view') ||
+      permissions.includes('outsource.commission-invoice.view') ||
+      permissions.includes('outsource.commission-rate.view') ||
+      permissions.includes('outsource.auto-assign-rules.view') ||
+      permissions.includes('outsource.auto-assign-logs.view'),
   };
 }

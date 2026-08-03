@@ -9,4 +9,7 @@ public interface WriteoffsRepository extends JpaRepository<Writeoffs, String>, J
     Optional<Writeoffs> findFirstByCaseIdAndWriteOffFlag(String caseId, String writeOffFlag);
 
     Optional<Writeoffs> findFirstByCaseIdOrderByApprovedDateDesc(String caseId);
+
+    /** 按合同 ID 取核销信息，用于核销后外包金额重算。 */
+    Optional<Writeoffs> findFirstByContractId(Long contractId);
 }

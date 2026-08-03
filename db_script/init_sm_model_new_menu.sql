@@ -92,7 +92,20 @@ JOIN (
     SELECT '0000000703' MODEL_ID, '规则审批与发布' MODEL_NAME, '/rule-manager/rule-approve' MODEL_URL, 'audit' ICON FROM DUAL UNION ALL
     SELECT '0000000704' MODEL_ID, '短信规则' MODEL_NAME, '/rule-manager/sms-rule' MODEL_URL, 'message' ICON FROM DUAL UNION ALL
     SELECT '0000000705' MODEL_ID, '信函规则' MODEL_NAME, '/rule-manager/letter-rule' MODEL_URL, 'mail' ICON FROM DUAL UNION ALL
-    SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL
+    SELECT '0000000126' MODEL_ID, '枚举值管理' MODEL_NAME, '/biz-parameters/enum-setting' MODEL_URL, 'ordered-list' ICON FROM DUAL UNION ALL
+    SELECT '1000000120' MODEL_ID, '外包公司信息管理' MODEL_NAME, '/outsource/agent-info' MODEL_URL, 'team' ICON FROM DUAL UNION ALL
+    SELECT '2011122217' MODEL_ID, '批量外包派案' MODEL_NAME, '/outsource/assign-batch' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL
+    SELECT '3000000108' MODEL_ID, '外包延案' MODEL_NAME, '/outsource/case-defer' MODEL_URL, 'clock-circle' ICON FROM DUAL UNION ALL
+    SELECT '1000000106' MODEL_ID, '外包案件手工退案' MODEL_NAME, '/outsource/case-quit' MODEL_URL, 'rollback' ICON FROM DUAL UNION ALL
+    SELECT '3000000110' MODEL_ID, '外包案件转派' MODEL_NAME, '/outsource/case-transmit' MODEL_URL, 'swap' ICON FROM DUAL UNION ALL
+    SELECT '3000000111' MODEL_ID, '外包金额类型修改' MODEL_NAME, '/outsource/amount-type-modify' MODEL_URL, 'edit' ICON FROM DUAL UNION ALL
+    SELECT '1000000109' MODEL_ID, '外部催收行动导入' MODEL_NAME, '/outsource/collection-action-import' MODEL_URL, 'upload' ICON FROM DUAL UNION ALL
+    SELECT '3000000109' MODEL_ID, '外包案件导出' MODEL_NAME, '/outsource/case-export' MODEL_URL, 'download' ICON FROM DUAL UNION ALL
+    SELECT '1000000108' MODEL_ID, '外包佣金' MODEL_NAME, '/outsource/agent-commission-info' MODEL_URL, 'money-collect' ICON FROM DUAL UNION ALL
+    SELECT '1000000107' MODEL_ID, '外包佣金发票管理' MODEL_NAME, '/outsource/commission-invoice' MODEL_URL, 'file-text' ICON FROM DUAL UNION ALL
+    SELECT '5000000200' MODEL_ID, '佣金计算基数设定' MODEL_NAME, '/outsource/commission-rate' MODEL_URL, 'percentage' ICON FROM DUAL UNION ALL
+    SELECT '2000007218' MODEL_ID, '外包自动派案规则' MODEL_NAME, '/outsource/auto-assign-rules' MODEL_URL, 'setting' ICON FROM DUAL UNION ALL
+    SELECT '2000007219' MODEL_ID, '外包自动派案记录' MODEL_NAME, '/outsource/auto-assign-logs' MODEL_URL, 'history' ICON FROM DUAL
 ) migrated ON migrated.MODEL_ID = TRIM(m.MODEL_ID);
 
 COMMIT;

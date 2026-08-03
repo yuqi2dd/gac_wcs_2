@@ -68,6 +68,17 @@
     </enum>
 
     <enum cacheable="true">
+      <name>DefaultContactPerson</name>
+      <type>manual</type>
+      <data>
+        <item id="UN" value="借款人" />
+        <item id="CUST" value="共同借款人" />
+        <item id="CUSTREF" value="担保人" />
+        <item id="CUSTGLO" value="实际还款人" />
+      </data>
+    </enum>
+
+    <enum cacheable="true">
       <name>DefaultContactType</name>
       <type>manual</type>
       <data>
@@ -225,6 +236,63 @@
     <type>sql</type>
     <sql>select state_cde as id,state_nme	as value from STATE_CODE</sql>
     <data></data>
+    </enum>
+
+    <enum cacheable="false">
+      <name>agentList</name>
+      <type>sql</type>
+      <sql>select AGENT_ID as id, AGENT_NAME as value from BD_AGENT_INFOMATION order by nlssort(AGENT_NAME,'NLS_SORT=SCHINESE_PINYIN_M')</sql>
+      <data></data>
+    </enum>
+
+    <!-- 外包案件转派：目标外包公司（value 为岗位:外包公司，便于前端直接提交） -->
+    <enum cacheable="false">
+      <name>agentInfoPosition</name>
+      <type>sql</type>
+      <sql>
+        select position_id || ':' || agent_id as id,
+               agent_name as value
+          from bd_agent_infomation
+         where agent_type in ('OLF', 'OCA', 'ORA')
+         order by nlssort(agent_name, 'NLS_SORT=SCHINESE_PINYIN_M')
+      </sql>
+      <data></data>
+    </enum>
+
+    <!-- 外包公司信息管理：外包类型 -->
+    <enum cacheable="true">
+      <name>agentType</name>
+      <type>manual</type>
+      <data>
+        <item id="ORA" value="ORA" />
+        <item id="OCA" value="OCA" />
+        <item id="OLF" value="OLF" />
+        <item id="OINF" value="OINF" />
+      </data>
+    </enum>
+
+    <!-- 外包公司信息管理：合作状态 -->
+    <enum cacheable="true">
+      <name>partnerShipStatus</name>
+      <type>manual</type>
+      <data>
+        <item id="合作中正常派案" value="合作中正常派案" />
+        <item id="合作中但暂停派案" value="合作中但暂停派案" />
+        <item id="其它情况暂停派案" value="其它情况暂停派案" />
+        <item id="已终止合作" value="已终止合作" />
+      </data>
+    </enum>
+
+    <!-- 外包公司信息管理：外包岗位（is_outsource='Y'） -->
+    <enum cacheable="false">
+      <name>agentPosition</name>
+      <type>sql</type>
+      <sql>
+        select sp.position_id as id, sp.position_name as value
+          from SM_POSITION sp
+         where sp.is_outsource = 'Y'
+      </sql>
+      <data />
     </enum>
 
   </fields>

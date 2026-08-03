@@ -9,6 +9,9 @@ import jakarta.persistence.TemporalType;
 import java.math.BigDecimal;
 import java.util.Date;
 
+/**
+ * 外包自动派案记录实体，对应表 PM_OUT_AUTOASSIGN_LOG。
+ */
 @Entity
 @Table(name = "PM_OUT_AUTOASSIGN_LOG")
 public class OutAutoAssignLog {
