@@ -24,6 +24,7 @@ import type {
 } from './types';
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
 import { PageContainer, ProTable } from '@ant-design/pro-components';
+import { history } from '@umijs/max';
 import { App, Button, DatePicker, Select, Space, Table, Typography } from 'antd';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
@@ -196,6 +197,25 @@ const AssignBatchPage: React.FC = () => {
     });
   };
 
+  /** 跳转案件详情（只读），返回路径指回批量派案。 */
+  const openCaseDetail = (record: ResultRow) => {
+    if (!record.caseId) {
+      message.warning('案件号为空，无法查看案件信息');
+      return;
+    }
+    const params = new URLSearchParams();
+    if (record.contractNo) {
+      params.set('contractNo', record.contractNo);
+    }
+    if (record.customerName) {
+      params.set('businessPartnerName', record.customerName);
+    }
+    params.set('backPath', '/outsource/assign-batch');
+    history.push(
+      `/collection-query/case-query/detail/${encodeURIComponent(record.caseId)}?${params.toString()}`,
+    );
+  };
+
   const resultColumns = useMemo<ProColumns<ResultRow>[]>(() => {
     const placTypes = toSelect(options?.placTypes);
     const positions = toSelect(options?.positions);
@@ -206,9 +226,13 @@ const AssignBatchPage: React.FC = () => {
         width: 140,
         search: false,
         render: (_, record) => (
-          <Typography.Text type={record.absFlag === 'Y' ? 'danger' : undefined} strong={record.absFlag === 'Y'}>
+          <Typography.Link
+            type={record.absFlag === 'Y' ? 'danger' : undefined}
+            strong={record.absFlag === 'Y'}
+            onClick={() => openCaseDetail(record)}
+          >
             {record.contractNo}
-          </Typography.Text>
+          </Typography.Link>
         ),
       },
       { title: '省份', dataIndex: 'stateName', width: 90, search: false },

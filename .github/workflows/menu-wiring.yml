@@ -1,0 +1,35 @@
+name: Menu Wiring
+
+on:
+  push:
+    paths:
+      - 'db_script/init_sm_model_new_menu.sql'
+      - 'wcs_frontend/config/routes.ts'
+      - 'wcs_frontend/src/access.ts'
+      - 'wcs_frontend/src/services/auth/provider/**'
+      - 'scripts/migration/**'
+      - 'docs/menu_migration_logs/**'
+  pull_request:
+    paths:
+      - 'db_script/init_sm_model_new_menu.sql'
+      - 'wcs_frontend/config/routes.ts'
+      - 'wcs_frontend/src/access.ts'
+      - 'wcs_frontend/src/services/auth/provider/**'
+      - 'scripts/migration/**'
+      - 'docs/menu_migration_logs/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check menu wiring
+        run: node scripts/migration/check-menu-wiring.mjs
+      - name: Refresh migration ledger (dry consistency)
+        run: node scripts/migration/generate-progress-ledger.mjs

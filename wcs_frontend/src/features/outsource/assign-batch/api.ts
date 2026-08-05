@@ -1,6 +1,5 @@
-import { request } from '@umijs/max';
 import { getApi, postApi } from '@/shared/http';
-import { saveBlob } from '@/utils/file';
+import { downloadBlob } from '@/utils/file';
 import type {
   AssignResponse,
   CheckAssignResponse,
@@ -12,11 +11,6 @@ import type {
   UpdatePlacTypeResponse,
   UpdatePositionBatchResponse,
 } from './types';
-
-type BlobDownloadResponse = {
-  data: Blob;
-  headers?: Record<string, string>;
-};
 
 /** 区域汇总与预派案数量。 */
 export const queryRegions = () =>
@@ -81,20 +75,9 @@ export const cancelAssign = (caseIds: string[]) =>
 
 /** 导出派案结果。 */
 export const downloadAssignResult = async (caseIds: string[]) => {
-  const response = (await request<Blob>('/outsource/assign-batch/download', {
+  await downloadBlob('/outsource/assign-batch/download', {
     method: 'POST',
     data: { caseIds },
-    responseType: 'blob',
-    getResponse: true,
-  })) as BlobDownloadResponse;
-
-  const disposition =
-    response.headers?.['content-disposition'] ||
-    response.headers?.['Content-Disposition'] ||
-    '';
-  const matched = /filename\*?=(?:UTF-8''|")?([^";]+)/i.exec(disposition);
-  const fileName = matched
-    ? decodeURIComponent(matched[1].replace(/"/g, ''))
-    : `批量派案结果_${new Date().toISOString().slice(0, 10)}.xls`;
-  saveBlob(response.data, fileName);
+    fileName: `批量派案结果_${new Date().toISOString().slice(0, 10)}.xls`,
+  });
 };

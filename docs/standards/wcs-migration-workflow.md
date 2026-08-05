@@ -18,7 +18,7 @@
 
 ## 标准流程
 
-1. 确认菜单信息：从 `旧系统菜单l.sql` 读取 `MODEL_ID`、菜单名称、旧 `MODEL_URL`、`objectName`、`objectEvent`，并确定新 Angular 路由。
+1. 确认菜单信息：从 `旧系统菜单l.sql` 读取 `MODEL_ID`、菜单名称、旧 `MODEL_URL`、`objectName`、`objectEvent`，并确定新 React 路由；先按 `docs/standards/menu-complexity-tiers.md` 定 L1–L4。
 2. 检查 `db_script/init_sm_model_new_menu.sql` 是否已有新菜单数据；若新增菜单，`MODEL_ID`、菜单名称、菜单分类从旧菜单继承，`MODEL_URL` 写新路由。
 3. 检查 `docs/menu_migration_logs/` 是否已有菜单日志；没有则创建，已有则先读取历史问题和验证清单。
 4. 阅读旧入口 JSP，追踪 include、form action、a href、button onclick、window.open、弹窗、AJAX、导入导出、分页、结果页和详情页。

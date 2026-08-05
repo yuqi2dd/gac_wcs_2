@@ -7,6 +7,8 @@
   "scripts": {
     "analyze": "cross-env ANALYZE=1 max build",
     "build": "max build",
+    "check:menu-wiring": "node ../scripts/migration/check-menu-wiring.mjs",
+    "gen:migration-ledger": "node ../scripts/migration/generate-progress-ledger.mjs",
     "deploy": "cross-env CI=true max build && gh-pages -d dist",
     "dev": "cross-env UMI_ENV=dev MOCK=none max dev",
     "i18n-remove": "node scripts/i18n-remove.js",

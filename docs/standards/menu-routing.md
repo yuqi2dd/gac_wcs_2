@@ -4,14 +4,14 @@
 
 - 已迁移菜单使用 `SM_MODEL_NEW` 作为菜单来源。
 - `MODEL_ID`、菜单名称、菜单类型等基础字段应从原菜单数据继承。
-- `MODEL_URL` 写新 Angular 路由。
+- `MODEL_URL` 写新 React 路由（与 `wcs_frontend/config/routes.ts` 一致）。
 - `ICON` 使用前端可识别的图标名。
 
 ## 路由格式
 
 - 菜单 URL 使用 `SM_MODEL_NEW.MODEL_URL` 中的有效业务路由，例如 `/system/user`。
-- Angular 子路由保持业务域分组，例如 `system/user`、`system/position`。
-- 新菜单脚本和前端路由必须一一对应。
+- React 子路由保持业务域分组，例如 `system/user`、`system/position`。
+- 新菜单脚本、前端路由、`menu-permission-map.ts` 必须对齐；提交前跑 `node scripts/migration/check-menu-wiring.mjs`。
 
 ## 首页菜单
 

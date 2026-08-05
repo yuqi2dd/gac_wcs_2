@@ -6,6 +6,7 @@ import type {
   LoginCredentials,
   PositionSummary,
 } from '../types';
+import { MENU_PERMISSION_RULES } from './menu-permission-map';
 
 type ApiEnvelope<T> = {
   success: boolean;
@@ -103,298 +104,45 @@ const flattenUrls = (menuItem?: LegacyMenuItem | null): string[] => {
   return [...current, ...children];
 };
 
+/** 规范化菜单 URL：补全前导 /，去掉 query 用于 path 匹配前的原串仍保留。 */
+const normalizeMenuUrl = (url: string) => {
+  const trimmed = url.trim();
+  if (!trimmed) {
+    return '';
+  }
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+};
+
+const matchesPath = (url: string, pattern: string) => {
+  const normalized = normalizeMenuUrl(url);
+  const pathOnly = normalized.split('?')[0];
+  return (
+    pathOnly === pattern ||
+    pathOnly.startsWith(`${pattern}/`) ||
+    normalized.startsWith(`${pattern}?`)
+  );
+};
+
+/**
+ * 根据 /home menuMap 推导前端权限码（表驱动，见 menu-permission-map.ts）。
+ * 中期应由后端直接下发 permission codes。
+ */
 export const derivePermissions = (menuMap?: Record<string, LegacyMenuItem>) => {
   const urls = Object.values(menuMap ?? {}).flatMap((item) => flattenUrls(item));
   const permissions = new Set<string>();
-  const hasUrl = (...patterns: string[]) =>
-    urls.some((item) =>
-      patterns.some(
-        (pattern) =>
-          item === pattern ||
-          item.startsWith(`${pattern}/`) ||
-          item.startsWith(`${pattern}?`),
-      ),
+
+  for (const rule of MENU_PERMISSION_RULES) {
+    const hitPath = rule.paths.some((pattern) =>
+      urls.some((url) => matchesPath(url, pattern)),
     );
-
-  if (hasUrl('/collection-query/task-query')) {
-    permissions.add('collection-query.task-query.view');
-  }
-
-  if (hasUrl('/collection-query/contract-query')) {
-    permissions.add('collection-query.contract-query.view');
-  }
-
-  if (hasUrl('/collection-query/case-query')) {
-    permissions.add('collection-query.case-query.view');
-  }
-
-  if (hasUrl('/collection-query/task-query')) {
-    permissions.add('collection-query.task-query.view');
-  }
-
-  if (hasUrl('/case-manager/task-reassign')) {
-    permissions.add('case-manager.task-reassign.execute');
-  }
-
-  if (hasUrl('/case-manager/case-entrust-setting')) {
-    permissions.add('case-manager.case-entrust-setting.execute');
-  }
-
-  if (hasUrl('/case-manager/agent-outsource-cases')) {
-    permissions.add('case-manager.agent-outsource-cases.execute');
-  }
-
-  if (hasUrl('/case-manager/collection-tasks', '/case-manager/case-entrust-handling')) {
-    permissions.add('case-manager.collection-tasks.execute');
-  }
-
-  if (hasUrl('/case-manager/task-reminder')) {
-    permissions.add('case-manager.task-reminder.execute');
-  }
-
-  if (hasUrl('/message-notice/message-manage')) {
-    permissions.add('message-notice.message-manage.execute');
-  }
-
-  if (hasUrl('/message-notice/notice-manage')) {
-    permissions.add('message-notice.notice-manage.execute');
-  }
-
-  if (hasUrl('/rule-manager/rule-query')) {
-    permissions.add('rule-manager.rule-query.view');
-  }
-
-  if (hasUrl('/rule-manager/rule-maintain')) {
-    permissions.add('rule-manager.rule-maintain.execute');
-  }
-
-  if (hasUrl('/rule-manager/rule-approve')) {
-    permissions.add('rule-manager.rule-approve.execute');
-  }
-
-  if (hasUrl('/rule-manager/sms-rule')) {
-    permissions.add('rule-manager.sms-rule.execute');
-  }
-
-  if (hasUrl('/rule-manager/letter-rule')) {
-    permissions.add('rule-manager.letter-rule.execute');
-  }
-
-  if (hasUrl('/case-manager/parallel-records')) {
-    permissions.add('case-manager.parallel-records.view');
-  }
-
-  if (hasUrl('/case-manager/mandatory-coll/create')) {
-    permissions.add('case-manager.mandatory-coll.create.execute');
-  }
-
-  if (hasUrl('/case-manager/mandatory-coll/manage')) {
-    permissions.add('case-manager.mandatory-coll.manage.view');
-    permissions.add('case-manager.mandatory-coll.manage.execute');
-  }
-
-  if (hasUrl('/case-manager/sensitive-info-approval')) {
-    permissions.add('case-manager.sensitive-info-approval.view');
-    permissions.add('case-manager.sensitive-info-approval.manage');
-  }
-
-  if (hasUrl('/system/user')) {
-    permissions.add('system.user.view');
-    permissions.add('system.user.manage');
-  }
-
-  if (hasUrl('/system/position')) {
-    permissions.add('system.position.view');
-    permissions.add('system.position.manage');
-  }
-
-  if (hasUrl('/system/role-manager')) {
-    permissions.add('system.role.view');
-    permissions.add('system.role.manage');
-  }
-
-  if (hasUrl('/system/category-position')) {
-    permissions.add('system.category-position.view');
-    permissions.add('system.category-position.manage');
-  }
-
-  if (hasUrl('/system-admin/model-type')) {
-    permissions.add('system-admin.model-type.view');
-    permissions.add('system-admin.model-type.manage');
-  }
-
-  if (hasUrl('/system-admin/model')) {
-    permissions.add('system-admin.model.view');
-    permissions.add('system-admin.model.manage');
-  }
-
-  if (hasUrl('/system-admin/system-param')) {
-    permissions.add('system-admin.system-param.view');
-    permissions.add('system-admin.system-param.manage');
-  }
-
-  if (hasUrl('/biz-parameters/portfolio-rate')) {
-    permissions.add('biz-parameters.portfolio-rate.view');
-    permissions.add('biz-parameters.portfolio-rate.manage');
-  }
-
-  if (hasUrl('/biz-parameters/agent-rate')) {
-    permissions.add('biz-parameters.agent-rate.view');
-    permissions.add('biz-parameters.agent-rate.manage');
-  }
-
-  if (hasUrl('/biz-parameters/prepayment-charge-percentage-rule')) {
-    permissions.add('biz-parameters.prepayment-charge-percentage-rule.view');
-    permissions.add('biz-parameters.prepayment-charge-percentage-rule.manage');
-  }
-
-  if (hasUrl('/biz-parameters/cs-user-area')) {
-    permissions.add('biz-parameters.cs-user-area.view');
-    permissions.add('biz-parameters.cs-user-area.manage');
-  }
-
-  if (hasUrl('/biz-parameters/case-type')) {
-    permissions.add('biz-parameters.case-type.view');
-    permissions.add('biz-parameters.case-type.manage');
-  }
-
-  if (hasUrl('/biz-parameters/collection-code')) {
-    permissions.add('biz-parameters.collection-code.view');
-    permissions.add('biz-parameters.collection-code.manage');
-  }
-
-  if (hasUrl('/biz-parameters/outbound-phone')) {
-    permissions.add('biz-parameters.outbound-phone.view');
-    permissions.add('biz-parameters.outbound-phone.manage');
-  }
-
-  if (hasUrl('/biz-parameters/account-event-code')) {
-    permissions.add('biz-parameters.account-event-code.view');
-    permissions.add('biz-parameters.account-event-code.manage');
-  }
-
-  if (hasUrl('/biz-parameters/user-agent')) {
-    permissions.add('biz-parameters.user-agent.view');
-    permissions.add('biz-parameters.user-agent.manage');
-  }
-
-  if (hasUrl('/biz-parameters/system-entity-manage')) {
-    permissions.add('biz-parameters.system-entity-manage.view');
-    permissions.add('biz-parameters.system-entity-manage.manage');
-  }
-
-  if (hasUrl('/biz-parameters/collection-que-define')) {
-    permissions.add('biz-parameters.task-category.view');
-    permissions.add('biz-parameters.task-category.manage');
-  }
-
-  if (hasUrl('/biz-parameters/operation-link')) {
-    permissions.add('biz-parameters.operation-link.view');
-    permissions.add('biz-parameters.operation-link.manage');
-  }
-
-  if (hasUrl('/biz-parameters/tab-page-link')) {
-    permissions.add('biz-parameters.tab-page-link.view');
-    permissions.add('biz-parameters.tab-page-link.manage');
-  }
-
-  if (hasUrl('/template-management/channel-template-auth')) {
-    permissions.add('template-management.channel-template-auth.view');
-    permissions.add('template-management.channel-template-auth.manage');
-  }
-
-  if (hasUrl('/template-management/sms-template')) {
-    permissions.add('template-management.sms-template.view');
-    permissions.add('template-management.sms-template.manage');
-  }
-
-  if (hasUrl('/template-management/script-management')) {
-    permissions.add('template-management.script-management.view');
-    permissions.add('template-management.script-management.manage');
-  }
-
-  if (hasUrl('/system-admin/maintain-history')) {
-    permissions.add('system-admin.maintain-history.view');
-  }
-
-  if (hasUrl('/system-admin/terminal-user')) {
-    permissions.add('system-admin.terminal-user.view');
-    permissions.add('system-admin.terminal-user.manage');
-  }
-
-  if (hasUrl('/system-admin/sensitive-operation')) {
-    permissions.add('system-admin.sensitive-operation.view');
-  }
-
-  if (hasUrl('/system/logon-his')) {
-    permissions.add('system.logon-his.view');
-  }
-
-  if (hasUrl('/system/sms-record')) {
-    permissions.add('system.sms-record.view');
-  }
-
-  if (hasUrl('/system/field-city')) {
-    permissions.add('system.field-city.view');
-    permissions.add('system.field-city.manage');
-  }
-
-  if (hasUrl('/system/controller-city')) {
-    permissions.add('system.controller-city.view');
-    permissions.add('system.controller-city.manage');
-  }
-
-  if (hasUrl('/outsource/assign-batch')) {
-    permissions.add('outsource.assign-batch.view');
-    permissions.add('outsource.assign-batch.manage');
-  }
-  if (hasUrl('/outsource/case-defer')) {
-    permissions.add('outsource.case-defer.view');
-    permissions.add('outsource.case-defer.manage');
-  }
-  if (hasUrl('/outsource/case-quit')) {
-    permissions.add('outsource.case-quit.view');
-    permissions.add('outsource.case-quit.manage');
-  }
-  if (hasUrl('/outsource/case-transmit')) {
-    permissions.add('outsource.case-transmit.view');
-    permissions.add('outsource.case-transmit.manage');
-  }
-  if (hasUrl('/outsource/amount-type-modify')) {
-    permissions.add('outsource.amount-type-modify.view');
-    permissions.add('outsource.amount-type-modify.manage');
-  }
-  if (hasUrl('/outsource/collection-action-import')) {
-    permissions.add('outsource.collection-action-import.view');
-    permissions.add('outsource.collection-action-import.manage');
-  }
-  if (hasUrl('/outsource/case-export')) {
-    permissions.add('outsource.case-export.view');
-    permissions.add('outsource.case-export.manage');
-  }
-  if (hasUrl('/outsource/agent-info')) {
-    permissions.add('outsource.agent-info.view');
-    permissions.add('outsource.agent-info.manage');
-  }
-  if (hasUrl('/outsource/agent-commission-info')) {
-    permissions.add('outsource.agent-commission-info.view');
-    permissions.add('outsource.agent-commission-info.manage');
-  }
-  if (hasUrl('/outsource/commission-invoice')) {
-    permissions.add('outsource.commission-invoice.view');
-    permissions.add('outsource.commission-invoice.manage');
-  }
-  if (hasUrl('/outsource/commission-rate')) {
-    permissions.add('outsource.commission-rate.view');
-    permissions.add('outsource.commission-rate.manage');
-  }
-  if (hasUrl('/outsource/auto-assign-rules')) {
-    permissions.add('outsource.auto-assign-rules.view');
-    permissions.add('outsource.auto-assign-rules.manage');
-  }
-  if (hasUrl('/outsource/auto-assign-logs')) {
-    permissions.add('outsource.auto-assign-logs.view');
-    permissions.add('outsource.auto-assign-logs.manage');
+    const hitLegacy = (rule.legacyMatchers ?? []).some((matcher) =>
+      urls.some((url) => url.includes(matcher)),
+    );
+    if (hitPath || hitLegacy) {
+      for (const permission of rule.permissions) {
+        permissions.add(permission);
+      }
+    }
   }
 
   return Array.from(permissions);

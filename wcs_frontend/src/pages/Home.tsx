@@ -1,37 +1,41 @@
 import {
   CheckCircleOutlined,
-  DatabaseOutlined,
+  ClusterOutlined,
   DeploymentUnitOutlined,
-  SearchOutlined,
+  PartitionOutlined,
 } from '@ant-design/icons';
 import { PageContainer, ProCard } from '@ant-design/pro-components';
 import { Col, Row, Space, Statistic, Tag, Typography } from 'antd';
 import React from 'react';
 
+/**
+ * 工作台首页：展示迁移真实进度（与 docs/migration ledger 口径对齐，定期随脚本更新）。
+ * 详细数据见 docs/migration/menu-progress-ledger.csv
+ */
 const summaryCards = [
   {
-    title: '迁移进度',
-    value: '骨架已就绪',
+    title: '叶菜单进度',
+    value: '68/169',
     icon: <CheckCircleOutlined />,
-    extra: '登录、布局、国际化、查询页、抽屉流已落基线',
+    extra: 'SM_MODEL_NEW 已登记约 40%；详见 docs/migration/README.md',
   },
   {
     title: '当前策略',
     value: '并行迁移',
     icon: <DeploymentUnitOutlined />,
-    extra: '旧 Angular 持续提供业务参考，新 React 独立演进',
+    extra: '旧 JSP 只读参考，新 React + Spring Boot 独立演进',
   },
   {
-    title: '查询能力',
-    value: '1 个示例页',
-    icon: <SearchOutlined />,
-    extra: '任务查询页已具备筛选、列表、详情抽屉',
+    title: '任务页签',
+    value: '15 / 22',
+    icon: <PartitionOutlined />,
+    extra: '未迁移页签在任务详情中显式占位提示',
   },
   {
-    title: '动作流能力',
-    value: '1 个示例流',
-    icon: <DatabaseOutlined />,
-    extra: '任务重分配已具备选择、打开抽屉、提交动作闭环',
+    title: '操作按钮',
+    value: '10 / 23',
+    icon: <ClusterOutlined />,
+    extra: '未迁移操作在抽屉中标记「暂未迁移」',
   },
 ];
 
@@ -39,7 +43,7 @@ const Home: React.FC = () => {
   return (
     <PageContainer
       title="催收工作台"
-      subTitle="WCS React 基座已经建立，可以在这里逐步承接旧 Angular 页面。"
+      subTitle="WCS React 前端已承接约 1/3 旧菜单；剩余按 L1–L4 分级与平台债优先推进。"
     >
       <Row gutter={[16, 16]}>
         {summaryCards.map((item) => (
@@ -59,12 +63,23 @@ const Home: React.FC = () => {
 
       <Row gutter={[16, 16]} style={{ marginTop: 8 }}>
         <Col span={24}>
-          <ProCard title="首批迁移范围" extra={<Tag color="processing">Phase 1</Tag>}>
+          <ProCard
+            title="迁移焦点"
+            extra={<Tag color="processing">进行中</Tag>}
+          >
             <Space direction="vertical" size={12}>
-              <Typography.Text>1. 登录与鉴权壳层</Typography.Text>
-              <Typography.Text>2. 主布局、菜单、主题设置、个人设置</Typography.Text>
-              <Typography.Text>3. 任务查询页</Typography.Text>
-              <Typography.Text>4. 任务重分配抽屉流</Typography.Text>
+              <Typography.Text>
+                1. L1 CRUD 强制使用共享 CrudPage；L2 统一分页/下载适配
+              </Typography.Text>
+              <Typography.Text>
+                2. 接线完整性：SQL / routes / access / menu-permission-map（CI 脚本校验）
+              </Typography.Text>
+              <Typography.Text>
+                3. 平台债优先：规则引擎、分配决策器、审批待办、页签/按钮
+              </Typography.Text>
+              <Typography.Text>
+                4. 剩余队列见 docs/migration/remaining-menu-queue.md
+              </Typography.Text>
             </Space>
           </ProCard>
         </Col>

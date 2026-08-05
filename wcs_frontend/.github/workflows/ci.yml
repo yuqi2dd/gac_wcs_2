@@ -17,6 +17,9 @@ jobs:
       - run: npm ci
       - run: npm run biome:lint
       - run: npx antd lint ./src
+      - name: Check menu wiring
+        run: npm run check:menu-wiring
+        continue-on-error: false
 
   tsc:
     runs-on: ubuntu-latest

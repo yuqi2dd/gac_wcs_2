@@ -1,6 +1,6 @@
 ---
 name: wcs-menu-migration
-description: Migrate one legacy WCS menu from the old JSP/Spring WebAction system into the new Angular wcs_frontend and Spring Boot wcs_backend. Use when Codex is asked to migrate, inspect, plan, document, or verify a WCS menu, including tracing old MODEL_ID/MODEL_URL/objectName/objectEvent, JSP page functionality, workbench_strings internationalization keys, backend APIs, frontend routes, menu SQL, and menu migration logs.
+description: Migrate one legacy WCS menu from the old JSP/Spring WebAction system into the new React wcs_frontend and Spring Boot wcs_backend. Use when Codex is asked to migrate, inspect, plan, document, or verify a WCS menu, including tracing old MODEL_ID/MODEL_URL/objectName/objectEvent, JSP page functionality, workbench_strings internationalization keys, backend APIs, frontend routes, menu SQL, menu-permission-map, and menu migration logs.
 ---
 
 # WCS Menu Migration
@@ -99,11 +99,14 @@ Map the old JSP page set to a new React feature under `wcs_frontend`.
 
 - Place pages under `wcs_frontend/src/features/<domain>/<feature>/` with a thin `src/pages/` route entry.
 - Register route in `config/routes.ts` so it matches `SM_MODEL_NEW.MODEL_URL`.
-- Put HTTP calls and types in the feature `api.ts` / `types.ts`.
+- Add permission rules in `src/services/auth/provider/menu-permission-map.ts` and `access.ts` flags as needed.
+- Put HTTP calls and types in the feature `api.ts` / `types.ts` via `@/shared/http`.
+- **L1 CRUD**: use `CrudPage` from `@/shared/crud` (do not copy-paste modal/view state machines).
+- **L2 export**: use `downloadBlob` from `@/utils/file`.
 - Prefer Ant Design and ProComponents for UI: https://ant.design/components/ and https://procomponents.ant.design/components (`PageContainer`, `ProTable`, `ModalForm` / `DrawerForm`, etc.).
-- Put query form, table, modal, and enum config in feature config files when the local pattern supports it.
-- Reuse existing shared components and i18n patterns.
+- Classify the menu with `docs/standards/menu-complexity-tiers.md` before coding.
 - Implement all old visible functions or log explicit deferrals.
+- Run `node scripts/migration/check-menu-wiring.mjs` before marking complete.
 
 ## Migration Log Checklist
 
@@ -130,7 +133,7 @@ Include:
 
 A menu migration is complete only when:
 
-- Menu SQL, Angular route, frontend page, backend API, and migration log agree.
+- Menu SQL, React route, frontend page, backend API, permission map, and migration log agree.
 - Every old JSP visible/triggerable function is implemented or explicitly deferred with reason.
 - All JSP i18n keys used by migrated UI are resolved from old zh/en properties or logged as missing.
 - New or modified code includes required comments for classes, methods, and critical logic.

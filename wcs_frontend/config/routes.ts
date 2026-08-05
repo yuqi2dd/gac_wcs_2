@@ -87,7 +87,7 @@ export default [
         component: './collection-query/case-query',
       },
       {
-        name: '案件查询详情',
+        name: '案件详情',
         path: '/collection-query/case-query/detail/:caseId',
         access: 'canViewCaseQuery',
         hideInMenu: true,

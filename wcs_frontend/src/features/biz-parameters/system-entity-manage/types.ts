@@ -1,64 +1,39 @@
-import type { ProColumns } from '@ant-design/pro-components';
+import type {
+  CrudFieldConfig,
+  CrudItemsPage,
+  CrudOption,
+  CrudPageConfig,
+  CrudRecord,
+  CrudRemovePayload,
+  CrudSavePayload,
+} from '@/shared/crud';
 
-export type EntityRecord = Record<
-  string,
-  string | number | null | undefined
->;
+/** @deprecated 使用 CrudRecord */
+export type EntityRecord = CrudRecord;
 
-export type EntityQueryResponse<TRecord extends EntityRecord> = {
-  items: TRecord[];
-  total: number;
-  page: number;
-  size: number;
-  pages: number;
-  first: boolean;
-  last: boolean;
-};
+/** @deprecated 使用 CrudItemsPage */
+export type EntityQueryResponse<TRecord extends EntityRecord> =
+  CrudItemsPage<TRecord>;
 
-export type EntityOption = {
-  label: string;
-  value: string;
-};
+/** @deprecated 使用 CrudOption */
+export type EntityOption = CrudOption;
 
-export type EntityFieldConfig<TRecord extends EntityRecord> = {
-  dataIndex: keyof TRecord & string;
-  title: string;
-  component?: 'text' | 'textarea' | 'select';
-  required?: boolean;
-  disabledInEdit?: boolean;
-  hideInTable?: boolean;
-  hideInForm?: boolean;
-  hideInDetail?: boolean;
-  options?: EntityOption[];
-};
+/** @deprecated 使用 CrudFieldConfig */
+export type EntityFieldConfig<TRecord extends EntityRecord> =
+  CrudFieldConfig<TRecord>;
 
-export type EntitySavePayload = Record<string, unknown>;
+/** @deprecated 使用 CrudSavePayload */
+export type EntitySavePayload = CrudSavePayload;
 
-export type EntityRemovePayload = Record<string, unknown>;
+/** @deprecated 使用 CrudRemovePayload */
+export type EntityRemovePayload = CrudRemovePayload;
 
+/** @deprecated 使用 CrudPageConfig */
 export type EntityPageConfig<
   TRecord extends EntityRecord,
   TSavePayload extends EntitySavePayload,
   TRemovePayload extends EntityRemovePayload,
-> = {
-  key: string;
-  menuName: string;
-  entityName: string;
-  idKey: keyof TRecord & string;
-  fields: EntityFieldConfig<TRecord>[];
-  columns: ProColumns<TRecord>[];
-  defaultValues?: Partial<TRecord>;
-  query: (payload: { page: number; size: number }) => Promise<EntityQueryResponse<TRecord>>;
-  detail: (id: string) => Promise<TRecord>;
-  create: (payload: TSavePayload) => Promise<void>;
-  update: (payload: TSavePayload) => Promise<void>;
-  remove: (payload: TRemovePayload) => Promise<void>;
-  toSavePayload: (values: Partial<TRecord>) => TSavePayload;
-  toRemovePayload: (record: TRecord) => TRemovePayload;
-  getDeleteConfirmText: (record: TRecord) => string;
-  createSuccessText?: string;
-  updateSuccessText?: string;
-};
+> = CrudPageConfig<TRecord, TSavePayload, TRemovePayload>;
 
 export type AttachmentTypeRecord = {
   typId: string;
