@@ -23,7 +23,7 @@
 ## 目录说明
 
 - `standards/`: 跨前后端通用规范。
-- `migration/`: 菜单完成度 ledger、平台债 backlog、剩余迁移队列（脚本生成）。
+- `migration/`: 菜单完成度 ledger、平台债 backlog、剩余迁移队列（脚本生成）；部署见 `migration/deploy-architecture-README.md`、单机开发 [migration/deploy-dev-single.md](migration/deploy-dev-single.md)。
 - `skills/`: 项目内 AI 技能，保存可复用的专项工作流。
   - 菜单：`skills/wcs-menu-migration/SKILL.md`
   - 页签：`skills/wcs-tab-page-migration/SKILL.md`

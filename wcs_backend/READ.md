@@ -37,6 +37,10 @@ Swagger UI is available in dev/test at:
 http://localhost:8088/swagger-ui.html
 ```
 
+### External frontend (same origin, not packaged in the JAR)
+
+Set `WCS_FRONTEND_DIR` to a directory containing a production `dist` (for example `/home/wcs/wcs-frontend` symlink on the Linux host). `wcs_web` serves those files on the same port as the API. See `docs/migration/deploy-dev-single.md`.
+
 ## Configuration
 
 Profiles:

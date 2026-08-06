@@ -14,6 +14,9 @@ management:
         include: health,info
 
 wcs:
+  # 外置前端 dist 目录（不打进 JAR）。开发机可不设；单机部署设为 /home/wcs/wcs-frontend（symlink）
+  frontend:
+    dir: ${WCS_FRONTEND_DIR:}
   datasource:
     primary:
       jdbc-url: ${WCS_DB_PRIMARY_URL:jdbc:oracle:thin:@//122.152.231.60:1521/wcspdb1}
@@ -48,6 +51,9 @@ wcs:
       issuer: ${WCS_JWT_ISSUER:wcs_backend}
       secret: ${WCS_JWT_SECRET:change-me-dev-secret-at-least-32-chars}
       ttl: ${WCS_JWT_TTL:8h}
+    # 逗号分隔；经 nginx 访问公网 IP 时需包含 http(s)://该 IP
+    cors:
+      allowed-origin-patterns: ${WCS_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*}
     bootstrap-admin:
       user-id: ${WCS_BOOTSTRAP_ADMIN_USER_ID:admin}
       username: ${WCS_BOOTSTRAP_ADMIN_USERNAME:admin}

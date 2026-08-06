@@ -180,35 +180,45 @@ const legacyApiProvider: AuthProvider = {
       throw new Error(`暂不支持的登录加密算法：${keyInfo.algorithm}`);
     }
 
-    if (!window.crypto?.subtle) {
-      throw new Error('当前浏览器不支持 Web Crypto，无法完成加密登录');
-    }
+    // Web Crypto 的 SubtleCrypto 仅在安全上下文（HTTPS / localhost）下可用。
+    // 公网IP使用普通HTTP时不存在 crypto.subtle；后端会接收明文，
+    // 前提是该值没有带上 cipherTextPrefix 前缀（参见 LoginCredentialCryptoService）。
+    let userName = credentials.username;
+    let password = credentials.password;
 
-    const publicKey = await window.crypto.subtle.importKey(
-      'spki',
-      decodeBase64(keyInfo.publicKey),
-      { name: 'RSA-OAEP', hash: 'SHA-256' },
-      false,
-      ['encrypt'],
-    );
-
-    const encryptField = async (value: string) => {
-      const encrypted = await window.crypto.subtle.encrypt(
-        { name: 'RSA-OAEP' },
-        publicKey,
-        new TextEncoder().encode(value),
+    if (window.crypto?.subtle) {
+      const publicKey = await window.crypto.subtle.importKey(
+        'spki',
+        decodeBase64(keyInfo.publicKey),
+        { name: 'RSA-OAEP', hash: 'SHA-256' },
+        false,
+        ['encrypt'],
       );
 
-      return `${keyInfo.cipherTextPrefix}${toBase64(encrypted)}`;
-    };
+      const encryptField = async (value: string) => {
+        const encrypted = await window.crypto.subtle.encrypt(
+          { name: 'RSA-OAEP' },
+          publicKey,
+          new TextEncoder().encode(value),
+        );
+        return `${keyInfo.cipherTextPrefix}${toBase64(encrypted)}`;
+      };
+
+      userName = await encryptField(credentials.username);
+      password = await encryptField(credentials.password);
+    } else {
+      console.warn(
+        '[auth] Web Crypto unavailable (use HTTPS or localhost). Falling back to plaintext login credentials.',
+      );
+    }
 
     const result = unwrapResponse(
       await request<ApiEnvelope<QuietLoginResponse>>('/login/quiet-logon', {
         method: 'POST',
         skipErrorHandler: true,
         data: {
-          userName: await encryptField(credentials.username),
-          password: await encryptField(credentials.password),
+          userName,
+          password,
           actionType: 'doLogin',
         },
       }),

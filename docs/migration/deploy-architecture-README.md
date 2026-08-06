@@ -7,6 +7,7 @@
 | 无 nginx | [deploy-architecture-no-nginx.md](./deploy-architecture-no-nginx.md) | F5 → Linux wcs_web |
 | 有 nginx | [deploy-architecture-with-nginx.md](./deploy-architecture-with-nginx.md) | F5 → Linux nginx → wcs_web |
 | 新系统无 F5 | [deploy-architecture-nginx-no-f5.md](./deploy-architecture-nginx-no-f5.md) | DNS → Linux nginx VIP → wcs_web |
+| 单机开发 | [deploy-dev-single.md](./deploy-dev-single.md) | 公网 IP:8088 → wcs_web；前端外置 `/home/wcs/wcs-frontend` |
 
 共性：
 

@@ -18,4 +18,7 @@ spring:
 wcs:
   field-export:
     output-path: ${WCS_FIELD_EXPORT_OUTPUT_PATH:./data/wcs_field_export}
+  security:
+    cors:
+      allowed-origin-patterns: ${WCS_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,http://*,https://*}
 
