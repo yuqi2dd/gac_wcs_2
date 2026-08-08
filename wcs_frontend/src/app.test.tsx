@@ -27,10 +27,13 @@ vi.mock('@/services/auth', () => ({
 vi.mock('@/components', () => ({
   AppTabsLayout: ({ children }: { children: React.ReactNode }) => children,
   AvatarDropdown: () => null,
+  collectOpenKeys: () => [],
   ErrorBoundary: ({ children }: { children: React.ReactNode }) => children,
+  filterMenuByKeyword: (menus: unknown[]) => menus,
   Footer: () => null,
   HeaderStatus: () => null,
   LangDropdown: () => null,
+  MenuSearch: () => null,
   OfflineBanner: () => null,
   PositionDropdown: () => null,
 }));

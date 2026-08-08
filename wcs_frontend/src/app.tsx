@@ -14,10 +14,13 @@ import { I18nextProvider, useTranslation } from 'react-i18next';
 import {
   AppTabsLayout,
   AvatarDropdown,
+  collectOpenKeys,
   ErrorBoundary,
+  filterMenuByKeyword,
   Footer,
   HeaderStatus,
   LangDropdown,
+  MenuSearch,
   OfflineBanner,
   PositionDropdown,
 } from '@/components';
@@ -50,7 +53,12 @@ type AppInitialState = {
   locale?: string;
   fetchUserInfo?: () => Promise<WcsCurrentUser | undefined>;
   settingDrawerOpen?: boolean;
+  menuSearchKeyword?: string;
+  menuSearchOpenKeys?: string[];
 };
+
+/** menuDataRender 产出的完整菜单，供搜索时计算 openKeys */
+let latestTranslatedMenus: any[] = [];
 
 const resolveInitialSettings = (): Partial<LayoutSettings> => ({
   ...(defaultSettings as Partial<LayoutSettings>),
@@ -161,105 +169,144 @@ export async function getInitialState(): Promise<AppInitialState> {
 export const layout: RunTimeLayoutConfig = ({
   initialState,
   setInitialState,
-}) => ({
-  menuDataRender: (menuData) =>
-    translateMenuData(
-      filterMessageNoticeMenu(
-        menuData,
-        initialState?.permissions ?? initialState?.currentUser?.permissions,
+}) => {
+  const menuSearchKeyword = initialState?.menuSearchKeyword ?? '';
+  const isMenuSearching = menuSearchKeyword.trim().length > 0;
+
+  return {
+    menuDataRender: (menuData) => {
+      const translated = translateMenuData(
+        filterMessageNoticeMenu(
+          menuData,
+          initialState?.permissions ?? initialState?.currentUser?.permissions,
+        ),
+      );
+      latestTranslatedMenus = translated;
+      return translated;
+    },
+    menuItemRender: (item, dom) =>
+      item.path ? (
+        <Link to={item.path} prefetch>
+          {dom}
+        </Link>
+      ) : (
+        dom
       ),
-    ),
-  menuItemRender: (item, dom) =>
-    item.path ? (
-      <Link to={item.path} prefetch>
-        {dom}
-      </Link>
-    ) : (
-      dom
-    ),
-  actionsRender: () => [
-    <HeaderStatus key="status" />,
-    <div key="position" style={{ marginInlineStart: 20 }}>
-      <PositionDropdown />
-    </div>,
-    <div key="user" style={{ marginInlineStart: 20 }}>
-      <AvatarDropdown />
-    </div>,
-    <div key="lang" style={{ marginInlineStart: 20 }}>
-      <LangDropdown />
-    </div>,
-  ],
-  avatarProps: false,
-  footerRender: () => <Footer />,
-  onPageChange: () => {
-    const { pathname } = history.location;
-    if (pathname === loginPath) {
-      return;
-    }
+    actionsRender: () => [
+      <HeaderStatus key="status" />,
+      <div key="position" style={{ marginInlineStart: 20 }}>
+        <PositionDropdown />
+      </div>,
+      <div key="user" style={{ marginInlineStart: 20 }}>
+        <AvatarDropdown />
+      </div>,
+      <div key="lang" style={{ marginInlineStart: 20 }}>
+        <LangDropdown />
+      </div>,
+    ],
+    avatarProps: false,
+    footerRender: () => <Footer />,
+    onPageChange: () => {
+      const { pathname } = history.location;
+      if (pathname === loginPath) {
+        return;
+      }
 
-    if (!initialState?.currentUser && !getCurrentSession()) {
-      redirectToLogin();
-    }
-  },
-  bgLayoutImgList: [],
-  links: [],
-  ErrorBoundary,
-  menuHeaderRender: undefined,
-  childrenRender: (children) => {
-    const { pathname } = history.location;
-    const watermarkContent = buildWatermarkContent(initialState);
-    const shouldShowWatermark =
-      Boolean(initialState?.currentUser) &&
-      Boolean(watermarkContent) &&
-      !pathname.startsWith('/user') &&
-      !pathname.startsWith('/exception');
+      if (!initialState?.currentUser && !getCurrentSession()) {
+        redirectToLogin();
+      }
+    },
+    bgLayoutImgList: [],
+    links: [],
+    ErrorBoundary,
+    menuHeaderRender: undefined,
+    childrenRender: (children) => {
+      const { pathname } = history.location;
+      const watermarkContent = buildWatermarkContent(initialState);
+      const shouldShowWatermark =
+        Boolean(initialState?.currentUser) &&
+        Boolean(watermarkContent) &&
+        !pathname.startsWith('/user') &&
+        !pathname.startsWith('/exception');
 
-    const content = (
-      <>
-        <AppTabsLayout>{children}</AppTabsLayout>
-        <SettingDrawer
-          disableUrlParams
-          enableDarkTheme
-          collapse={initialState?.settingDrawerOpen}
-          onCollapseChange={(open) => {
-            setInitialState((state) => ({
-              ...state,
-              settingDrawerOpen: open,
-            }));
+      const content = (
+        <>
+          <AppTabsLayout>{children}</AppTabsLayout>
+          <SettingDrawer
+            disableUrlParams
+            enableDarkTheme
+            collapse={initialState?.settingDrawerOpen}
+            onCollapseChange={(open) => {
+              setInitialState((state) => ({
+                ...state,
+                settingDrawerOpen: open,
+              }));
+            }}
+            settings={initialState?.settings}
+            onSettingChange={(settings) => {
+              const locale = initialState?.locale ?? 'zh-CN';
+              savePreferences(fromLayoutSettings(settings, locale));
+              setInitialState((state) => ({
+                ...state,
+                settings,
+              }));
+            }}
+          />
+        </>
+      );
+
+      if (!shouldShowWatermark) {
+        return content;
+      }
+
+      return (
+        <Watermark
+          content={watermarkContent}
+          gap={[160, 160]}
+          offset={[24, 24]}
+          font={{
+            color: 'rgba(0, 0, 0, 0.12)',
+            fontSize: 15,
           }}
-          settings={initialState?.settings}
-          onSettingChange={(settings) => {
-            const locale = initialState?.locale ?? 'zh-CN';
-            savePreferences(fromLayoutSettings(settings, locale));
-            setInitialState((state) => ({
-              ...state,
-              settings,
-            }));
-          }}
-        />
-      </>
-    );
-
-    if (!shouldShowWatermark) {
-      return content;
-    }
-
-    return (
-      <Watermark
-        content={watermarkContent}
-        gap={[160, 160]}
-        offset={[24, 24]}
-        font={{
-          color: 'rgba(0, 0, 0, 0.12)',
-          fontSize: 15,
+        >
+          {content}
+        </Watermark>
+      );
+    },
+    ...initialState?.settings,
+    // 搜索相关配置放在 settings 之后，避免被 SettingDrawer 偏好覆盖
+    menuExtraRender: (props) => (
+      <MenuSearch
+        collapsed={props.collapsed}
+        value={menuSearchKeyword}
+        onChange={(value) => {
+          setInitialState((state) => ({
+            ...state,
+            menuSearchKeyword: value,
+            menuSearchOpenKeys: undefined,
+          }));
         }}
-      >
-        {content}
-      </Watermark>
-    );
-  },
-  ...initialState?.settings,
-});
+      />
+    ),
+    postMenuData: (menuData) =>
+      filterMenuByKeyword(menuData ?? [], menuSearchKeyword),
+    ...(isMenuSearching
+      ? {
+          openKeys:
+            initialState?.menuSearchOpenKeys ??
+            collectOpenKeys(
+              filterMenuByKeyword(latestTranslatedMenus, menuSearchKeyword),
+            ),
+          onOpenChange: (keys: false | string[] | undefined) => {
+            setInitialState((state) => ({
+              ...state,
+              menuSearchOpenKeys: keys ? [...keys] : [],
+            }));
+          },
+        }
+      : {}),
+  };
+};
 
 export const request: RequestConfig = {
   baseURL:
