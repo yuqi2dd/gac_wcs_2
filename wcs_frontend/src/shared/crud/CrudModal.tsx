@@ -6,7 +6,13 @@ import {
 } from '@ant-design/pro-components';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CrudFieldConfig, CrudRecord, CrudSavePayload } from './types';
+import {
+  DEFAULT_CRUD_FORM_LAYOUT,
+  type CrudFieldConfig,
+  type CrudFormLayout,
+  type CrudRecord,
+  type CrudSavePayload,
+} from './types';
 
 type CrudModalProps<
   TRecord extends CrudRecord,
@@ -17,6 +23,8 @@ type CrudModalProps<
   open: boolean;
   fields: CrudFieldConfig<TRecord>[];
   initialValues?: Partial<TRecord>;
+  /** 表单布局；未传字段回落到 DEFAULT_CRUD_FORM_LAYOUT */
+  formLayout?: CrudFormLayout;
   onOpenChange: (open: boolean) => void;
   onSubmit: (values: TSavePayload) => Promise<void>;
 };
@@ -31,15 +39,23 @@ export const CrudModal = <
   open,
   fields,
   initialValues,
+  formLayout,
   onOpenChange,
   onSubmit,
 }: CrudModalProps<TRecord, TSavePayload>) => {
   const { t } = useTranslation();
+  const layout = formLayout?.layout ?? DEFAULT_CRUD_FORM_LAYOUT.layout;
+  const labelCol = formLayout?.labelCol ?? DEFAULT_CRUD_FORM_LAYOUT.labelCol;
+  const wrapperCol =
+    formLayout?.wrapperCol ?? DEFAULT_CRUD_FORM_LAYOUT.wrapperCol;
 
   return (
     <ModalForm<TSavePayload>
       title={mode === 'create' ? t(`新增${entityName}`) : t(`编辑${entityName}`)}
       open={open}
+      layout={layout}
+      labelCol={labelCol}
+      wrapperCol={wrapperCol}
       initialValues={initialValues}
       modalProps={{
         destroyOnHidden: true,
@@ -59,12 +75,15 @@ export const CrudModal = <
             ? [{ required: true, message: t(`请输入${field.title}`) }]
             : undefined;
 
+          const tooltip = field.tooltip ? t(field.tooltip) : undefined;
+
           if (field.component === 'textarea') {
             return (
               <ProFormTextArea
                 key={field.dataIndex}
                 name={field.dataIndex}
                 label={t(field.title)}
+                tooltip={tooltip}
                 rules={rules}
                 disabled={mode === 'edit' && field.disabledInEdit}
                 fieldProps={{ rows: 3 }}
@@ -78,6 +97,7 @@ export const CrudModal = <
                 key={field.dataIndex}
                 name={field.dataIndex}
                 label={t(field.title)}
+                tooltip={tooltip}
                 rules={rules}
                 disabled={mode === 'edit' && field.disabledInEdit}
                 options={(field.options ?? []).map((option) => ({
@@ -93,6 +113,7 @@ export const CrudModal = <
               key={field.dataIndex}
               name={field.dataIndex}
               label={t(field.title)}
+              tooltip={tooltip}
               rules={rules}
               disabled={mode === 'edit' && field.disabledInEdit}
             />

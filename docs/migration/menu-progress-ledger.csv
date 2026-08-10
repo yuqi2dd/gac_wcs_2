@@ -105,7 +105,7 @@ MODEL_ID,MODEL_NAME,OLD_URL,NEW_URL,IN_SQL,IN_ROUTES,HAS_COMPONENT,HAS_FEATURE,H
 2000004022,并行操作记录,base/task/parallelRecords.jsp?objectName=TaskManager&objectEvent=ParallelRecords,/case-manager/parallel-records,Y,Y,Y,Y,Y,,,主流程可用,L2,low,low,0
 2000004026,任务跟进人重分配,base/task/reassign/psList.jsp?objectName=ReassignTask&objectEvent=QueryPSTasks,/case-manager/task-reassign,Y,Y,Y,Y,Y,,,近似债待清,L3,low,high,1
 2000004027,重分配外包/诉讼案件处理,base/reassignTask/reassignTaskLCQ.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskAndLawsuitCaseQuery,,N,N,N,N,N,,,未迁移,L3,high,high,0
-2000000109,经销商信息维护,base/dealer/dealerlist.jsp?objectName=Dealer&objectEvent=Query,,N,N,N,N,N,,,未迁移,L2,low,low,0
+2000000109,经销商信息维护,base/dealer/dealerlist.jsp?objectName=Dealer&objectEvent=Query,/biz-parameters/dealer,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
 4000000228,车辆信息导出,base/carInfo/export/carExportList.jsp?objectName=CarInfo&objectEvent=QueryExportList,,N,N,N,N,N,,,未迁移,L3,low,medium,0
 2000040005,核销减免/入账撤销处理,base/writeoff/accountexportlistForgoback.jsp?objectName=WriteOff&objectEvent=PreExportAccountForgoback,,N,N,N,N,N,,,未迁移,L4,high,high,0
 0000000120,信息修复数据库维护,base/infoRepair/infoRepairList.jsp?objectName=InfoRepair&objectEvent=Query,,N,N,N,N,N,,,未迁移,L2,low,low,0

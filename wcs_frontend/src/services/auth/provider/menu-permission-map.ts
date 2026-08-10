@@ -174,6 +174,13 @@ export const MENU_PERMISSION_RULES: MenuPermissionRule[] = [
     ],
   },
   {
+    paths: ['/biz-parameters/dealer'],
+    permissions: [
+      'biz-parameters.dealer.view',
+      'biz-parameters.dealer.manage',
+    ],
+  },
+  {
     paths: ['/biz-parameters/collection-code'],
     permissions: [
       'biz-parameters.collection-code.view',

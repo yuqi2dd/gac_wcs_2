@@ -44,6 +44,10 @@ export const CrudPage = <
   const [viewRecord, setViewRecord] = useState<TRecord>();
   const [viewOpen, setViewOpen] = useState(false);
 
+  const enableCreate = config.enableCreate !== false;
+  const enableDelete = config.enableDelete !== false;
+  const enableSearch = config.enableSearch === true;
+
   const reloadTable = () => actionRef.current?.reload();
 
   return (
@@ -51,13 +55,14 @@ export const CrudPage = <
       <ProTable<TRecord>
         rowKey={(record) => String(record[config.idKey])}
         actionRef={actionRef}
-        search={false}
+        search={enableSearch ? undefined : false}
         columns={[
           ...config.columns,
           {
             title: t('操作'),
             valueType: 'option',
             width: 180,
+            search: false,
             render: (_, record) => (
               <Space size={0}>
                 <Button
@@ -87,7 +92,7 @@ export const CrudPage = <
                     {t('编辑')}
                   </Button>
                 ) : null}
-                {canManage ? (
+                {canManage && enableDelete ? (
                   <Popconfirm
                     title={(() => {
                       const raw = config.getDeleteConfirmText(record);
@@ -111,17 +116,19 @@ export const CrudPage = <
             ),
           },
         ]}
-        request={async (params) =>
-          adaptItemsPage(
+        request={async (params) => {
+          const { current, pageSize, ...filters } = params;
+          return adaptItemsPage(
             await config.query({
-              page: params.current ?? 1,
-              size: params.pageSize ?? 10,
+              page: current ?? 1,
+              size: pageSize ?? 20,
+              ...filters,
             }),
-          )
-        }
-        pagination={{ showSizeChanger: true, defaultPageSize: 10 }}
+          );
+        }}
+        pagination={{ showSizeChanger: true, defaultPageSize: 20 }}
         toolBarRender={() =>
-          canManage
+          canManage && enableCreate
             ? [
                 <Button
                   key="create"
@@ -145,6 +152,7 @@ export const CrudPage = <
           mode={modalMode}
           open={modalOpen}
           fields={config.fields}
+          formLayout={config.formLayout}
           initialValues={
             {
               ...(config.defaultValues ?? {}),
@@ -153,7 +161,11 @@ export const CrudPage = <
           }
           onOpenChange={setModalOpen}
           onSubmit={async (values) => {
-            const payload = config.toSavePayload(values as Partial<TRecord>);
+            // 合并当前记录，确保主键等未出现在表单控件中的字段仍能提交
+            const payload = config.toSavePayload({
+              ...(currentRecord ?? {}),
+              ...(values as Partial<TRecord>),
+            } as Partial<TRecord>);
             if (modalMode === 'create') {
               await config.create(payload);
               message.success(t(config.createSuccessText ?? '创建成功'));
@@ -169,7 +181,7 @@ export const CrudPage = <
 
       <Drawer
         title={t(`查看${config.entityName}`)}
-        width={640}
+        width={720}
         open={viewOpen}
         onClose={() => setViewOpen(false)}
         destroyOnHidden
@@ -182,6 +194,7 @@ export const CrudPage = <
               .filter((field) => !field.hideInDetail)
               .map((field) => ({
                 title: t(field.title),
+                tooltip: field.tooltip ? t(field.tooltip) : undefined,
                 dataIndex: field.dataIndex,
                 renderText:
                   field.component === 'select'

@@ -115,6 +115,8 @@ export default function access(
     ),
     canViewCaseTypes: permissions.includes('biz-parameters.case-type.view'),
     canManageCaseTypes: permissions.includes('biz-parameters.case-type.manage'),
+    canViewDealers: permissions.includes('biz-parameters.dealer.view'),
+    canManageDealers: permissions.includes('biz-parameters.dealer.manage'),
     canViewCollectionCodes: permissions.includes(
       'biz-parameters.collection-code.view',
     ),
@@ -173,6 +175,7 @@ export default function access(
       permissions.includes('biz-parameters.prepayment-charge-percentage-rule.view') ||
       permissions.includes('biz-parameters.cs-user-area.view') ||
       permissions.includes('biz-parameters.case-type.view') ||
+      permissions.includes('biz-parameters.dealer.view') ||
       permissions.includes('biz-parameters.collection-code.view') ||
       permissions.includes('biz-parameters.outbound-phone.view') ||
       permissions.includes('biz-parameters.account-event-code.view') ||

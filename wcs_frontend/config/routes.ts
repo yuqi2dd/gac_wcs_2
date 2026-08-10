@@ -148,6 +148,13 @@ export default [
         component: './biz-parameters/case-type',
       },
       {
+        name: '经销商信息维护',
+        icon: 'shop',
+        path: '/biz-parameters/dealer',
+        access: 'canViewDealers',
+        component: './biz-parameters/dealer',
+      },
+      {
         name: '催收代码管理',
         icon: 'tags',
         path: '/biz-parameters/collection-code',

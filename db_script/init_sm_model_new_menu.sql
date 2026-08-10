@@ -81,6 +81,7 @@ JOIN (
     SELECT '2000000517' MODEL_ID, '功能按钮配置' MODEL_NAME, '/biz-parameters/operation-link' MODEL_URL, 'api' ICON FROM DUAL UNION ALL
     SELECT '2000000518' MODEL_ID, '案件Tab页配置' MODEL_NAME, '/biz-parameters/tab-page-link' MODEL_URL, 'appstore' ICON FROM DUAL UNION ALL
     SELECT '2000050001' MODEL_ID, '案件类型配置' MODEL_NAME, '/biz-parameters/case-type' MODEL_URL, 'profile' ICON FROM DUAL UNION ALL
+    SELECT '2000000109' MODEL_ID, '经销商信息维护' MODEL_NAME, '/biz-parameters/dealer' MODEL_URL, 'shop' ICON FROM DUAL UNION ALL
     SELECT '2000050002' MODEL_ID, '任务类型配置' MODEL_NAME, '/biz-parameters/collection-que-define' MODEL_URL, 'unordered-list' ICON FROM DUAL UNION ALL
     SELECT '0000000208' MODEL_ID, '渠道模板权限管理' MODEL_NAME, '/template-management/channel-template-auth' MODEL_URL, 'safety-certificate' ICON FROM DUAL UNION ALL
     SELECT '0000000901' MODEL_ID, '短信模板' MODEL_NAME, '/template-management/sms-template' MODEL_URL, 'message' ICON FROM DUAL UNION ALL

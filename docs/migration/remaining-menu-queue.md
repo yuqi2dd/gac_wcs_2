@@ -10,7 +10,7 @@
 2. **L4 / 高平台依赖** 菜单挂起，直到 [platform-debt-backlog.md](./platform-debt-backlog.md) 对应能力就绪。
 3. 每完成一批后重跑本脚本刷新排序。
 
-## 队列（101）
+## 队列（100）
 
 | 优先级 | MODEL_ID | 名称 | 建议分级 | 业务价值 | 平台依赖 | 得分 | 旧 URL |
 |--------|----------|------|----------|----------|----------|------|--------|
@@ -85,36 +85,35 @@
 | 69 | 0000000116 | 敏感数据表管理 | L2 | low | low | 97 | `base/tablelog/tableloglist.jsp?objectName=TableLog&objectEvent=Query ` |
 | 70 | 4000000008 | 收车处理 | L2 | low | low | 97 | `base/repossession/repossList.jsp?objectName=Reposs&objectEvent=QueryList` |
 | 71 | 2000004007 | Portfolio 提醒清单 | L2 | low | low | 97 | `base/portfolioReview/portfolioList.jsp?objectName=portfolioList&objectEvent=GetPortfolioList` |
-| 72 | 2000000109 | 经销商信息维护 | L2 | low | low | 97 | `base/dealer/dealerlist.jsp?objectName=Dealer&objectEvent=Query` |
-| 73 | 0000000120 | 信息修复数据库维护 | L2 | low | low | 97 | `base/infoRepair/infoRepairList.jsp?objectName=InfoRepair&objectEvent=Query` |
-| 74 | 2000011104 | 车辆赎回登记 | L2 | low | low | 97 | `base/repossession/repossRegList.jsp?objectName=Reposs&objectEvent=QueryRegistList` |
-| 75 | 5000000001 | 个人费用管理 | L2 | low | low | 97 | `base/cfvfee/cfvfeelist.jsp?objectName=CfvFeeManager&objectEvent=Query` |
-| 76 | 5000000202 | 我的服务费结算申请 | L2 | low | low | 97 | `collection/agentcommission/commissionapplylist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApply` |
-| 77 | 5000000203 | 服务费结算管理 | L2 | low | low | 97 | `collection/agentcommission/adjustlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjust` |
-| 78 | 5000000201 | 我的服务费 | L2 | low | low | 97 | `collection/agentcommission/commissionfeelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryCommission` |
-| 79 | 5000000204 | 我的服务费调整申请 | L2 | low | low | 97 | `collection/agentcommission/adjustappllist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustApply` |
-| 80 | 5000000206 | 服务费管理台账 | L2 | low | low | 97 | `collection/agentcommission/commissionapprovelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApplyCommission` |
-| 81 | 2000004050 | NDCL新增强制入催 | L2 | low | low | 97 | `base/mandatoryColl/SMEcontractquery.jsp?objectName=SMEContractQueryMC&objectEvent=View&queryType=SMEMcContract` |
-| 82 | 2000004051 | NDCL强制入催管理 | L2 | low | low | 97 | `base/mandatoryColl/SMEmandatoryContractList.jsp?objectName=SMEMandatoryCollMana&objectEvent=Query` |
-| 83 | 2000011100 | NDCL收车处理 | L2 | low | low | 97 | `base/repossession/SMERepossList.jsp?objectName=SMEReposs&objectEvent=QueryList` |
-| 84 | 2025080520 | 文件管理 | L2 | low | low | 97 | `base/study/studyInfoList.jsp?objectName=StudyInfo&objectEvent=Query` |
-| 85 | 2025080521 | 文件查看及学习 | L2 | low | low | 97 | `base/study/studyPersonList.jsp?objectName=StudyPerson&objectEvent=Query` |
-| 86 | 5000000207 | 服务费数据分析功能 | L2 | low | low | 97 | `collection/agentcommission/feeanalysis.jsp?objectName=AgentCommissionFee&objectEvent=QueryFeeAnalysis` |
-| 87 | 0000000839 | 数据迁移 | L3 | low | medium | 88 | `base/dataMigration/dataMigration.jsp?objectName=DataMigration&objectEvent=View` |
-| 88 | 0000000122 | 业务日期修改 | L3 | low | medium | 88 | `base/cutover/cutoverswitch.jsp?objectName=CutOverSwitch&objectEvent=CutOverSwitch` |
-| 89 | 1000000902 | 系统日志下载 | L3 | low | medium | 88 | `base/general/logExport/logFileExport.jsp?objectName=GetLog&objectEvent=View` |
-| 90 | 2000006011 | 案件信息导出 | L3 | low | medium | 88 | `base/caseexport/exportQuery.jsp?objectName=TaskQuery&objectEvent=View&queryType=ExportQuery` |
-| 91 | 4000000228 | 车辆信息导出 | L3 | low | medium | 88 | `base/carInfo/export/carExportList.jsp?objectName=CarInfo&objectEvent=QueryExportList` |
-| 92 | 2000070002 | NDCL-案件信息导出 | L3 | low | medium | 88 | `base/SMECaseExport/SMEExportQuery.jsp?objectName=SMETaskQuery&objectEvent=View&queryType=SMEExportQuery` |
-| 93 | 2000004052 | 批量数据修正申请 | L3 | low | medium | 88 | `base/waiveOff/import/preImportWaiveOff.jsp?objectName=FeeWaiveoff&objectEvent=PreImport` |
-| 94 | 7000000002 | 手工归档与恢复操作 | L3 | low | medium | 88 | `base/archive/manualRestorePage.jsp` |
-| 95 | 7000000003 | 手工BP数据同步 | L3 | low | medium | 88 | `base/archive/manualBpSync.jsp` |
-| 96 | 2025080522 | 学习记录导出 | L3 | low | medium | 88 | `base/study/studyPersonAllList.jsp?objectName=StudyPerson&objectEvent=All` |
-| 97 | 0100000008 | 任务重分配 | L3 | low | high | 81 | `base/task/reassign/reassignquery.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskQuery` |
-| 98 | 2000070007 | NDCL-任务重分配 | L3 | low | high | 81 | `base/SMEReassign/SMEReassignQuery.jsp?objectName=SMEReassignTask&objectEvent=View&queryType=SMEReassignTaskQuery` |
-| 99 | 0100000007 | 批量转队列 | L4 | low | high | 79 | `base/batchtrans/categorylist.jsp?objectName=BatchTransfer&objectEvent=QueryTaskCategory` |
-| 100 | 5000000002 | 主管费用管理 | L4 | low | high | 79 | `base/cfvfee/cfvFeeMonitorList.jsp?objectName=CfvFeeManager&objectEvent=MonitorCfvFee` |
-| 101 | 2000004056 | 批量入账 | L4 | low | high | 79 | `base/entry/batchImportEntry.jsp?objectName=BatchImportEntry&objectEvent=PreImport` |
+| 72 | 0000000120 | 信息修复数据库维护 | L2 | low | low | 97 | `base/infoRepair/infoRepairList.jsp?objectName=InfoRepair&objectEvent=Query` |
+| 73 | 2000011104 | 车辆赎回登记 | L2 | low | low | 97 | `base/repossession/repossRegList.jsp?objectName=Reposs&objectEvent=QueryRegistList` |
+| 74 | 5000000001 | 个人费用管理 | L2 | low | low | 97 | `base/cfvfee/cfvfeelist.jsp?objectName=CfvFeeManager&objectEvent=Query` |
+| 75 | 5000000202 | 我的服务费结算申请 | L2 | low | low | 97 | `collection/agentcommission/commissionapplylist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApply` |
+| 76 | 5000000203 | 服务费结算管理 | L2 | low | low | 97 | `collection/agentcommission/adjustlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjust` |
+| 77 | 5000000201 | 我的服务费 | L2 | low | low | 97 | `collection/agentcommission/commissionfeelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryCommission` |
+| 78 | 5000000204 | 我的服务费调整申请 | L2 | low | low | 97 | `collection/agentcommission/adjustappllist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustApply` |
+| 79 | 5000000206 | 服务费管理台账 | L2 | low | low | 97 | `collection/agentcommission/commissionapprovelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApplyCommission` |
+| 80 | 2000004050 | NDCL新增强制入催 | L2 | low | low | 97 | `base/mandatoryColl/SMEcontractquery.jsp?objectName=SMEContractQueryMC&objectEvent=View&queryType=SMEMcContract` |
+| 81 | 2000004051 | NDCL强制入催管理 | L2 | low | low | 97 | `base/mandatoryColl/SMEmandatoryContractList.jsp?objectName=SMEMandatoryCollMana&objectEvent=Query` |
+| 82 | 2000011100 | NDCL收车处理 | L2 | low | low | 97 | `base/repossession/SMERepossList.jsp?objectName=SMEReposs&objectEvent=QueryList` |
+| 83 | 2025080520 | 文件管理 | L2 | low | low | 97 | `base/study/studyInfoList.jsp?objectName=StudyInfo&objectEvent=Query` |
+| 84 | 2025080521 | 文件查看及学习 | L2 | low | low | 97 | `base/study/studyPersonList.jsp?objectName=StudyPerson&objectEvent=Query` |
+| 85 | 5000000207 | 服务费数据分析功能 | L2 | low | low | 97 | `collection/agentcommission/feeanalysis.jsp?objectName=AgentCommissionFee&objectEvent=QueryFeeAnalysis` |
+| 86 | 0000000839 | 数据迁移 | L3 | low | medium | 88 | `base/dataMigration/dataMigration.jsp?objectName=DataMigration&objectEvent=View` |
+| 87 | 0000000122 | 业务日期修改 | L3 | low | medium | 88 | `base/cutover/cutoverswitch.jsp?objectName=CutOverSwitch&objectEvent=CutOverSwitch` |
+| 88 | 1000000902 | 系统日志下载 | L3 | low | medium | 88 | `base/general/logExport/logFileExport.jsp?objectName=GetLog&objectEvent=View` |
+| 89 | 2000006011 | 案件信息导出 | L3 | low | medium | 88 | `base/caseexport/exportQuery.jsp?objectName=TaskQuery&objectEvent=View&queryType=ExportQuery` |
+| 90 | 4000000228 | 车辆信息导出 | L3 | low | medium | 88 | `base/carInfo/export/carExportList.jsp?objectName=CarInfo&objectEvent=QueryExportList` |
+| 91 | 2000070002 | NDCL-案件信息导出 | L3 | low | medium | 88 | `base/SMECaseExport/SMEExportQuery.jsp?objectName=SMETaskQuery&objectEvent=View&queryType=SMEExportQuery` |
+| 92 | 2000004052 | 批量数据修正申请 | L3 | low | medium | 88 | `base/waiveOff/import/preImportWaiveOff.jsp?objectName=FeeWaiveoff&objectEvent=PreImport` |
+| 93 | 7000000002 | 手工归档与恢复操作 | L3 | low | medium | 88 | `base/archive/manualRestorePage.jsp` |
+| 94 | 7000000003 | 手工BP数据同步 | L3 | low | medium | 88 | `base/archive/manualBpSync.jsp` |
+| 95 | 2025080522 | 学习记录导出 | L3 | low | medium | 88 | `base/study/studyPersonAllList.jsp?objectName=StudyPerson&objectEvent=All` |
+| 96 | 0100000008 | 任务重分配 | L3 | low | high | 81 | `base/task/reassign/reassignquery.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskQuery` |
+| 97 | 2000070007 | NDCL-任务重分配 | L3 | low | high | 81 | `base/SMEReassign/SMEReassignQuery.jsp?objectName=SMEReassignTask&objectEvent=View&queryType=SMEReassignTaskQuery` |
+| 98 | 0100000007 | 批量转队列 | L4 | low | high | 79 | `base/batchtrans/categorylist.jsp?objectName=BatchTransfer&objectEvent=QueryTaskCategory` |
+| 99 | 5000000002 | 主管费用管理 | L4 | low | high | 79 | `base/cfvfee/cfvFeeMonitorList.jsp?objectName=CfvFeeManager&objectEvent=MonitorCfvFee` |
+| 100 | 2000004056 | 批量入账 | L4 | low | high | 79 | `base/entry/batchImportEntry.jsp?objectName=BatchImportEntry&objectEvent=PreImport` |
 
 ## 建议批次
 
