@@ -72,7 +72,7 @@ MODEL_ID,MODEL_NAME,OLD_URL,NEW_URL,IN_SQL,IN_ROUTES,HAS_COMPONENT,HAS_FEATURE,H
 2012010617,外包公司费率管理,base/agentrate/agentratelist.jsp?objectName=AgentRate&objectEvent=Query,/biz-parameters/agent-rate,Y,Y,Y,Y,Y,,,主流程可用,L1,medium,low,0
 4000000000,诉讼派案,collection/litiga/preassignlist.jsp?objectName=LitigaCaseAssign&objectEvent=Query,,N,N,N,N,N,,,未迁移,L3,high,high,0
 3000000111,外包金额类型修改,collection/outsorc/outsourceTypeEditQuery.jsp?objectName=OutCaseTransmit&objectEvent=View&queryType=OutCaseModify,/outsource/amount-type-modify,Y,Y,Y,Y,Y,,,主流程可用,L3,medium,low,0
-3000000107,外包查询,base/agentCaseQuery/agentCaseQuery.jsp?objectName=AgentCaseQuery&objectEvent=View&queryType=AgentCase,,N,N,N,N,N,,,未迁移,L2,high,low,0
+3000000107,外包查询,base/agentCaseQuery/agentCaseQuery.jsp?objectName=AgentCaseQuery&objectEvent=View&queryType=AgentCase,/collection-query/agent-case-query,Y,Y,Y,Y,Y,,,主流程可用,L2,high,low,0
 4000000202,任务实时监控,base/task/stat/userTaskMonitor.jsp?objectName=TaskMonitor&objectEvent=UserQuery,,N,N,N,N,N,,,未迁移,L4,medium,high,0
 4000000208,参数维护日志,base/log/maintainHistory.jsp?objectName=MaintainHistory&objectEvent=ViewList,/system-admin/maintain-history,Y,Y,Y,Y,N,,,壳可点,L2,low,low,0
 0000000820,合同查询,base/contractquery/contractquery.jsp?objectName=ContractQuery&objectEvent=View&queryType=Contract,/collection-query/contract-query,Y,Y,Y,Y,Y,,,主流程可用,L2,high,low,0

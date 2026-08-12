@@ -29,6 +29,11 @@ export const MENU_PERMISSION_RULES: MenuPermissionRule[] = [
     permissions: ['collection-query.case-query.view'],
   },
   {
+    paths: ['/collection-query/agent-case-query'],
+    legacyMatchers: ['base/agentCaseQuery/agentCaseQuery.jsp'],
+    permissions: ['collection-query.agent-case-query.view'],
+  },
+  {
     paths: ['/case-manager/task-reassign'],
     permissions: ['case-manager.task-reassign.execute'],
   },
