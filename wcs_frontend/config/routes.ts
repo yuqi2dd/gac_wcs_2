@@ -93,6 +93,20 @@ export default [
         hideInMenu: true,
         component: './collection-query/case-query/detail',
       },
+      {
+        name: '外包查询',
+        icon: 'fileSearch',
+        path: '/collection-query/agent-case-query',
+        access: 'canViewAgentCaseQuery',
+        component: './collection-query/agent-case-query',
+      },
+      {
+        name: '外包案件详情',
+        path: '/collection-query/agent-case-query/detail/:caseId',
+        access: 'canViewAgentCaseQuery',
+        hideInMenu: true,
+        component: './collection-query/agent-case-query/detail',
+      },
     ],
   },
   {
