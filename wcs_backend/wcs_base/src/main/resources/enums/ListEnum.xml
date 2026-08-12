@@ -304,5 +304,27 @@
       <data />
     </enum>
 
+    <!-- 诉讼案件查询：客户房产类型 -->
+    <enum cacheable="false">
+      <name>propertyTypeCde</name>
+      <type>sql</type>
+      <sql>
+        select ict.property_type_cde as id,
+               ict.property_type_dsc as value
+          from PROPERTY_TYPE_CODE ict
+      </sql>
+      <data />
+    </enum>
+
+    <!-- 诉讼案件查询：诉讼案件是否已关闭 -->
+    <enum cacheable="true">
+      <name>LitigaStatus</name>
+      <type>manual</type>
+      <data>
+        <item id="A" value="已派出" />
+        <item id="Q" value="已关闭" />
+      </data>
+    </enum>
+
   </fields>
 </enumlist>

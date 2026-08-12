@@ -29,6 +29,7 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
         'collection-query.task-query.view',
         'collection-query.contract-query.view',
         'collection-query.case-query.view',
+        'collection-query.litigation-query.view',
         'case-manager.collection-tasks.execute',
         'case-manager.agent-outsource-cases.execute',
         'case-manager.parallel-records.view',
@@ -72,6 +73,7 @@ const defaultMockUsers: Record<string, MockUserRecord> = {
         'collection-query.task-query.view',
         'collection-query.contract-query.view',
         'collection-query.case-query.view',
+        'collection-query.litigation-query.view',
       ],
     },
     positions: [
@@ -120,6 +122,7 @@ const getPermissionSet = (username: string) =>
         'collection-query.task-query.view',
         'collection-query.contract-query.view',
         'collection-query.case-query.view',
+        'collection-query.litigation-query.view',
         'case-manager.collection-tasks.execute',
         'case-manager.agent-outsource-cases.execute',
         'case-manager.parallel-records.view',
@@ -190,6 +193,7 @@ const getPermissionSet = (username: string) =>
         'collection-query.task-query.view',
         'collection-query.contract-query.view',
         'collection-query.case-query.view',
+        'collection-query.litigation-query.view',
       ];
 
 const toContext = (
@@ -301,6 +305,7 @@ const mockProvider: AuthProvider = {
             'collection-query.task-query.view',
             'collection-query.contract-query.view',
             'collection-query.case-query.view',
+            'collection-query.litigation-query.view',
           ]
         : context.permissions;
 
