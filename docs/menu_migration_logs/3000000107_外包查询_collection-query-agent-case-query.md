@@ -49,8 +49,7 @@
 | `unPaidRentals` | `CaseSumNew.unPaidRentals` | 整数比较 |
 | `regionCde` | `CityRegion.regionCode` | enum `cityRegionList` |
 | `paymentDD` | `GacContract.paymentDd` | `CONTRACT.PAYMENT_DD` |
-| `overdueDD` | `CaseSumNew.overdueDD` | `= / >=` |
-| `overdueDD1` | `CaseSumNew.overdueDD1` | 仍作用 `OVERDUE_DD`，`= / <=` |
+| `overdueDD` / `overdueDD1` | `CaseSumNew.overdueDD` / `overdueDD1` | 前端合并为「逾期天数」range；提交映射为 `>=` / `<=` |
 | `stateNme` | `CaseSumNew.stateNme` | `= / like / in` |
 | `totalPaidAmt` | `CaseSumNew.totalPaidAmt` | 金额比较 |
 | `buildingNme` | `GacBpAddress.buildingNme` | `exists` CMS 地址 |

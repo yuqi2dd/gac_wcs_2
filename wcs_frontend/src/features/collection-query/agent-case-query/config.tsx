@@ -8,10 +8,14 @@ export type AgentCaseQueryFieldConfig = {
   name: string;
   operatorName?: string;
   label: string;
-  type: 'text' | 'integer' | 'money' | 'select' | 'date';
+  type: 'text' | 'integer' | 'money' | 'select' | 'date' | 'integerRange';
   optionGroup?: string;
   operators?: AgentCaseQueryOperator[];
   defaultOperator?: AgentCaseQueryOperator;
+  /** integerRange：下界字段名（提交时映射为 >=） */
+  rangeFromName?: string;
+  /** integerRange：上界字段名（提交时映射为 <=） */
+  rangeToName?: string;
   advanced?: boolean;
 };
 
@@ -151,21 +155,11 @@ export const agentCaseQueryFields: AgentCaseQueryFieldConfig[] = [
     advanced: true,
   },
   {
-    name: 'overdueDD',
-    operatorName: 'overdueDDOperator',
+    name: 'overdueDDRange',
     label: '逾期天数',
-    type: 'integer',
-    operators: ['=', '>='],
-    defaultOperator: '>=',
-    advanced: true,
-  },
-  {
-    name: 'overdueDD1',
-    operatorName: 'overdueDD1Operator',
-    label: '逾期天数2',
-    type: 'integer',
-    operators: ['=', '<='],
-    defaultOperator: '<=',
+    type: 'integerRange',
+    rangeFromName: 'overdueDD',
+    rangeToName: 'overdueDD1',
     advanced: true,
   },
   {

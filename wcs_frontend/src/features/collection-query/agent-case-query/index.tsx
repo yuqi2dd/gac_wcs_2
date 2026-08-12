@@ -16,6 +16,7 @@ import {
   DatePicker,
   Form,
   Input,
+  InputNumber,
   message,
   Row,
   Select,
@@ -40,7 +41,10 @@ import type {
   AgentCaseQueryRow,
 } from './types';
 
-type QueryFormValues = Partial<AgentCaseQueryRequest>;
+type QueryFormValues = Partial<AgentCaseQueryRequest> & {
+  /** 前端 range：[下限, 上限]，提交时映射 overdueDD / overdueDD1 */
+  overdueDDRange?: [number | null | undefined, number | null | undefined];
+};
 
 const useStyles = createStyles(({ token, css }) => ({
   queryBand: css`
@@ -55,6 +59,18 @@ const useStyles = createStyles(({ token, css }) => ({
   `,
   operatorSelect: css`
     width: 74px;
+  `,
+  rangeInput: css`
+    width: 100%;
+  `,
+  rangeNumber: css`
+    width: 100%;
+  `,
+  rangeSeparator: css`
+    display: inline-flex;
+    align-items: center;
+    padding-inline: ${token.paddingXXS}px;
+    color: ${token.colorTextSecondary};
   `,
   actionRow: css`
     display: flex;
@@ -74,10 +90,33 @@ const moneyRule = {
   message: '请输入金额，最多两位小数',
 };
 
+/** InputNumber range 端点：允许空，填写时必须为非负整数。 */
+const integerRangeEndpointRule = {
+  validator: async (_: unknown, value: unknown) => {
+    if (value === undefined || value === null || value === '') {
+      return;
+    }
+    if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+      return;
+    }
+    throw new Error('请输入整数');
+  },
+};
+
+const toIntegerText = (value: unknown): string | undefined => {
+  if (value === undefined || value === null || value === '') {
+    return undefined;
+  }
+  return String(value);
+};
+
 /** 去掉空值，避免把空字符串带到后端条件里。 */
 const cleanPayload = (values: QueryFormValues): AgentCaseQueryRequest => {
   const payload: AgentCaseQueryRequest = {};
   Object.entries(values).forEach(([key, value]) => {
+    if (key === 'overdueDDRange') {
+      return;
+    }
     if (value === undefined || value === null || value === '') {
       return;
     }
@@ -90,6 +129,19 @@ const cleanPayload = (values: QueryFormValues): AgentCaseQueryRequest => {
     }
     payload[key as keyof AgentCaseQueryRequest] = value as never;
   });
+
+  // 逾期天数 range → 后端 overdueDD(>=) / overdueDD1(<=)
+  const [from, to] = values.overdueDDRange ?? [];
+  const overdueFrom = toIntegerText(from);
+  const overdueTo = toIntegerText(to);
+  if (overdueFrom !== undefined) {
+    payload.overdueDD = overdueFrom;
+    payload.overdueDDOperator = '>=';
+  }
+  if (overdueTo !== undefined) {
+    payload.overdueDD1 = overdueTo;
+    payload.overdueDD1Operator = '<=';
+  }
   return payload;
 };
 
@@ -215,6 +267,41 @@ const AgentCaseQueryPage: React.FC = () => {
       );
     }
 
+    if (field.type === 'integerRange') {
+      // 单字段 range：下界/上界写入二元组，提交时再映射后端 >= / <= 条件。
+      return (
+        <Space.Compact className={styles.rangeInput}>
+          <Form.Item
+            name={[field.name, 0]}
+            noStyle
+            rules={[integerRangeEndpointRule]}
+          >
+            <InputNumber
+              className={styles.rangeNumber}
+              min={0}
+              precision={0}
+              controls={false}
+              placeholder={t('最小')}
+            />
+          </Form.Item>
+          <span className={styles.rangeSeparator}>{t('至')}</span>
+          <Form.Item
+            name={[field.name, 1]}
+            noStyle
+            rules={[integerRangeEndpointRule]}
+          >
+            <InputNumber
+              className={styles.rangeNumber}
+              min={0}
+              precision={0}
+              controls={false}
+              placeholder={t('最大')}
+            />
+          </Form.Item>
+        </Space.Compact>
+      );
+    }
+
     return (
       <Input
         allowClear
@@ -233,7 +320,7 @@ const AgentCaseQueryPage: React.FC = () => {
           ? [moneyRule]
           : undefined;
 
-    if (field.type === 'date') {
+    if (field.type === 'date' || field.type === 'integerRange') {
       return (
         <Col key={field.name} xs={24} sm={12} lg={8} xl={6}>
           <Form.Item label={t(field.label)}>{renderFieldInput(field)}</Form.Item>
