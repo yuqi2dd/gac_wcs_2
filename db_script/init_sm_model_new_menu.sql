@@ -53,6 +53,7 @@ JOIN (
     SELECT '0000000820' MODEL_ID, '合同查询' MODEL_NAME, '/collection-query/contract-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0100000005' MODEL_ID, '催收案件查询' MODEL_NAME, '/collection-query/case-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '3000000107' MODEL_ID, '外包查询' MODEL_NAME, '/collection-query/agent-case-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
+    SELECT '3000000118' MODEL_ID, '诉讼案件查询' MODEL_NAME, '/collection-query/litigation-query' MODEL_URL, 'file-search' ICON FROM DUAL UNION ALL
     SELECT '0000000102' MODEL_ID, '岗位管理' MODEL_NAME, '/system/position' MODEL_URL, 'cluster' ICON FROM DUAL UNION ALL
     SELECT '0000000103' MODEL_ID, '用户管理' MODEL_NAME, '/system/user' MODEL_URL, 'user' ICON FROM DUAL UNION ALL
     SELECT '0000000104' MODEL_ID, '岗位用户分配' MODEL_NAME, '/system/position-user' MODEL_URL, 'user-add' ICON FROM DUAL UNION ALL

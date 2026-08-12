@@ -19,6 +19,9 @@ export default function access(
     canViewAgentCaseQuery: permissions.includes(
       'collection-query.agent-case-query.view',
     ),
+    canViewLitigationQuery: permissions.includes(
+      'collection-query.litigation-query.view',
+    ),
     canHandleCaseEntrustSetting: permissions.includes(
       'case-manager.case-entrust-setting.execute',
     ),

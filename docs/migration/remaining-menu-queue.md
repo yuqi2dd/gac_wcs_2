@@ -10,7 +10,7 @@
 2. **L4 / 高平台依赖** 菜单挂起，直到 [platform-debt-backlog.md](./platform-debt-backlog.md) 对应能力就绪。
 3. 每完成一批后重跑本脚本刷新排序。
 
-## 队列（99）
+## 队列（98）
 
 | 优先级 | MODEL_ID | 名称 | 建议分级 | 业务价值 | 平台依赖 | 得分 | 旧 URL |
 |--------|----------|------|----------|----------|----------|------|--------|
@@ -29,90 +29,89 @@
 | 13 | 0000000503 | 报表类型查看 | L3 | high | medium | 288 | `base/reporttype/reporttypelist.jsp?objectName=ReportType&objectEvent=Query` |
 | 14 | 0000000504 | 报表大类查看 | L3 | high | medium | 288 | `base/reportcategory/reportcategorylist.jsp?objectName=ReportCategory&objectEvent=Query` |
 | 15 | 0000000505 | 报表权限查看 | L3 | high | medium | 288 | `base/rolereport/rolereportlist.jsp?objectName=RoleReport&objectEvent=Query` |
-| 16 | 3000000118 | 诉讼案件查询 | L3 | high | medium | 288 | `base/litigationquery/litigationquery.jsp?objectName=LitigationQuery&objectEvent=View&queryType=LitigationCase` |
-| 17 | 4000000005 | 诉讼外包延案 | L3 | high | medium | 288 | `collection/litiga/litigaDeferQuery.jsp?objectName=LitigaCaseDefer&objectEvent=View&queryType=LitigaCaseDefer` |
-| 18 | 2000070006 | NDCL-诉讼案件查询 | L3 | high | medium | 288 | `base/SMELitigationQuery/SLitigationQuery.jsp?objectName=SMELitigationQuery&objectEvent=View&queryType=SMELitigationCase` |
-| 19 | 2025090511 | 库存诉讼管理 | L3 | high | medium | 288 | `base/kcss/kcssDealerList.jsp?objectName=KcssDealer&objectEvent=Query` |
-| 20 | 1000001106 | 诉讼外包案件手工退案 | L3 | high | medium | 288 | `collection/litigaout/litOutsourceQuitQuery.jsp?objectName=LitOutCaseDefer&objectEvent=View&queryType=LitOutCase ` |
-| 21 | 1000000114 | 外包诉讼同时派案 | L3 | high | high | 281 | `collection/outsorc/outsorclitiga/preassignlist.jsp?objectName=OutsourceAssign&objectEvent=QueryOutLit` |
-| 22 | 2011122216 | 外包派案 | L3 | high | high | 281 | `collection/outsorc/preassignlist.jsp?objectName=OutsourceAssign&objectEvent=Query` |
-| 23 | 4000000000 | 诉讼派案 | L3 | high | high | 281 | `collection/litiga/preassignlist.jsp?objectName=LitigaCaseAssign&objectEvent=Query` |
-| 24 | 2000004027 | 重分配外包/诉讼案件处理 | L3 | high | high | 281 | `base/reassignTask/reassignTaskLCQ.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskAndLawsuitCaseQuery` |
-| 25 | 4000000001 | 信息修复派案 | L3 | high | high | 281 | `base/infoRepair/outInfRepairQuery.jsp?objectName=OutInfoRepair&objectEvent=View&queryType=OutInfCase` |
-| 26 | 5000000301 | NDCL外包派案 | L3 | high | high | 281 | `collection/outsorc/sme/smePreassignList.jsp?objectName=SMEOutsourceAssign&objectEvent=Query` |
-| 27 | 2000004055 | 诉讼延案审批 | L3 | high | high | 281 | `base/wf/procinstlist_defer.jsp?objectName=ProcessInstDefer&objectEvent=LitiDeferQuery` |
-| 28 | 2000060001 | NDCL-待核销案件处理 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffList.jsp?objectName=SMEWriteOff&objectEvent=Query` |
-| 29 | 2000060004 | NDCL-核销复核列表 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffcheck.jsp?objectName=SMEWriteOff&objectEvent=GetCheckList` |
-| 30 | 2000060003 | NDCL-CMS核销后处理 | L4 | high | high | 279 | `base/writeoff/SMEaccountexportlist.jsp?objectName=SMEWriteOff&objectEvent=PreExportAccount` |
-| 31 | 2000060002 | NDCL-核销入账复核 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffRecorded.jsp?objectName=SMERepayEntryWriteOff&objectEvent=QueryReview` |
-| 32 | 2000060005 | NDCL-核销减免/入账撤销处理 | L4 | high | high | 279 | `base/writeoff/SMEaccountexportlistForgoback.jsp?objectName=SMEWriteOff&objectEvent=PreExportAccountForgoback` |
-| 33 | 2000060006 | NDCL-批量核销申请 | L4 | high | high | 279 | `base/writeoff/SMEbatchWriteoff.jsp?objectName=SMEBatchWriteoff&objectEvent=PreImport` |
-| 34 | 2000060007 | NDCL-核销资料准备 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffPre.jsp?objectName=SMEWriteoffExport&objectEvent=DataPre` |
-| 35 | 2000040002 | 核销入账复核 | L4 | high | high | 279 | `base/writeoff/writeoffRecorded.jsp?objectName=RepayEntryWriteOff&objectEvent=QueryReview` |
-| 36 | 2000040003 | CMS核销后处理 | L4 | high | high | 279 | `base/writeoff/accountexportlist.jsp?objectName=WriteOff&objectEvent=PreExportAccount` |
-| 37 | 2000040001 | 待核销案件处理 | L4 | high | high | 279 | `base/writeoff/writeoffList.jsp?objectName=WriteOff&objectEvent=Query` |
-| 38 | 0000000829 | PBOC查询 | L4 | high | high | 279 | `base/pbocQuery/pbocInfoQuery.jsp?objectName=PbocQuery&objectEvent=Query` |
-| 39 | 2000040004 | 核销复核列表 | L4 | high | high | 279 | `base/writeoff/writeoffcheck.jsp?objectName=WriteOff&objectEvent=GetCheckList` |
-| 40 | 2000040005 | 核销减免/入账撤销处理 | L4 | high | high | 279 | `base/writeoff/accountexportlistForgoback.jsp?objectName=WriteOff&objectEvent=PreExportAccountForgoback` |
-| 41 | 2000040006 | 批量核销申请 | L4 | high | high | 279 | `base/writeoff/batchWriteoff.jsp?objectName=BatchWriteoff&objectEvent=PreImport` |
-| 42 | 2000040007 | 核销资料准备 | L4 | high | high | 279 | `base/writeoff/writeoffPre.jsp?objectName=WriteoffExport&objectEvent=DataPre` |
-| 43 | 0100000001 | 外包城市映射管理 | L2 | medium | low | 197 | `collection/outsrccity/citylist.jsp?objectName=OutsourceCity&objectEvent=QueryCity` |
-| 44 | 5000000307 | NDCL外包金额类型修改 | L2 | medium | low | 197 | `collection/outsorc/sme/smeOutsourceTypeEdit.jsp?objectName=OutCaseTransmit&objectEvent=View&queryType=SmeOutCaseModify` |
-| 45 | 5000000308 | NDCL专员外包案件处理 | L2 | medium | low | 197 | `collection/agent/cs/smeCaselist.jsp?objectName=AgentCaseManager&objectEvent=SmeQuery` |
-| 46 | 0000000123 | 外包信息修复导入 | L3 | medium | medium | 188 | `base/infoRepair/importOutRepair.jsp?objectName=ImportOutRepair&objectEvent=PreImportRepair` |
-| 47 | 5000000302 | NDCL外包延案 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceDeferQuery.jsp?objectName=OutCaseDefer&objectEvent=View&queryType=SmeOutCase` |
-| 48 | 5000000303 | NDCL外包手工退案 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceQuitQuery.jsp?objectName=OutCaseDefer&objectEvent=View&queryType=SmeOutCase` |
-| 49 | 5000000304 | NDCL外包催收行动导入 | L3 | medium | medium | 188 | `collection/outsorc/import/preImportCustCollection.jsp?objectName=OutImportExport&objectEvent=PreImport` |
-| 50 | 5000000305 | NDCL外包案件导出 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeExportQuery.jsp?objectName=OutImportExport&objectEvent=View&queryType=SmeOutCase` |
-| 51 | 5000000306 | NDCL外包案件转派 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceQuery.jsp?objectName=OutCaseTransmit&objectEvent=View&queryType=SmeOutCaseTrans` |
-| 52 | 0000000212 | 审批件处理 | L2 | medium | high | 183 | `base/wf/procinstlist.jsp?objectName=ProcessInst&objectEvent=Query` |
-| 53 | 5000000205 | 服务费调整审批 | L2 | medium | high | 183 | `collection/agentcommission/adjustapprlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustCommission` |
-| 54 | 2000004053 | 批量数据修正审批 | L2 | medium | high | 183 | `base/wf/procinstlist.jsp?objectName=ProcessInst&objectEvent=ImportQuery` |
-| 55 | 2000007220 | 规则DMN文件管理 | L2 | medium | high | 183 | `base/dmn/dmnRuleList.jsp?objectName=DmnRuleManage&objectEvent=Query` |
-| 56 | 2000007221 | 规则DMN字段清单 | L2 | medium | high | 183 | `base/dmn/dmnFieldList.jsp?objectName=DmnFieldCatalog&objectEvent=Query` |
-| 57 | 2000004054 | 外包延案审批 | L3 | medium | high | 181 | `base/wf/procinstlist_defer.jsp?objectName=ProcessInstDefer&objectEvent=OutDeferQuery` |
-| 58 | 4000000204 | 行程计划监控 | L4 | medium | high | 179 | `base/taskPlan/taskPlanList.jsp?objectName=Track&objectEvent=QueryPlan` |
-| 59 | 4000000200 | 主管任务监控 | L4 | medium | high | 179 | `base/task/stat/taskmonitor.jsp?objectName=TaskMonitor&objectEvent=PreTaskMonitor` |
-| 60 | 0000000601 | 批处理任务监控 | L4 | medium | high | 179 | `base/quartz/jobList.jsp?objectName=JobManage&objectEvent=GetJobInfos` |
-| 61 | 0000000602 | 批处理任务状态修改 | L4 | medium | high | 179 | `base/quartz/taskStatus.jsp?objectName=JobManage&objectEvent=InitTaskList` |
-| 62 | 4000000202 | 任务实时监控 | L4 | medium | high | 179 | `base/task/stat/userTaskMonitor.jsp?objectName=TaskMonitor&objectEvent=UserQuery` |
-| 63 | 4000000100 | 任务分布监控 | L4 | medium | high | 179 | `base/task/stat/statlist.jsp?objectName=TaskMonitor&objectEvent=Query` |
-| 64 | 4000000201 | 主管监控 | L4 | medium | high | 179 | `base/task/stat/stagemonitor.jsp?objectName=TaskMonitor&objectEvent=StageMonitor` |
-| 65 | 4000000203 | 行程监控 | L4 | medium | high | 179 | `base/trackMonitor/track.jsp?objectName=Track&objectEvent=GetConfig` |
-| 66 | 2000050003 | 任务提醒渠道配置 | L2 | low | low | 97 | `collection/remind/roleChannelList.jsp?objectName=PositionChannel&objectEvent=Query` |
-| 67 | 4000000009 | 评估公司管理 | L2 | low | low | 97 | `base/assesscompany/list.jsp?objectName=AssessCompany&objectEvent=Query` |
-| 68 | 0000000116 | 敏感数据表管理 | L2 | low | low | 97 | `base/tablelog/tableloglist.jsp?objectName=TableLog&objectEvent=Query ` |
-| 69 | 4000000008 | 收车处理 | L2 | low | low | 97 | `base/repossession/repossList.jsp?objectName=Reposs&objectEvent=QueryList` |
-| 70 | 2000004007 | Portfolio 提醒清单 | L2 | low | low | 97 | `base/portfolioReview/portfolioList.jsp?objectName=portfolioList&objectEvent=GetPortfolioList` |
-| 71 | 0000000120 | 信息修复数据库维护 | L2 | low | low | 97 | `base/infoRepair/infoRepairList.jsp?objectName=InfoRepair&objectEvent=Query` |
-| 72 | 2000011104 | 车辆赎回登记 | L2 | low | low | 97 | `base/repossession/repossRegList.jsp?objectName=Reposs&objectEvent=QueryRegistList` |
-| 73 | 5000000001 | 个人费用管理 | L2 | low | low | 97 | `base/cfvfee/cfvfeelist.jsp?objectName=CfvFeeManager&objectEvent=Query` |
-| 74 | 5000000202 | 我的服务费结算申请 | L2 | low | low | 97 | `collection/agentcommission/commissionapplylist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApply` |
-| 75 | 5000000203 | 服务费结算管理 | L2 | low | low | 97 | `collection/agentcommission/adjustlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjust` |
-| 76 | 5000000201 | 我的服务费 | L2 | low | low | 97 | `collection/agentcommission/commissionfeelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryCommission` |
-| 77 | 5000000204 | 我的服务费调整申请 | L2 | low | low | 97 | `collection/agentcommission/adjustappllist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustApply` |
-| 78 | 5000000206 | 服务费管理台账 | L2 | low | low | 97 | `collection/agentcommission/commissionapprovelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApplyCommission` |
-| 79 | 2000004050 | NDCL新增强制入催 | L2 | low | low | 97 | `base/mandatoryColl/SMEcontractquery.jsp?objectName=SMEContractQueryMC&objectEvent=View&queryType=SMEMcContract` |
-| 80 | 2000004051 | NDCL强制入催管理 | L2 | low | low | 97 | `base/mandatoryColl/SMEmandatoryContractList.jsp?objectName=SMEMandatoryCollMana&objectEvent=Query` |
-| 81 | 2000011100 | NDCL收车处理 | L2 | low | low | 97 | `base/repossession/SMERepossList.jsp?objectName=SMEReposs&objectEvent=QueryList` |
-| 82 | 2025080520 | 文件管理 | L2 | low | low | 97 | `base/study/studyInfoList.jsp?objectName=StudyInfo&objectEvent=Query` |
-| 83 | 2025080521 | 文件查看及学习 | L2 | low | low | 97 | `base/study/studyPersonList.jsp?objectName=StudyPerson&objectEvent=Query` |
-| 84 | 5000000207 | 服务费数据分析功能 | L2 | low | low | 97 | `collection/agentcommission/feeanalysis.jsp?objectName=AgentCommissionFee&objectEvent=QueryFeeAnalysis` |
-| 85 | 0000000839 | 数据迁移 | L3 | low | medium | 88 | `base/dataMigration/dataMigration.jsp?objectName=DataMigration&objectEvent=View` |
-| 86 | 0000000122 | 业务日期修改 | L3 | low | medium | 88 | `base/cutover/cutoverswitch.jsp?objectName=CutOverSwitch&objectEvent=CutOverSwitch` |
-| 87 | 1000000902 | 系统日志下载 | L3 | low | medium | 88 | `base/general/logExport/logFileExport.jsp?objectName=GetLog&objectEvent=View` |
-| 88 | 2000006011 | 案件信息导出 | L3 | low | medium | 88 | `base/caseexport/exportQuery.jsp?objectName=TaskQuery&objectEvent=View&queryType=ExportQuery` |
-| 89 | 4000000228 | 车辆信息导出 | L3 | low | medium | 88 | `base/carInfo/export/carExportList.jsp?objectName=CarInfo&objectEvent=QueryExportList` |
-| 90 | 2000070002 | NDCL-案件信息导出 | L3 | low | medium | 88 | `base/SMECaseExport/SMEExportQuery.jsp?objectName=SMETaskQuery&objectEvent=View&queryType=SMEExportQuery` |
-| 91 | 2000004052 | 批量数据修正申请 | L3 | low | medium | 88 | `base/waiveOff/import/preImportWaiveOff.jsp?objectName=FeeWaiveoff&objectEvent=PreImport` |
-| 92 | 7000000002 | 手工归档与恢复操作 | L3 | low | medium | 88 | `base/archive/manualRestorePage.jsp` |
-| 93 | 7000000003 | 手工BP数据同步 | L3 | low | medium | 88 | `base/archive/manualBpSync.jsp` |
-| 94 | 2025080522 | 学习记录导出 | L3 | low | medium | 88 | `base/study/studyPersonAllList.jsp?objectName=StudyPerson&objectEvent=All` |
-| 95 | 0100000008 | 任务重分配 | L3 | low | high | 81 | `base/task/reassign/reassignquery.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskQuery` |
-| 96 | 2000070007 | NDCL-任务重分配 | L3 | low | high | 81 | `base/SMEReassign/SMEReassignQuery.jsp?objectName=SMEReassignTask&objectEvent=View&queryType=SMEReassignTaskQuery` |
-| 97 | 0100000007 | 批量转队列 | L4 | low | high | 79 | `base/batchtrans/categorylist.jsp?objectName=BatchTransfer&objectEvent=QueryTaskCategory` |
-| 98 | 5000000002 | 主管费用管理 | L4 | low | high | 79 | `base/cfvfee/cfvFeeMonitorList.jsp?objectName=CfvFeeManager&objectEvent=MonitorCfvFee` |
-| 99 | 2000004056 | 批量入账 | L4 | low | high | 79 | `base/entry/batchImportEntry.jsp?objectName=BatchImportEntry&objectEvent=PreImport` |
+| 16 | 4000000005 | 诉讼外包延案 | L3 | high | medium | 288 | `collection/litiga/litigaDeferQuery.jsp?objectName=LitigaCaseDefer&objectEvent=View&queryType=LitigaCaseDefer` |
+| 17 | 2000070006 | NDCL-诉讼案件查询 | L3 | high | medium | 288 | `base/SMELitigationQuery/SLitigationQuery.jsp?objectName=SMELitigationQuery&objectEvent=View&queryType=SMELitigationCase` |
+| 18 | 2025090511 | 库存诉讼管理 | L3 | high | medium | 288 | `base/kcss/kcssDealerList.jsp?objectName=KcssDealer&objectEvent=Query` |
+| 19 | 1000001106 | 诉讼外包案件手工退案 | L3 | high | medium | 288 | `collection/litigaout/litOutsourceQuitQuery.jsp?objectName=LitOutCaseDefer&objectEvent=View&queryType=LitOutCase ` |
+| 20 | 1000000114 | 外包诉讼同时派案 | L3 | high | high | 281 | `collection/outsorc/outsorclitiga/preassignlist.jsp?objectName=OutsourceAssign&objectEvent=QueryOutLit` |
+| 21 | 2011122216 | 外包派案 | L3 | high | high | 281 | `collection/outsorc/preassignlist.jsp?objectName=OutsourceAssign&objectEvent=Query` |
+| 22 | 4000000000 | 诉讼派案 | L3 | high | high | 281 | `collection/litiga/preassignlist.jsp?objectName=LitigaCaseAssign&objectEvent=Query` |
+| 23 | 2000004027 | 重分配外包/诉讼案件处理 | L3 | high | high | 281 | `base/reassignTask/reassignTaskLCQ.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskAndLawsuitCaseQuery` |
+| 24 | 4000000001 | 信息修复派案 | L3 | high | high | 281 | `base/infoRepair/outInfRepairQuery.jsp?objectName=OutInfoRepair&objectEvent=View&queryType=OutInfCase` |
+| 25 | 5000000301 | NDCL外包派案 | L3 | high | high | 281 | `collection/outsorc/sme/smePreassignList.jsp?objectName=SMEOutsourceAssign&objectEvent=Query` |
+| 26 | 2000004055 | 诉讼延案审批 | L3 | high | high | 281 | `base/wf/procinstlist_defer.jsp?objectName=ProcessInstDefer&objectEvent=LitiDeferQuery` |
+| 27 | 2000060001 | NDCL-待核销案件处理 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffList.jsp?objectName=SMEWriteOff&objectEvent=Query` |
+| 28 | 2000060004 | NDCL-核销复核列表 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffcheck.jsp?objectName=SMEWriteOff&objectEvent=GetCheckList` |
+| 29 | 2000060003 | NDCL-CMS核销后处理 | L4 | high | high | 279 | `base/writeoff/SMEaccountexportlist.jsp?objectName=SMEWriteOff&objectEvent=PreExportAccount` |
+| 30 | 2000060002 | NDCL-核销入账复核 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffRecorded.jsp?objectName=SMERepayEntryWriteOff&objectEvent=QueryReview` |
+| 31 | 2000060005 | NDCL-核销减免/入账撤销处理 | L4 | high | high | 279 | `base/writeoff/SMEaccountexportlistForgoback.jsp?objectName=SMEWriteOff&objectEvent=PreExportAccountForgoback` |
+| 32 | 2000060006 | NDCL-批量核销申请 | L4 | high | high | 279 | `base/writeoff/SMEbatchWriteoff.jsp?objectName=SMEBatchWriteoff&objectEvent=PreImport` |
+| 33 | 2000060007 | NDCL-核销资料准备 | L4 | high | high | 279 | `base/writeoff/SMEwriteoffPre.jsp?objectName=SMEWriteoffExport&objectEvent=DataPre` |
+| 34 | 2000040002 | 核销入账复核 | L4 | high | high | 279 | `base/writeoff/writeoffRecorded.jsp?objectName=RepayEntryWriteOff&objectEvent=QueryReview` |
+| 35 | 2000040003 | CMS核销后处理 | L4 | high | high | 279 | `base/writeoff/accountexportlist.jsp?objectName=WriteOff&objectEvent=PreExportAccount` |
+| 36 | 2000040001 | 待核销案件处理 | L4 | high | high | 279 | `base/writeoff/writeoffList.jsp?objectName=WriteOff&objectEvent=Query` |
+| 37 | 0000000829 | PBOC查询 | L4 | high | high | 279 | `base/pbocQuery/pbocInfoQuery.jsp?objectName=PbocQuery&objectEvent=Query` |
+| 38 | 2000040004 | 核销复核列表 | L4 | high | high | 279 | `base/writeoff/writeoffcheck.jsp?objectName=WriteOff&objectEvent=GetCheckList` |
+| 39 | 2000040005 | 核销减免/入账撤销处理 | L4 | high | high | 279 | `base/writeoff/accountexportlistForgoback.jsp?objectName=WriteOff&objectEvent=PreExportAccountForgoback` |
+| 40 | 2000040006 | 批量核销申请 | L4 | high | high | 279 | `base/writeoff/batchWriteoff.jsp?objectName=BatchWriteoff&objectEvent=PreImport` |
+| 41 | 2000040007 | 核销资料准备 | L4 | high | high | 279 | `base/writeoff/writeoffPre.jsp?objectName=WriteoffExport&objectEvent=DataPre` |
+| 42 | 0100000001 | 外包城市映射管理 | L2 | medium | low | 197 | `collection/outsrccity/citylist.jsp?objectName=OutsourceCity&objectEvent=QueryCity` |
+| 43 | 5000000307 | NDCL外包金额类型修改 | L2 | medium | low | 197 | `collection/outsorc/sme/smeOutsourceTypeEdit.jsp?objectName=OutCaseTransmit&objectEvent=View&queryType=SmeOutCaseModify` |
+| 44 | 5000000308 | NDCL专员外包案件处理 | L2 | medium | low | 197 | `collection/agent/cs/smeCaselist.jsp?objectName=AgentCaseManager&objectEvent=SmeQuery` |
+| 45 | 0000000123 | 外包信息修复导入 | L3 | medium | medium | 188 | `base/infoRepair/importOutRepair.jsp?objectName=ImportOutRepair&objectEvent=PreImportRepair` |
+| 46 | 5000000302 | NDCL外包延案 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceDeferQuery.jsp?objectName=OutCaseDefer&objectEvent=View&queryType=SmeOutCase` |
+| 47 | 5000000303 | NDCL外包手工退案 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceQuitQuery.jsp?objectName=OutCaseDefer&objectEvent=View&queryType=SmeOutCase` |
+| 48 | 5000000304 | NDCL外包催收行动导入 | L3 | medium | medium | 188 | `collection/outsorc/import/preImportCustCollection.jsp?objectName=OutImportExport&objectEvent=PreImport` |
+| 49 | 5000000305 | NDCL外包案件导出 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeExportQuery.jsp?objectName=OutImportExport&objectEvent=View&queryType=SmeOutCase` |
+| 50 | 5000000306 | NDCL外包案件转派 | L3 | medium | medium | 188 | `collection/outsorc/sme/smeOutsourceQuery.jsp?objectName=OutCaseTransmit&objectEvent=View&queryType=SmeOutCaseTrans` |
+| 51 | 0000000212 | 审批件处理 | L2 | medium | high | 183 | `base/wf/procinstlist.jsp?objectName=ProcessInst&objectEvent=Query` |
+| 52 | 5000000205 | 服务费调整审批 | L2 | medium | high | 183 | `collection/agentcommission/adjustapprlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustCommission` |
+| 53 | 2000004053 | 批量数据修正审批 | L2 | medium | high | 183 | `base/wf/procinstlist.jsp?objectName=ProcessInst&objectEvent=ImportQuery` |
+| 54 | 2000007220 | 规则DMN文件管理 | L2 | medium | high | 183 | `base/dmn/dmnRuleList.jsp?objectName=DmnRuleManage&objectEvent=Query` |
+| 55 | 2000007221 | 规则DMN字段清单 | L2 | medium | high | 183 | `base/dmn/dmnFieldList.jsp?objectName=DmnFieldCatalog&objectEvent=Query` |
+| 56 | 2000004054 | 外包延案审批 | L3 | medium | high | 181 | `base/wf/procinstlist_defer.jsp?objectName=ProcessInstDefer&objectEvent=OutDeferQuery` |
+| 57 | 4000000204 | 行程计划监控 | L4 | medium | high | 179 | `base/taskPlan/taskPlanList.jsp?objectName=Track&objectEvent=QueryPlan` |
+| 58 | 4000000200 | 主管任务监控 | L4 | medium | high | 179 | `base/task/stat/taskmonitor.jsp?objectName=TaskMonitor&objectEvent=PreTaskMonitor` |
+| 59 | 0000000601 | 批处理任务监控 | L4 | medium | high | 179 | `base/quartz/jobList.jsp?objectName=JobManage&objectEvent=GetJobInfos` |
+| 60 | 0000000602 | 批处理任务状态修改 | L4 | medium | high | 179 | `base/quartz/taskStatus.jsp?objectName=JobManage&objectEvent=InitTaskList` |
+| 61 | 4000000202 | 任务实时监控 | L4 | medium | high | 179 | `base/task/stat/userTaskMonitor.jsp?objectName=TaskMonitor&objectEvent=UserQuery` |
+| 62 | 4000000100 | 任务分布监控 | L4 | medium | high | 179 | `base/task/stat/statlist.jsp?objectName=TaskMonitor&objectEvent=Query` |
+| 63 | 4000000201 | 主管监控 | L4 | medium | high | 179 | `base/task/stat/stagemonitor.jsp?objectName=TaskMonitor&objectEvent=StageMonitor` |
+| 64 | 4000000203 | 行程监控 | L4 | medium | high | 179 | `base/trackMonitor/track.jsp?objectName=Track&objectEvent=GetConfig` |
+| 65 | 2000050003 | 任务提醒渠道配置 | L2 | low | low | 97 | `collection/remind/roleChannelList.jsp?objectName=PositionChannel&objectEvent=Query` |
+| 66 | 4000000009 | 评估公司管理 | L2 | low | low | 97 | `base/assesscompany/list.jsp?objectName=AssessCompany&objectEvent=Query` |
+| 67 | 0000000116 | 敏感数据表管理 | L2 | low | low | 97 | `base/tablelog/tableloglist.jsp?objectName=TableLog&objectEvent=Query ` |
+| 68 | 4000000008 | 收车处理 | L2 | low | low | 97 | `base/repossession/repossList.jsp?objectName=Reposs&objectEvent=QueryList` |
+| 69 | 2000004007 | Portfolio 提醒清单 | L2 | low | low | 97 | `base/portfolioReview/portfolioList.jsp?objectName=portfolioList&objectEvent=GetPortfolioList` |
+| 70 | 0000000120 | 信息修复数据库维护 | L2 | low | low | 97 | `base/infoRepair/infoRepairList.jsp?objectName=InfoRepair&objectEvent=Query` |
+| 71 | 2000011104 | 车辆赎回登记 | L2 | low | low | 97 | `base/repossession/repossRegList.jsp?objectName=Reposs&objectEvent=QueryRegistList` |
+| 72 | 5000000001 | 个人费用管理 | L2 | low | low | 97 | `base/cfvfee/cfvfeelist.jsp?objectName=CfvFeeManager&objectEvent=Query` |
+| 73 | 5000000202 | 我的服务费结算申请 | L2 | low | low | 97 | `collection/agentcommission/commissionapplylist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApply` |
+| 74 | 5000000203 | 服务费结算管理 | L2 | low | low | 97 | `collection/agentcommission/adjustlist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjust` |
+| 75 | 5000000201 | 我的服务费 | L2 | low | low | 97 | `collection/agentcommission/commissionfeelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryCommission` |
+| 76 | 5000000204 | 我的服务费调整申请 | L2 | low | low | 97 | `collection/agentcommission/adjustappllist.jsp?objectName=AgentCommissionFee&objectEvent=QueryAdjustApply` |
+| 77 | 5000000206 | 服务费管理台账 | L2 | low | low | 97 | `collection/agentcommission/commissionapprovelist.jsp?objectName=AgentCommissionFee&objectEvent=QueryApplyCommission` |
+| 78 | 2000004050 | NDCL新增强制入催 | L2 | low | low | 97 | `base/mandatoryColl/SMEcontractquery.jsp?objectName=SMEContractQueryMC&objectEvent=View&queryType=SMEMcContract` |
+| 79 | 2000004051 | NDCL强制入催管理 | L2 | low | low | 97 | `base/mandatoryColl/SMEmandatoryContractList.jsp?objectName=SMEMandatoryCollMana&objectEvent=Query` |
+| 80 | 2000011100 | NDCL收车处理 | L2 | low | low | 97 | `base/repossession/SMERepossList.jsp?objectName=SMEReposs&objectEvent=QueryList` |
+| 81 | 2025080520 | 文件管理 | L2 | low | low | 97 | `base/study/studyInfoList.jsp?objectName=StudyInfo&objectEvent=Query` |
+| 82 | 2025080521 | 文件查看及学习 | L2 | low | low | 97 | `base/study/studyPersonList.jsp?objectName=StudyPerson&objectEvent=Query` |
+| 83 | 5000000207 | 服务费数据分析功能 | L2 | low | low | 97 | `collection/agentcommission/feeanalysis.jsp?objectName=AgentCommissionFee&objectEvent=QueryFeeAnalysis` |
+| 84 | 0000000839 | 数据迁移 | L3 | low | medium | 88 | `base/dataMigration/dataMigration.jsp?objectName=DataMigration&objectEvent=View` |
+| 85 | 0000000122 | 业务日期修改 | L3 | low | medium | 88 | `base/cutover/cutoverswitch.jsp?objectName=CutOverSwitch&objectEvent=CutOverSwitch` |
+| 86 | 1000000902 | 系统日志下载 | L3 | low | medium | 88 | `base/general/logExport/logFileExport.jsp?objectName=GetLog&objectEvent=View` |
+| 87 | 2000006011 | 案件信息导出 | L3 | low | medium | 88 | `base/caseexport/exportQuery.jsp?objectName=TaskQuery&objectEvent=View&queryType=ExportQuery` |
+| 88 | 4000000228 | 车辆信息导出 | L3 | low | medium | 88 | `base/carInfo/export/carExportList.jsp?objectName=CarInfo&objectEvent=QueryExportList` |
+| 89 | 2000070002 | NDCL-案件信息导出 | L3 | low | medium | 88 | `base/SMECaseExport/SMEExportQuery.jsp?objectName=SMETaskQuery&objectEvent=View&queryType=SMEExportQuery` |
+| 90 | 2000004052 | 批量数据修正申请 | L3 | low | medium | 88 | `base/waiveOff/import/preImportWaiveOff.jsp?objectName=FeeWaiveoff&objectEvent=PreImport` |
+| 91 | 7000000002 | 手工归档与恢复操作 | L3 | low | medium | 88 | `base/archive/manualRestorePage.jsp` |
+| 92 | 7000000003 | 手工BP数据同步 | L3 | low | medium | 88 | `base/archive/manualBpSync.jsp` |
+| 93 | 2025080522 | 学习记录导出 | L3 | low | medium | 88 | `base/study/studyPersonAllList.jsp?objectName=StudyPerson&objectEvent=All` |
+| 94 | 0100000008 | 任务重分配 | L3 | low | high | 81 | `base/task/reassign/reassignquery.jsp?objectName=ReassignTask&objectEvent=View&queryType=reAssignTaskQuery` |
+| 95 | 2000070007 | NDCL-任务重分配 | L3 | low | high | 81 | `base/SMEReassign/SMEReassignQuery.jsp?objectName=SMEReassignTask&objectEvent=View&queryType=SMEReassignTaskQuery` |
+| 96 | 0100000007 | 批量转队列 | L4 | low | high | 79 | `base/batchtrans/categorylist.jsp?objectName=BatchTransfer&objectEvent=QueryTaskCategory` |
+| 97 | 5000000002 | 主管费用管理 | L4 | low | high | 79 | `base/cfvfee/cfvFeeMonitorList.jsp?objectName=CfvFeeManager&objectEvent=MonitorCfvFee` |
+| 98 | 2000004056 | 批量入账 | L4 | low | high | 79 | `base/entry/batchImportEntry.jsp?objectName=BatchImportEntry&objectEvent=PreImport` |
 
 ## 建议批次
 
@@ -142,15 +141,15 @@
 4. `0000000503` 报表类型查看 (L3)
 5. `0000000504` 报表大类查看 (L3)
 6. `0000000505` 报表权限查看 (L3)
-7. `3000000118` 诉讼案件查询 (L3)
-8. `4000000005` 诉讼外包延案 (L3)
-9. `2000070006` NDCL-诉讼案件查询 (L3)
-10. `2025090511` 库存诉讼管理 (L3)
-11. `1000001106` 诉讼外包案件手工退案 (L3)
-12. `0000000123` 外包信息修复导入 (L3)
-13. `5000000302` NDCL外包延案 (L3)
-14. `5000000303` NDCL外包手工退案 (L3)
-15. `5000000304` NDCL外包催收行动导入 (L3)
+7. `4000000005` 诉讼外包延案 (L3)
+8. `2000070006` NDCL-诉讼案件查询 (L3)
+9. `2025090511` 库存诉讼管理 (L3)
+10. `1000001106` 诉讼外包案件手工退案 (L3)
+11. `0000000123` 外包信息修复导入 (L3)
+12. `5000000302` NDCL外包延案 (L3)
+13. `5000000303` NDCL外包手工退案 (L3)
+14. `5000000304` NDCL外包催收行动导入 (L3)
+15. `5000000305` NDCL外包案件导出 (L3)
 
 ### Batch C — 阻塞（L4 或平台依赖 high，先补平台）
 

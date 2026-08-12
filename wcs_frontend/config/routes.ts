@@ -107,6 +107,20 @@ export default [
         hideInMenu: true,
         component: './collection-query/agent-case-query/detail',
       },
+      {
+        name: '诉讼案件查询',
+        icon: 'fileSearch',
+        path: '/collection-query/litigation-query',
+        access: 'canViewLitigationQuery',
+        component: './collection-query/litigation-query',
+      },
+      {
+        name: '诉讼案件详情',
+        path: '/collection-query/litigation-query/detail/:caseId',
+        access: 'canViewLitigationQuery',
+        hideInMenu: true,
+        component: './collection-query/litigation-query/detail',
+      },
     ],
   },
   {

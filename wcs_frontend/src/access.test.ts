@@ -22,6 +22,7 @@ describe('access', () => {
           'collection-query.task-query.view',
           'collection-query.contract-query.view',
           'collection-query.case-query.view',
+          'collection-query.litigation-query.view',
           'biz-parameters.portfolio-rate.view',
           'biz-parameters.portfolio-rate.manage',
           'biz-parameters.agent-rate.view',
@@ -61,6 +62,7 @@ describe('access', () => {
     expect(result.canViewTaskQuery).toBe(true);
     expect(result.canViewContractQuery).toBe(true);
     expect(result.canViewCaseQuery).toBe(true);
+    expect(result.canViewLitigationQuery).toBe(true);
     expect(result.canViewPortfolioRates).toBe(true);
     expect(result.canManagePortfolioRates).toBe(true);
     expect(result.canViewAgentRates).toBe(true);

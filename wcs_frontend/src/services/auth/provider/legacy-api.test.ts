@@ -22,6 +22,11 @@ describe('derivePermissions', () => {
             url: '/collection-query/case-query',
             subMenus: [],
           },
+          {
+            id: '3000000118',
+            url: '/collection-query/litigation-query',
+            subMenus: [],
+          },
         ],
       },
     });
@@ -29,6 +34,7 @@ describe('derivePermissions', () => {
     expect(permissions).toContain('collection-query.task-query.view');
     expect(permissions).toContain('collection-query.contract-query.view');
     expect(permissions).toContain('collection-query.case-query.view');
+    expect(permissions).toContain('collection-query.litigation-query.view');
   });
 
   it('should map legacy task query menu by model id and jsp url', () => {
@@ -46,6 +52,23 @@ describe('derivePermissions', () => {
     });
 
     expect(permissions).toContain('collection-query.task-query.view');
+  });
+
+  it('should map legacy litigation query jsp url', () => {
+    const permissions = derivePermissions({
+      '20000060': {
+        url: null,
+        subMenus: [
+          {
+            id: '3000000118',
+            url: 'base/litigationquery/litigationquery.jsp?objectName=LitigationQuery&objectEvent=View&queryType=LitigationCase',
+            subMenus: [],
+          },
+        ],
+      },
+    });
+
+    expect(permissions).toContain('collection-query.litigation-query.view');
   });
 
   it('should map migrated task query url without leading slash', () => {

@@ -84,7 +84,7 @@ MODEL_ID,MODEL_NAME,OLD_URL,NEW_URL,IN_SQL,IN_ROUTES,HAS_COMPONENT,HAS_FEATURE,H
 2000004012,案件代管,base/entrustment/entrustmentQuery.jsp?objectName=TaskEntrustment&objectEvent=PreQuery,/case-manager/case-entrust-setting,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
 0000000118,催收代码管理,base/collectioncode/collectioncodelist.jsp?objectName=CollectionCode&objectEvent=Query,/biz-parameters/collection-code,Y,Y,Y,Y,Y,,,主流程可用,L1,medium,low,0
 4000000101,话术管理,base/templatemg/templatemglist.jsp?objectName=TemplateMG&objectEvent=Query&contentType=1004,/template-management/script-management,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
-3000000118,诉讼案件查询,base/litigationquery/litigationquery.jsp?objectName=LitigationQuery&objectEvent=View&queryType=LitigationCase,,N,N,N,N,N,,,未迁移,L3,high,medium,0
+3000000118,诉讼案件查询,base/litigationquery/litigationquery.jsp?objectName=LitigationQuery&objectEvent=View&queryType=LitigationCase,/collection-query/litigation-query,Y,Y,Y,Y,Y,,,主流程可用,L3,high,medium,0
 5000000100,专员区域管理,base/csuserarea/csarealist.jsp?objectName=CsUserArea&objectEvent=ListCsUser,/biz-parameters/cs-user-area,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
 2000050001,案件类型配置,base/casetype/casetypelist.jsp?objectName=TaskCaseType&objectEvent=Query,/biz-parameters/case-type,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
 2000050002,任务类型配置,base/taskcategory/taskcategorylist.jsp?objectName=TaskCategory&objectEvent=Query,/biz-parameters/collection-que-define,Y,Y,Y,Y,Y,,,主流程可用,L1,low,low,0
